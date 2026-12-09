@@ -14,12 +14,20 @@ artefacto».
 
 ### Cambiado
 
+- `docs/rutas/` se divide en `principiante.md`, `intermedio.md` y `avanzado.md`, con un
+`README.md` que hace de índice. Los enlaces a la carpeta siguen funcionando.
 - `MATRIZ-TRAZABILIDAD.md` se genera ahora desde el frontmatter con
 `scripts/generate_matrix.py`; el CI falla si se desincroniza. Cuatro campos nuevos y opcionales
 (`source`, `build`, `run`, `evidence`) llevan la trazabilidad de cada ficha: fuente incluida,
 resultado de compilación, resultado en CPU virtual y fichero de evidencia.
 - La leyenda de 📝 en el catálogo ya no dice que falte el `.xml`: cinco UDT lo tienen, sin
 importar.
+
+### Pruebas
+
+- `scripts/tests/test_validators.py`: 19 pruebas de los validadores con la biblioteca estándar
+(referencias a archivos, XML con BOM o con datos sensibles, frontmatter y columnas de la
+matriz). El CI las ejecuta en cada cambio de `scripts/`.
 
 ## [v0.2.0] - 2026-12-09 - Dos bloques verificados
 
