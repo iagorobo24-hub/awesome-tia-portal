@@ -31,5 +31,9 @@ for category in bloques-de-funcion tipos-de-datos bloques-de-organizacion hmi pl
   done < <(find "$category" -mindepth 1 -maxdepth 1 -type d -print0)
 done
 
+if ! python3 scripts/check-referenced-files.py; then
+  errors=$((errors + 1))
+fi
+
 echo "Resumen: $exports con exportación, $sources con fuente, $documented solo documentados, $errors errores"
 [[ "$errors" -eq 0 ]]

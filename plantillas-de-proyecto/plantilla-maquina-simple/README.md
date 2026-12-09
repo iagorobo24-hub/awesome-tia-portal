@@ -84,11 +84,13 @@ HMI_1 [KTP700 Basic]
 
 ## Cómo importarlo en TIA Portal
 
-1. Descarga el archivo `plantilla-maquina-simple.zip` (proyecto archivado).
-2. En TIA Portal: **Proyecto → Recuperar** → selecciona el `.zap20` extraído.
-3. Renombra el proyecto y ya tienes la estructura lista.
+**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
+El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
 
-> **Nota**: TIA Portal exporta proyectos en `.zap20` (V20) o `.ap20` (no archivado). Esta plantilla se distribuye archivada.
+Cuando exista la exportación, el procedimiento será:
+
+1. En TIA Portal, abre tu proyecto.
+2. Ve a **Proyecto → Recuperar** y selecciona el proyecto archivado.
 
 ---
 

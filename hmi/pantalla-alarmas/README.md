@@ -65,9 +65,13 @@ La pantalla de alarmas es de las primeras que pide el cliente final y de las que
 
 ## Cómo importarlo en TIA Portal
 
-1. Descarga el archivo `pantalla-alarmas.xml`.
-2. En TIA Portal HMI: clic derecho sobre **Pantallas** → **Importar** → confirma.
-3. Si usas la opción "alarmas como UDT", asegúrate de tener importado [`UDT_Alarm`](../../tipos-de-datos/udt-alarm/) en el PLC y un `DB_Alarmas.aLista` declarado.
+**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
+El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
+
+Cuando exista la exportación, el procedimiento será:
+
+1. En TIA Portal, abre tu proyecto.
+2. En el árbol del proyecto, clic derecho sobre **Pantallas** → **Importar** → confirma.
 
 ---
 
