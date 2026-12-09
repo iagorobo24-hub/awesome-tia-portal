@@ -11,7 +11,7 @@ tags: [alarma, ack, udt]
 status: documented
 ---
 
-> **Estado: ficha de diseño.** Esta carpeta no incluye todavía un bloque, XML ni fuente importable. Las interfaces y ejemplos siguientes son propuestas sin compilación ni prueba funcional verificadas.
+> **Estado: ficha de diseño con XML sin probar.** La carpeta incluye `udt-alarm.xml`, escrito a mano con el formato SIMATIC ML de Openness a partir de esta ficha. **No se ha importado ni compilado en TIA Portal V20**, así que puede fallar al importar. Las interfaces y ejemplos siguientes son propuestas sin prueba funcional.
 
 # UDT_Alarm
 
@@ -50,13 +50,19 @@ Las alarmas en TIA Portal se gestionan típicamente con bits sueltos en una marc
 
 ## Cómo importarlo en TIA Portal
 
-**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
-El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
+`udt-alarm.xml` se escribió a mano con el formato SIMATIC ML de Openness, a partir de la tabla de
+variables de arriba. No es una exportación de TIA Portal y **no se ha importado ni compilado**:
+trátalo como un borrador.
 
-Cuando exista la exportación, el procedimiento será:
+1. En TIA Portal V20, abre un proyecto desechable.
+2. En el árbol del proyecto, clic derecho sobre **Tipos de datos PLC** → **Importar** y elige
+   `udt-alarm.xml`.
+3. Comprueba que aparece el UDT con sus sub-estructuras y compila.
+4. Si la importación falla, compara con el UDT creado a mano en TIA y abre un issue con el error
+   exacto.
 
-1. En TIA Portal, abre tu proyecto.
-2. En el árbol del proyecto, clic derecho sobre **Tipos de datos PLC** → **Importar** → confirma.
+> Este borrador no cubre la reimportación limpia que sigue pendiente en la
+> [matriz de trazabilidad](../../MATRIZ-TRAZABILIDAD.md).
 
 ---
 

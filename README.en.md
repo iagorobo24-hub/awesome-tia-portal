@@ -6,9 +6,9 @@ Reusable pieces for Siemens TIA Portal V20: UDTs, function blocks, organization
 blocks, HMI faceplates and project templates that share one data interface. Only
 loose pieces, not full projects.
 
-**Short version:** 26 folders. 2 have source, XML and simulation evidence. 24 are
-design documents with no importable code. Read the limits before you use
-anything.
+**Short version:** 26 folders. 2 have source, XML and simulation evidence. 5 UDTs
+have a hand-written XML that was never imported into TIA Portal. 19 folders are
+design documents with no code at all. Read the limits before you use anything.
 
 ## What is here
 
@@ -34,7 +34,8 @@ Two blocks have real evidence:
 | [`FB_AlarmLatch`](./bloques-de-funcion/fb-alarm-latch/) | SCL + XML | 0 errors, 0 warnings | 65/65 steps, 9 cases |
 | [`FC_Escalado`](./bloques-de-funcion/fc-escalado/) | SCL + XML | 0 errors, 0 warnings | 33/33 steps, 9 cases |
 
-The other 24 folders are designs. Their README files say so.
+The other 24 folders are designs. Five of them carry a hand-written `udt-*.xml` that
+no one has imported yet; the other 19 have no artifact at all.
 
 **Still open:** a clean import of the XML into an empty project has not been
 repeated. V18 and V19 are not tested. Do not use any block in production without

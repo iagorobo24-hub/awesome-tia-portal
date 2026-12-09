@@ -46,11 +46,15 @@
 
 | Recurso | Tipo | Fuente | Compilado | Evidencia |
 |---|---|:---:|:---:|---|
-| [`udt-alarm`](./tipos-de-datos/udt-alarm/) | UDT | ❌ | ❌ | — |
-| [`udt-analog-input`](./tipos-de-datos/udt-analog-input/) | UDT | ❌ | ❌ | — |
-| [`udt-drive`](./tipos-de-datos/udt-drive/) | UDT | ❌ | ❌ | — |
-| [`udt-motor`](./tipos-de-datos/udt-motor/) | UDT | ❌ | ❌ | — |
-| [`udt-valve`](./tipos-de-datos/udt-valve/) | UDT | ❌ | ❌ | — |
+| [`udt-alarm`](./tipos-de-datos/udt-alarm/) | UDT | ⚠ XML a mano | ❌ | — |
+| [`udt-analog-input`](./tipos-de-datos/udt-analog-input/) | UDT | ⚠ XML a mano | ❌ | — |
+| [`udt-drive`](./tipos-de-datos/udt-drive/) | UDT | ⚠ XML a mano | ❌ | — |
+| [`udt-motor`](./tipos-de-datos/udt-motor/) | UDT | ⚠ XML a mano | ❌ | — |
+| [`udt-valve`](./tipos-de-datos/udt-valve/) | UDT | ⚠ XML a mano | ❌ | — |
+
+> ⚠ **XML a mano**: los cinco `.xml` de UDT se escribieron con el formato SIMATIC ML
+> directamente desde la ficha, sin TIA Portal delante. No son exportaciones y no consta que
+> importen bien; por eso la columna Compilado sigue en ❌.
 
 ## HMI
 

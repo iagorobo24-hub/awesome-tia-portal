@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V20" />
+  <DocumentInfo>
+    <Created>2026-12-09T00:00:00.0000000Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Types.PlcStruct ID="0">
+    <AttributeList>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="None">
+    <Member Name="Comando" Datatype="Struct">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Escrituras desde la logica y el HMI hacia la valvula</MultiLanguageText>
+      </Comment>
+      <Member Name="xAbrir" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Comando de apertura</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xCerrar" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Comando de cierre</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xReset" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Pulso para reconocer o borrar fallos</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xModoAuto" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">TRUE = automatico · FALSE = manual (HMI)</MultiLanguageText>
+        </Comment>
+      </Member>
+    </Member>
+    <Member Name="Estado" Datatype="Struct">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Estado real de la valvula</MultiLanguageText>
+      </Comment>
+      <Member Name="xAbierta" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Confirmada abierta por el final de carrera</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xCerrada" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Confirmada cerrada por el final de carrera</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xEnMovimiento" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Comandada pero aun sin confirmar la posicion destino</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xListo" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Sin fallos activos y disponible</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xFallo" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">OR de todos los fallos individuales</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xModoAutoActivo" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Modo en el que opera realmente</MultiLanguageText>
+        </Comment>
+      </Member>
+    </Member>
+    <Member Name="Fallos" Datatype="Struct">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Desglose de fallos para diagnostico</MultiLanguageText>
+      </Comment>
+      <Member Name="xTimeoutAbrir" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">No se confirmo la apertura dentro de Config.tTimeoutAbrir</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xTimeoutCerrar" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">No se confirmo el cierre dentro de Config.tTimeoutCerrar</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xPosicionInvalida" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Abierta y cerrada activas a la vez (cableado o final de carrera roto)</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xParadaEmergencia" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Cadena de seguridad abierta o seta pulsada</MultiLanguageText>
+        </Comment>
+      </Member>
+    </Member>
+    <Member Name="Diagnostico" Datatype="Struct">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Metricas y texto de estado</MultiLanguageText>
+      </Comment>
+      <Member Name="diCiclos" Datatype="DInt">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Ciclos de apertura desde la puesta en marcha; retentivo</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="tTiempoUltimoMovimiento" Datatype="Time">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Duracion del ultimo movimiento</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="sEstado" Datatype="String[40]">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Texto del estado actual</MultiLanguageText>
+        </Comment>
+      </Member>
+    </Member>
+    <Member Name="Config" Datatype="Struct">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Parametros de comportamiento</MultiLanguageText>
+      </Comment>
+      <Member Name="tTimeoutAbrir" Datatype="Time">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Tiempo maximo esperando el feedback de abierta</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="tTimeoutCerrar" Datatype="Time">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">Tiempo maximo esperando el feedback de cerrada</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="xRequiereFeedback" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="es-ES">FALSE = valvula sin finales de carrera; no se vigila el timeout</MultiLanguageText>
+        </Comment>
+      </Member>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <Name>UDT_Valve</Name>
+      <Namespace />
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>es-ES</Culture>
+              <Text>Estructura unificada para valvulas digitales (todo/nada) con feedback de posicion y vigilancia de timeout.</Text>
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Types.PlcStruct>
+</Document>
