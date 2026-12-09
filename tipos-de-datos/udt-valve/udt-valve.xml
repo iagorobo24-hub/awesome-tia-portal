@@ -21,126 +21,126 @@
   <Section Name="None">
     <Member Name="Comando" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Escrituras desde la logica y el HMI hacia la valvula</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Escrituras desde la logica y el HMI hacia la valvula</MultiLanguageText>
       </Comment>
       <Member Name="xAbrir" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Comando de apertura</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Comando de apertura</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xCerrar" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Comando de cierre</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Comando de cierre</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xReset" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Pulso para reconocer o borrar fallos</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Pulso para reconocer o borrar fallos</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xModoAuto" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">TRUE = automatico · FALSE = manual (HMI)</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">TRUE = automatico · FALSE = manual (HMI)</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Estado" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Estado real de la valvula</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Estado real de la valvula</MultiLanguageText>
       </Comment>
       <Member Name="xAbierta" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Confirmada abierta por el final de carrera</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Confirmada abierta por el final de carrera</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xCerrada" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Confirmada cerrada por el final de carrera</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Confirmada cerrada por el final de carrera</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xEnMovimiento" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Comandada pero aun sin confirmar la posicion destino</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Comandada pero aun sin confirmar la posicion destino</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xListo" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Sin fallos activos y disponible</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Sin fallos activos y disponible</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xFallo" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">OR de todos los fallos individuales</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">OR de todos los fallos individuales</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xModoAutoActivo" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Modo en el que opera realmente</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Modo en el que opera realmente</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Fallos" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Desglose de fallos para diagnostico</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Desglose de fallos para diagnostico</MultiLanguageText>
       </Comment>
       <Member Name="xTimeoutAbrir" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">No se confirmo la apertura dentro de Config.tTimeoutAbrir</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">No se confirmo la apertura dentro de Config.tTimeoutAbrir</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xTimeoutCerrar" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">No se confirmo el cierre dentro de Config.tTimeoutCerrar</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">No se confirmo el cierre dentro de Config.tTimeoutCerrar</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xPosicionInvalida" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Abierta y cerrada activas a la vez (cableado o final de carrera roto)</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Abierta y cerrada activas a la vez (cableado o final de carrera roto)</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xParadaEmergencia" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Cadena de seguridad abierta o seta pulsada</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Cadena de seguridad abierta o seta pulsada</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Diagnostico" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Metricas y texto de estado</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Metricas y texto de estado</MultiLanguageText>
       </Comment>
       <Member Name="diCiclos" Datatype="DInt">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Ciclos de apertura desde la puesta en marcha; retentivo</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Ciclos de apertura desde la puesta en marcha; retentivo</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="tTiempoUltimoMovimiento" Datatype="Time">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Duracion del ultimo movimiento</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Duracion del ultimo movimiento</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="sEstado" Datatype="String[40]">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Texto del estado actual</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Texto del estado actual</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Config" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Parametros de comportamiento</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Parametros de comportamiento</MultiLanguageText>
       </Comment>
       <Member Name="tTimeoutAbrir" Datatype="Time">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Tiempo maximo esperando el feedback de abierta</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Tiempo maximo esperando el feedback de abierta</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="tTimeoutCerrar" Datatype="Time">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Tiempo maximo esperando el feedback de cerrada</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Tiempo maximo esperando el feedback de cerrada</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xRequiereFeedback" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">FALSE = valvula sin finales de carrera; no se vigila el timeout</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">FALSE = valvula sin finales de carrera; no se vigila el timeout</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
@@ -154,7 +154,7 @@
         <ObjectList>
           <MultilingualTextItem ID="2" CompositionName="Items">
             <AttributeList>
-              <Culture>es-ES</Culture>
+              <Culture>en-US</Culture>
               <Text>Estructura unificada para valvulas digitales (todo/nada) con feedback de posicion y vigilancia de timeout.</Text>
             </AttributeList>
           </MultilingualTextItem>

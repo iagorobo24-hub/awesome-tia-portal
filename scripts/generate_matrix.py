@@ -127,7 +127,7 @@ HEADER = """\
 
 | Columna | Significado |
 |---|---|
-| Fuente | Hay un `.scl` o un `.xml` importable en la carpeta. ⚠ marca un XML escrito a mano que nunca se ha importado en TIA Portal |
+| Fuente | Hay un `.scl` o un `.xml` importable en la carpeta. ⚠ marca un XML escrito a mano (importación de la estructura validada en TIA Portal V20 con cultura `en-US`; sin compilar ni ejecutar) |
 | Compilado | La fuente se compiló en TIA Portal V20 con **0 errores y 0 avisos** |
 | Ejecutado | Se descargó a una CPU **virtual** y se observaron casos de comportamiento |
 | Evidencia | Fichero de evidencia con los valores observados |
@@ -204,8 +204,8 @@ def render() -> str:
         f"ejecutado con evidencia: {names}.\n"
     )
     parts.append(
-        f"- **{len(hand_written)} de {total}** incluyen un XML escrito a mano que nunca se ha "
-        f"importado en TIA Portal: no cuenta como fuente.\n"
+        f"- **{len(hand_written)} de {total}** incluyen un XML escrito a mano (importación de la estructura "
+        f"validada en TIA Portal V20 con cultura `en-US`, sin compilar): no cuenta como fuente.\n"
     )
     parts.append(
         f"- **{len(without_code)} de {total}** son fichas de diseño sin código. Son útiles como "
