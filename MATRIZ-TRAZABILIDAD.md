@@ -1,20 +1,34 @@
 # Matriz de trazabilidad — qué hay realmente en cada carpeta
 
+> **Este archivo se genera automáticamente** a partir del frontmatter YAML de cada
+> README de recurso. No lo edites a mano: ejecuta
+> `python3 scripts/generate_matrix.py` después de cambiar `status`, `source`,
+> `build`, `run` o `evidence` en una ficha. El CI falla si está desincronizado.
+>
 > Esta matriz existe para que nadie tenga que abrir 26 README para saber qué se puede
 > importar. Cada fila dice **qué hay realmente** en la carpeta y **qué falta** para
 > poder usarla sin leer la ficha entera.
->
-> Los estados del [catálogo](CATALOG.md) son una etiqueta; esta tabla es el detalle.
-> Nada aquí es una estimación: cada celda con un ✅ tiene su fichero o su evidencia.
 
 ## Leyenda de columnas
 
 | Columna | Significado |
 |---|---|
-| Fuente | Hay un `.scl` o un `.xml` importable en la carpeta |
+| Fuente | Hay un `.scl` o un `.xml` importable en la carpeta. ⚠ marca un XML escrito a mano que nunca se ha importado en TIA Portal |
 | Compilado | La fuente se compiló en TIA Portal V20 con **0 errores y 0 avisos** |
 | Ejecutado | Se descargó a una CPU **virtual** y se observaron casos de comportamiento |
 | Evidencia | Fichero de evidencia con los valores observados |
+
+---
+
+## Tipos de datos (UDT)
+
+| Recurso | Tipo | Fuente | Compilado | Ejecutado | Evidencia |
+|---|---|:---:|:---:|:---:|---|
+| [`udt-alarm`](./tipos-de-datos/udt-alarm/) | UDT_Alarm | ⚠ XML a mano | ❌ | ❌ | — |
+| [`udt-analog-input`](./tipos-de-datos/udt-analog-input/) | UDT_AnalogInput | ⚠ XML a mano | ❌ | ❌ | — |
+| [`udt-drive`](./tipos-de-datos/udt-drive/) | UDT_Drive | ⚠ XML a mano | ❌ | ❌ | — |
+| [`udt-motor`](./tipos-de-datos/udt-motor/) | UDT_Motor | ⚠ XML a mano | ❌ | ❌ | — |
+| [`udt-valve`](./tipos-de-datos/udt-valve/) | UDT_Valve | ⚠ XML a mano | ❌ | ❌ | — |
 
 ---
 
@@ -22,17 +36,19 @@
 
 | Recurso | Tipo | Fuente | Compilado | Ejecutado | Evidencia |
 |---|---|:---:|:---:|:---:|---|
-| [`fb-alarm-latch`](./bloques-de-funcion/fb-alarm-latch/) | FB | ✅ SCL + XML | ✅ 0/0 | ✅ 65/65 pasos, 9 casos | [`evidencia-plcsim-2026-10-21.json`](./bloques-de-funcion/fb-alarm-latch/evidencia-plcsim-2026-10-21.json) |
-| [`fc-escalado`](./bloques-de-funcion/fc-escalado/) | FC | ✅ SCL + XML | ✅ 0/0 | ✅ 33/33 pasos, 9 casos | [`evidencia-plcsim-2026-10-21.json`](./bloques-de-funcion/fc-escalado/evidencia-plcsim-2026-10-21.json) |
-| [`fb-analog-input`](./bloques-de-funcion/fb-analog-input/) | FB | ❌ | ❌ | ❌ | — |
-| [`fb-edge-counter`](./bloques-de-funcion/fb-edge-counter/) | FB | ❌ | ❌ | ❌ | — |
-| [`fb-hourmeter`](./bloques-de-funcion/fb-hourmeter/) | FB | ❌ | ❌ | ❌ | — |
-| [`fb-motor`](./bloques-de-funcion/fb-motor/) | FB | ❌ | ❌ | ❌ | — |
-| [`fb-pulse-gen`](./bloques-de-funcion/fb-pulse-gen/) | FB | ❌ | ❌ | ❌ | — |
-| [`fb-valve`](./bloques-de-funcion/fb-valve/) | FB | ❌ | ❌ | ❌ | — |
-| [`fb-estado-maquina`](./bloques-de-funcion/fb-estado-maquina/) | FB (diseño) | ❌ | ❌ | ❌ | — |
-| [`fb-secuenciador-pasos`](./bloques-de-funcion/fb-secuenciador-pasos/) | FB (diseño) | ❌ | ❌ | ❌ | — |
-| [`fb-control-pid`](./bloques-de-funcion/fb-control-pid/) | FB (diseño) | ❌ | ❌ | ❌ | — |
+| [`fb-alarm-latch`](./bloques-de-funcion/fb-alarm-latch/) | FB_AlarmLatch | ✅ SCL + XML | ✅ 0 errores y 0 avisos | ✅ 65/65 pasos, 9 casos | [`evidencia-plcsim-2026-10-21.json`](./bloques-de-funcion/fb-alarm-latch/evidencia-plcsim-2026-10-21.json) |
+| [`fb-analog-input`](./bloques-de-funcion/fb-analog-input/) | FB_AnalogInput | ❌ | ❌ | ❌ | — |
+| [`fb-control-pid`](./bloques-de-funcion/fb-control-pid/) | FB_ControlPID | ❌ | ❌ | ❌ | — |
+| [`fb-edge-counter`](./bloques-de-funcion/fb-edge-counter/) | FB_EdgeCounter | ❌ | ❌ | ❌ | — |
+| [`fb-estado-maquina`](./bloques-de-funcion/fb-estado-maquina/) | FB_EstadoMaquina | ❌ | ❌ | ❌ | — |
+| [`fb-hourmeter`](./bloques-de-funcion/fb-hourmeter/) | FB_Hourmeter | ❌ | ❌ | ❌ | — |
+| [`fb-motor`](./bloques-de-funcion/fb-motor/) | FB_Motor | ❌ | ❌ | ❌ | — |
+| [`fb-pulse-gen`](./bloques-de-funcion/fb-pulse-gen/) | FB_PulseGen | ❌ | ❌ | ❌ | — |
+| [`fb-secuenciador-pasos`](./bloques-de-funcion/fb-secuenciador-pasos/) | FB_SecuenciadorPasos | ❌ | ❌ | ❌ | — |
+| [`fb-valve`](./bloques-de-funcion/fb-valve/) | FB_Valve | ❌ | ❌ | ❌ | — |
+| [`fc-escalado`](./bloques-de-funcion/fc-escalado/) | FC_Escalado | ✅ SCL + XML | ✅ 0 errores y 0 avisos | ✅ 33/33 pasos, 9 casos | [`evidencia-plcsim-2026-10-21.json`](./bloques-de-funcion/fc-escalado/evidencia-plcsim-2026-10-21.json) |
+
+---
 
 ## Bloques de organización
 
@@ -40,38 +56,30 @@
 |---|---|:---:|:---:|:---:|---|
 | [`ob1-plantilla`](./bloques-de-organizacion/ob1-plantilla/) | OB1 | ❌ | ❌ | ❌ | — |
 | [`ob100-startup`](./bloques-de-organizacion/ob100-startup/) | OB100 | ❌ | ❌ | ❌ | — |
-| [`ob82-85-86-errores`](./bloques-de-organizacion/ob82-85-86-errores/) | OB82/85/86 | ❌ | ❌ | ❌ | — |
+| [`ob82-85-86-errores`](./bloques-de-organizacion/ob82-85-86-errores/) | OB82_OB85_OB86 | ❌ | ❌ | ❌ | — |
 
-## Tipos de datos (UDT)
-
-| Recurso | Tipo | Fuente | Compilado | Evidencia |
-|---|---|:---:|:---:|---|
-| [`udt-alarm`](./tipos-de-datos/udt-alarm/) | UDT | ⚠ XML a mano | ❌ | — |
-| [`udt-analog-input`](./tipos-de-datos/udt-analog-input/) | UDT | ⚠ XML a mano | ❌ | — |
-| [`udt-drive`](./tipos-de-datos/udt-drive/) | UDT | ⚠ XML a mano | ❌ | — |
-| [`udt-motor`](./tipos-de-datos/udt-motor/) | UDT | ⚠ XML a mano | ❌ | — |
-| [`udt-valve`](./tipos-de-datos/udt-valve/) | UDT | ⚠ XML a mano | ❌ | — |
-
-> ⚠ **XML a mano**: los cinco `.xml` de UDT se escribieron con el formato SIMATIC ML
-> directamente desde la ficha, sin TIA Portal delante. No son exportaciones y no consta que
-> importen bien; por eso la columna Compilado sigue en ❌.
+---
 
 ## HMI
 
-| Recurso | Tipo | Fuente | Compilado | Evidencia |
-|---|---|:---:|:---:|---|
-| [`faceplate-analog`](./hmi/faceplate-analog/) | Faceplate | ❌ | ❌ | — |
-| [`faceplate-motor`](./hmi/faceplate-motor/) | Faceplate | ❌ | ❌ | — |
-| [`faceplate-valve`](./hmi/faceplate-valve/) | Faceplate | ❌ | ❌ | — |
-| [`pantalla-alarmas`](./hmi/pantalla-alarmas/) | Pantalla | ❌ | ❌ | — |
-| [`plantilla-navegacion`](./hmi/plantilla-navegacion/) | Navegación | ❌ | ❌ | — |
+| Recurso | Tipo | Fuente | Compilado | Ejecutado | Evidencia |
+|---|---|:---:|:---:|:---:|---|
+| [`faceplate-analog`](./hmi/faceplate-analog/) | Faceplate_Analog | ❌ | ❌ | ❌ | — |
+| [`faceplate-motor`](./hmi/faceplate-motor/) | Faceplate_Motor | ❌ | ❌ | ❌ | — |
+| [`faceplate-valve`](./hmi/faceplate-valve/) | Faceplate_Valve | ❌ | ❌ | ❌ | — |
+| [`pantalla-alarmas`](./hmi/pantalla-alarmas/) | Pantalla_Alarmas | ❌ | ❌ | ❌ | — |
+| [`plantilla-navegacion`](./hmi/plantilla-navegacion/) | Plantilla_Navegacion | ❌ | ❌ | ❌ | — |
+
+---
 
 ## Plantillas de proyecto
 
-| Recurso | Tipo | Fuente | Evidencia |
-|---|---|:---:|---|
-| [`plantilla-linea-modular`](./plantillas-de-proyecto/plantilla-linea-modular/) | Plantilla | ❌ | — |
-| [`plantilla-maquina-simple`](./plantillas-de-proyecto/plantilla-maquina-simple/) | Plantilla | ❌ | — |
+| Recurso | Tipo | Fuente | Compilado | Ejecutado | Evidencia |
+|---|---|:---:|:---:|:---:|---|
+| [`plantilla-linea-modular`](./plantillas-de-proyecto/plantilla-linea-modular/) | Plantilla_LineaModular | ❌ | ❌ | ❌ | — |
+| [`plantilla-maquina-simple`](./plantillas-de-proyecto/plantilla-maquina-simple/) | Plantilla_MaquinaSimple | ❌ | ❌ | ❌ | — |
+
+---
 
 ## Snippets
 
@@ -85,9 +93,9 @@
 
 ## Qué significa "ficha de diseño" y qué falta para cerrarla
 
-Las 22 carpetas con ❌ **no incluyen código**: son fichas con la interfaz propuesta, la lógica
-resumida y ejemplos de uso. Sus propios README lo dicen, y esta tabla lo confirma. **No son
-importables.**
+Las carpetas que salen con ❌ en Fuente **no incluyen código**: son fichas con la interfaz
+propuesta, la lógica resumida y ejemplos de uso. Sus propios README lo dicen, y esta tabla lo
+confirma. **No son importables.**
 
 Para cerrar una ficha hacen falta estos pasos, en este orden. Es el camino que se ha seguido
 con `fc-escalado` y con `fb-alarm-latch`, y está documentado con sus trampas:
@@ -120,8 +128,8 @@ Las cuatro condiciones que hacen falta a la vez y que no son evidentes:
 
 ## En resumen
 
-- **2 de 24 recursos** tienen código importable, compilado y ejecutado con evidencia:
-  `fb-alarm-latch` y `fc-escalado`.
-- **22 de 24** son fichas de diseño sin código. Son utiles como especificación, y su README lo
-  dice con claridad; no como pieza importable.
-- El [`CATALOG.md`](./CATALOG.md) marca el estado de cada carpeta; esta tabla lo desglosa.
+- **2 de 26 recursos** tienen código importable, compilado y ejecutado con evidencia: `FB_AlarmLatch`, `FC_Escalado`.
+- **5 de 26** incluyen un XML escrito a mano que nunca se ha importado en TIA Portal: no cuenta como fuente.
+- **19 de 26** son fichas de diseño sin código. Son útiles como especificación, y su README lo dice con claridad; no como pieza importable.
+
+El [`CATALOG.md`](./CATALOG.md) marca el estado de cada carpeta; esta tabla lo desglosa.

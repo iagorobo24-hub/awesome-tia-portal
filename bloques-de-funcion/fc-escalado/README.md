@@ -9,6 +9,10 @@ depends_on: []
 used_by: [bloques-de-funcion/fb-analog-input]
 tags: [escalado, analogica, fc]
 status: verified
+source: [scl, xml]
+build: 0 errores y 0 avisos
+run: 33/33 pasos, 9 casos
+evidence: [evidencia-plcsim-2026-10-21.json]
 ---
 
 # FC_Escalado

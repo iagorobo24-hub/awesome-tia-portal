@@ -59,6 +59,9 @@ jobs:
       - name: Verificar que CATALOG.md está sincronizado
         run: python3 scripts/generate_catalog.py --check
 
+      - name: Verificar que MATRIZ-TRAZABILIDAD.md está sincronizada
+        run: python3 scripts/generate_matrix.py --check
+
       - name: Verificar cobertura del README, la matriz y el sidebar
         run: python3 scripts/check-resource-index.py
 
