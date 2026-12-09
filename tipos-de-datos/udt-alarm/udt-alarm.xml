@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V20" />
+  <DocumentInfo>
+    <Created>2026-12-09T00:00:00.0000000Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V20</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Types.PlcStruct ID="0">
+    <AttributeList>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="None">
+    <Member Name="xActiva" Datatype="Bool">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Condicion de alarma actualmente cumplida</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="xReconocida" Datatype="Bool">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">El operador la ha reconocido</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="xNueva" Datatype="Bool">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Activa y sin reconocer; se muestra parpadeando en HMI</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="xMemorizada" Datatype="Bool">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Fue activa y ya no lo esta; queda en historico hasta el ack</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="dtTimestamp" Datatype="Dtl">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Marca de tiempo de la activacion; la rellena el FB gestor</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="dtTimestampAck" Datatype="Dtl">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Marca de tiempo del reconocimiento</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="iPrioridad" Datatype="Int">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">1 = baja · 2 = media · 3 = alta · 4 = critica</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="sTexto" Datatype="String[80]">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Texto descriptivo mostrado al operador</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="sFuente" Datatype="String[40]">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Origen o equipo de la alarma</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="iCodigo" Datatype="Int">
+      <Comment>
+        <MultiLanguageText Lang="es-ES">Codigo numerico interno para filtros y trazabilidad</MultiLanguageText>
+      </Comment>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <Name>UDT_Alarm</Name>
+      <Namespace />
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>es-ES</Culture>
+              <Text>Estructura unificada para una alarma: activacion, reconocimiento, timestamp, prioridad y texto descriptivo.</Text>
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Types.PlcStruct>
+</Document>

@@ -6,7 +6,7 @@ Ejemplos típicos: estructura de un motor, de un sensor analógico, de una válv
 
 ---
 
-Recursos incluidos (estado 📝: fichas de diseño, sin UDT importables ni pruebas de compilación — ver el README raíz):
+Recursos incluidos (estado 📝: fichas de diseño; los cinco llevan un `udt-*.xml` escrito a mano y **sin importar** en TIA Portal — ver el README raíz):
 
 - [`udt-alarm`](udt-alarm/)
 - [`udt-analog-input`](udt-analog-input/)

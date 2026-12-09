@@ -2,6 +2,21 @@
 
 Formato compacto inspirado en Keep a Changelog. Cada versión enlaza su release en GitHub.
 
+## [Sin publicar]
+
+### Añadido
+
+- Cinco XML de UDT (`udt-motor`, `udt-valve`, `udt-drive`, `udt-analog-input`, `udt-alarm`),
+escritos a mano con el formato SIMATIC ML de Openness a partir de cada ficha. No son
+exportaciones de TIA Portal y no se ha probado su importación: el estado sigue en 📝 y la matriz
+marca la fuente con ⚠. El recuento pasa de «24 fichas sin artefacto» a «5 con XML a mano y 19 sin
+artefacto».
+
+### Cambiado
+
+- La leyenda de 📝 en el catálogo ya no dice que falte el `.xml`: cinco UDT lo tienen, sin
+importar.
+
 ## [v0.2.0] - 2026-12-09 - Dos bloques verificados
 
 La release adjunta un ZIP con los XML, las fuentes SCL y las evidencias de los

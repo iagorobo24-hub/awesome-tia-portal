@@ -15,7 +15,7 @@
 | 🏆 | **Verificado en ejecución** — fuente incluida, compilada en la versión declarada, descargada a una CPU virtual y ejecutada con casos de comportamiento observados; la evidencia está en su ficha |
 | ✅ | **Disponible** — README + `.xml` exportados, listo para importar |
 | 🔧 | **Fuente compilada** — código incluido y compilado en la versión declarada, con evidencia en su ficha; no implica `.xml` ni prueba de runtime |
-| 📝 | **Solo documentado** — el diseño/README está, falta el `.xml` |
+| 📝 | **Solo documentado** — el diseño/README está; el `.xml`, si existe, no se ha importado ni compilado |
 | ⚙️ | **En curso** — recurso identificado y en desarrollo |
 | ⏳ | **Planificado** — recurso identificado como necesario, sin empezar |
 | 🟢/🟡/🔴 | **Nivel** — dificultad (básico, medio, avanzado), no calidad |

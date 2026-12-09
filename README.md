@@ -57,7 +57,7 @@ Un resumen honesto de lo que hay.
 
 | Pieza | Estado | Nota |
 |---|:---:|---|
-| 5 UDTs, 11 FB/FC, 3 OB, 5 HMI y 2 plantillas | 🟡 | **26 recursos:** 24 fichas documentadas sin código exportado y 2 (`FB_AlarmLatch`, `FC_Escalado`) con fuentes SCL y exportaciones XML, acompañadas de evidencias de compilación y simulación. La reimportación limpia del XML sigue pendiente. |
+| 5 UDTs, 11 FB/FC, 3 OB, 5 HMI y 2 plantillas | 🟡 | **26 recursos:** 2 (`FB_AlarmLatch`, `FC_Escalado`) con fuentes SCL, XML y evidencias de compilación y simulación; 5 UDT con un XML escrito a mano y **sin importar**; 19 fichas documentadas sin artefacto. La reimportación limpia del XML sigue pendiente. |
 | Importación y compilación en TIA Portal V20 | 🚧 | `FB_AlarmLatch` y `FC_Escalado` cuentan con informes de compilación V20 y ejecución PLCSIM en un proyecto de demostración. **No se ha repetido la importación XML desde cero**; las demás fichas no tienen compilación demostrada. Compatibilidad V18/V19 no verificada. |
 | Validación de estructura (`scripts/validate-resources.sh`) | ✅ | Comprueba que cada recurso tiene `README.md`, avisa si falta el `.xml` y falla si un README cita un archivo que no está en su carpeta (`scripts/check-referenced-files.py`). No analiza SCL, XML ni compatibilidad. |
 | Ejemplos SCL dentro de los README | 🟡 | Son ilustrativos: no se han compilado ni probado en un PLC ni en PLCSIM. |
@@ -73,7 +73,7 @@ Un resumen honesto de lo que hay.
 
 La tabla completa, con versión y familia de PLC, está en el [catálogo](./CATALOG.md); lo que hay
 de verdad en cada carpeta, en la [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md). Hoy hay
-**2 recursos con evidencias de ejecución en simulación** (`fb-alarm-latch` y `fc-escalado`, con fuentes, XML y resultados documentados de compilación V20 y PLCSIM) y **24 fichas de diseño** sin código importable. Falta repetir la importación XML desde un proyecto limpio.
+**2 recursos con evidencias de ejecución en simulación** (`fb-alarm-latch` y `fc-escalado`, con fuentes, XML y resultados documentados de compilación V20 y PLCSIM), **5 UDT con un XML escrito a mano que nadie ha importado** y **19 fichas de diseño** sin artefacto. Falta repetir la importación XML desde un proyecto limpio.
 
 <details open>
 <summary><b>🏷 Tipos de datos (UDT)</b></summary>
@@ -206,7 +206,7 @@ Enlaces de la comunidad y del fabricante que complementan este repositorio. Se h
 3. **Importa el `.xml`** cuando exista: en TIA Portal, clic derecho en *Bloques de programa* (o *Tipos de datos PLC*) y *Importar*.
 4. **Prueba en simulación** (PLCSIM o un equipo de pruebas) antes de acercarlo a una instalación real.
 
-> `FB_AlarmLatch` y `FC_Escalado` ya incluyen XML exportado, pero aún **no consta reimportación desde cero** en un proyecto limpio. Los otros 24 recursos son fichas de diseño sin artefacto importable. No usar recursos de esta biblioteca en producción sin validación independiente.
+> `FB_AlarmLatch` y `FC_Escalado` ya incluyen XML exportado, pero aún **no consta reimportación desde cero** en un proyecto limpio. Los otros 24 no tienen bloque probado: 5 UDT llevan un XML escrito a mano y sin importar, y 19 son fichas de diseño sin artefacto. No usar recursos de esta biblioteca en producción sin validación independiente.
 
 ¿No sabes por dónde empezar? Sigue una [ruta de aprendizaje](docs/rutas/) según tu nivel, consulta el [glosario ES↔EN](docs/glosario.md) cuando un término se te cruce y las [preguntas frecuentes](docs/faq.md) antes de abrir un issue. Para formarte fuera del repo: [vídeos y formación curada](docs/videos.md).
 >
@@ -226,7 +226,7 @@ Convención de carpetas: una carpeta en minúsculas con guiones por recurso (`ud
 
 ## Límites conocidos
 
-- **XML exportado no equivale a importación reproducible**: existen 3 XML de los dos bloques probados en simulación, pero no consta reimportación desde cero sobre proyecto limpio. No se extienden estas evidencias a los 24 diseños ni a una máquina real.
+- **XML exportado no equivale a importación reproducible**: existen 3 XML de los dos bloques probados en simulación y 5 XML de UDT escritos a mano y nunca importados, pero no consta reimportación desde cero sobre proyecto limpio. No se extienden estas evidencias al resto de diseños ni a una máquina real.
 - Los **ejemplos SCL** de los README son ilustrativos y no se han ejecutado; revisa casos límite (parada, fallo, reset, rangos nulos) antes de copiarlos.
 - Algunas piezas tienen **dependencias o requisitos sin resolver**: `UDT_Alarm` y `Pantalla de Alarmas` necesitan un gestor de alarmas que no se incluye; `plantilla-maquina-simple` indica un panel Basic mientras otros faceplates declaran limitaciones en Basic.
 - Las **plantillas de proyecto** hablan de un archivo de proyecto comprimido, pero el repositorio excluye archivos de proyecto completos (`.gitignore`).
