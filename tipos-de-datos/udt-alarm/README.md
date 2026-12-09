@@ -50,11 +50,13 @@ Las alarmas en TIA Portal se gestionan típicamente con bits sueltos en una marc
 
 ## Cómo importarlo en TIA Portal
 
-1. Descarga el archivo `udt-alarm.xml`
-2. En TIA Portal, abre tu proyecto
-3. En el árbol del proyecto, clic derecho sobre **Tipos de datos PLC**
-4. Selecciona **Importar**
-5. Busca el `.xml` descargado y confirma
+**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
+El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
+
+Cuando exista la exportación, el procedimiento será:
+
+1. En TIA Portal, abre tu proyecto.
+2. En el árbol del proyecto, clic derecho sobre **Tipos de datos PLC** → **Importar** → confirma.
 
 ---
 

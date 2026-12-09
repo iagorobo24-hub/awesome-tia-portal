@@ -81,9 +81,13 @@ Una única propiedad `Analog` de tipo `UDT_AnalogInput`.
 
 ## Cómo importarlo en TIA Portal
 
-1. Asegúrate de tener importado primero el [`UDT_AnalogInput`](../../tipos-de-datos/udt-analog-input/).
-2. Descarga el archivo `faceplate-analog.xml`.
-3. En TIA Portal HMI: clic derecho sobre **Faceplates** → **Importar** → confirma.
+**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
+El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
+
+Cuando exista la exportación, el procedimiento será:
+
+1. En TIA Portal, abre tu proyecto.
+2. En el árbol del proyecto, clic derecho sobre **Faceplates** → **Importar** → confirma.
 
 ---
 

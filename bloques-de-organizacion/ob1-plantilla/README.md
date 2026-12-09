@@ -87,9 +87,13 @@ CALL "FB_Motor", instance := "DB_Equipos".M01_BombaPrincipal;
 
 ## Cómo importarlo en TIA Portal
 
-1. Descarga el archivo `ob1-plantilla.xml`
-2. En TIA Portal: clic derecho sobre **Bloques de programa** → **Importar** → confirma
-3. Reemplaza tu OB1 actual con el importado *(o copia las secciones a tu OB1 existente)*
+**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
+El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
+
+Cuando exista la exportación, el procedimiento será:
+
+1. En TIA Portal, abre tu proyecto.
+2. En el árbol del proyecto, clic derecho sobre **Bloques de programa** → **Importar** → confirma.
 
 ---
 

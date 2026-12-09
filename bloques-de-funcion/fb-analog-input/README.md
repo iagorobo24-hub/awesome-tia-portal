@@ -66,9 +66,13 @@ Cada entrada analógica necesita el mismo tratamiento: leer raw → escalar → 
 
 ## Cómo importarlo en TIA Portal
 
-1. Asegúrate de tener importado primero el [`UDT_AnalogInput`](../../tipos-de-datos/udt-analog-input/).
-2. Descarga el archivo `fb-analog-input.xml`.
-3. En TIA Portal: clic derecho sobre **Bloques de programa** → **Importar** → confirma.
+**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
+El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
+
+Cuando exista la exportación, el procedimiento será:
+
+1. En TIA Portal, abre tu proyecto.
+2. En el árbol del proyecto, clic derecho sobre **Bloques de programa** → **Importar** → confirma.
 
 ---
 

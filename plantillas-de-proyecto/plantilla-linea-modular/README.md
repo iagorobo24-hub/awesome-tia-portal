@@ -115,10 +115,13 @@ Plantilla_Navegacion (header con nombre línea, footer con alarmas globales)
 
 ## Cómo importarlo en TIA Portal
 
-1. Descarga el archivo `plantilla-linea-modular.zip`.
-2. En TIA Portal: **Proyecto → Recuperar** → selecciona el `.zap20` extraído.
-3. Ajusta IPs, slots y subred PROFINET según tu instalación.
-4. Para añadir más estaciones, duplica `PLC_Estacion1` y renombra.
+**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
+El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
+
+Cuando exista la exportación, el procedimiento será:
+
+1. En TIA Portal, abre tu proyecto.
+2. Ve a **Proyecto → Recuperar** y selecciona el proyecto archivado.
 
 ---
 

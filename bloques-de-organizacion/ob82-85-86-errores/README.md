@@ -88,9 +88,13 @@ Disparado cuando se cae un rack completo de I/O distribuido (ej: una IM155 de PR
 
 ## Cómo importarlo en TIA Portal
 
-1. Descarga `ob82-85-86-errores.xml` (contiene los 3 OBs en un único archivo)
-2. En TIA Portal: clic derecho sobre **Bloques de programa** → **Importar** → confirma
-3. Si ya tienes alguno de estos OBs, TIA Portal te avisará — fusiona el contenido manualmente
+**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
+El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
+
+Cuando exista la exportación, el procedimiento será:
+
+1. En TIA Portal, abre tu proyecto.
+2. En el árbol del proyecto, clic derecho sobre **Bloques de programa** → **Importar** → confirma.
 
 ---
 

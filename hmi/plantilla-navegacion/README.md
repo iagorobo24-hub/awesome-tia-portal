@@ -73,9 +73,13 @@ Esta plantilla maestra define la estructura común que se hereda en todas las pa
 
 ## Cómo importarlo en TIA Portal
 
-1. Descarga el archivo `plantilla-navegacion.xml`.
-2. En TIA Portal HMI: clic derecho sobre **Plantillas globales** (Comfort) o **Master screens** (Unified) → **Importar**.
-3. Una vez importada, ve a las propiedades de cada pantalla del proyecto y selecciona esta plantilla como "Plantilla" / "Master".
+**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
+El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
+
+Cuando exista la exportación, el procedimiento será:
+
+1. En TIA Portal, abre tu proyecto.
+2. En el árbol del proyecto, clic derecho sobre **Plantillas globales** (Comfort) o **Master screens** (Unified) → **Importar** → confirma.
 
 ---
 
