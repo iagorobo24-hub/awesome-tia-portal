@@ -19,7 +19,7 @@ for category in bloques-de-funcion tipos-de-datos bloques-de-organizacion hmi pl
     fi
 
     if compgen -G "$folder/*.xml" > /dev/null; then
-      echo "EXPORTACION PRESENTE: $folder (requiere comprobar importación y compilación)"
+      echo "XML PRESENTE: $folder (exportación o borrador a mano: comprobar importación y compilación)"
       exports=$((exports + 1))
     elif compgen -G "$folder/*.scl" > /dev/null || compgen -G "$folder/*.s7dcl" > /dev/null; then
       echo "FUENTE DISPONIBLE: $folder (no implica XML ni prueba de runtime)"
@@ -35,5 +35,5 @@ if ! python3 scripts/check-referenced-files.py; then
   errors=$((errors + 1))
 fi
 
-echo "Resumen: $exports con exportación, $sources con fuente, $documented solo documentados, $errors errores"
+echo "Resumen: $exports con XML, $sources con fuente, $documented solo documentados, $errors errores"
 [[ "$errors" -eq 0 ]]

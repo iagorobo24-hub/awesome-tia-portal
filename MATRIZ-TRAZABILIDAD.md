@@ -5,7 +5,7 @@
 > `python3 scripts/generate_matrix.py` después de cambiar `status`, `source`,
 > `build`, `run` o `evidence` en una ficha. El CI falla si está desincronizado.
 >
-> Esta matriz existe para que nadie tenga que abrir 26 README para saber qué se puede
+> Esta matriz existe para que nadie tenga que abrir cada ficha para saber qué se puede
 > importar. Cada fila dice **qué hay realmente** en la carpeta y **qué falta** para
 > poder usarla sin leer la ficha entera.
 

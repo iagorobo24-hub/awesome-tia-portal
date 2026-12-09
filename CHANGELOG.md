@@ -21,7 +21,11 @@ artefacto».
 (`source`, `build`, `run`, `evidence`) llevan la trazabilidad de cada ficha: fuente incluida,
 resultado de compilación, resultado en CPU virtual y fichero de evidencia.
 - La leyenda de 📝 en el catálogo ya no dice que falte el `.xml`: cinco UDT lo tienen, sin
-importar.
+importar. Lo mismo en el dibujo `docs/img/estados.svg` y en la respuesta de la FAQ sobre XML
+importables (8 archivos, 5 de ellos borradores).
+- `validate-resources.sh` imprime "XML PRESENTE" en vez de "EXPORTACIÓN PRESENTE": el XML puede
+ser un borrador. `generate_matrix.py` reutiliza el parser de frontmatter del catálogo en vez de
+copiarlo.
 
 ### Pruebas
 
