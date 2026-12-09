@@ -31,7 +31,7 @@ awesome-tia-portal/
 ├── tipos-de-datos/              # UDTs
 │   ├── udt-motor/               # 1 carpeta = 1 recurso
 │   │   ├── README.md            # obligatorio (siempre)
-│   │   └── udt-motor.xml        # solo cuando exista una exportación real
+│   │   └── udt-motor.xml        # exportación real o borrador a mano (ver § 5)
 │   └── udt-analog-input/
 ├── bloques-de-funcion/          # FBs y FCs
 ├── bloques-de-organizacion/     # OBs
@@ -45,7 +45,7 @@ awesome-tia-portal/
 - Cada recurso vive en **su propia subcarpeta**, nunca sueltos en la raíz de una categoría.
 - **`README.md` es obligatorio en toda subcarpeta** (lo verifica el workflow `check-resources.yml` y falla si falta).
 - El README declara en lenguaje claro si el recurso es una ficha de diseño, una fuente disponible, una exportación o una pieza probada en simulación. El validador comprueba la presencia de archivos, **no** la corrección de la lógica.
-- Un `.xml` o `.scl` se incluye solo si existe de verdad. La compilación, importación y prueba funcional se acreditan por separado en la ficha.
+- Un `.xml` o `.scl` se incluye solo si existe de verdad: una exportación de TIA Portal o, si no la hay, un borrador escrito a mano que la ficha declara como tal y que **nunca** cuenta como disponible (§ 5, "XML escrito a mano"). La compilación, importación y prueba funcional se acreditan por separado en la ficha.
 - **No** crees carpetas nuevas en la raíz sin discutirlo en un Issue primero.
 - Las carpetas que empiezan con `_` (como `_plantillas`) son **internas del repo**, no recursos publicables. El guion bajo las ordena al principio de la lista.
 
