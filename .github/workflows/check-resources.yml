@@ -50,6 +50,9 @@ jobs:
       - name: Verificar estructura de subcarpetas
         run: bash scripts/validate-resources.sh
 
+      - name: Probar los validadores
+        run: python3 scripts/tests/test_validators.py
+
       - name: Verificar artefactos TIA (XML bien formado, sin BOM ni datos sensibles)
         run: python3 scripts/validate-xml.py
 
