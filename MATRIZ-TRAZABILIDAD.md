@@ -13,7 +13,7 @@
 
 | Columna | Significado |
 |---|---|
-| Fuente | Hay un `.scl` o un `.xml` importable en la carpeta. ⚠ marca un XML escrito a mano (importación de la estructura validada en TIA Portal V20 con cultura `en-US`; sin compilar ni ejecutar) |
+| Fuente | Hay un `.scl` o un `.xml` importable en la carpeta. ⚠ marca un XML escrito a mano (solo `udt-motor` probado en TIA Portal V20; cultura `en-US` en los cinco para importar en proyecto por defecto; sin compilar ni ejecutar) |
 | Compilado | La fuente se compiló en TIA Portal V20 con **0 errores y 0 avisos** |
 | Ejecutado | Se descargó a una CPU **virtual** y se observaron casos de comportamiento |
 | Evidencia | Fichero de evidencia con los valores observados |
@@ -129,7 +129,7 @@ Las cuatro condiciones que hacen falta a la vez y que no son evidentes:
 ## En resumen
 
 - **2 de 26 recursos** tienen código importable, compilado y ejecutado con evidencia: `FB_AlarmLatch`, `FC_Escalado`.
-- **5 de 26** incluyen un XML escrito a mano (importación de la estructura validada en TIA Portal V20 con cultura `en-US`, sin compilar): no cuenta como fuente.
+- **5 de 26** incluyen un XML escrito a mano (solo `udt-motor` probado en TIA Portal V20; cultura `en-US` en los cinco para importar en proyecto por defecto, sin compilar): no cuenta como fuente.
 - **19 de 26** son fichas de diseño sin código. Son útiles como especificación, y su README lo dice con claridad; no como pieza importable.
 
 El [`CATALOG.md`](./CATALOG.md) marca el estado de cada carpeta; esta tabla lo desglosa.
