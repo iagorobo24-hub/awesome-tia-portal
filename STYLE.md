@@ -226,6 +226,16 @@ Para valores tipo enum (motor: 0=manual, 1=auto, 2=remoto), usa el prefijo `e` y
 - **Saltos de línea**: lo que TIA exporte. No reformatees el XML manualmente — algún parser puede romperse.
 - **No commitear metadatos sensibles**: revisa que el XML no contiene IPs internas, nombres de usuario, rutas de proyecto, nombres de empresa. Si los lleva, edítalos antes del commit.
 
+### XML escrito a mano
+
+Si el `.xml` no sale de TIA Portal, es un **borrador**, no una exportación. Se admite para que una ficha se pueda probar, con estas reglas:
+
+- En el frontmatter, `source: [xml-manual]`. No pongas `xml`: ese valor queda para un XML exportado por TIA.
+- El `status` sigue en `documented`. Un XML escrito a mano **nunca** cuenta como `available` ni como `verified`.
+- La ficha lo dice en la primera línea de estado y en el apartado de importación: escrito a mano, sin importar ni compilar en TIA.
+- La [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md) lo marca con ⚠ y deja Compilado en ❌. Sale solo del frontmatter, así que no hay que editar la tabla.
+- Cuando alguien lo importe y compile de verdad, sustituye el archivo por la exportación de TIA, cambia `source` a `[xml]` y sube el `status` con la evidencia en la ficha.
+
 ### Otros archivos
 
 - `.gitignore` ya ignora todos los formatos de archivo de proyecto TIA (`*.ap20`, `*.zap20`, etc.). **No subas proyectos completos** al repo — solo recursos individuales exportados.
@@ -315,6 +325,7 @@ Mini-checklist antes de abrir la PR:
 - [ ] Los tipos de datos están en MAYÚSCULAS y `STRING[N]` con corchetes.
 - [ ] Si se ofrece un `.xml`: existe, no contiene IPs, usuarios o rutas internas y su importación/compilación está documentada.
 - [ ] Si `status: available`: el `.xml` está en UTF-8 sin BOM y se ha probado importarlo en TIA Portal V20 desde cero.
+- [ ] Si el `.xml` es un borrador escrito a mano: `source: [xml-manual]`, el `status` sigue en `documented` y la ficha lo dice. `available` queda prohibido.
 - [ ] He regenerado [`CATALOG.md`](./CATALOG.md) con `python3 scripts/generate_catalog.py` y commiteado el resultado.
 - [ ] `bash scripts/validate-resources.sh`, `python3 scripts/validate-xml.py` y `python scripts/check-local-links.py` pasan localmente.
 - [ ] `npx markdownlint-cli2 --config .markdownlint-cli2.jsonc` no da errores (requiere Node.js; si no lo tienes, lo revisa CI).
