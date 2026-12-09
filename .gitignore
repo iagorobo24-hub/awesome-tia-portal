@@ -29,3 +29,7 @@ UserFiles/
 
 # Config MCP local de Cursor (rutas de tu máquina). Usa .cursor/mcp.json.example como plantilla.
 .cursor/mcp.json
+
+# Caché de Python de las pruebas de scripts/tests.
+__pycache__/
+*.pyc
