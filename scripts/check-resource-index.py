@@ -23,7 +23,7 @@ RESOURCE_LINK = re.compile(
 )
 STATUS = re.compile(r"(?m)^status:\s*['\"]?([a-z-]+)")
 SIDEBAR = "_sidebar.md"
-SIDEBAR_DOCS = ("README.md", "CATALOG.md", "MATRIZ-TRAZABILIDAD.md", "CHANGELOG.md")
+SIDEBAR_DOCS = ("README.md", "CATALOG.md", "MATRIZ-TRAZABILIDAD.md", "CHANGELOG.md", "SECURITY.md")
 
 def resource_links(text: str) -> set[str]:
     return {f"{category}/{name}" for category, name in RESOURCE_LINK.findall(text)}

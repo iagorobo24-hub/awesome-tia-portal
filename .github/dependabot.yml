@@ -1,0 +1,19 @@
+# Actualiza las GitHub Actions fijadas por SHA (ver check-resources.yml).
+# Agrupa los avisos en una sola PR semanal para no perder la fijación por SHA
+# sin llenar el historial de commits.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: ci
+    groups:
+      github-actions:
+        patterns:
+          - "*"

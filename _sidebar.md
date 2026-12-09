@@ -28,4 +28,5 @@
   - [Estilo](STYLE.md)
   - [Matriz de trazabilidad](MATRIZ-TRAZABILIDAD.md)
   - [Historial de cambios](CHANGELOG.md)
+  - [Seguridad](SECURITY.md)
   - [Referencias awesome](docs/referencias-awesome.md)
