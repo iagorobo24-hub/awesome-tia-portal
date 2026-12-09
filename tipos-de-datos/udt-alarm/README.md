@@ -12,7 +12,7 @@ status: documented
 source: [xml-manual]
 ---
 
-> **Estado: ficha de diseño con XML sin probar.** La carpeta incluye `udt-alarm.xml`, escrito a mano con el formato SIMATIC ML de Openness a partir de esta ficha. **No se ha importado ni compilado en TIA Portal V20**, así que puede fallar al importar. Las interfaces y ejemplos siguientes son propuestas sin prueba funcional.
+> **Estado: ficha de diseño con XML importable.** La carpeta incluye `udt-alarm.xml`, escrito a mano con el formato SIMATIC ML de Openness a partir de esta ficha. **Se ha validado la importación de la estructura en TIA Portal V20** (cultura `en-US`, que existe en un proyecto por defecto); **no se ha compilado ni probado en ejecución**. Las interfaces y ejemplos siguientes son propuestas sin prueba funcional.
 
 # UDT_Alarm
 
@@ -52,8 +52,9 @@ Las alarmas en TIA Portal se gestionan típicamente con bits sueltos en una marc
 ## Cómo importarlo en TIA Portal
 
 `udt-alarm.xml` se escribió a mano con el formato SIMATIC ML de Openness, a partir de la tabla de
-variables de arriba. No es una exportación de TIA Portal y **no se ha importado ni compilado**:
-trátalo como un borrador.
+variables de arriba. No es una exportación de TIA Portal. Usa la cultura `en-US`, que existe en cualquier
+proyecto TIA Portal por defecto, por lo que **importa sin añadir idiomas**; trátalo como un borrador
+(no compilado ni probado en ejecución).
 
 1. En TIA Portal V20, abre un proyecto desechable.
 2. En el árbol del proyecto, clic derecho sobre **Tipos de datos PLC** → **Importar** y elige

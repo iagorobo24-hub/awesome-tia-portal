@@ -21,166 +21,166 @@
   <Section Name="None">
     <Member Name="Raw" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Valor crudo de entrada</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Valor crudo de entrada</MultiLanguageText>
       </Comment>
       <Member Name="iValorRaw" Datatype="Int">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Valor crudo del modulo analogico (tipicamente 0-27648)</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Valor crudo del modulo analogico (tipicamente 0-27648)</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xCalidadOK" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">TRUE si el modulo reporta calidad valida</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">TRUE si el modulo reporta calidad valida</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Procesado" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Valor en unidades de ingenieria</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Valor en unidades de ingenieria</MultiLanguageText>
       </Comment>
       <Member Name="rValor" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Valor escalado y filtrado</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Valor escalado y filtrado</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rValorMin" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Minimo historico desde el ultimo reset; retentivo</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Minimo historico desde el ultimo reset; retentivo</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rValorMax" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Maximo historico desde el ultimo reset; retentivo</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Maximo historico desde el ultimo reset; retentivo</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rValorMedio" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Media movil del valor</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Media movil del valor</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="sUnidad" Datatype="String[10]">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Unidad de ingenieria (por ejemplo grados C, bar, m3/h)</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Unidad de ingenieria (por ejemplo grados C, bar, m3/h)</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Escalado" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Parametros del escalado lineal</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Parametros del escalado lineal</MultiLanguageText>
       </Comment>
       <Member Name="rRangoMinIng" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Valor minimo en unidades de ingenieria</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Valor minimo en unidades de ingenieria</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rRangoMaxIng" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Valor maximo en unidades de ingenieria</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Valor maximo en unidades de ingenieria</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="iRangoMinRaw" Datatype="Int">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Raw del minimo: 0 para 0-10V, 5530 para 4-20mA</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Raw del minimo: 0 para 0-10V, 5530 para 4-20mA</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="iRangoMaxRaw" Datatype="Int">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Raw del maximo; tipico 27648</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Raw del maximo; tipico 27648</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Alarmas" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Cuatro niveles de alarma y sus umbrales</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Cuatro niveles de alarma y sus umbrales</MultiLanguageText>
       </Comment>
       <Member Name="xAlarmaHH" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Alarma muy alta activa</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Alarma muy alta activa</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xAlarmaH" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Alarma alta activa</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Alarma alta activa</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xAlarmaL" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Alarma baja activa</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Alarma baja activa</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xAlarmaLL" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Alarma muy baja activa</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Alarma muy baja activa</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rLimiteHH" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Umbral muy alto</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Umbral muy alto</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rLimiteH" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Umbral alto</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Umbral alto</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rLimiteL" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Umbral bajo</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Umbral bajo</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rLimiteLL" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Umbral muy bajo</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Umbral muy bajo</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rHisteresis" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Histeresis aplicada al desactivar las alarmas</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Histeresis aplicada al desactivar las alarmas</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Diagnostico" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Estado del canal</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Estado del canal</MultiLanguageText>
       </Comment>
       <Member Name="xCableCortado" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Raw por debajo del rango en 4-20mA</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Raw por debajo del rango en 4-20mA</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xFueraRango" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Valor fuera del rango configurado</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Valor fuera del rango configurado</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xSimulacion" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Canal en simulacion; no usa el raw; retentivo</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Canal en simulacion; no usa el raw; retentivo</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rValorSimulado" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Valor inyectado cuando xSimulacion es TRUE</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Valor inyectado cuando xSimulacion es TRUE</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Config" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Parametros de comportamiento</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Parametros de comportamiento</MultiLanguageText>
       </Comment>
       <Member Name="rConstanteFiltro" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Constante del filtro pasa-baja: 0.0 sin filtro, 1.0 maximo</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Constante del filtro pasa-baja: 0.0 sin filtro, 1.0 maximo</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="tDelayAlarma" Datatype="Time">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Retardo antes de activar una alarma (anti-ruido)</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Retardo antes de activar una alarma (anti-ruido)</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xHabilitado" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Habilita todo el procesamiento</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Habilita todo el procesamiento</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
@@ -194,7 +194,7 @@
         <ObjectList>
           <MultilingualTextItem ID="2" CompositionName="Items">
             <AttributeList>
-              <Culture>es-ES</Culture>
+              <Culture>en-US</Culture>
               <Text>Estructura unificada para el procesamiento de una entrada analogica: raw, escalado, alarmas HH/H/L/LL y diagnostico.</Text>
             </AttributeList>
           </MultilingualTextItem>

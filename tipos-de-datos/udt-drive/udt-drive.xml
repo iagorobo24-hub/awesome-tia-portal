@@ -21,191 +21,191 @@
   <Section Name="None">
     <Member Name="Comando" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Escrituras desde la logica y el HMI hacia el variador</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Escrituras desde la logica y el HMI hacia el variador</MultiLanguageText>
       </Comment>
       <Member Name="xMarcha" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Comando de marcha</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Comando de marcha</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xParo" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Comando de paro por rampa</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Comando de paro por rampa</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xParoRapido" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Paro rapido (rampa corta o por inercia)</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Paro rapido (rampa corta o por inercia)</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xReset" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Reset de fallos</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Reset de fallos</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xSentidoInverso" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">FALSE = adelante · TRUE = atras</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">FALSE = adelante · TRUE = atras</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xModoAuto" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Consigna desde la logica (auto) o desde el HMI (manual)</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Consigna desde la logica (auto) o desde el HMI (manual)</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rConsignaVelocidad" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Consigna de velocidad en la unidad de Config.eUnidadVelocidad</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Consigna de velocidad en la unidad de Config.eUnidadVelocidad</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rConsignaTorque" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Consigna de par en %; tiene prioridad sobre la velocidad si aplica</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Consigna de par en %; tiene prioridad sobre la velocidad si aplica</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Estado" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Lecturas reales del variador</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Lecturas reales del variador</MultiLanguageText>
       </Comment>
       <Member Name="xEnMarcha" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Variador en marcha (motor energizado)</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Variador en marcha (motor energizado)</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xParado" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Variador parado</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Variador parado</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xListo" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Listo para arrancar, sin fallos</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Listo para arrancar, sin fallos</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xFallo" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Fallo activo</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Fallo activo</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xSentidoActual" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Sentido actual de giro</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Sentido actual de giro</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xConsignaAlcanzada" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Velocidad real aproximadamente igual a la consigna</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Velocidad real aproximadamente igual a la consigna</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rVelocidadActual" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Velocidad real en la unidad configurada</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Velocidad real en la unidad configurada</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rTorqueActual" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Par real en %; dejar a 0.0 si el variador no lo expone</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Par real en %; dejar a 0.0 si el variador no lo expone</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rCorrienteActual" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Corriente del motor en A</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Corriente del motor en A</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rTension" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Tension del bus DC en V</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Tension del bus DC en V</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rPotencia" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Potencia activa en kW</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Potencia activa en kW</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Fallos" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Fallos genericos del variador</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Fallos genericos del variador</MultiLanguageText>
       </Comment>
       <Member Name="xFalloComunicacion" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Perdida de comunicacion con el variador</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Perdida de comunicacion con el variador</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xSobreCorriente" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Disparo por sobrecorriente</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Disparo por sobrecorriente</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xSobreTension" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Sobretension en el bus DC</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Sobretension en el bus DC</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xSubTension" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Subtension o fallo de red</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Subtension o fallo de red</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xSobreTemperatura" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Sobretemperatura del variador o del motor</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Sobretemperatura del variador o del motor</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xFalloMotor" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Cortocircuito o fuga a tierra en el motor</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Cortocircuito o fuga a tierra en el motor</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="iCodigoFalloVendor" Datatype="Int">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Codigo de fallo crudo del fabricante</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Codigo de fallo crudo del fabricante</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Diagnostico" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Metricas de uso</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Metricas de uso</MultiLanguageText>
       </Comment>
       <Member Name="rHorasFuncionamiento" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Horas acumuladas en marcha; retentivo</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Horas acumuladas en marcha; retentivo</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="diArranques" Datatype="DInt">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Contador de arranques; retentivo</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Contador de arranques; retentivo</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="sEstado" Datatype="String[40]">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Texto del estado actual</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Texto del estado actual</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Config" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Parametros del variador</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Parametros del variador</MultiLanguageText>
       </Comment>
       <Member Name="rVelocidadMaxima" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Velocidad maxima permitida en la unidad configurada</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Velocidad maxima permitida en la unidad configurada</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rRampaAceleracion" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Segundos para pasar del 0 al 100 por ciento</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Segundos para pasar del 0 al 100 por ciento</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="rRampaDeceleracion" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Segundos para pasar del 100 al 0 por ciento</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Segundos para pasar del 100 al 0 por ciento</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="eUnidadVelocidad" Datatype="Int">
         <Comment>
-          <MultiLanguageText Lang="es-ES">0 = porcentaje · 1 = Hz · 2 = RPM</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">0 = porcentaje · 1 = Hz · 2 = RPM</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
@@ -219,7 +219,7 @@
         <ObjectList>
           <MultilingualTextItem ID="2" CompositionName="Items">
             <AttributeList>
-              <Culture>es-ES</Culture>
+              <Culture>en-US</Culture>
               <Text>Estructura unificada para variadores de frecuencia: comando, lectura, fallos comunes y configuracion base.</Text>
             </AttributeList>
           </MultilingualTextItem>

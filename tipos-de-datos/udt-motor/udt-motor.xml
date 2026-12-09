@@ -21,126 +21,126 @@
   <Section Name="None">
     <Member Name="Comando" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Escrituras desde la logica y el HMI hacia el motor</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Escrituras desde la logica y el HMI hacia el motor</MultiLanguageText>
       </Comment>
       <Member Name="xMarcha" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Pulso o nivel para arrancar, segun el FB de control</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Pulso o nivel para arrancar, segun el FB de control</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xParo" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Pulso o nivel para parar</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Pulso o nivel para parar</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xReset" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Pulso para reconocer o borrar fallos</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Pulso para reconocer o borrar fallos</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xModoAuto" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">TRUE = automatico (receta o secuencia) · FALSE = manual (HMI)</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">TRUE = automatico (receta o secuencia) · FALSE = manual (HMI)</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Estado" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Lecturas del estado real del motor</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Lecturas del estado real del motor</MultiLanguageText>
       </Comment>
       <Member Name="xEnMarcha" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Confirmacion fisica de marcha (feedback del contactor)</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Confirmacion fisica de marcha (feedback del contactor)</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xParado" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Motor confirmado parado</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Motor confirmado parado</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xListo" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Sin fallos activos y disponible para arrancar</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Sin fallos activos y disponible para arrancar</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xFallo" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">OR de todos los fallos individuales (luz roja en HMI)</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">OR de todos los fallos individuales (luz roja en HMI)</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xModoAutoActivo" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Modo en el que opera realmente</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Modo en el que opera realmente</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Fallos" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Desglose de fallos para diagnostico</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Desglose de fallos para diagnostico</MultiLanguageText>
       </Comment>
       <Member Name="xTermico" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Disparo del rele termico</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Disparo del rele termico</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xGuardamotor" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Disparo del guardamotor magnetotermico</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Disparo del guardamotor magnetotermico</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xTimeoutArranque" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">No se confirmo la marcha dentro de Config.tTimeoutArranque</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">No se confirmo la marcha dentro de Config.tTimeoutArranque</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xTimeoutParo" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">No se confirmo el paro dentro de Config.tTimeoutParo</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">No se confirmo el paro dentro de Config.tTimeoutParo</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="xParadaEmergencia" Datatype="Bool">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Cadena de seguridad abierta o seta pulsada</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Cadena de seguridad abierta o seta pulsada</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Diagnostico" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Metricas y texto de estado</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Metricas y texto de estado</MultiLanguageText>
       </Comment>
       <Member Name="rHorasFuncionamiento" Datatype="Real">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Horas acumuladas en marcha; retentivo en el DB de instancia</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Horas acumuladas en marcha; retentivo en el DB de instancia</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="diArranques" Datatype="DInt">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Contador de arranques desde la puesta en marcha</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Contador de arranques desde la puesta en marcha</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="sEstado" Datatype="String[40]">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Texto del estado actual, lo escribe el FB de control</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Texto del estado actual, lo escribe el FB de control</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
     <Member Name="Config" Datatype="Struct">
       <Comment>
-        <MultiLanguageText Lang="es-ES">Parametros de comportamiento</MultiLanguageText>
+        <MultiLanguageText Lang="en-US">Parametros de comportamiento</MultiLanguageText>
       </Comment>
       <Member Name="tTimeoutArranque" Datatype="Time">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Tiempo maximo esperando confirmacion de marcha; T#0ms deshabilita la vigilancia</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Tiempo maximo esperando confirmacion de marcha; T#0ms deshabilita la vigilancia</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="tTimeoutParo" Datatype="Time">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Tiempo maximo esperando confirmacion de paro</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Tiempo maximo esperando confirmacion de paro</MultiLanguageText>
         </Comment>
       </Member>
       <Member Name="tFiltroFeedback" Datatype="Time">
         <Comment>
-          <MultiLanguageText Lang="es-ES">Filtro anti-rebote sobre el feedback del contactor</MultiLanguageText>
+          <MultiLanguageText Lang="en-US">Filtro anti-rebote sobre el feedback del contactor</MultiLanguageText>
         </Comment>
       </Member>
     </Member>
@@ -154,7 +154,7 @@
         <ObjectList>
           <MultilingualTextItem ID="2" CompositionName="Items">
             <AttributeList>
-              <Culture>es-ES</Culture>
+              <Culture>en-US</Culture>
               <Text>Estructura unificada para el control y diagnostico de un motor digital (marcha/paro con confirmacion fisica).</Text>
             </AttributeList>
           </MultilingualTextItem>
