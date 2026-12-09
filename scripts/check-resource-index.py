@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comprueba que el README y la matriz cubren todas las carpetas de recursos.
+"""Comprueba que el README, la matriz y el sidebar cubren todas las carpetas.
 
 No modifica archivos y no considera que un XML exportado sea reimportable.
 """
@@ -22,6 +22,8 @@ RESOURCE_LINK = re.compile(
     r"\]\(\./(" + "|".join(CATEGORIES) + r")/([a-z0-9-]+)/\)"
 )
 STATUS = re.compile(r"(?m)^status:\s*['\"]?([a-z-]+)")
+SIDEBAR = "_sidebar.md"
+SIDEBAR_DOCS = ("README.md", "CATALOG.md", "MATRIZ-TRAZABILIDAD.md", "CHANGELOG.md")
 
 def resource_links(text: str) -> set[str]:
     return {f"{category}/{name}" for category, name in RESOURCE_LINK.findall(text)}
@@ -56,6 +58,18 @@ def main() -> int:
         linked = resource_links(file.read_text(encoding="utf-8-sig"))
         errors += [f"{filename}: falta recurso {path}" for path in sorted(expected - linked)]
         errors += [f"{filename}: enlace huérfano {path}" for path in sorted(linked - expected)]
+
+    sidebar = ROOT / SIDEBAR
+    if not sidebar.is_file():
+        errors.append(f"Falta navegación: {SIDEBAR}")
+    else:
+        nav = sidebar.read_text(encoding="utf-8-sig")
+        for category in CATEGORIES:
+            if f"]({category}/)" not in nav and f"](./{category}/)" not in nav:
+                errors.append(f"{SIDEBAR}: falta categoría {category}")
+        for document in SIDEBAR_DOCS:
+            if f"]({document})" not in nav and f"](./{document})" not in nav:
+                errors.append(f"{SIDEBAR}: falta enlace {document}")
 
     summary = ", ".join(f"{key}={value}" for key, value in sorted(statuses.items()))
     print(f"Índice: {len(expected)} recursos; {summary}; {len(errors)} errores")

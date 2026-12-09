@@ -12,6 +12,7 @@ on:
       - 'CATALOG.md'
       - 'README.md'
       - 'MATRIZ-TRAZABILIDAD.md'
+      - '_sidebar.md'
       - 'scripts/**'
       - '.github/workflows/check-resources.yml'
   pull_request:
@@ -25,6 +26,7 @@ on:
       - 'CATALOG.md'
       - 'README.md'
       - 'MATRIZ-TRAZABILIDAD.md'
+      - '_sidebar.md'
       - 'scripts/**'
       - '.github/workflows/check-resources.yml'
   schedule:
@@ -57,7 +59,7 @@ jobs:
       - name: Verificar que CATALOG.md está sincronizado
         run: python3 scripts/generate_catalog.py --check
 
-      - name: Verificar cobertura del README y matriz de trazabilidad
+      - name: Verificar cobertura del README, la matriz y el sidebar
         run: python3 scripts/check-resource-index.py
 
       - name: Vigilar peso de binarios (max 5 MB por archivo)
