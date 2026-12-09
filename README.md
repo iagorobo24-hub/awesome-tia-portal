@@ -7,7 +7,7 @@
 [![Licencia: MIT](https://img.shields.io/github/license/iagorobo24-hub/awesome-tia-portal?color=blue)](./LICENSE)
 ![TIA Portal](https://img.shields.io/badge/TIA%20Portal-V20-009999)
 ![PLC](https://img.shields.io/badge/PLC-S7--1200%20%2F%20S7--1500-orange)
-![Estado](https://img.shields.io/badge/estado-documentado%2C%20XML%20pendiente-F5A623)
+![Estado](https://img.shields.io/badge/estado-2%20verified%20%7C%2024%20documented-F5A623)
 [![PRs](https://img.shields.io/badge/PRs-bienvenidas-brightgreen)](./CONTRIBUTING.md)
 [![Validar Recursos](https://github.com/iagorobo24-hub/awesome-tia-portal/actions/workflows/check-resources.yml/badge.svg)](https://github.com/iagorobo24-hub/awesome-tia-portal/actions/workflows/check-resources.yml)
 [![Estilo Markdown](https://github.com/iagorobo24-hub/awesome-tia-portal/actions/workflows/estilo.yml/badge.svg)](https://github.com/iagorobo24-hub/awesome-tia-portal/actions/workflows/estilo.yml)
@@ -56,8 +56,8 @@ Un resumen honesto de lo que hay.
 
 | Pieza | Estado | Nota |
 |---|:---:|---|
-| 5 UDTs, 8 FB/FC, 3 OB, 5 HMI y 2 plantillas | 🟡 | Documentados (README con interfaz, uso y limitaciones). **Un recurso (`FB_AlarmLatch` 🔧) incluye además fuente SCL compilada en V20 con evidencia; sigue sin haber ningún `.xml` publicado**. |
-| Importación y compilación en TIA Portal V20 | 🚧 | No demostradas en general. Excepción: `FB_AlarmLatch` se compiló como fuente SCL en V20 (CPU S7-1500 de demostración, 0 errores y 0 advertencias). Importación desde `.xml` y prueba en PLCSIM, pendientes. Los README indican compatibilidad con V18/V19 como anotación de la autoría, sin verificar. |
+| 5 UDTs, 11 FB/FC, 3 OB, 5 HMI y 2 plantillas | 🟡 | **26 recursos:** 24 fichas documentadas sin código exportado y 2 (`FB_AlarmLatch`, `FC_Escalado`) con fuentes SCL y exportaciones XML, acompañadas de evidencias de compilación y simulación. La reimportación limpia del XML sigue pendiente. |
+| Importación y compilación en TIA Portal V20 | 🚧 | `FB_AlarmLatch` y `FC_Escalado` cuentan con informes de compilación V20 y ejecución PLCSIM en un proyecto de demostración. **No se ha repetido la importación XML desde cero**; las demás fichas no tienen compilación demostrada. Compatibilidad V18/V19 no verificada. |
 | Validación de estructura (`scripts/validate-resources.sh`) | ✅ | Comprueba que cada recurso tiene `README.md`, avisa si falta el `.xml` y falla si un README cita un archivo que no está en su carpeta (`scripts/check-referenced-files.py`). No analiza SCL, XML ni compatibilidad. |
 | Ejemplos SCL dentro de los README | 🟡 | Son ilustrativos: no se han compilado ni probado en un PLC ni en PLCSIM. |
 | Fichas y guías de IA + TIA Portal | 🟡 | Texto de consulta. Cifras, estrellas, precios y compatibilidades de herramientas de terceros no están verificadas y pueden haber cambiado. |
@@ -72,9 +72,7 @@ Un resumen honesto de lo que hay.
 
 La tabla completa, con versión y familia de PLC, está en el [catálogo](./CATALOG.md); lo que hay
 de verdad en cada carpeta, en la [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md). Hoy hay
-**2 recursos verificados en ejecución** (`fb-alarm-latch` y `fc-escalado`, con fuente, compilación
-0/0 y casos de comportamiento observados en CPU virtual) y **22 fichas de diseño** sin código
-importable.
+**2 recursos con evidencias de ejecución en simulación** (`fb-alarm-latch` y `fc-escalado`, con fuentes, XML y resultados documentados de compilación V20 y PLCSIM) y **24 fichas de diseño** sin código importable. Falta repetir la importación XML desde un proyecto limpio.
 
 <details open>
 <summary><b>🏷 Tipos de datos (UDT)</b></summary>
@@ -105,7 +103,10 @@ Carpeta: [`bloques-de-funcion/`](./bloques-de-funcion/)
 | [`FB_Hourmeter`](./bloques-de-funcion/fb-hourmeter/) | Contador de horas con persistencia. |
 | [`FB_EdgeCounter`](./bloques-de-funcion/fb-edge-counter/) | Contador de flancos con reset. |
 | [`FB_PulseGen`](./bloques-de-funcion/fb-pulse-gen/) | Generador de pulsos parametrizable (Hz o periodo). |
-| [`FB_AlarmLatch`](./bloques-de-funcion/fb-alarm-latch/) 🔧 | Enclavamiento de alarma con reconocimiento; fuente SCL compilada en V20 (0 errores, 0 advertencias, evidencia en su ficha), PLCSIM pendiente. |
+| [`FB_AlarmLatch`](./bloques-de-funcion/fb-alarm-latch/) 🏆 | Enclavamiento de alarma con reconocimiento; SCL, XML y evidencias de compilación V20 y ejecución PLCSIM. Reimportación limpia pendiente. |
+| [`FB_EstadoMaquina`](./bloques-de-funcion/fb-estado-maquina/) | Diseño de máquina de estados, sin fuente SCL ni prueba en TIA. |
+| [`FB_SecuenciadorPasos`](./bloques-de-funcion/fb-secuenciador-pasos/) | Diseño de secuenciador, sin fuente SCL ni prueba en TIA. |
+| [`FB_ControlPID`](./bloques-de-funcion/fb-control-pid/) | Diseño de regulador PID; contrato de muestreo aún por definir, sin código probado. |
 
 </details>
 
@@ -204,11 +205,11 @@ Enlaces de la comunidad y del fabricante que complementan este repositorio. Se h
 3. **Importa el `.xml`** cuando exista: en TIA Portal, clic derecho en *Bloques de programa* (o *Tipos de datos PLC*) y *Importar*.
 4. **Prueba en simulación** (PLCSIM o un equipo de pruebas) antes de acercarlo a una instalación real.
 
-> Hoy el paso 3 aún no es posible para ningún recurso, porque los `.xml` no están publicados. Mientras tanto, los README sirven como especificación de la interfaz y del comportamiento esperado.
+> `FB_AlarmLatch` y `FC_Escalado` ya incluyen XML exportado, pero aún **no consta reimportación desde cero** en un proyecto limpio. Los otros 24 recursos son fichas de diseño sin artefacto importable. No usar recursos de esta biblioteca en producción sin validación independiente.
 
 ¿No sabes por dónde empezar? Sigue una [ruta de aprendizaje](docs/rutas/) según tu nivel, consulta el [glosario ES↔EN](docs/glosario.md) cuando un término se te cruce y las [preguntas frecuentes](docs/faq.md) antes de abrir un issue. Para formarte fuera del repo: [vídeos y formación curada](docs/videos.md).
 >
-> 🔧 **Recurso con fuente real:** [`FB_AlarmLatch`](./bloques-de-funcion/fb-alarm-latch/) incluye su `.scl`, compilado en V20 con evidencia y capturas del fixture; la prueba de comportamiento en PLCSIM está preparada y pendiente. Para conectar un agente de IA a TIA Portal, empieza por la [guía de conexión profesional V20](./ia-tia-portal/guias/conexion-profesional-v20.md).
+> **Recursos con fuentes y evidencias de simulación:** [`FB_AlarmLatch`](./bloques-de-funcion/fb-alarm-latch/) y [`FC_Escalado`](./bloques-de-funcion/fc-escalado/) incluyen SCL y XML, con registros de pruebas V20/PLCSIM. Para conectar un agente de IA a TIA Portal, empieza por la [guía de conexión profesional V20](./ia-tia-portal/guias/conexion-profesional-v20.md).
 
 ## Contribuir
 
@@ -224,7 +225,7 @@ Convención de carpetas: una carpeta en minúsculas con guiones por recurso (`ud
 
 ## Límites conocidos
 
-- **Sin artefactos importables todavía**: cero `.xml` en el repositorio. No hay evidencia de que los bloques se importen ni compilen en V20.
+- **XML exportado no equivale a importación reproducible**: existen 3 XML de los dos bloques probados en simulación, pero no consta reimportación desde cero sobre proyecto limpio. No se extienden estas evidencias a los 24 diseños ni a una máquina real.
 - Los **ejemplos SCL** de los README son ilustrativos y no se han ejecutado; revisa casos límite (parada, fallo, reset, rangos nulos) antes de copiarlos.
 - Algunas piezas tienen **dependencias o requisitos sin resolver**: `UDT_Alarm` y `Pantalla de Alarmas` necesitan un gestor de alarmas que no se incluye; `plantilla-maquina-simple` indica un panel Basic mientras otros faceplates declaran limitaciones en Basic.
 - Las **plantillas de proyecto** hablan de un archivo de proyecto comprimido, pero el repositorio excluye archivos de proyecto completos (`.gitignore`).

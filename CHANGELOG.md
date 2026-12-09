@@ -7,7 +7,7 @@ Formato compacto inspirado en Keep a Changelog. Cada versión enlaza su release 
 ### Añadido
 
 - `fc-escalado` deja de ser una ficha de diseño y pasa a **bloque verificado**: fuente SCL, XML exportado, arnés con OB1 en SCL y tabla de tags `Agent_Escalado`, y nueve casos de escalado observados sobre una CPU 1513 virtual (33/33 pasos, 0 errores y 0 avisos en compilación y descarga). Incluye la nota de las dos desviaciones respecto a la ficha original: la salida es un `VAR_OUTPUT` y no un valor de retorno, porque el generador de fuentes SCL de TIA V20 exige el tipo de retorno en la cabecera y no admite `VERSION`, `AUTHOR` ni `FAMILY` en un `FUNCTION`; y las variables de prueba son `Real` porque la API de PLCSIM no expone acceso simbólico a `Int`.
-- `MATRIZ-TRAZABILIDAD.md`: qué hay **realmente** en cada una de las 24 carpetas (fuente, compilación, ejecución y evidencia), con los pasos que faltan para cerrar cada ficha. Hoy hay 2 recursos verificados en ejecución y 22 fichas de diseño sin código importable.
+- `MATRIZ-TRAZABILIDAD.md`: inventario trazable de las 26 carpetas de recursos (fuente, compilación, ejecución y evidencia), con los pasos que faltan para cerrar cada ficha. Hoy hay 2 recursos con evidencia de simulación y 24 fichas de diseño sin código importable.
 - Evidencias de PLCSIM con los valores observados de los dos bloques verificados, y capturas del Control Panel de PLCSIM Advanced con la instancia virtual en marcha y su dirección.
 
 ### Cambiado
