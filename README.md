@@ -17,6 +17,7 @@
 UDTs, bloques de función, OB, faceplates HMI y plantillas de proyecto que comparten una misma interfaz de datos.
 Solo piezas sueltas, no proyectos completos. Pensada para programadores de PLC que quieren estandarizar su código.
 
+[English summary](./README.en.md) ·
 [Cómo encaja todo](#cómo-encajan-las-piezas) ·
 [Estado](#estado-del-proyecto) ·
 [Índice](#índice-de-recursos) ·
