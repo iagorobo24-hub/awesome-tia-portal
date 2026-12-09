@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="t d">
   <title id="t">Ciclo de vida de un recurso</title>
-  <desc id="d">Un recurso pasa de planificado a documentado (solo README) y a disponible (README y XML exportado e importado en TIA Portal V20). Hoy los 22 recursos industriales están en estado documentado y ninguno disponible.</desc>
+  <desc id="d">Un recurso pasa de planificado a documentado (solo README) y a disponible (README y XML exportado e importado en TIA Portal V20). El catálogo tiene 26 recursos: 24 documentados, 2 verificados en simulación y ninguno con reimportación desde cero acreditada.</desc>
   <defs>
     <marker id="ar" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
       <path d="M1 1 L10 6 L1 11 Z" fill="#8f98c8"/>
@@ -32,7 +32,7 @@
       <text x="488" y="228">el .xml desde TIA Portal.</text>
       <text x="488" y="266" fill="#8f98c8" font-size="13">CI avisa, pero no falla.</text>
     </g>
-    <text x="488" y="320" font-size="34" font-weight="800" fill="#ffb21e">22</text>
+    <text x="488" y="320" font-size="34" font-weight="800" fill="#ffb21e">24</text>
     <text x="540" y="320" font-size="15" fill="#ffb21e">recursos hoy</text>
 
     <rect x="888" y="100" width="352" height="250" rx="16" fill="#181d38" stroke="#19d3c5" stroke-width="2"/>
@@ -48,6 +48,6 @@
     <line x1="394" y1="225" x2="460" y2="225" stroke="#8f98c8" stroke-width="2" marker-end="url(#ar)"/>
     <line x1="818" y1="225" x2="884" y2="225" stroke="#8f98c8" stroke-width="2" marker-end="url(#ar)"/>
 
-    <text x="48" y="392" font-size="14" fill="#8f98c8">Estados de CATALOG.md. Recuento sobre los 22 recursos industriales (UDT, FB/FC, OB, HMI y plantillas).</text>
+    <text x="48" y="392" font-size="14" fill="#8f98c8">Estados resumidos: 24 documentados, 2 verificados en simulación; 0 con reimportación limpia acreditada. Total: 26.</text>
   </g>
 </svg>

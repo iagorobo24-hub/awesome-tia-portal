@@ -1,6 +1,6 @@
 # Matriz de trazabilidad — qué hay realmente en cada carpeta
 
-> Esta matriz existe para que nadie tenga que abrir 24 README para saber qué se puede
+> Esta matriz existe para que nadie tenga que abrir 26 README para saber qué se puede
 > importar. Cada fila dice **qué hay realmente** en la carpeta y **qué falta** para
 > poder usarla sin leer la ficha entera.
 >
@@ -30,6 +30,9 @@
 | [`fb-motor`](./bloques-de-funcion/fb-motor/) | FB | ❌ | ❌ | ❌ | — |
 | [`fb-pulse-gen`](./bloques-de-funcion/fb-pulse-gen/) | FB | ❌ | ❌ | ❌ | — |
 | [`fb-valve`](./bloques-de-funcion/fb-valve/) | FB | ❌ | ❌ | ❌ | — |
+| [`fb-estado-maquina`](./bloques-de-funcion/fb-estado-maquina/) | FB (diseño) | ❌ | ❌ | ❌ | — |
+| [`fb-secuenciador-pasos`](./bloques-de-funcion/fb-secuenciador-pasos/) | FB (diseño) | ❌ | ❌ | ❌ | — |
+| [`fb-control-pid`](./bloques-de-funcion/fb-control-pid/) | FB (diseño) | ❌ | ❌ | ❌ | — |
 
 ## Bloques de organización
 
