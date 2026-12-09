@@ -2,16 +2,29 @@
 
 Formato compacto inspirado en Keep a Changelog. Cada versión enlaza su release en GitHub.
 
-## [Sin publicar]
+## [v0.2.0] - 2026-12-09 - Dos bloques verificados
+
+La release adjunta un ZIP con los XML, las fuentes SCL y las evidencias de los
+dos bloques probados. El XML sigue sin importarse desde cero en un proyecto
+limpio.
 
 ### Añadido
 
+- `README.en.md`: resumen en inglés del estado real (26 recursos, 2 con
+evidencias, 24 diseños) y de los límites. Enlazado desde la portada.
+- `SECURITY.md`: qué avisar en privado (datos de cliente, secretos, código
+peligroso) y qué queda fuera de alcance.
+- `.github/dependabot.yml`: PR semanal agrupada para las acciones del CI fijadas
+por SHA.
 - `fc-escalado` deja de ser una ficha de diseño y pasa a **bloque verificado**: fuente SCL, XML exportado, arnés con OB1 en SCL y tabla de tags `Agent_Escalado`, y nueve casos de escalado observados sobre una CPU 1513 virtual (33/33 pasos, 0 errores y 0 avisos en compilación y descarga). Incluye la nota de las dos desviaciones respecto a la ficha original: la salida es un `VAR_OUTPUT` y no un valor de retorno, porque el generador de fuentes SCL de TIA V20 exige el tipo de retorno en la cabecera y no admite `VERSION`, `AUTHOR` ni `FAMILY` en un `FUNCTION`; y las variables de prueba son `Real` porque la API de PLCSIM no expone acceso simbólico a `Int`.
 - `MATRIZ-TRAZABILIDAD.md`: inventario trazable de las 26 carpetas de recursos (fuente, compilación, ejecución y evidencia), con los pasos que faltan para cerrar cada ficha. Hoy hay 2 recursos con evidencia de simulación y 24 fichas de diseño sin código importable.
 - Evidencias de PLCSIM con los valores observados de los dos bloques verificados, y capturas del Control Panel de PLCSIM Advanced con la instancia virtual en marcha y su dirección.
 
 ### Cambiado
 
+- `_sidebar.md` destaca los dos bloques verificados y enlaza la matriz, el
+changelog y la política de seguridad. `scripts/check-resource-index.py` falla
+si el sidebar pierde una categoría o uno de esos enlaces.
 - `fb-alarm-latch` pasa a estado **verificado**: descarga a CPU virtual (`Download Success`, 0 errores y 0 avisos) y nueve casos de comportamiento observados (65/65 pasos), con su evidencia y su captura. La matriz de compatibilidad ya no marca PLCSIM como bloqueado.
 - Catálogo: nuevo estado `verified` con su leyenda, y `scripts/generate_catalog.py` lo reconoce y lo genera.
 - `snippets/filtro-ton` pasa a verificado en ejecución: es el filtro `OnDelay` del `FB_AlarmLatch`, ejecutado en PLCSIM.
