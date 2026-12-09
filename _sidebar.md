@@ -14,7 +14,8 @@
   - [Snippets SCL](snippets/)
 
 - Destacado
-  - [FB_AlarmLatch :wrench:](bloques-de-funcion/fb-alarm-latch/)
+  - [FB_AlarmLatch 🏆](bloques-de-funcion/fb-alarm-latch/)
+  - [FC_Escalado 🏆](bloques-de-funcion/fc-escalado/)
   - [Guía conexión V20](ia-tia-portal/guias/conexion-profesional-v20.md)
 
 - IA + TIA Portal
@@ -25,4 +26,6 @@
 - Proyecto
   - [Contribuir](CONTRIBUTING.md)
   - [Estilo](STYLE.md)
+  - [Matriz de trazabilidad](MATRIZ-TRAZABILIDAD.md)
+  - [Historial de cambios](CHANGELOG.md)
   - [Referencias awesome](docs/referencias-awesome.md)
