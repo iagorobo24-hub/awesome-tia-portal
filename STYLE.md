@@ -232,7 +232,7 @@ Si el `.xml` no sale de TIA Portal, es un **borrador**, no una exportación. Se 
 
 - En el frontmatter, `source: [xml-manual]`. No pongas `xml`: ese valor queda para un XML exportado por TIA.
 - El `status` sigue en `documented`. Un XML escrito a mano **nunca** cuenta como `available` ni como `verified`.
-- La ficha lo dice en la primera línea de estado y en el apartado de importación: escrito a mano; importación de la estructura validada en TIA Portal V20 con cultura `en-US`, sin compilar ni probar en ejecución.
+- La ficha lo dice en la primera línea de estado y en el apartado de importación: escrito a mano; solo `udt-motor` se probó en TIA Portal V20, y el cambio a cultura `en-US` se aplica a los cinco UDT para que importen en un proyecto por defecto; sin compilar ni probar en ejecución.
 - La cultura de los textos multilingües (`Lang` y `<Culture>`) debe ser `en-US`, que existe en cualquier proyecto TIA Portal por defecto. Usar otra cultura (por ejemplo `es-ES`) hace que la importación falle con *"the specified culture does not exist within the current project"* salvo que el usuario añada ese idioma al proyecto. Los textos pueden seguir en español; solo la cultura cambia.
 - La [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md) lo marca con ⚠ y deja Compilado en ❌. Sale solo del frontmatter, así que no hay que editar la tabla.
 - Cuando alguien lo importe y compile de verdad, sustituye el archivo por la exportación de TIA, cambia `source` a `[xml]` y sube el `status` con la evidencia en la ficha.

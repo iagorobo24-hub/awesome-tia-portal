@@ -12,7 +12,7 @@ status: documented
 source: [xml-manual]
 ---
 
-> **Estado: ficha de diseño con XML importable.** La carpeta incluye `udt-drive.xml`, escrito a mano con el formato SIMATIC ML de Openness a partir de esta ficha. **Se ha validado la importación de la estructura en TIA Portal V20** (cultura `en-US`, que existe en un proyecto por defecto); **no se ha compilado ni probado en ejecución**. Las interfaces y ejemplos siguientes son propuestas sin prueba funcional.
+> **Estado: ficha de diseño con XML importable.** La carpeta incluye `udt-drive.xml`, escrito a mano con el formato SIMATIC ML de Openness a partir de esta ficha. Solo `udt-motor` se probó en TIA Portal V20; el cambio de cultura a `en-US` se aplica a los cinco para que importen en un proyecto por defecto. **No se ha compilado ni probado en ejecución**. Las interfaces y ejemplos siguientes son propuestas sin prueba funcional.
 
 # UDT_Drive
 
