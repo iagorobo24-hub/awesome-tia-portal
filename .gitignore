@@ -33,3 +33,6 @@ UserFiles/
 # Caché de Python de las pruebas de scripts/tests.
 __pycache__/
 *.pyc
+
+# Informe de trabajo de una sesión local: no se publica.
+docs/validacion-local-2026-11-16.md
