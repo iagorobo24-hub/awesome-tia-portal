@@ -18,9 +18,11 @@ Los cuatro son opcionales. Sin ellos, la fila sale como ficha sin artefacto.
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from generate_catalog import parse_frontmatter  # noqa: E402  mismo parser del catálogo
 
 REPO = Path(__file__).resolve().parent.parent
 MATRIX_PATH = REPO / "MATRIZ-TRAZABILIDAD.md"
@@ -32,31 +34,6 @@ CATEGORIES = [
     ("hmi", "HMI"),
     ("plantillas-de-proyecto", "Plantillas de proyecto"),
 ]
-
-FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n", re.DOTALL)
-
-
-def parse_frontmatter(text: str) -> dict | None:
-    """Parsea el subconjunto de YAML que usa el repo, igual que el catálogo."""
-    text = text.replace("\r\n", "\n")
-    match = FRONTMATTER_RE.match(text)
-    if not match:
-        return None
-    data: dict = {}
-    for raw in match.group(1).splitlines():
-        line = raw.split("#", 1)[0].rstrip()
-        if ":" not in line:
-            continue
-        key, _, value = line.partition(":")
-        key = key.strip()
-        value = value.strip()
-        if value.startswith("[") and value.endswith("]"):
-            inner = value[1:-1].strip()
-            data[key] = [] if not inner else [item.strip() for item in inner.split(",")]
-        else:
-            data[key] = value
-    return data
-
 
 def collect() -> dict[str, list[dict]]:
     by_category: dict[str, list[dict]] = {folder: [] for folder, _ in CATEGORIES}
@@ -142,7 +119,7 @@ HEADER = """\
 > `python3 scripts/generate_matrix.py` después de cambiar `status`, `source`,
 > `build`, `run` o `evidence` en una ficha. El CI falla si está desincronizado.
 >
-> Esta matriz existe para que nadie tenga que abrir 26 README para saber qué se puede
+> Esta matriz existe para que nadie tenga que abrir cada ficha para saber qué se puede
 > importar. Cada fila dice **qué hay realmente** en la carpeta y **qué falta** para
 > poder usarla sin leer la ficha entera.
 

@@ -65,7 +65,7 @@ Un resumen honesto de lo que hay.
 
 ✅ comprobado · 🟡 documentado, pendiente de validar · 🚧 por hacer.
 
-<img src="docs/img/estados.svg" alt="Ciclo de vida de un recurso: planificado, documentado y disponible; hoy 22 documentados y 0 disponibles" width="100%">
+<img src="docs/img/estados.svg" alt="Ciclo de vida de un recurso: planificado, documentado y disponible; hoy 24 documentados y 0 disponibles" width="100%">
 
 > El estado de cada recurso se mantiene en [`CATALOG.md`](./CATALOG.md): 🏆 verificado en ejecución, ✅ disponible (README + `.xml`), 📝 solo documentado, ⏳ planificado. El detalle de **qué hay realmente en cada carpeta** (fuente, compilación, ejecución y evidencia) está en la [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md).
 
