@@ -9,6 +9,7 @@ depends_on: []
 used_by: []
 tags: [variador, drive, udt]
 status: documented
+source: [xml-manual]
 ---
 
 > **Estado: ficha de diseño con XML sin probar.** La carpeta incluye `udt-drive.xml`, escrito a mano con el formato SIMATIC ML de Openness a partir de esta ficha. **No se ha importado ni compilado en TIA Portal V20**, así que puede fallar al importar. Las interfaces y ejemplos siguientes son propuestas sin prueba funcional.

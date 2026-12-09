@@ -18,7 +18,12 @@ hmi_panel: []                        # Solo si type es hmi-*: comfort | unified 
 depends_on: []                       # Otras carpetas del repo que necesita: ["tipos-de-datos/udt-motor"]
 used_by: []                          # Otros recursos que lo consumen: ["bloques-de-funcion/fb-motor"]
 tags: [motor, control]               # Etiquetas libres para búsqueda
-status: documented                   # documented | compiled | available | wip | planned
+status: documented                   # documented | compiled | available | verified | wip | planned
+# Opcionales: solo si la carpeta tiene artefacto. Alimentan MATRIZ-TRAZABILIDAD.md.
+source: []                           # scl | xml | xml-manual (XML escrito a mano, sin importar)
+build: ""                            # Resultado de compilación, ej: "0 errores y 0 avisos"
+run: ""                              # Resultado en CPU virtual, ej: "65/65 pasos, 9 casos"
+evidence: []                         # Ficheros de evidencia de esta carpeta, ej: [evidencia-plcsim.json]
 level: basico                        # basico | medio | avanzado (dificultad, no calidad)
 ---
 

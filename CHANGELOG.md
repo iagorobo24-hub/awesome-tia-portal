@@ -14,6 +14,10 @@ artefacto».
 
 ### Cambiado
 
+- `MATRIZ-TRAZABILIDAD.md` se genera ahora desde el frontmatter con
+`scripts/generate_matrix.py`; el CI falla si se desincroniza. Cuatro campos nuevos y opcionales
+(`source`, `build`, `run`, `evidence`) llevan la trazabilidad de cada ficha: fuente incluida,
+resultado de compilación, resultado en CPU virtual y fichero de evidencia.
 - La leyenda de 📝 en el catálogo ya no dice que falte el `.xml`: cinco UDT lo tienen, sin
 importar.
 

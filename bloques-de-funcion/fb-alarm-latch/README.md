@@ -9,6 +9,10 @@ depends_on: []
 used_by: []
 tags: [alarma, enclavamiento, fb]
 status: verified
+source: [scl, xml]
+build: 0 errores y 0 avisos
+run: 65/65 pasos, 9 casos
+evidence: [evidencia-plcsim-2026-10-21.json]
 ---
 
 # FB_AlarmLatch
