@@ -2,9 +2,9 @@
 
 > **Web**: [t-ia-connect.com](https://t-ia-connect.com/)
 >
-> **Repositorio GenAI Bridge**: [feelautom/tia-copilot-genai-bridge](https://github.com/feelautom/tia-copilot-genai-bridge) (⭐ 6)
+> **Repositorio GenAI Bridge**: [feelautom/tia-copilot-genai-bridge](https://github.com/feelautom/tia-copilot-genai-bridge) · comprobado el 2026-12-10
 >
-> **Repositorio AgentGateway**: [feelautom/mcp-hack26-tia-connect-agentgateway](https://github.com/feelautom/mcp-hack26-tia-connect-agentgateway) (⭐ 7)
+> **Repositorio AgentGateway**: [feelautom/mcp-hack26-tia-connect-agentgateway](https://github.com/feelautom/mcp-hack26-tia-connect-agentgateway) · comprobado el 2026-12-10
 
 ---
 

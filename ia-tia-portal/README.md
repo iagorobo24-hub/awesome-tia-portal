@@ -17,6 +17,8 @@ La conexión para automatizar ingeniería en TIA Portal se basa en la [API ofici
 
 Los nombres, opciones y requisitos de esos proyectos pueden cambiar. Comprueba su documentación y prueba una versión exacta en un clon antes de adoptar una receta.
 
+Los recuentos de estrellas ya no se escriben a mano: [`datos-terceros.md`](datos-terceros.md) guarda el número y la fecha de la última comprobación, y `scripts/refresh-third-party-stars.py` lo refresca contra la API de GitHub.
+
 ## Límites que importan
 
 - La descarga a una CPU real puede mover maquinaria. Identifica el target y obtén autorización explícita antes de hacerlo.

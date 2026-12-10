@@ -79,7 +79,7 @@ Instalas **Cursor Desktop en el mismo Windows** donde tienes TIA Portal. El agen
 1. En tu Windows: TIA Portal V17–V21 **con licencia** y tu usuario en el grupo `Siemens TIA Openness`.
 2. Instala Cursor Desktop (versión Windows nativa) y clona este repo en local.
 3. Instala un servidor MCP de TIA Portal (open-source o comercial):
-   - [`tiaportal-mcp`](../tia-portal-mcp-server/) → ejecutable `TiaMcpServer.exe` (open-source, ⭐ 56)
+   - [`tiaportal-mcp`](../tia-portal-mcp-server/) → ejecutable `TiaMcpServer.exe` (open-source · comprobado el 2026-12-10)
    - [`T-IA Connect`](../t-ia-connect/) → `TiaPortalApi.App.exe --mcp` (126+ herramientas, trial 14 días)
 4. Regístralo como MCP en Cursor. Crea `~/.cursor/mcp.json` (global) o `.cursor/mcp.json` (por proyecto):
 
@@ -112,7 +112,7 @@ Ejecutas el proceso de worker de Cursor **en tu máquina Windows con TIA Portal 
 
 1. En el Windows con TIA Portal V17–V21 + licencia, añade tu usuario al grupo `Siemens TIA Openness`.
 2. Instala un puente MCP de TIA Portal (elige uno del catálogo [`../`](../)):
-   - [`tiaportal-mcp`](../tia-portal-mcp-server/) (open-source, ⭐ 56)
+   - [`tiaportal-mcp`](../tia-portal-mcp-server/) (open-source · comprobado el 2026-12-10)
    - [`T-IA Connect`](../t-ia-connect/) (126+ herramientas, modo headless, trial 14 días)
 3. Arranca el worker self-hosted de Cursor en esa máquina (`cursor worker start`).
 4. Dirige tus agentes a ese worker. Ahora el agente corre donde vive TIA Portal.

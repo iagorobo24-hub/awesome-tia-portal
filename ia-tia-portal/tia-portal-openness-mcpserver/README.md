@@ -1,6 +1,6 @@
 # TIA Portal Openness MCP Server
 
-> **Repositorio**: [chewcw/tia-portal-openness-mcpserver](https://github.com/chewcw/tia-portal-openness-mcpserver) (⭐ 11)
+> **Repositorio**: [chewcw/tia-portal-openness-mcpserver](https://github.com/chewcw/tia-portal-openness-mcpserver) · comprobado el 2026-12-10
 
 ---
 

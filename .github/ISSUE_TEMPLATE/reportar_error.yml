@@ -14,7 +14,7 @@ body:
     id: recurso_afectado
     attributes:
       label: Recurso afectado
-      placeholder: Ej: FB_Escalado_Analogico
+      placeholder: "Ej: FB_Escalado_Analogico"
   - type: textarea
     id: pasos
     attributes:

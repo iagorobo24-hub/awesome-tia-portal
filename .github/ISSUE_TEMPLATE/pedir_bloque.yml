@@ -1,0 +1,69 @@
+name: "💡 Pedir un bloque / Propose a block"
+description: "Pide un bloque, UDT o recurso nuevo. Ask for a new block, UDT or resource."
+title: "[BLOQUE]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Español:** cuéntanos qué pieza te falta y para qué. No hace falta que la tengas hecha.
+        Si además puedes aportarla, usa la plantilla «Nueva aportación».
+
+        **English:** tell us which piece is missing and what you need it for. You do not need to
+        build it. If you can also provide it, use the "New contribution" template.
+  - type: input
+    id: nombre
+    attributes:
+      label: "Nombre propuesto / Proposed name"
+      description: "Ej: FB_Bomba, UDT_SensorTemperatura / e.g. FB_Pump, UDT_TemperatureSensor"
+      placeholder: "FB_..."
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: "Tipo de recurso / Type of resource"
+      options:
+        - "Bloque de función (FB/FC) / Function block (FB/FC)"
+        - "Tipo de dato (UDT) / Data type (UDT)"
+        - "Pantalla o faceplate HMI / HMI screen or faceplate"
+        - "Plantilla de proyecto / Project template"
+        - "Otro / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: necesidad
+    attributes:
+      label: "Para qué lo necesitas / What you need it for"
+      description: "Proceso, equipo o caso real. Cuanto más concreto, mejor. / Process, machine or real case."
+    validations:
+      required: true
+  - type: textarea
+    id: interfaz
+    attributes:
+      label: "Interfaz que imaginas / Interface you have in mind"
+      description: "Entradas, salidas, parámetros y estados. Opcional. / Inputs, outputs, parameters and states. Optional."
+  - type: dropdown
+    id: plc
+    attributes:
+      label: "Familia de PLC / PLC family"
+      options:
+        - "S7-1200"
+        - "S7-1500"
+        - "Ambas / Both"
+        - "No lo sé / I do not know"
+    validations:
+      required: true
+  - type: input
+    id: tia
+    attributes:
+      label: "Versión de TIA Portal / TIA Portal version"
+      description: "Ej: V20 / e.g. V20"
+      placeholder: "V20"
+  - type: checkboxes
+    id: aporto
+    attributes:
+      label: "Participación / Your involvement"
+      options:
+        - label: "Puedo construir el bloque y adjuntar evidencia / I can build the block and attach evidence"
+        - label: "Solo lo pido, no puedo aportarlo / I am only asking, I cannot provide it"

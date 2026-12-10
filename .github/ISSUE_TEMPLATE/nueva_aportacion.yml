@@ -1,7 +1,7 @@
 name: 🚀 Nueva Aportación
 description: Comparte un bloque, UDT o recurso con la comunidad.
 title: "[APORTE]: "
-labels: ["nuevo-recurso"]
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
@@ -12,7 +12,7 @@ body:
     attributes:
       label: Nombre del recurso
       description: ¿Cómo se llama el bloque o función?
-      placeholder: Ej: Escalado de señal 4-20mA
+      placeholder: "Ej: Escalado de señal 4-20mA"
     validations:
       required: true
   - type: dropdown
@@ -38,11 +38,52 @@ body:
     id: version
     attributes:
       label: Versión de TIA Portal
-      placeholder: Ej: V19, V20...
+      description: Versión en la que lo has abierto o compilado. / Version you opened or compiled it with.
+      placeholder: "Ej: V19, V20..."
+    validations:
+      required: true
+  - type: input
+    id: plc
+    attributes:
+      label: Familia de CPU o panel
+      description: "Ej: S7-1500 CPU 1513, S7-1200 CPU 1214C, Comfort Panel."
+      placeholder: S7-1500 CPU 1513
+    validations:
+      required: true
+  - type: dropdown
+    id: compilacion
+    attributes:
+      label: Estado de compilación
+      description: Resultado real al compilar el proyecto. / Real result when compiling.
+      options:
+        - 0 errores y 0 avisos / 0 errors, 0 warnings
+        - Compila con avisos / Compiles with warnings
+        - Compila con errores / Compiles with errors
+        - No lo he compilado / I have not compiled it
+    validations:
+      required: true
+  - type: dropdown
+    id: ejecucion
+    attributes:
+      label: Prueba en ejecución
+      description: Si lo has descargado a PLCSIM o a una CPU real. / If you ran it on PLCSIM or a real CPU.
+      options:
+        - No probado en ejecución / Not run
+        - Probado en PLCSIM / Tested in PLCSIM
+        - Probado en CPU real / Tested on a real CPU
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidencia adjunta
+      description: Arrastra la captura de la compilación (con la versión y la CPU visibles) y cualquier log. / Attach the compile screenshot and logs.
+    validations:
+      required: true
   - type: textarea
     id: archivos
     attributes:
       label: Archivos
-      description: Arrastra aquí el archivo .xml (o pega el código si es SCL corto).
+      description: "Arrastra aquí el archivo .xml (o pega el código si es SCL corto). Sin .xml también sirve un diseño: dilo."
     validations:
       required: false
