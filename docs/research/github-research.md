@@ -1,7 +1,7 @@
 # Informe de investigación — Descubrimiento GitHub (Awesome TIA Portal)
 
 > Fase 1 y 2 del plan de expansión. Informe generado localmente en la rama `feat/github-research-templates`.
-> No se ha hecho `git push` ni se ha publicado nada.
+> Informe original del 12/11/2026; la version publica filtrada para 13/11/2026 excluye README y arboles de archivos originales de terceros.
 
 ## 1. Alcance y método
 
@@ -56,8 +56,8 @@
 - **Archivados:** 3.
 - **Sin licencia declarada:** varios (se trata como "licencia desconocida" → solo referencia externa, sin copiar código).
 
-Datos consolidados: `docs/research/consolidado.json`.  
-Análisis profundo (meta + README + árbol de archivos) de 70 candidatos: `docs/research/analisis.json`.
+Datos consolidados: `docs/research/consolidado.json`.
+Fichas publicas de metadatos de 70 candidatos: `docs/research/analisis.json`. Los README completos y arboles de archivos originales se conservan solo localmente y no se redistribuyen.
 
 ## 3. Repositorios más relevantes (clasificación A/B/C/D)
 
@@ -107,7 +107,7 @@ Criterios (sobre 100): utilidad práctica 25, reutilización/modularidad 20, cal
 
 ## 4. Licencias y trazabilidad
 
-- Se verificó el archivo `LICENSE`/`LICENSE.md` de 20 candidatos principales (copias guardadas localmente durante la investigación, no incluidas en el repositorio público): `docs/research/analisis.json`.
+- Durante la investigacion se revisaron archivos LICENSE de 20 candidatos. Los textos completos de terceros no se redistribuyen; `docs/research/analisis.json` conserva metadatos y enlaces.
 - **Regla aplicada:** licencia desconocida = solo referencia externa y análisis, sin copiar código (regla 1 y 9 del plan).
 - **Copyleft:** GPL-3.0 (`mking2203/CodeGeneratorOpenness`, `miguelob/ICS-Hacking`, `slickz44/DT_PSA_OPCV_Siemens`, `Parozzz/TiaUtilities`) y AGPL-3.0 (`rickgaiser/TiaMcp`, `Sadpainy/Stuxnet`) no se integran; solo referencia externa con advertencia.
 - **Siemens propietario:** los snippets de Openness tienen código fuente bajo MIT, pero las partes en objeto/binario siguen condiciones royalty-free de Siemens. No se redistribuyen binarios Siemens (regla 7).
@@ -134,3 +134,8 @@ Criterios (sobre 100): utilidad práctica 25, reutilización/modularidad 20, cal
 - No se clonaron repositorios para compilar ni probar; el análisis se basó en README, LICENSE y árbol de archivos vía API.
 - No se verificó compilación en TIA Portal de ningún proyecto de terceros.
 - No se afirmó exhaustividad: se documentan 961 únicos de 1132 brutos.
+
+## 8. Alcance de los datos publicados
+
+Los resultados de las 34 busquedas y el conjunto consolidado representan metadatos publicos del momento de la investigacion. El fichero `analisis.json` contiene 70 fichas sin README completos, codigo, textos de licencia ni arboles de archivos de terceros. El material bruto permanece solo en el worktree local de investigacion y no forma parte de la publicacion.
+Las referencias de compatibilidad y licencias son observaciones historicas, no validaciones de uso industrial ni permisos para redistribuir fuentes ajenas.
