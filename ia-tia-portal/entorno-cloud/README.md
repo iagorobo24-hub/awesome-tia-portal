@@ -1,5 +1,7 @@
 # ☁ Entorno Cloud para desarrollar el repo + conectar con TIA Portal
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Guía para dejar configurado un **entorno de desarrollo en la nube** (Cursor Cloud Agents) que permita **seguir mejorando y desarrollando este repositorio de forma automática**, y para entender **cómo conectar ese flujo con TIA Portal** a través de la API de Openness.
 
 > **TL;DR**
@@ -43,7 +45,7 @@ La API de Openness es **COM/DCOM nativa de Windows** y no tiene versión Linux n
 | Instalación de TIA Portal con **licencia** | No instalable en Linux ni en Docker Linux |
 | Usuario en el grupo `Siemens TIA Openness` + permisos DCOM | Concepto exclusivo de Windows |
 
-Siemens lo confirma explícitamente: *"Why is Windows required? Because TIA Portal supports only Windows!"*. Wine tampoco soporta TIA Portal (rating *None*). Por eso **no existe** una forma de "instalar TIA Portal en el entorno cloud": hay que puentear a una máquina Windows real.
+Siemens lo confirma explícitamente: *"Why is Windows required? Because TIA Portal supports only Windows!"*. Wine tampoco soporta TIA Portal (así consta en la base de datos de Wine; no se ha probado aquí). Por eso **no existe** una forma de "instalar TIA Portal en el entorno cloud": hay que puentear a una máquina Windows real.
 
 Referencia interna: ver [`../README.md`](../README.md) (sección *"Todo requiere Windows + TIA Portal instalado"*).
 
@@ -80,7 +82,7 @@ Instalas **Cursor Desktop en el mismo Windows** donde tienes TIA Portal. El agen
 2. Instala Cursor Desktop (versión Windows nativa) y clona este repo en local.
 3. Instala un servidor MCP de TIA Portal (open-source o comercial):
    - [`tiaportal-mcp`](../tia-portal-mcp-server/) → ejecutable `TiaMcpServer.exe` (open-source · comprobado el 2026-12-10)
-   - [`T-IA Connect`](../t-ia-connect/) → `TiaPortalApi.App.exe --mcp` (126+ herramientas, trial 14 días)
+   - [`T-IA Connect`](../t-ia-connect/) → `TiaPortalApi.App.exe --mcp` (producto de pago; sus cifras de herramientas y precios están en su ficha, comprobados el 2026-12-10)
 4. Regístralo como MCP en Cursor. Crea `~/.cursor/mcp.json` (global) o `.cursor/mcp.json` (por proyecto):
 
    ```json
@@ -113,8 +115,8 @@ Ejecutas el proceso de worker de Cursor **en tu máquina Windows con TIA Portal 
 1. En el Windows con TIA Portal V17–V21 + licencia, añade tu usuario al grupo `Siemens TIA Openness`.
 2. Instala un puente MCP de TIA Portal (elige uno del catálogo [`../`](../)):
    - [`tiaportal-mcp`](../tia-portal-mcp-server/) (open-source · comprobado el 2026-12-10)
-   - [`T-IA Connect`](../t-ia-connect/) (126+ herramientas, modo headless, trial 14 días)
-3. Arranca el worker self-hosted de Cursor en esa máquina (`cursor worker start`).
+   - [`T-IA Connect`](../t-ia-connect/) (modo headless, de pago)
+3. Arranca el worker self-hosted de Cursor en esa máquina. NO COMPROBADO: el comando `cursor worker start` que citaba esta página no está documentado en la guía pública de Cursor que se enlaza al final. Consulta esa guía para el comando vigente.
 4. Dirige tus agentes a ese worker. Ahora el agente corre donde vive TIA Portal.
 
 > Ventaja: es la forma "siempre disponible" que buscas — mientras el worker esté encendido, tus agentes pueden trabajar con TIA Portal sin que tú estés delante.
@@ -151,7 +153,7 @@ Cloud Agent (Linux)          Puente en Windows            TIA Portal
 ```
 
 - La IA **nunca** toca TIA Portal directamente: siempre a través del puente.
-- El código SCL lo propone la IA; el **XML SimaticML** lo construye el motor determinista del puente (evita errores de formato).
+- El código SCL lo propone la IA; en T-IA Connect el **XML SimaticML** lo construye el motor del puente, no el modelo (según su documentación; no comprobado aquí).
 
 ---
 

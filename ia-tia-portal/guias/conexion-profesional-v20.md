@@ -1,5 +1,7 @@
 # Conectar agentes de IA con TIA Portal V20
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Esta guía explica la arquitectura que se ha probado en el workspace abierto [T-IA-Portal](https://github.com/iagorobo24-hub/T-IA-Portal). Separa **la API**, **el puente para agentes**, **la interfaz gráfica** y **la simulación**, porque una prueba de conexión no valida las otras capas. El ejemplo local se realizó en Windows y TIA Portal V20; una instalación nueva debe repetir todas las comprobaciones.
 
 ## 1. Elige la vía correcta
@@ -7,7 +9,7 @@ Esta guía explica la arquitectura que se ha probado en el workspace abierto [T-
 | Vía | Sirve para | Alcance demostrado en el workspace de referencia |
 |---|---|---|
 | [Siemens TIA Portal Openness](https://docs.tia.siemens.cloud/r/en-us/v20/tia-portal-openness-api-for-automation-of-engineering-workflows/tia-portal-openness-api/general-functions/connecting-to-the-tia-portal) | API oficial .NET para objetos de ingeniería. | Carga V20 y enumeración de procesos desde un cliente .NET independiente; el cliente directo aún no ha leído un proyecto. |
-| MCP `tia-inspect` | Expone a agentes lectura, búsqueda, exportación y compilación por Openness. | Doctor, árboles, fuentes y varias operaciones en fixtures. Perfil de lectura por defecto. |
+| MCP `tia-inspect` | Expone a agentes lectura, búsqueda, exportación y compilación por Openness. | Doctor, árboles, fuentes y varias operaciones en fixtures. Perfil de lectura por defecto. Nombres propios de ese workspace; no son herramientas estándar. |
 | MCP `tia-create` | Creación de proyectos, hardware, red y HMI según el perfil y las herramientas presentes. | Scaffold y operaciones acotadas en copias; la presencia de una herramienta en `tools/list` no equivale a una prueba de uso. |
 | Computer Use nativo | Maneja la ventana, editores y diálogos visibles. | Edición PLC y HMI ensayada en clones; depende del agente y del permiso de esa sesión. |
 | PLCSIM Advanced / Runtime HMI | Comprueba comportamiento. | Adaptador virtual detectado; comportamiento PLC y Runtime Advanced V20 siguen pendientes. |
@@ -27,6 +29,8 @@ En ese workspace, el primer diagnóstico es:
 
 .\30-tools\scripts\Invoke-TiaMcp.ps1 -Calls @(@{ name = 'Doctor' })
 ```
+
+NO COMPROBADO aquí: el script y sus rutas son del workspace de referencia. Esta auditoría revisó enlaces y documentación, no ejecutó ese comando ni ese workspace.
 
 Exige V20 activo, componentes `Engineering` y `Portal` disponibles y `isUserInGroup=true`. `Connected=false` solo dice que todavía no hay un proyecto conectado.
 

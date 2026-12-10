@@ -1,5 +1,7 @@
 # Tutoriales IA + TIA Portal
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 ## Guía vigente para empezar
 
 [Conectar agentes de IA con TIA Portal V20](../guias/conexion-profesional-v20.md) describe los requisitos, la API Openness, MCP, control gráfico, fixture y pruebas de aceptación. El [primer paso MCP](01-primeros-pasos-mcp.md) resume la evidencia que debes obtener antes de escribir.

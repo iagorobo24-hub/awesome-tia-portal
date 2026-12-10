@@ -1,5 +1,7 @@
 # 📚 Best practices y patrones
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Guía de mejores prácticas y patrones para usar IA + TIA Portal de forma segura y efectiva.
 
 ---
@@ -225,19 +227,14 @@ Por favor, genera el código SCL completo.
 
 #### 1. Validación sintáctica
 
-```powershell
+No existe un comando `tia-portal` de línea de comandos. La compilación se pide al servidor MCP o a Openness. Con `tiaportal-mcp`:
 
-# Compilar bloque
+```text
 
-tia-portal compile-block -block "FB_MotorControl"
-
-# Verificar errores
-
-if ($LASTEXITCODE -ne 0) {
-    Write-Error "Errores de compilación detectados"
-    exit 1
-}
+Compila el bloque FB_MotorControl del PLC_1.
 ```
+
+→ el agente llama a `CompileCodeBlock` (o `CompilePlcSoftware` para todo el software) y devuelve el resultado con errores y avisos. Un `exit code` solo lo tienes si te lo da tu propio script; la herramienta MCP responde con el estado de compilación.
 
 #### 2. Validación de lógica
 
@@ -302,22 +299,22 @@ Por favor, genera un reporte de seguridad.
 
 ```powershell
 
-# Crear casos de prueba
-
+# Borrador de arnes de pruebas. NO esta probado: los nombres de tag y la ruta
+# de descarga cambian con cada proyecto. Esta es la forma, no un script listo.
 $testCases = @(
     @{ Name = "Test 1"; Input = @{ Start = $true }; Expected = @{ Running = $true } }
     @{ Name = "Test 2"; Input = @{ Stop = $true }; Expected = @{ Running = $false } }
     @{ Name = "Test 3"; Input = @{ Overload = $true }; Expected = @{ Fault = $true } }
 )
 
-# Ejecutar pruebas
-
 foreach ($test in $testCases) {
     Write-Host "Ejecutando: $($test.Name)"
-    # Ejecutar test
-    # Verificar resultado
+    # Aqui va la escritura de tags con la API de PLCSIM Advanced o con el
+    # static read/write de S7, y la lectura posterior para comparar.
 }
 ```
+
+Un ejemplo con valores observados y evidencia está en [`fb-alarm-latch`](../../bloques-de-funcion/fb-alarm-latch/): 65 pasos y 9 casos en PLCSIM.
 
 ### Checklist de validación
 
@@ -375,48 +372,13 @@ foreach ($test in $testCases) {
 
 ### Script de workflow
 
-```powershell
+El script que había aquí llamaba a `Invoke-AIAPI`, `tia-portal compile-block` y `tia-portal test-in-simulation`: **no existen**. Se retira para no dejar un callejón sin salida. El flujo real usa tres piezas que sí existen:
 
-# Workflow de desarrollo con IA
+1. **Tu cliente de IA** genera el SCL (Claude Code, Copilot o el que uses).
+2. **Un servidor MCP** importa el bloque y compila: `ImportXmlBlock` o `ImportFromSource`, después `CompileCodeBlock`, en `tiaportal-mcp`.
+3. **PLCSIM Advanced o un PLC de prueba** ejecuta los casos; la API de PLCSIM Advanced escribe y lee los tags.
 
-# workflow-ia-tia-portal.ps1
-
-param(
-    [string]$PromptFile,
-    [string]$OutputPath
-)
-
-# 1. Leer prompt
-
-$prompt = Get-Content $PromptFile
-
-# 2. Generar código con IA
-
-$code = Invoke-AIAPI -prompt $prompt
-
-# 3. Guardar código
-
-$code | Out-File "$OutputPath\generated.scl"
-
-# 4. Compilar
-
-tia-portal compile-block -file "$OutputPath\generated.scl"
-
-# 5. Validar
-
-if ($LASTEXITCODE -eq 0) {
-    Write-Host "✅ Compilación exitosa"
-
-    # 6. Probar en simulación
-    tia-portal test-in-simulation -file "$OutputPath\generated.scl"
-
-    # 7. Revisar
-    Write-Host "⚠ Revisa el código manualmente antes de desplegar"
-} else {
-    Write-Host "❌ Errores de compilación"
-    exit 1
-}
-```
+Cada paso devuelve un resultado que puedes registrar: estado de compilación con errores y avisos, y valores leídos en la simulación.
 
 ---
 

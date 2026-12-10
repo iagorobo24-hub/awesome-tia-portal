@@ -1,5 +1,6 @@
 # TIA Portal MCP Server
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
 > **Repositorio**: [heilingbrunner/tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) · comprobado el 2026-12-10
 >
 > **Extensión VS Code**: [vscode-tiaportal-mcp](https://github.com/heilingbrunner/vscode-tiaportal-mcp) · comprobado el 2026-12-10
@@ -8,7 +9,7 @@
 
 ## 📋 Resumen ejecutivo
 
-Servidor MCP (Model Context Protocol) que conecta **GitHub Copilot** y **Claude Desktop** directamente con **Siemens TIA Portal**. Es el proyecto más popular y estable del ecosistema, con 56 estrellas y una extensión VS Code oficial.
+Servidor MCP (Model Context Protocol) que conecta **GitHub Copilot** y **Claude Desktop** directamente con **Siemens TIA Portal**. Es uno de los proyectos más activos del ecosistema y tiene una extensión VS Code propia. El recuento de estrellas no se escribe a mano: está en [`datos-terceros.md`](../datos-terceros.md), con su fecha.
 
 **Punto fuerte**: Integración nativa con VS Code + GitHub Copilot, ideal para desarrolladores que ya usan este entorno.
 
@@ -20,12 +21,14 @@ Expone las capacidades de TIA Portal como herramientas MCP que un modelo de IA p
 
 | Categoría | Herramientas MCP |
 |---|---|
-| **Proyecto** | Conectar, abrir, guardar, cerrar proyectos |
-| **Bloques** | Listar, leer, exportar bloques (OB, FB, FC, DB) |
-| **Import/Export** | Exportar bloques como XML, importar desde documentos |
-| **Compilación** | Compilar bloques y proyectos |
-| **Tags** | Leer tablas de tags y tipos de datos |
-| **Hardware** | Leer configuración de dispositivos |
+| **Proyecto** | `GetPortals`, `Connect`, `OpenProject`, `SaveProject`, `CloseProject` |
+| **Bloques** | `GetBlocks`, `GetBlockInfo`, `GetBlockInterface`, `ExportXmlBlock`, `ExportSourceBlock` |
+| **Import/Export** | `ImportXmlBlock`, `ImportFromDocuments` (solo V20+) |
+| **Compilación** | `CompilePlcSoftware`, `CompileCodeBlock` |
+| **Tags y tipos** | `GetTagTables`, `GetTags`, `GetTypes`, `ExportXmlType` |
+| **Diagnóstico** | `Doctor`, `GetState`, `WhereUsed`, `FindInCode`, `GetCrossReferences` |
+
+El inventario completo del README del proyecto suma **65 herramientas de lectura** y **49 de escritura**, estas últimas solo con `--allow-write` (comprobado el 2026-12-10 contra el README del repositorio).
 
 ---
 
@@ -59,7 +62,7 @@ Expone las capacidades de TIA Portal como herramientas MCP que un modelo de IA p
 
 - **Windows 10/11** — La API Openness es COM-native, solo funciona en Windows
 - **.NET Framework 4.8** — Runtime de .NET para ejecutar el servidor
-- **Siemens TIA Portal V20** (compatible con V18+ usando argumento)
+- **Siemens TIA Portal V21 o V20**: el servidor usa V21 por defecto y acepta `--tia-major-version <n>` para versiones anteriores
 - **TIA Portal Openness** — Debe estar instalado con TIA Portal
 
 ### Permisos
@@ -94,7 +97,7 @@ Expone las capacidades de TIA Portal como herramientas MCP que un modelo de IA p
 
 ### VS Code + GitHub Copilot
 
-El archivo `mcp.json` se crea automáticamente al instalar la extensión. Para TIA Portal V18:
+La extensión escribe `.vscode/mcp.json` en el proyecto y usa la clave `servers`. Para TIA Portal V18:
 
 ```json
 
@@ -177,15 +180,16 @@ Compila el proyecto actual
 
 | Herramienta | Descripción |
 |---|---|
-| `connect` | Conectar a una instancia de TIA Portal |
-| `list_blocks` | Listar todos los bloques del proyecto |
-| `get_block` | Obtener el contenido de un bloque específico |
-| `export_block` | Exportar un bloque como XML (SimaticML) |
-| `import_block` | Importar un bloque desde documento (.s7dcl/.s7res) |
-| `compile_block` | Compilar un bloque específico |
-| `compile_project` | Compilar todo el proyecto |
-| `list_tags` | Listar tablas de tags |
-| `get_tag_table` | Obtener contenido de una tabla de tags |
+| `Connect` | Conectar a una instancia de TIA Portal |
+| `GetBlocks` | Listar todos los bloques del proyecto |
+| `GetBlockSource` / `ExportSourceBlock` | Obtener la fuente de un bloque |
+| `ExportXmlBlock` | Exportar un bloque como XML (SimaticML) |
+| `ImportXmlBlock` | Importar un bloque desde XML |
+| `ImportFromDocuments` | Importar un bloque desde un documento `.s7dcl` + `.s7res` (V20+) |
+| `CompileCodeBlock` | Compilar un bloque específico |
+| `CompilePlcSoftware` | Compilar todo el software del PLC |
+| `GetTagTables` | Listar tablas de tags |
+| `GetTags` | Obtener contenido de una tabla de tags |
 
 ---
 
@@ -245,11 +249,9 @@ dotnet test --filter "Category=Integration"
 
 | Versión | Estado | Notas |
 |---|---|---|
-| V20 | ✅ Full | Versión por defecto |
-| V19 | ✅ Compatible | Usa `--tia-major-version 19` |
-| V18 | ✅ Compatible | Usa `--tia-major-version 18` |
-| V17 | ⚠ Parcial | No probado oficialmente |
-| V21 | ⚠ Parcial | No probado oficialmente |
+| V21 | ✅ Por defecto | Versión que el README del servidor declara como actual |
+| V20 | ✅ Documentada | Aparece en los requisitos y en el ejemplo de configuración |
+| V19, V18, V17 | ⚠ NO COMPROBADO | El argumento `--tia-major-version` existe, pero el README no enumera qué versiones anteriores soporta. Pruébalo en tu equipo. |
 
 ---
 
@@ -297,13 +299,13 @@ Explícame cómo funciona el bloque FB_PumpControl
 
 | Característica | tiaportal-mcp | T-IA Connect | totally-integrated-claude |
 |---|---|---|---|
-| **Estrellas** | 56 | — | 8 |
+| **Estrellas** | ver [`datos-terceros.md`](../datos-terceros.md) | ver [`datos-terceros.md`](../datos-terceros.md) | ver [`datos-terceros.md`](../datos-terceros.md) |
 | **Extensión VS Code** | ✅ Oficial | ❌ | ❌ |
 | **Claude Desktop** | ✅ | ✅ | ✅ (plugin) |
-| **Herramientas MCP** | ~20 | 126+ | ~50 (via skills) |
+| **Herramientas MCP** | 65 de lectura + 49 de escritura | 126+ (cifra del repositorio del proyecto) | 18 skills (no herramientas MCP) |
 | **Modo headless** | ❌ | ✅ | ❌ |
 | **Open-source** | ✅ | Freemium | ✅ |
-| **TIA Portal V21** | ⚠ Parcial | ✅ | ✅ |
+| **TIA Portal V21** | ✅ Por defecto | ✅ según su web | ✅ según su README |
 
 ---
 

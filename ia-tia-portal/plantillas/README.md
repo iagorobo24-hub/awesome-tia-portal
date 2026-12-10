@@ -1,5 +1,7 @@
 # 📝 Plantillas y snippets
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Colección de plantillas y snippets reutilizables para acelerar el desarrollo con IA + TIA Portal.
 
 ---
@@ -195,6 +197,12 @@ Por favor, genera el código SCL completo.
 
 ## ⚙ Plantilla de configuración de MCP
 
+> La versión anterior de esta página daba configuraciones que **no funcionaban**: un `node …/dist/index.js`
+> y variables `TIAPORTAL_PROJECT_PATH` / `TIAPORTAL_OPENNESS_API_KEY` que ningún proyecto de la lista usa.
+> `tiaportal-mcp` es un ejecutable **C#/.NET Framework 4.8** en Windows, no un paquete Node, y no se configura
+> con la ruta del proyecto ni con una API key. Las plantillas siguientes salen de la documentación de cada
+> proyecto, comprobadas el 2026-12-10. No se han arrancado los servidores aquí.
+
 ### Plantilla base (JSON)
 
 ```json
@@ -202,18 +210,15 @@ Por favor, genera el código SCL completo.
 {
   "mcpServers": {
     "tiaportal-mcp": {
-      "command": "node",
-      "args": [
-        "/path/to/tiaportal-mcp/dist/index.js"
-      ],
-      "env": {
-        "TIAPORTAL_PROJECT_PATH": "/path/to/project",
-        "TIAPORTAL_OPENNESS_API_KEY": "your-api-key"
-      }
+      "command": "C:\\ruta\\a\\TiaMcpServer.exe",
+      "args": ["--tia-major-version", "20"],
+      "env": {}
     }
   }
 }
 ```
+
+`TiaMcpServer.exe` sale de la release del repositorio o de la extensión VS Code. La versión de TIA se pasa con `--tia-major-version`; el proyecto se abre y se identifica con las herramientas MCP, no con una variable de entorno. La única variable de entorno documentada es `TiaPortalLocation`, y apunta a la carpeta de instalación de TIA Portal.
 
 ### Plantilla base (YAML)
 
@@ -221,12 +226,11 @@ Por favor, genera el código SCL completo.
 
 mcpServers:
   tiaportal-mcp:
-    command: node
+    command: C:\ruta\a\TiaMcpServer.exe
     args:
-      - /path/to/tiaportal-mcp/dist/index.js
-    env:
-      TIAPORTAL_PROJECT_PATH: /path/to/project
-      TIAPORTAL_OPENNESS_API_KEY: your-api-key
+      - --tia-major-version
+      - "20"
+    env: {}
 ```
 
 ### Ejemplo: Configuración completa
@@ -236,26 +240,10 @@ mcpServers:
 {
   "mcpServers": {
     "tiaportal-mcp": {
-      "command": "node",
-      "args": [
-        "/home/user/tiaportal-mcp/dist/index.js"
-      ],
+      "command": "C:\\Program Files\\tia-mcp\\TiaMcpServer.exe",
+      "args": ["--tia-major-version", "20"],
       "env": {
-        "TIAPORTAL_PROJECT_PATH": "/home/user/projects/MyProject",
-        "TIAPORTAL_OPENNESS_API_KEY": "<clave-de-ejemplo>",
-        "TIAPORTAL_LOG_LEVEL": "info",
-        "TIAPORTAL_TIMEOUT": "30000"
-      }
-    },
-    "tia-portal-openness-mcpserver": {
-      "command": "python",
-      "args": [
-        "-m",
-        "tia_portal_openness_mcpserver"
-      ],
-      "env": {
-        "TIAPORTAL_PROJECT_PATH": "/home/user/projects/MyProject",
-        "TIAPORTAL_OPENNESS_API_KEY": "<clave-de-ejemplo>"
+        "TiaPortalLocation": "C:\\Program Files\\Siemens\\Automation\\Portal V20"
       }
     }
   }
@@ -269,39 +257,22 @@ mcpServers:
 {
   "mcpServers": {
     "tiaportal-mcp": {
-      "command": "node",
-      "args": [
-        "/home/user/tiaportal-mcp/dist/index.js"
-      ],
+      "command": "C:\\Program Files\\tia-mcp\\TiaMcpServer.exe",
+      "args": ["--tia-major-version", "20"],
       "env": {
-        "TIAPORTAL_PROJECT_PATH": "/home/user/projects/MyProject",
-        "TIAPORTAL_OPENNESS_API_KEY": "<clave-de-ejemplo>"
+        "TiaPortalLocation": "C:\\Program Files\\Siemens\\Automation\\Portal V20"
       }
     },
-    "tia-portal-openness-mcpserver": {
-      "command": "python",
-      "args": [
-        "-m",
-        "tia_portal_openness_mcpserver"
-      ],
-      "env": {
-        "TIAPORTAL_PROJECT_PATH": "/home/user/projects/MyProject",
-        "TIAPORTAL_OPENNESS_API_KEY": "<clave-de-ejemplo>"
-      }
-    },
-    "totally-integrated-claude": {
-      "command": "python",
-      "args": [
-        "/home/user/totally-integrated-claude/main.py"
-      ],
-      "env": {
-        "TIAPORTAL_PROJECT_PATH": "/home/user/projects/MyProject",
-        "TIAPORTAL_OPENNESS_API_KEY": "<clave-de-ejemplo>"
-      }
+    "tia-portal-openness": {
+      "command": "C:\\Program Files\\tia-omcp\\TiaPortalMcpServer.exe",
+      "args": [],
+      "env": {}
     }
   }
 }
 ```
+
+`tia-portal-openness-mcpserver` (chewcw) también es C#/.NET Framework 4.8, solo declara TIA Portal V20 y no se configura con variables `TIAPORTAL_*`. `totally-integrated-claude` **no es un servidor MCP**: es un plugin de Claude Code, así que no tiene entrada en `mcpServers`; se instala con su marketplace (ver [su ficha](../totally-integrated-claude/)).
 
 ---
 
@@ -847,7 +818,7 @@ FB_MotorControl(
 | Categoría | Plantillas/Snippets | Uso |
 |-----------|---------------------|-----|
 | **Prompts** | 3 plantillas | Generar bloques con IA |
-| **Configuración MCP** | 3 plantillas | Configurar servidores MCP |
+| **Configuración MCP** | 3 plantillas | Configurar servidores MCP (revisadas el 2026-12-10) |
 | **Snippets SCL** | 25 snippets | Código reutilizable |
 | **Documentación** | 2 plantillas | Documentar bloques |
 

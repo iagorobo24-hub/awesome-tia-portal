@@ -1,5 +1,7 @@
 # 📝 Guía de prompts efectivos
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Aprende a escribir prompts efectivos para obtener los mejores resultados de IA al trabajar con TIA Portal.
 
 ---

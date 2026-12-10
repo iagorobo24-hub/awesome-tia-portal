@@ -1,5 +1,6 @@
 # Tutorial 6: Refactorizar código con IA
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
 > **⏱ Tiempo estimado**: 60 minutos
 > **🎯 Dificultad**: ⭐⭐⭐⭐ (Experto)
 > **📋 Necesitas**: Tutorial 2 completado y código propio abundante que merezca limpiar (no refactores por deporte).

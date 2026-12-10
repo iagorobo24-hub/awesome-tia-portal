@@ -1,12 +1,13 @@
 # TIA Portal Openness MCP Server
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
 > **Repositorio**: [chewcw/tia-portal-openness-mcpserver](https://github.com/chewcw/tia-portal-openness-mcpserver) · comprobado el 2026-12-10
 
 ---
 
 ## 📋 Resumen ejecutivo
 
-Servidor MCP escrito en **C#** con cobertura extensa de la API Openness, acompañado de un **CLI en TypeScript** para facilitar instalación y configuración. Es una alternativa robusta a tiaportal-mcp con más herramientas y un CLI de gestión.
+Servidor MCP escrito en **C#** (.NET Framework 4.8) con cobertura extensa de la API Openness, acompañado de un **CLI en TypeScript** para facilitar instalación y configuración. Es una alternativa a tiaportal-mcp con más herramientas y un CLI de gestión.
 
 **Punto fuerte**: CLI TypeScript para instalación automatizada, cobertura extensa de la API, y herramientas de "sampling" asistidas por LLM.
 
@@ -30,7 +31,7 @@ Expone la API de TIA Portal como herramientas MCP organizadas en grupos:
 | **Sampling/LLM** | `sampling_generate_code`, `sampling_summarize_project`, `sampling_get_suggestions` |
 | **Utilities** | `utilities_elicit_user_input`, `utilities_get_project_info`, `utilities_list_libraries` |
 
-Total: ~60+ herramientas MCP
+Total: unas 73 herramientas según el inventario del README del proyecto (recuento propio del 2026-12-10; el servidor no publica un total oficial). No se ha arrancado el servidor para contarlas.
 
 ---
 
@@ -67,7 +68,7 @@ Total: ~60+ herramientas MCP
 
 ### Permisos
 
-- Usuario en grupo `TIA Portal Openness Users`
+- Usuario en grupo `TIA Portal Openness Users` (asi lo escribe el README del proyecto; el grupo de TIA suele aparecer como `Siemens TIA Openness`)
 - TIA Portal V20 instalado y licenciado
 
 ---
@@ -78,7 +79,9 @@ Total: ~60+ herramientas MCP
 
 ```bash
 
-npx @chewcw/tia-portal-openness-mcpserver install --server-version v1.0.0
+npx @chewcw/tia-portal-openness-mcpserver install --server-version v0.0.6
+# --server-version es la etiqueta de release del servidor, no la version de TIA Portal.
+# Consulta las releases del repositorio para la ultima etiqueta disponible.
 ```
 
 **Variables de entorno opcionales:**
@@ -345,7 +348,7 @@ Genera código SCL para un control de bomba
 
 | Característica | tia-portal-openness-mcpserver | tiaportal-mcp | T-IA Connect |
 |---|---|---|---|
-| **Herramientas MCP** | ~60 | ~20 | 126+ |
+| **Herramientas MCP** | ~73 | 65 de lectura + 49 de escritura | 126+ (cifra del repositorio) |
 | **CLI TypeScript** | ✅ | ❌ | ❌ |
 | **Sampling/LLM tools** | ✅ | ❌ | ❌ |
 | **File Import (CSV/Excel)** | ✅ | ❌ | ❌ |

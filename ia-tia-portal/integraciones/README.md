@@ -1,5 +1,7 @@
 # 📚 Integraciones con otras herramientas
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Guía de integración de IA + TIA Portal con otras herramientas de desarrollo y gestión de proyectos.
 
 ---
@@ -73,67 +75,34 @@ EOF
 
 #### 2. Script de exportación
 
+No existe un `tia-portal export-blocks`. El export se pide por Openness o por un servidor MCP, y Git solo versiona lo exportado:
+
+```text
+
+Exporta todos los bloques del PLC_1 como XML en C:\git\proyecto\blocks
+```
+
+→ con `tiaportal-mcp`: `ExportXmlBlocks`; con Openness directo: `block.Export(new FileInfo(ruta), ExportOptions.None)`. Después:
+
 ```powershell
 
-# Exportar bloques a Git
-
-# export-blocks-to-git.ps1
-
-param(
-    [string]$ProjectPath,
-    [string]$GitPath
-)
-
-# Exportar bloques como XML
-
-tia-portal export-blocks -project $ProjectPath -output $GitPath\blocks
-
-# Exportar tags
-
-tia-portal export-tags -project $ProjectPath -output $GitPath\tags
-
-# Exportar configuración de hardware
-
-tia-portal export-hardware -project $ProjectPath -output $GitPath\hardware
-
-# Commit en Git
-
-cd $GitPath
+cd C:\git\proyecto
 git add .
 git commit -m "Export: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 git push
 ```
 
+Las tablas de tags se exportan aparte (`ExportXmlTagTable`) y la configuración de hardware como AML, también con Openness. La ruta `hardware` de más abajo solo aparece si haces tú ese export.
+
 #### 3. Script de importación
 
 ```powershell
 
-# Importar bloques desde Git
-
-# import-blocks-from-git.ps1
-
-param(
-    [string]$ProjectPath,
-    [string]$GitPath
-)
-
-# Pull últimos cambios
-
-cd $GitPath
+cd C:\git\proyecto
 git pull
-
-# Importar bloques
-
-tia-portal import-blocks -project $ProjectPath -input $GitPath\blocks
-
-# Importar tags
-
-tia-portal import-tags -project $ProjectPath -input $GitPath\tags
-
-# Importar configuración de hardware
-
-tia-portal import-hardware -project $ProjectPath -input $GitPath\hardware
 ```
+
+Después pide la importación al servidor MCP (`ImportXmlBlock` por cada XML) y compila (`CompileCodeBlock`). Revisa el resultado: un XML que importa no garantiza que compile. En este repositorio hay un ejemplo medido: [`FC_Escalado`](../../bloques-de-funcion/fc-escalado/) importa y compila con 0 errores y 0 avisos en un proyecto V20 limpio.
 
 ### Uso con IA
 
@@ -272,23 +241,12 @@ Formato: Tabla
 
 ```powershell
 
-# Actualizar issue de Jira
-
-# update-jira-issue.ps1
-
-param(
-    [string]$IssueKey,
-    [string]$Status,
-    [string]$Comment
-)
-
-# Actualizar estado
-
-jira update-issue -key $IssueKey -status $Status
-
-# Añadir comentario
-
-jira add-comment -key $IssueKey -comment $Comment
+# NO COMPROBADO: este bloque usaba un CLI `jira` que no esta instalado por defecto.
+# Si usas la CLI de Atlassian o la REST API, adapta los nombres de campo y el token.
+$headers = @{ Authorization = "Basic " + $token }
+Invoke-RestMethod -Method Post -Uri "https://tu-sitio.atlassian.net/rest/api/3/issue/$IssueKey/comment" `
+  -Headers $headers -ContentType "application/json" `
+  -Body (@{ body = $Comment } | ConvertTo-Json)
 ```
 
 ---
@@ -389,22 +347,12 @@ Formato: Pasos numerados con precauciones
 
 ```powershell
 
-# Publicar documentación a Confluence
-
-# publish-to-confluence.ps1
-
-param(
-    [string]$MarkdownFile,
-    [string]$PageId
-)
-
-# Convertir Markdown a Confluence format
-
-$confluenceFormat = Convert-MarkdownToConfluence -file $MarkdownFile
-
-# Publicar a Confluence
-
-confluence update-page -id $PageId -content $confluenceFormat
+# NO COMPROBADO: `Convert-MarkdownToConfluence` y el CLI `confluence` no existen.
+# Convierte el Markdown con la herramienta que prefieras y publica por la REST API:
+Invoke-RestMethod -Method Put -Uri "https://tu-sitio.atlassian.net/wiki/rest/api/content/$PageId" `
+  -Headers @{ Authorization = "Basic " + $token } -ContentType "application/json" `
+  -Body (@{ version = @{ number = $version }; title = $title; type = "page";
+            body = @{ storage = @{ value = $html; representation = "storage" } } } | ConvertTo-Json -Depth 6)
 ```
 
 ---
@@ -557,29 +505,12 @@ Integrar TIA Portal con Power BI para dashboards, análisis de datos y monitoreo
 
 #### 1. Configurar exportación de datos
 
-```powershell
+```text
 
-# Exportar datos de TIA Portal para Power BI
-
-# export-data-for-powerbi.ps1
-
-param(
-    [string]$ProjectPath,
-    [string]$OutputPath
-)
-
-# Exportar tags como CSV
-
-tia-portal export-tags -project $ProjectPath -output $OutputPath\tags.csv
-
-# Exportar alarmas como CSV
-
-tia-portal export-alarms -project $ProjectPath -output $OutputPath\alarms.csv
-
-# Exportar eventos como CSV
-
-tia-portal export-events -project $ProjectPath -output $OutputPath\events.csv
+Exporta la tabla de tags del PLC_1 como XML en C:\datos\tags.xml
 ```
+
+→ `tiaportal-mcp`: `ExportXmlTagTable`. Openness no exporta alarmas ni eventos como CSV: esos datos salen del PLC en marcha (OPC UA o una HMI que los guarde) o de la base de datos de tu sistema de supervisión. La versión anterior de esta página daba un `tia-portal export-alarms` que no existe: retirado.
 
 #### 2. Crear dataset en Power BI
 
@@ -704,18 +635,10 @@ CALCULATE(
 
 ```powershell
 
-# Actualizar dataset de Power BI
-
-# refresh-powerbi-dataset.ps1
-
-param(
-    [string]$WorkspaceId,
-    [string]$DatasetId
-)
-
-# Actualizar dataset
-
-powerbi refresh-dataset -workspace $WorkspaceId -dataset $DatasetId
+# NO COMPROBADO: `powerbi refresh-dataset` no es un comando que venga con Power BI.
+# La actualizacion programada se configura en el servicio, o con la REST API de Power BI.
+Invoke-RestMethod -Method Post -Headers @{ Authorization = "Bearer $token" } `
+  -Uri "https://api.powerbi.com/v1.0/myorg/groups/$WorkspaceId/datasets/$DatasetId/refreshes"
 ```
 
 ---

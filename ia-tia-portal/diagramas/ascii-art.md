@@ -1,5 +1,7 @@
 # 🎨 Diagramas ASCII
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Seis diagramas que ayudan a entender cómo encaja la biblioteca. Son ilustrativos: no son capturas de TIA Portal.
 
 La colección completa (22 diagramas, 1020 líneas) está en
@@ -404,13 +406,16 @@ La colección completa (22 diagramas, 1020 líneas) está en
         │                       │                       │
         ▼                       ▼                       ▼
 ┌───────────────┐    ┌───────────────┐    ┌───────────────┐
-│ tiaportal-mcp │    │ Cualquiera    │    │ T-IA Connect  │
-│ totally-     │    │ (todos        │    │ totally-      │
-│ integrated-  │    │ soportan     │    │ integrated-    │
-│ claude       │    │ V20)         │    │ claude         │
-│ T-IA Connect │    │               │    │               │
+│ totally-     │    │ Cualquiera    │    │ T-IA Connect  │
+│ integrated-  │    │ (los cuatro   │    │ totally-      │
+│ claude       │    │ declaran V20) │    │ integrated-   │
+│ T-IA Connect │    │               │    │ claude        │
 │               │    │               │    │               │
 └───────────────┘    └───────────────┘    └───────────────┘
+
+Comprobado el 2026-12-10 contra la documentacion de cada proyecto.
+En tiaportal-mcp el argumento de version existe, pero el rango V17-V19
+no esta documentado: no se incluye en la rama izquierda.
 
                     ┌─────────────────────────┐
                     │ ¿QUÉ NECESITAS?      │

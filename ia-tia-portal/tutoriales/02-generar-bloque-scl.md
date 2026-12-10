@@ -1,5 +1,6 @@
 # Tutorial 2: Generar un FB de control desde lenguaje natural
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
 > **⏱ Tiempo estimado**: 60 minutos
 > **🎯 Dificultad**: ⭐⭐ (Intermedio)
 > **📋 Necesitas**: Tutorial 1 completado, TIA Portal V20, `UDT_Motor` creado y un proyecto desechable donde generar.
@@ -223,24 +224,22 @@ Revisa el código generado:
 
 ### 5.1 Crear una instancia del FB
 
-1. En OB1, crea una instancia del FB:
+1. En OB1, llama al FB con una DB de instancia. En SCL se llama por su DB, no se declara así:
 
    ```scl
 
-   "Motor_1" : "FB_MotorControl";
+   // "Motor_1" es la DB de instancia del FB_MotorControl
+   "Motor_1"(Motor := "Motor_1".Motor);
    ```
 
-2. Crea una DB para la instancia:
-
-   ```scl
-
-   "DB_Motor_1" : { "Motor_1" };
-   ```
+   NO COMPROBADO: la versión anterior de este paso daba `"Motor_1" : "FB_MotorControl";` y `"DB_Motor_1" : { "Motor_1" };`, que **no son SCL válido**. La DB de instancia se crea en TIA (bloque nuevo → DB → FB de instancia) o al soltar el FB en OB1, no con una declaración.
 
 ### 5.2 Crear una tabla de variables
 
 1. Abre la tabla de variables
-2. Añade las siguientes variables:
+2. Añade las siguientes variables
+
+> NO COMPROBADO: escribir en los miembros de una DB de instancia desde una tabla de variables solo funciona si esos miembros son accesibles para escritura (DB no optimizada o tags espejo). Es más fiable cablear los parámetros a tags globales, como en el arnés de [`fb-alarm-latch`](../../bloques-de-funcion/fb-alarm-latch/arnes-ob1.md).
 
 | Variable | Tipo | Valor inicial |
 |----------|------|---------------|

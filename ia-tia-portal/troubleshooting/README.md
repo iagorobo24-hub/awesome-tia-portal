@@ -1,5 +1,7 @@
 # 🔧 Troubleshooting y FAQ
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Guía de solución de problemas y preguntas frecuentes para IA + TIA Portal.
 
 ---
@@ -43,14 +45,16 @@ Error: No se puede conectar a TIA Portal
    3. Verifica que el proyecto está activo
    ```
 
-2. **Habilitar API de Openness**
+2. **Comprobar la instalación de Openness**
 
    ```text
 
-   1. Ve a Opciones → Openness
-   2. Habilita "Permitir acceso a Openness"
-   3. Reinicia TIA Portal
+   1. Comprueba que Openness esta instalado con tu TIA Portal
+   2. Comprueba que tu usuario esta en el grupo `Siemens TIA Openness`
+   3. Reinicia la sesion de Windows tras anadirlo al grupo
    ```
+
+   NO COMPROBADO: esta pagina afirmaba que TIA tiene un ajuste «Opciones → Openness» para permitir el acceso. No se ha verificado que ese ajuste exista; el requisito documentado es el grupo de Windows.
 
 3. **Verificar permisos**
 
@@ -92,11 +96,7 @@ Error: Timeout de compilación
 
 2. **Aumentar timeout**
 
-   ```powershell
-
-   # Aumentar timeout de compilación
-   tia-portal compile -timeout 600
-   ```
+   No existe un comando `tia-portal` con `-timeout`. El tiempo de compilación lo controla tu propio cliente o el servidor MCP; si usas Openness directo, puedes envolver la llamada en una tarea con tu propio límite de tiempo.
 
 3. **Optimizar proyecto**
 
@@ -138,11 +138,12 @@ Error: Bloque no encontrado
 
 2. **Listar bloques disponibles**
 
-   ```powershell
+   ```text
 
-   # Listar todos los bloques
-   tia-portal list-blocks
+   Lista todos los bloques del PLC_1.
    ```
+
+   → el agente llama a `GetBlocks` y devuelve los paths reales del proyecto.
 
 3. **Verificar ubicación del bloque**
 
@@ -183,13 +184,9 @@ Error: Error de sintaxis en línea X
    4. Verifica variables declaradas
    ```
 
-2. **Usar validador de sintaxis**
+2. **Usar el compilador como validador**
 
-   ```powershell
-
-   # Validar sintaxis
-   tia-portal validate-syntax -file "block.scl"
-   ```
+   No hay un `tia-portal validate-syntax`. Importa el bloque en un proyecto desechable y compila: los errores de sintaxis aparecen como mensajes de compilación con su path.
 
 3. **Pedir a IA que corrija**
 
@@ -325,23 +322,25 @@ Error: Permisos insuficientes para acceder a Openness
 
 **Soluciones:**
 
-1. **Ejecutar como administrador**
+1. **Comprobar el grupo de Windows**
 
    ```text
 
-   1. Cierra TIA Portal
-   2. Haz clic derecho en TIA Portal
-   3. Selecciona "Ejecutar como administrador"
-   4. Abre el proyecto
+   1. Cierra TIA Portal y tu cliente MCP
+   2. Comprueba que tu usuario esta en el grupo `Siemens TIA Openness`
+   3. Cierra sesion de Windows y vuelve a entrar
+   4. Abre TIA Portal y repite la prueba
    ```
 
-2. **Habilitar API de Openness**
+   Ejecutar TIA como administrador **no** sustituye al grupo de Openness.
+
+2. **Comprobar la instalación de Openness**
 
    ```text
 
-   1. Ve a Opciones → Openness
-   2. Habilita "Permitir acceso a Openness"
-   3. Reinicia TIA Portal
+   1. Comprueba que Openness esta instalado con tu TIA Portal
+   2. Comprueba que tu usuario esta en el grupo `Siemens TIA Openness`
+   3. Reinicia la sesion de Windows tras anadirlo al grupo
    ```
 
 3. **Configurar firewall**
@@ -411,13 +410,13 @@ Error: API de Openness no disponible
    3. Renueva licencia si es necesario
    ```
 
-4. **Habilitar Openness**
+4. **Comprobar el grupo de Windows**
 
    ```text
 
-   1. Ve a Opciones → Openness
-   2. Habilita "Permitir acceso a Openness"
-   3. Reinicia TIA Portal
+   1. Comprueba que tu usuario esta en `Siemens TIA Openness`
+   2. Cierra sesion de Windows y vuelve a entrar
+   3. Reintenta la conexion
    ```
 
 ---
@@ -444,11 +443,7 @@ Error: No se puede conectar al servidor MCP
 
 1. **Iniciar servidor MCP**
 
-   ```bash
-
-   # Iniciar servidor MCP
-   node /path/to/tiaportal-mcp/dist/index.js
-   ```
+   Los servidores de la lista son ejecutables **C#/.NET Framework 4.8** en Windows, no scripts Node. `tiaportal-mcp` se arranca con su `TiaMcpServer.exe`; el cliente MCP lo lanza solo si la ruta de `command` es correcta. No hay que abrir un puerto: el transporte es stdio.
 
 2. **Verificar puerto**
 
@@ -659,10 +654,10 @@ Ver [Tutorial: Primeros pasos con MCP](../tutoriales/01-primeros-pasos-mcp.md) p
 
 **R:**
 
-- **tiaportal-mcp** — Servidor MCP para TIA Portal (Node.js)
-- **tia-portal-openness-mcpserver** — Servidor MCP para TIA Portal Openness (Python)
-- **totally-integrated-claude** — Integración de Claude con TIA Portal
-- **multiverse-sdlc** — Integración de IA con TIA Portal para SDLC
+- **tiaportal-mcp** — Servidor MCP para TIA Portal (C#/.NET Framework 4.8, Windows)
+- **tia-portal-openness-mcpserver** — Servidor MCP para TIA Portal Openness (C#/.NET Framework 4.8 + CLI TypeScript)
+- **totally-integrated-claude** — Plugin de Claude Code con skills, no un servidor MCP
+- **multiverse-sdlc** — Plataforma web en desarrollo; no expone herramientas MCP
 
 Ver [Comparativas de MCP Servers](../comparativas/README.md) para más detalles.
 

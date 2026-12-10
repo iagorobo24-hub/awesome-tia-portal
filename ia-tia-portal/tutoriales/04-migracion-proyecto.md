@@ -1,5 +1,6 @@
 # Tutorial 4: Migrar un proyecto antiguo con ayuda de IA
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
 > **⏱ Tiempo estimado**: 90 minutos
 > **🎯 Dificultad**: ⭐⭐⭐ (Avanzado)
 > **📋 Necesitas**: Tutorial 2 completado, proyecto en versión anterior y backup completo antes de migrar.

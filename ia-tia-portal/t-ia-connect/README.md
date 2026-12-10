@@ -1,5 +1,6 @@
-# T-IA Connect — Motor profesional con 126+ herramientas
+# T-IA Connect — Motor comercial para TIA Portal
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
 > **Web**: [t-ia-connect.com](https://t-ia-connect.com/)
 >
 > **Repositorio GenAI Bridge**: [feelautom/tia-copilot-genai-bridge](https://github.com/feelautom/tia-copilot-genai-bridge) · comprobado el 2026-12-10
@@ -10,9 +11,11 @@
 
 ## 📋 Resumen ejecutivo
 
-**T-IA Connect** es un producto profesional que expone **126+ herramientas MCP** de TIA Portal, con un motor determinista que genera SimaticML XML sin alucinaciones de IA. Ofrece un **trial gratuito de 14 días** y es el proyecto más completo del ecosistema en cuanto a cobertura de la API.
+**T-IA Connect** es un producto **comercial y propietario** que expone herramientas MCP de TIA Portal, con un motor que genera SimaticML XML sin pasar por el modelo. Las cifras de herramientas no coinciden entre fuentes: el repositorio del puente dice **126** y la web actual anuncia **más de 390** (comprobado el 2026-12-10).
 
-**Punto fuerte**: Cobertura masiva de la API (126+ herramientas), modo headless, y motor determinista que garantiza XML válido.
+**Punto fuerte**: cobertura amplia de la API, modo headless y motor determinista.
+
+**Precio (comprobado el 2026-12-10)**: no hay prueba gratuita. El sitio publica una prueba de **1 mes por 100 €** y luego **149 € por puesto y mes**; también hay acceso por **20 € por puesto y 24 horas**. Precios sin IVA según sus términos. Comprueba la página de precios antes de decidir: puede cambiar.
 
 ---
 
@@ -35,7 +38,7 @@ Expone prácticamente toda la API de TIA Portal como herramientas MCP, permitien
 | **Teamcenter** | Integración con Teamcenter |
 | **Testing** | TestSuite, Application Test, style-guide rules |
 
-Total: 126+ herramientas MCP
+Herramientas MCP: **126** según el repositorio del puente, **más de 390** según la web del producto el 2026-12-10. No se ha instalado el producto para contarlas.
 
 ---
 
@@ -67,7 +70,7 @@ Total: 126+ herramientas MCP
    - Traduce prompts a llamadas API
    - Maneja el flujo de trabajo completo
 
-3. **AgentGateway** (opcional, open-source)
+3. **AgentGateway** (opcional; el proxy es de Solo.io, open-source)
    - Proxy Zero-Trust para seguridad
    - Filtra herramientas MCP por políticas
    - Audit logging de todas las acciones
@@ -125,7 +128,7 @@ El motor C# construye SimaticML XML estricto:
 
 El bloque se importa y compila en TIA Portal vía Openness API.
 
-> **Resultado**: Prompt → Bloque PLC compilado en menos de 30 segundos
+> **Resultado**: prompt → bloque PLC importado y compilado. El «menos de 30 segundos» que decía esta ficha **no se ha medido aquí**.
 
 ---
 
@@ -134,7 +137,7 @@ El bloque se importa y compila en TIA Portal vía Openness API.
 ### Software
 
 - **Windows 10/11** — Openness API es COM-native
-- **Siemens TIA Portal V17–V21** — Cualquier versión moderna
+- **Siemens TIA Portal V17–V21** — Según su web y su FAQ (comprobado el 2026-12-10). Una demo de su repositorio dice V17–V20; no se ha probado aquí.
 - **T-IA Connect** — Descargable desde [t-ia-connect.com](https://t-ia-connect.com/)
 
 ### Permisos
@@ -148,16 +151,11 @@ El bloque se importa y compila en TIA Portal vía Openness API.
 
 ### 1. Descargar T-IA Connect
 
-Visita [t-ia-connect.com](https://t-ia-connect.com/) y descarga el instalador. Trial gratuito de 14 días.
+Visita [t-ia-connect.com](https://t-ia-connect.com/) y contrata una licencia; el instalador se descarga desde allí. **No hay prueba gratuita**: la prueba de un mes es de pago (ver precios arriba).
 
 ### 2. Instalar
 
-Ejecuta el instalador y sigue los pasos. Por defecto se instala en:
-
-```text
-
-C:\Program Files\T-IA Connect\
-```
+Ejecuta el instalador y sigue los pasos. No se ha comprobado la ruta por defecto: su repositorio cita `C:\Program Files\T-IA Connect\` en un sitio y `C:\Program Files\FeelAutomCorp\TiaConnect\` en otro. Ajusta la ruta a la que te muestre el instalador.
 
 ### 3. Configurar MCP
 
@@ -209,7 +207,9 @@ TiaPortalApi.App.exe --headless
 
 ```powershell
 
-curl -X POST http://localhost:9000/api/projects/open `
+# NO COMPROBADO: la referencia de API publica POST /api/projects/actions/open.
+# La ruta de abajo es la que usa una demo del repositorio, no la documentada.
+curl -X POST http://localhost:9000/api/projects/actions/open `
   -H "X-API-Key: your-key" `
   -H "Content-Type: application/json" `
   -d '{ "projectPath": "C:\\Projects\\WaterPlant.ap20" }'
@@ -219,6 +219,8 @@ curl -X POST http://localhost:9000/api/projects/open `
 
 ```powershell
 
+# NO COMPROBADO: la referencia actual documenta /api/blockgeneration/generate-only
+# y /api/blockgeneration/generate-and-import. Esta ruta viene de una demo del repositorio.
 curl -X POST http://localhost:9000/api/blocks/generate `
   -H "X-API-Key: your-key" `
   -H "Content-Type: application/json" `
@@ -235,6 +237,7 @@ curl -X POST http://localhost:9000/api/blocks/generate `
 
 ```powershell
 
+# NO COMPROBADO en la referencia actual; ruta tomada de una demo del repositorio.
 curl -X POST http://localhost:9000/api/blocks/compile `
   -H "X-API-Key: your-key" `
   -H "Content-Type: application/json" `
@@ -326,7 +329,7 @@ policies:
 
 ```
 
-**Efecto**: Las herramientas bloqueadas desaparecen completamente de la vista del agente. No hay error, no hay bypass — simplemente no existen.
+**Efecto** (según el repositorio de la integración, **no comprobado aquí**): las herramientas bloqueadas desaparecen de la vista del agente.
 
 ### Audit logging
 
@@ -342,7 +345,7 @@ Todas las acciones del IA se registran con:
 
 ## 🧪 Testing
 
-El proyecto incluye tests E2E que demuestran:
+El repositorio del puente describe tests E2E. **No se han ejecutado aquí**. Dicen demostrar:
 
 1. **Headless WPF boot** → Arranque sin GUI
 2. **TIA Portal silent open** → Abrir proyecto sin ventana
@@ -415,25 +418,29 @@ Busca bloques con código duplicado y propón refactorización
 
 | Característica | T-IA Connect | tiaportal-mcp | totally-integrated-claude |
 |---|---|---|---|
-| **Herramientas MCP** | 126+ | ~20 | ~50 (via skills) |
+| **Herramientas MCP** | 126 (repo) / 390+ (web) | 65 lectura + 49 escritura | 18 skills |
 | **Modo headless** | ✅ | ❌ | ❌ |
 | **Motor determinista** | ✅ | ❌ | ❌ |
 | **API REST** | ✅ | ❌ | ❌ |
 | **Zero-Trust proxy** | ✅ (opcional) | ❌ | ❌ |
 | **Extensión VS Code** | ❌ | ✅ | ❌ |
-| **Claude Desktop** | ✅ | ✅ | ✅ (plugin) |
-| **TIA Portal V21** | ✅ | ⚠ | ✅ |
-| **Open-source** | Freemium | ✅ | ✅ |
-| **Trial gratuito** | 14 días | — | — |
+| **Claude Desktop** | ✅ | ✅ | ⚠ solo con Claude Code |
+| **TIA Portal V21** | ✅ | ✅ por defecto | ✅ |
+| **Open-source** | Propietario | ✅ (MIT) | ✅ (MIT) |
+| **Prueba** | 1 mes, de pago | — | — |
 
 ---
 
 ## 💰 Licencia y precios
 
-- **Trial gratuito**: 14 días con todas las funcionalidades
-- **Licencia comercial**: Contactar en [t-ia-connect.com](https://t-ia-connect.com/)
-- **GenAI Bridge**: Open-source (MIT)
-- **AgentGateway**: Open-source (Apache 2.0)
+Precios comprobados el 2026-12-10 en [la página de precios](https://t-ia-connect.com/en/pricing). Sin IVA. Pueden cambiar: consulta el sitio.
+
+- **Prueba de 1 mes**: 100 €. Sus términos dicen que **no hay prueba gratuita**.
+- **Mensual**: 149 € por puesto y mes.
+- **Acceso diario**: 20 € por puesto y 24 horas.
+- **Licencia**: propietaria; el software se licencia, no se vende. No hay plan gratuito (freemium).
+- **GenAI Bridge**: Open-source (MIT); el motor principal es privado.
+- **AgentGateway**: proyecto de Solo.io, open-source.
 
 ---
 
