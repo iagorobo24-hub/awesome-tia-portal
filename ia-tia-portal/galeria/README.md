@@ -1,5 +1,7 @@
 # 🖼 Galería
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Esta carpeta tenía una galería de demos con prompts y salidas de ejemplo. Se archivó el
 **2026-12-10** porque no incluía capturas y ninguna demo se reprodujo en un proyecto de TIA Portal.
 

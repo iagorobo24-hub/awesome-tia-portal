@@ -1,5 +1,6 @@
 # Primeros pasos con MCP y TIA Portal V20
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
 > **Necesitas**: TIA Portal V20 con Openness (usuario en el grupo `Siemens TIA Openness`), un servidor MCP local y un proyecto de demostración desechable. Nada de descargas a hardware real. Allí están los requisitos reales, las tres capas de acceso, la comprobación `Doctor` y el recorrido seguro de lectura sobre un fixture.
 
 ## Resultado de este primer paso

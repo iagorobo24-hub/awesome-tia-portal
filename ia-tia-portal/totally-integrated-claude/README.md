@@ -1,14 +1,15 @@
 # Totally Integrated Claude — Plugin para Claude Code
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
 > **Repositorio**: [Czarnak/totally-integrated-claude](https://github.com/Czarnak/totally-integrated-claude) · comprobado el 2026-12-10
 
 ---
 
 ## 📋 Resumen ejecutivo
 
-Plugin para **Claude Code** (y otros agentes CLI como Gemini CLI y Codex) que proporciona un framework completo de **skills** para cubrir toda la API de Openness. Es el proyecto más ambicioso en cuanto a cobertura de la API, con 15+ skills especializados.
+Plugin para **Claude Code** (y otros agentes CLI como Gemini CLI y Codex) que proporciona un framework completo de **skills** para cubrir la API de Openness. El repositorio tiene **18 carpetas de skills** (comprobado el 2026-12-10).
 
-**Punto fuerte**: Framework de skills con routing automático, cobertura completa de la API (Python + C#), y LSP server para archivos PLC.
+**Punto fuerte**: framework de skills con routing automático y cobertura amplia de la API (Python + C#). El LSP que anunciaba esta ficha **no está en el repositorio**: no se ha comprobado aquí.
 
 ---
 
@@ -22,7 +23,7 @@ Proporciona un framework de skills que Claude Code puede cargar dinámicamente p
 | **Python TIA Scripting** | `tia-python` — Bloques, tags, HMI, librerías, ciclo de vida |
 | **C# Openness** | 9 skills cubriendo toda la API (PLC, HMI, redes, drives, etc.) |
 | **Add-In Development** | `addin-operations` — Workflow para desarrollar Add-Ins |
-| **LSP Server** | Syntax highlighting para `.scl`, `.st`, `.udt`, `.db`, `.awl` |
+| **LSP Server** | **NO COMPROBADO**: la ficha anterior citaba `bin/siemens-lsp.exe`, pero ese archivo no está en el repositorio (comprobado el 2026-12-10) |
 | **MCP Interactivo** | `tia-portal-mcp` — Interacción directa con TIA Portal V21 |
 
 ---
@@ -58,7 +59,7 @@ Proporciona un framework de skills que Claude Code puede cargar dinámicamente p
 
 - **Claude Code CLI** — Agente de Anthropic para desarrollo
 - **Windows 10/11** — Openness API es COM-native
-- **Siemens TIA Portal V17+** — Cualquier versión moderna
+- **Siemens TIA Portal V17+** — Línea base que anuncia el proyecto; sus skills C# auditados apuntan a **V21** (comprobado el 2026-12-10)
 
 ### Permisos
 
@@ -74,6 +75,7 @@ Proporciona un framework de skills que Claude Code puede cargar dinámicamente p
 ```bash
 
 /plugin marketplace add Czarnak/totally-integrated-claude
+# Este comando anade el marketplace. Despues hay que instalar el plugin desde el marketplace.
 ```
 
 ### Gemini CLI
@@ -82,6 +84,8 @@ Proporciona un framework de skills que Claude Code puede cargar dinámicamente p
 
 gemini extensions install https://github.com/Czarnak/totally-integrated-claude
 ```
+
+NO COMPROBADO: el comando de Gemini CLI existe, pero el repositorio no publica un manifiesto de extensión Gemini. La instalación como extensión de Gemini no está demostrada.
 
 ### Codex
 
@@ -216,7 +220,7 @@ Ayúdame a crear un Add-In de TIA Portal que exporte bloques
 
 ## 📝 LSP Language Server
 
-El plugin incluye un LSP server compilado (`bin/siemens-lsp.exe`) que proporciona:
+NO COMPROBADO. La ficha anterior afirmaba que el plugin incluye un LSP compilado en `bin/siemens-lsp.exe`. El 2026-12-10 no existe la carpeta `bin/` en el repositorio. Lo que sigue describe lo que anunciaba la ficha, **sin confirmar**:
 
 ### Lenguajes soportados
 
@@ -232,10 +236,10 @@ El plugin incluye un LSP server compilado (`bin/siemens-lsp.exe`) que proporcion
 
 ### Funcionalidades
 
-- ✅ Syntax highlighting
-- ✅ Diagnósticos en tiempo real
-- ✅ Code intelligence (autocompletado, go-to-definition)
-- ✅ Validación de sintaxis
+- ⚠ Syntax highlighting (no comprobado)
+- ⚠ Diagnósticos en tiempo real (no comprobado)
+- ⚠ Code intelligence (no comprobado)
+- ⚠ Validación de sintaxis (no comprobado)
 
 ---
 
@@ -334,13 +338,13 @@ Configura un S7-1500 con módulos de E/S y comunicación PROFINET
 
 | Característica | totally-integrated-claude | tiaportal-mcp | T-IA Connect |
 |---|---|---|---|
-| **Skills/Framework** | 15+ skills | ~20 herramientas MCP | 126+ herramientas MCP |
+| **Skills/Framework** | 18 skills | 65 + 49 herramientas MCP | 126+ herramientas MCP |
 | **Python TIA Scripting** | ✅ | ❌ | ❌ |
 | **C# Openness completo** | ✅ | ✅ | ✅ |
-| **LSP Server** | ✅ | ❌ | ❌ |
+| **LSP Server** | ⚠ No está en el repositorio | ❌ | ❌ |
 | **Add-In Development** | ✅ | ❌ | ❌ |
 | **Claude Code** | ✅ | ❌ | ❌ |
-| **Claude Desktop** | ✅ (plugin) | ✅ | ✅ |
+| **Claude Desktop** | ⚠ Solo mediante Claude Code | ✅ | ✅ |
 | **VS Code Copilot** | ❌ | ✅ | ❌ |
 | **Modo headless** | ❌ | ❌ | ✅ |
 | **Open-source** | ✅ | ✅ | Freemium |

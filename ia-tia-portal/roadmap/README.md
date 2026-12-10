@@ -1,5 +1,7 @@
 # 🗺 Roadmap de aprendizaje
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Guía estructurada para aprender IA + TIA Portal desde principiante hasta experto.
 
 ---
@@ -422,10 +424,7 @@ No existe ninguna certificación oficial asociada a este roadmap: es solo una gu
 
 ### Beneficios
 
-- Certificación oficial
-- Reconocimiento en la comunidad
-- Acceso a recursos exclusivos
-- Oportunidades de liderazgo
+No hay certificación, ni recursos exclusivos, ni reconocimiento formal. Los únicos beneficios son los que consigues tú: práctica, evidencia de tu trabajo y material para tu propio portafolio.
 
 ---
 
@@ -435,8 +434,9 @@ Si tienes preguntas o necesitas ayuda:
 
 1. Revisa los recursos disponibles
 2. Busca en el troubleshooting
-3. Pregunta en la comunidad
-4. Contacta al equipo de soporte
+3. Abre un issue en el repositorio
+
+No hay equipo de soporte ni canal privado: el proyecto es una colección abierta y el mantenimiento es voluntario.
 
 ---
 

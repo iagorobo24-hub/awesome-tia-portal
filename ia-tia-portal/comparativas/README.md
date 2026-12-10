@@ -1,9 +1,11 @@
 # 📊 Comparativas
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Comparativas detalladas de los diferentes proyectos de IA + TIA Portal para ayudarte a elegir el más adecuado para tus necesidades.
 
-> **Última revisión de esta página: 2026-12-10.** Las cifras de herramientas, compatibilidad,
-> licencia y prueba se copiaron de la documentación de cada proyecto y **no se han probado aquí**.
+> **Comprobado el 2026-12-10**: enlaces y capacidades contra el repositorio y la web de cada proyecto; no se ha ejecutado nada en un PLC real. Las cifras de herramientas, compatibilidad y
+> licencia se copiaron de la documentación de cada proyecto y **no se han probado aquí**.
 > Los recuentos de estrellas dejaron de escribirse a mano: cada ficha indica la fecha de su última
 > comprobación. Los recuentos vigentes están en [`datos-terceros.md`](../datos-terceros.md), que
 > mantiene `scripts/refresh-third-party-stars.py`.
@@ -25,22 +27,24 @@ Comparativas detalladas de los diferentes proyectos de IA + TIA Portal para ayud
 
 | Proyecto | Datos comprobados | Herramientas | Modo headless | API REST | CLI | LSP | TIA V17 | TIA V18 | TIA V19 | TIA V20 | TIA V21 | Open-source | Trial |
 |---|---:|---:|---|---|---|---|---|---|---|---|---|---|---|
-| [**tiaportal-mcp**](https://github.com/heilingbrunner/tiaportal-mcp) | 2026-12-10 | ~20 | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ⚠ | ✅ | — |
-| **T-IA Connect** | — | 126+ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | Freemium | 14d |
-| [**totally-integrated-claude**](https://github.com/Czarnak/totally-integrated-claude) | 2026-12-10 | ~50 | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| [**tia-portal-openness-mcpserver**](https://github.com/chewcw/tia-portal-openness-mcpserver) | 2026-12-10 | ~60 | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | — |
-| **multiverse-sdlc** | sin dato | — | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| [**tiaportal-mcp**](https://github.com/heilingbrunner/tiaportal-mcp) | 2026-12-10 | 65 lectura + 49 escritura | ❌ | ❌ | ❌ | ❌ | ? | ? | ? | ✅ | ✅ por defecto | ✅ | — |
+| **T-IA Connect** | 2026-12-10 | 126 (repo) / 390+ (web) | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | Propietario | 1 mes, **de pago** |
+| [**totally-integrated-claude**](https://github.com/Czarnak/totally-integrated-claude) | 2026-12-10 | 18 skills | ❌ | ❌ | ✅ | ⚠ | ✅ | ✅ | ✅ | ✅ | ✅ auditado | ✅ | — |
+| [**tia-portal-openness-mcpserver**](https://github.com/chewcw/tia-portal-openness-mcpserver) | 2026-12-10 | ~73 | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ⚠ sin licencia en el repo | — |
+| **multiverse-sdlc** | 2026-12-10 | — | ❌ | ✅ | ❌ | ❌ | ? | ? | ? | ? | ? | ⚠ sin licencia | — |
+
+`?` = sin dato en la documentación del proyecto. `⚠` = anunciado pero no confirmado el 2026-12-10. Las versiones de TIA se copiaron de la documentación de cada proyecto; no se han probado aquí.
 
 ### Badges de "Mejor para"
 
 | Badge | Proyecto | Razón |
 |---|---|---|
 | 🏆 **Más popular** | tiaportal-mcp | Comunidad más activa · comprobado el 2026-12-10 · [repo](https://github.com/heilingbrunner/tiaportal-mcp) |
-| 💪 **Más potente** | T-IA Connect | 126+ herramientas MCP |
-| 🎓 **Mejor para aprender** | totally-integrated-claude | 15+ skills, LSP server |
+| 💪 **Más potente** | T-IA Connect | El mayor número de herramientas de la lista (126 en su repositorio, más de 390 en su web) |
+| 🎓 **Mejor para aprender** | totally-integrated-claude | 18 skills con routing |
 | 🛠 **Mejor CLI** | tia-portal-openness-mcpserver | CLI TypeScript |
 | 🌐 **Mejor plataforma web** | multiverse-sdlc | Full-stack .NET 8 + React |
-| 🚀 **Mejor para producción** | T-IA Connect | Motor determinista, modo headless |
+| 🚀 **Mejor para producción** | T-IA Connect | Motor determinista, modo headless, soporte de pago |
 | 💰 **Mejor valor** | tiaportal-mcp | Open-source, VS Code integration |
 | 🔒 **Mejor seguridad** | T-IA Connect + AgentGateway | Zero-Trust proxy |
 
@@ -58,7 +62,7 @@ Comparativas detalladas de los diferentes proyectos de IA + TIA Portal para ayud
 
 **❌ Desventajas:**
 
-- Menos herramientas (~20)
+- Menos herramientas que T-IA Connect (65 de lectura y 49 de escritura)
 - Sin modo headless
 - Sin API REST
 - Sin LSP server
@@ -76,16 +80,15 @@ Comparativas detalladas de los diferentes proyectos de IA + TIA Portal para ayud
 
 **✅ Ventajas:**
 
-- Más herramientas (126+)
+- Muchas herramientas (126 en su repositorio; su web anuncia más de 390)
 - Modo headless
 - API REST
 - Motor determinista
-- Trial gratuito 14 días
 - Soporte profesional
 
 **❌ Desventajas:**
 
-- Freemium (no open-source completo)
+- Propietario: sin plan gratuito. Prueba de un mes por 100 €, luego 149 €/puesto/mes (2026-12-10)
 - Requiere instalación adicional
 - Sin integración VS Code nativa
 - Sin LSP server
@@ -103,11 +106,11 @@ Comparativas detalladas de los diferentes proyectos de IA + TIA Portal para ayud
 
 **✅ Ventajas:**
 
-- Framework de skills completo
-- LSP server incluido
-- Cobertura completa de la API
+- Framework de 18 skills con routing
+- Cobertura amplia de la API
 - Python + C#
-- Open-source
+- Open-source (MIT)
+- LSP: anunciado, **no está en el repositorio**
 
 **❌ Desventajas:**
 
@@ -130,10 +133,10 @@ Comparativas detalladas de los diferentes proyectos de IA + TIA Portal para ayud
 **✅ Ventajas:**
 
 - CLI TypeScript
-- ~60 herramientas
+- ~73 herramientas
 - Sampling/LLM tools
 - File import (CSV/Excel)
-- Open-source
+- Código abierto, pero sin archivo de licencia en el repositorio
 
 **❌ Desventajas:**
 
@@ -154,11 +157,10 @@ Comparativas detalladas de los diferentes proyectos de IA + TIA Portal para ayud
 
 **✅ Ventajas:**
 
-- Plataforma web full-stack
-- Arquitectura profesional
+- Plataforma web full-stack (.NET 8 + React)
 - Roadmap estructurado
 - UI propia
-- Open-source
+- Sin MCP todavía; **sin archivo de licencia** en el repositorio
 
 **❌ Desventajas:**
 
@@ -191,7 +193,7 @@ Comparativas detalladas de los diferentes proyectos de IA + TIA Portal para ayud
 | **Terminal integrada** | ✅ Nativa | ❌ No |
 | **Simplicidad** | ⭐⭐ | ⭐⭐⭐⭐⭐ |
 | **Curva de aprendizaje** | Media | Baja |
-| **Coste** | $10/mes (Copilot) | $20/mes (Claude Pro) |
+| **Coste** | 10 USD/mes (Copilot Pro, comprobado el 2026-12-10) | 20 USD/mes (Claude Pro, comprobado el 2026-12-10) |
 
 ### Cuándo usar cada uno
 
@@ -316,9 +318,9 @@ Responde a estas preguntas para encontrar el proyecto ideal para ti:
 
 #### Pregunta 2: ¿Qué versión de TIA Portal usas?
 
-- **V17-V19** → tiaportal-mcp, totally-integrated-claude, T-IA Connect
-- **V20** → Cualquiera (todos soportan V20)
-- **V21** → T-IA Connect, totally-integrated-claude
+- **V17-V19** → totally-integrated-claude o T-IA Connect; en tiaportal-mcp el argumento existe pero el rango no está documentado (NO COMPROBADO)
+- **V20** → los cuatro; tia-portal-openness-mcpserver solo declara V20
+- **V21** → T-IA Connect y totally-integrated-claude; tiaportal-mcp lo usa por defecto
 
 #### Pregunta 3: ¿Qué necesitas?
 
@@ -337,8 +339,7 @@ Responde a estas preguntas para encontrar el proyecto ideal para ti:
 #### Pregunta 5: ¿Presupuesto?
 
 - **Gratis** → tiaportal-mcp, totally-integrated-claude, tia-portal-openness-mcpserver, multiverse-sdlc
-- **Freemium (trial)** → T-IA Connect
-- **Pago** → T-IA Connect (después del trial)
+- **Pago** → T-IA Connect: 100 € por el primer mes y 149 €/puesto/mes después (2026-12-10). **No hay prueba gratuita.**
 
 ### Árbol de decisión
 
@@ -363,7 +364,7 @@ Responde a estas preguntas para encontrar el proyecto ideal para ti:
 |---|---|---|
 | **Primeros pasos** | tiaportal-mcp | Fácil de configurar, VS Code integration |
 | **Desarrollo continuo** | tiaportal-mcp | Integración nativa con VS Code |
-| **Generación de bloques complejos** | T-IA Connect | 126+ herramientas, motor determinista |
+| **Generación de bloques complejos** | T-IA Connect | Muchas herramientas y motor determinista |
 | **Documentación automática** | totally-integrated-claude | Skills de documentación |
 | **Testing automatizado** | T-IA Connect | PLCSim integration |
 | **Migración de proyectos** | T-IA Connect | Cobertura completa de la API |
@@ -381,10 +382,10 @@ Responde a estas preguntas para encontrar el proyecto ideal para ti:
 | Categoría | 🥇 Primero | 🥈 Segundo | 🥉 Tercero |
 |---|---|---|---|
 | **Popularidad** (comprobada el 2026-12-10) | [tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) | [tia-portal-openness-mcpserver](https://github.com/chewcw/tia-portal-openness-mcpserver) | [totally-integrated-claude](https://github.com/Czarnak/totally-integrated-claude) |
-| **Herramientas** | T-IA Connect (126+) | tia-portal-openness-mcpserver (~60) | totally-integrated-claude (~50) |
+| **Herramientas** | T-IA Connect (126+ según su repo) | tia-portal-openness-mcpserver (~73) | totally-integrated-claude (18 skills) |
 | **Facilidad de uso** | tiaportal-mcp | T-IA Connect | totally-integrated-claude |
 | **Potencia** | T-IA Connect | totally-integrated-claude | tia-portal-openness-mcpserver |
-| **Open-source** | tiaportal-mcp | totally-integrated-claude | multiverse-sdlc |
+| **Open-source** | tiaportal-mcp | totally-integrated-claude (MIT) | tia-portal-openness-mcpserver (sin licencia) |
 | **Producción** | T-IA Connect | tiaportal-mcp | totally-integrated-claude |
 | **Aprendizaje** | totally-integrated-claude | tiaportal-mcp | T-IA Connect |
 | **Innovación** | multiverse-sdlc | T-IA Connect | totally-integrated-claude |
@@ -418,7 +419,7 @@ Responde a estas preguntas para encontrar el proyecto ideal para ti:
 ### Factores a considerar
 
 1. **Editor** — VS Code vs Claude Desktop vs Claude Code
-2. **Versión TIA** — V17-V21
+2. **Versión TIA** — V17-V21 (según cada proyecto; comprueba la fila de la tabla)
 3. **Necesidades** — Generación, documentación, testing
 4. **Nivel** — Principiante, intermedio, avanzado
 5. **Presupuesto** — Gratis vs Freemium vs Pago

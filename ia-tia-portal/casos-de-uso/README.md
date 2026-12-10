@@ -1,8 +1,9 @@
-# 📚 Casos de uso reales
+# 📚 Casos de uso ilustrativos
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
 > ⚠ **Casos ilustrativos, no datos reales.** Los escenarios, porcentajes de ahorro, métricas de calidad, cobertura de tests y resultados de seguridad (incluidos SIL y número de incidentes) de este documento son ejemplos hipotéticos sin respaldo en proyectos medidos. No los cites como evidencia. Los bloques SCL no se han compilado ni probado.
 
-Casos de uso reales de proyectos donde se ha utilizado IA + TIA Portal para acelerar el desarrollo, mejorar la calidad y reducir tiempos.
+Escenarios de ejemplo que muestran **cómo** se usaría IA + TIA Portal en un proyecto de automatización. Ninguno es un proyecto medido: sirven para ver prompts y estructuras, no para citar cifras.
 
 ---
 
@@ -641,6 +642,8 @@ Funcionalidades:
 ---
 
 ## 📊 Resumen de casos de uso
+
+Todas las cifras de esta tabla son **NO COMPROBADAS**: son parte del escenario inventado, no de un proyecto medido.
 
 | Caso | Industria | Complejidad | Reducción tiempo | Bloques IA | Mejora calidad |
 |------|-----------|-------------|------------------|------------|----------------|

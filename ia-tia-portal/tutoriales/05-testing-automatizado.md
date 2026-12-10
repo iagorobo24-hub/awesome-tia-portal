@@ -1,5 +1,6 @@
 # Tutorial 5: Crear tests automatizados con PLCSim + IA
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
 > **⏱ Tiempo estimado**: 75 minutos
 > **🎯 Dificultad**: ⭐⭐⭐ (Avanzado)
 > **📋 Necesitas**: Tutorial 2 completado, PLCSIM disponible y un bloque con su arnés de prueba.
@@ -93,8 +94,9 @@ Por favor, genera todo en formato Markdown.
 ### 3.2 Integrar con PLCSim
 
 1. Conecta el bloque de test con PLCSim
-2. Configurar comunicación OPC UA
-3. Implementar lectura/escritura de tags
+2. Implementa lectura/escritura de tags con la API de PLCSIM Advanced o con el driver S7 de `Siemens PLCSIM Virtual Ethernet Adapter`
+
+NO COMPROBADO: este paso decía «configurar comunicación OPC UA». **No hace falta OPC UA** para leer y escribir tags en una CPU virtual; la API de PLCSIM Advanced lo hace por su propia interfaz. Un ejemplo con valores observados está en [`fc-escalado`](../../bloques-de-funcion/fc-escalado/).
 
 ---
 

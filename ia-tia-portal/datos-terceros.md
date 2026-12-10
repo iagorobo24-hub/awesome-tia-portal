@@ -1,7 +1,12 @@
 # Datos de terceros (estrellas)
 
+> **Comprobado el 2026-12-10**: enlaces y capacidades de las herramientas citadas, contra su repositorio y su web. No se ha ejecutado nada en un PLC real ni en TIA Portal.
+
 Tabla de datos publicos de los proyectos que cita este repositorio. La mantiene
 [`scripts/refresh-third-party-stars.py`](../scripts/refresh-third-party-stars.py).
+
+**Esta tabla es la unica fuente de recuentos de estrellas y de su fecha.** Las paginas de
+`ia-tia-portal/` enlazan aqui en vez de repetir un numero.
 
 - Los numeros son informativos: no son una medida de calidad ni una recomendacion.
 - Cada fila lleva la fecha de la ultima comprobacion. Si el dato no se pudo leer, se
