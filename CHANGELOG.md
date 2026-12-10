@@ -2,6 +2,24 @@
 
 Formato compacto inspirado en Keep a Changelog. Cada versión enlaza su release en GitHub.
 
+## [Sin publicar]
+
+### Añadido
+
+- `tools/import-udt/`: herramienta de línea de comandos (PowerShell + C#) que importa un `.xml`
+de UDT en un proyecto por la API Openness, compila el PLC y devuelve un código de salida. Modos
+`-Project`, `-New` y `-Attach` (se conecta a un TIA ya abierto). Comprobada el 2026-12-10 con TIA
+V20 y CPU 1513: 0 errores y 0 avisos en proyecto nuevo, en proyecto existente y con `-Attach`.
+- `docs/img/empieza-aqui.gif`: grabación de una importación real con la herramienta
+(`-Attach`), de menos de 250 KB.
+
+### Cambiado
+
+- README raíz y `README.en.md`: la importación del `.xml` ya no se describe como un clic en el
+árbol. El bloque pasa a llamarse **«Empieza aquí (5 minutos)»** y da tres caminos: la herramienta
+(comprobada), el espacio de trabajo VCI (marcado como no comprobado) y recrear el tipo a mano.
+Mismo cambio en las cinco fichas de `tipos-de-datos/`.
+
 ## [v0.3.0] - 2026-12-10 — Primera versión con UDT importables
 
 Los cinco UDT se importan en un proyecto TIA Portal V20 por defecto y el PLC compila con 0

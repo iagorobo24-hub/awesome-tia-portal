@@ -93,8 +93,10 @@ V20 desechable y el PLC compiló con 0 errores y 0 avisos; trátalo como un borr
 ejecución).
 
 1. En TIA Portal V20, abre un proyecto desechable.
-2. En el árbol del proyecto, clic derecho sobre **Tipos de datos PLC** → **Importar** y elige
-   `udt-motor.xml`.
+2. Importa `udt-motor.xml` con Openness, no con un clic en el árbol: TIA Portal V20 no tiene
+   «Importar» para tipos de datos PLC. Usa `tools/import-udt/`:
+   `powershell -File tools/import-udt/Import-Udt.ps1 -Xml udt-motor.xml -Project C:uta\proyecto.ap20`.
+   Alternativa sin comprobar: el espacio de trabajo VCI de V20.
 3. Comprueba que aparece el UDT con sus sub-estructuras y compila.
 4. Si la importación falla, compara con el UDT creado a mano en TIA y abre un issue con el error
    exacto.

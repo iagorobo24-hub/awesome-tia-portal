@@ -43,17 +43,47 @@ Solo piezas sueltas, no proyectos completos. Pensada para programadores de PLC q
 
 Cada recurso vive en su carpeta con un `README.md` que explica el problema que resuelve, su interfaz, un ejemplo de uso y sus limitaciones.
 
-## Empieza aquí en 2 minutos
+## Empieza aquí (5 minutos)
 
-Los cinco UDT se importan tal cual en un proyecto TIA Portal V20 por defecto, sin añadir idiomas. Descarga el `.xml` que quieras:
+Los cinco UDT importan en un proyecto TIA Portal V20 por defecto, sin añadir idiomas. Descarga el `.xml` que quieras:
 
 - [`UDT_Motor`](./tipos-de-datos/udt-motor/udt-motor.xml) · [`UDT_Alarm`](./tipos-de-datos/udt-alarm/udt-alarm.xml) · [`UDT_AnalogInput`](./tipos-de-datos/udt-analog-input/udt-analog-input.xml) · [`UDT_Drive`](./tipos-de-datos/udt-drive/udt-drive.xml) · [`UDT_Valve`](./tipos-de-datos/udt-valve/udt-valve.xml)
 
-1. Abre TIA Portal V20 con cualquier proyecto (vale uno nuevo y vacío).
-2. En el árbol del proyecto, clic derecho sobre **Tipos de datos PLC** → **Importar** y elige el archivo.
-3. Compila el PLC: da 0 errores y 0 avisos.
+**Aviso:** el `.xml` **no se importa con un clic en el árbol**. TIA Portal V20 no tiene «Importar» en el menú de *Tipos de datos PLC*: la importación de XML es una función de la API Openness. Tienes tres caminos.
 
-> Probado solo en TIA Portal V20 con una CPU S7-1500 (1513). V18, V19 y S7-1200 no están verificados, y no se ha ejecutado la lógica en PLCSIM.
+<img src="docs/img/empieza-aqui.gif" alt="Grabación: se ejecuta Import-Udt.ps1 -Attach en la consola; importa UDT_Motor y compila con 0 errores y 0 avisos; en el árbol de TIA aparece UDT_Motor dentro de Tipos de datos PLC" width="100%">
+
+*La grabación es de una ejecución real: el comando importa `UDT_Motor` en un proyecto V20 limpio, compila con 0 errores y 0 avisos y el tipo aparece en el árbol. Entre la orden y el resultado hay un corte de tiempo.*
+
+### Camino 1: la herramienta del repositorio (comprobado)
+
+Solo necesitas TIA Portal V20 con Openness y PowerShell, que ya viene con Windows. No hay nada que instalar: la herramienta compila sola y usa la DLL de Openness que trae TIA.
+
+```powershell
+cd tools/import-udt
+
+# En un proyecto que ya existe (ciérralo antes en la interfaz de TIA)
+.\Import-Udt.ps1 -Xml ..\..\tipos-de-datos\udt-motor\udt-motor.xml -Project C:\Proyectos\Demo.ap20
+
+# O en un proyecto nuevo, con una CPU 1513
+.\Import-Udt.ps1 -Xml ..\..\tipos-de-datos\udt-motor\udt-motor.xml -New C:\Temp\MiPrueba
+```
+
+Si prefieres no cerrar TIA, abre el proyecto en la interfaz y usa `-Attach`: se conecta al TIA que ya está abierto y no lo cierra al terminar (es el modo de la grabación de arriba).
+
+Importa el tipo, compila el PLC y te dice el resultado. Sale con código 0 si todo va bien, 1 si la compilación da errores y 2 si el uso o el entorno fallan. Detalles en [`tools/import-udt/README.md`](./tools/import-udt/README.md).
+
+Comprobado el 2026-12-10 con TIA Portal V20 y CPU 1513, en proyecto nuevo y en proyecto existente: el tipo aparece y el PLC compila con **0 errores y 0 avisos**.
+
+### Camino 2: espacio de trabajo VCI (no comprobado aquí)
+
+Siemens documenta para V20 el **VCI (Version Control Interface)**: puedes arrastrar objetos o archivos entre el proyecto y el espacio de trabajo VCI para exportar e importar. Debería servir para estos `.xml`, pero **no lo hemos probado**, así que trátalo como pista y verifícalo en tu equipo antes de confiar en él.
+
+### Camino 3: recrear el tipo a mano
+
+Cada ficha lista la estructura completa, campo por campo (por ejemplo [`UDT_Motor`](./tipos-de-datos/udt-motor/)). En TIA: clic derecho en **Tipos de datos PLC** → **Añadir nuevo tipo de datos** y copia los campos. Es lento y se pueden cometer erratas, pero no necesita Openness.
+
+> Comprobado solo en TIA Portal V20 con una CPU S7-1500 (1513). V18, V19 y S7-1200 no están verificados, y no se ha ejecutado la lógica en PLCSIM.
 
 ## Cómo encajan las piezas
 
@@ -215,7 +245,7 @@ Enlaces de la comunidad y del fabricante que complementan este repositorio. Se h
 
 1. **Elige** el recurso en el [índice](#índice-de-recursos) y lee su `README.md`: interfaz, ejemplo y limitaciones.
 2. **Respeta las dependencias**: por ejemplo, `FB_Motor` necesita `UDT_Motor` importado antes.
-3. **Importa el `.xml`**: en TIA Portal, clic derecho en *Bloques de programa* (o *Tipos de datos PLC*) y *Importar*. Ya funciona en los 5 UDT: entran en un proyecto V20 por defecto y compilan con 0 errores y 0 avisos.
+3. **Importa el `.xml` con Openness**: TIA Portal no tiene «Importar» en el árbol para estos archivos. Usa [`tools/import-udt/`](./tools/import-udt/README.md); los 5 UDT entran en un proyecto V20 por defecto y compilan con 0 errores y 0 avisos. Alternativa no comprobada: el espacio de trabajo VCI de V20.
 4. **Prueba en simulación** (PLCSIM o un equipo de pruebas) antes de acercarlo a una instalación real.
 
 > `FB_AlarmLatch` y `FC_Escalado` incluyen XML exportado, pero aún **no consta su reimportación desde cero** en un proyecto limpio. Los 5 UDT sí se han importado desde cero y compilan en V20; no se ha ejecutado su lógica. Los otros 19 no tienen bloque probado: son fichas de diseño sin artefacto. No usar recursos de esta biblioteca en producción sin validación independiente.

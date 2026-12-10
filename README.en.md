@@ -47,10 +47,41 @@ The full detail per folder is in
 
 ## How to use a piece
 
+Takes about five minutes, not two: TIA has no *Import* button for these files.
+
+<img src="docs/img/empieza-aqui.gif" alt="Screen recording: Import-Udt.ps1 -Attach runs in a console, imports UDT_Motor, compiles with 0 errors and 0 warnings, and UDT_Motor shows up under PLC data types in the TIA project tree" width="100%">
+
+*A real run (Spanish UI): the command imports `UDT_Motor` into a clean V20 project,
+compiles with 0 errors and 0 warnings, and the type appears in the tree. Time is
+cut between the command and the result.*
+
 1. Read the `README.md` of the folder. Check the dependencies first, for example
    `FB_Motor` needs `UDT_Motor`.
-2. Import the `.xml`: right-click *Program blocks* or *PLC data types* in TIA
-   Portal, then *Import*. This works for the 5 UDTs in a default V20 project.
+2. Import the `.xml` with Openness. TIA Portal V20 has **no** *Import* entry for
+   *PLC data types* or *Program blocks* in the project tree: importing XML is an
+   API function. Three ways:
+   - **Tested:** the tool in [`tools/import-udt/`](./tools/import-udt/README.md).
+     It needs TIA Portal V20 with Openness and PowerShell; nothing else to
+     install.
+
+     ```powershell
+     cd tools/import-udt
+     .\Import-Udt.ps1 -Xml ..\..\tipos-de-datos\udt-motor\udt-motor.xml -Project C:\Projects\Demo.ap20
+     .\Import-Udt.ps1 -Xml ..\..\tipos-de-datos\udt-motor\udt-motor.xml -New C:\Temp\MyTest
+     ```
+
+     Add `-Attach` to connect to a TIA Portal that is already open instead; it
+     then leaves that session open when it finishes (this is the mode used in
+     the recording above).
+
+     On 2026-12-10 this imported the type and compiled with 0 errors and 0
+     warnings, in a new project and in an existing one (TIA V20, CPU 1513).
+   - **Not tested here:** the VCI (Version Control Interface) workspace, where
+     Siemens documents dragging objects or files between the project and the
+     workspace to export and import.
+   - **By hand:** recreate the type from its folder README (for example
+     [`UDT_Motor`](./tipos-de-datos/udt-motor/)): right-click *PLC data types*,
+     *Add new data type*, then copy the fields.
 3. Test in PLCSIM or on a test CPU. This step is still pending for the UDTs.
 
 ## Contribute
