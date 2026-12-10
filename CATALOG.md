@@ -15,7 +15,8 @@
 | 🏆 | **Verificado en ejecución** — fuente incluida, compilada en la versión declarada, descargada a una CPU virtual y ejecutada con casos de comportamiento observados; la evidencia está en su ficha |
 | ✅ | **Disponible** — README + `.xml` exportados, listo para importar |
 | 🔧 | **Fuente compilada** — código incluido y compilado en la versión declarada, con evidencia en su ficha; no implica `.xml` ni prueba de runtime |
-| 📝 | **Solo documentado** — el diseño/README está; el `.xml`, si existe, está escrito a mano y no se ha probado en ejecución. La columna *Compilado* de la [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md) dice si importa y compila |
+| 📦 | **Documentado e importable** — `README.md` + `.xml` escrito a mano que se importa en un proyecto V20 por defecto y compila con 0 errores y 0 avisos; sin probar en ejecución |
+| 📝 | **Solo documentado** — el diseño/README está; no hay artefacto o el que hay no se ha importado ni compilado. La columna *Compilado* de la [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md) manda |
 | ⚙️ | **En curso** — recurso identificado y en desarrollo |
 | ⏳ | **Planificado** — recurso identificado como necesario, sin empezar |
 | 🟢/🟡/🔴 | **Nivel** — dificultad (básico, medio, avanzado), no calidad |
@@ -28,11 +29,11 @@
 
 | Estado | Recurso | Descripción | TIA Portal | Familia PLC | Nivel |
 |:---:|---|---|:---:|:---:|:---:|
-| 📝 | [`udt-alarm`](./tipos-de-datos/udt-alarm/) | Estructura unificada para una alarma — activación, reconocimiento, timestamp, prioridad y texto descriptivo. | V20 | 1200 / 1500 | 🟡 medio |
-| 📝 | [`udt-analog-input`](./tipos-de-datos/udt-analog-input/) | Estructura unificada para el procesamiento de una entrada analógica: valor raw, escalado a unidades de ingeniería, alarmas HH/H/L/LL y diagnóstico. | V20 | 1200 / 1500 | 🟢 básico |
-| 📝 | [`udt-drive`](./tipos-de-datos/udt-drive/) | Estructura unificada para variadores de frecuencia (VFD) — comando, lectura, fallos comunes y configuración base. | V20 | 1200 / 1500 | 🟡 medio |
-| 📝 | [`udt-motor`](./tipos-de-datos/udt-motor/) | Estructura unificada para el control y diagnóstico de un motor digital (marcha/paro con confirmación física). | V20 | 1200 / 1500 | 🟢 básico |
-| 📝 | [`udt-valve`](./tipos-de-datos/udt-valve/) | Estructura unificada para válvulas digitales (todo/nada) con feedback de posición y vigilancia de timeout. | V20 | 1200 / 1500 | 🟢 básico |
+| 📦 | [`udt-alarm`](./tipos-de-datos/udt-alarm/) | Estructura unificada para una alarma — activación, reconocimiento, timestamp, prioridad y texto descriptivo. | V20 | 1200 / 1500 | 🟡 medio |
+| 📦 | [`udt-analog-input`](./tipos-de-datos/udt-analog-input/) | Estructura unificada para el procesamiento de una entrada analógica: valor raw, escalado a unidades de ingeniería, alarmas HH/H/L/LL y diagnóstico. | V20 | 1200 / 1500 | 🟢 básico |
+| 📦 | [`udt-drive`](./tipos-de-datos/udt-drive/) | Estructura unificada para variadores de frecuencia (VFD) — comando, lectura, fallos comunes y configuración base. | V20 | 1200 / 1500 | 🟡 medio |
+| 📦 | [`udt-motor`](./tipos-de-datos/udt-motor/) | Estructura unificada para el control y diagnóstico de un motor digital (marcha/paro con confirmación física). | V20 | 1200 / 1500 | 🟢 básico |
+| 📦 | [`udt-valve`](./tipos-de-datos/udt-valve/) | Estructura unificada para válvulas digitales (todo/nada) con feedback de posición y vigilancia de timeout. | V20 | 1200 / 1500 | 🟢 básico |
 
 ---
 

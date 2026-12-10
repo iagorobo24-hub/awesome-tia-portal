@@ -231,11 +231,12 @@ Para valores tipo enum (motor: 0=manual, 1=auto, 2=remoto), usa el prefijo `e` y
 Si el `.xml` no sale de TIA Portal, es un **borrador**, no una exportación. Se admite para que una ficha se pueda probar, con estas reglas:
 
 - En el frontmatter, `source: [xml-manual]`. No pongas `xml`: ese valor queda para un XML exportado por TIA.
-- El `status` sigue en `documented`. Un XML escrito a mano **nunca** cuenta como `available` ni como `verified`.
+- Si el XML solo existe y no se ha probado, el `status` es `documented`. Si se importó en un proyecto limpio y compiló con 0 errores y 0 avisos, el `status` es `imported`. Un XML escrito a mano **nunca** cuenta como `available` ni como `verified`.
 - La ficha lo dice en la primera línea de estado y en el apartado de importación: escrito a mano; importado en un proyecto TIA Portal V20 desechable con cultura `en-US` y compilado con 0 errores; sin probar en ejecución.
 - La cultura de los textos multilingües (`Lang` y `<Culture>`) debe ser `en-US`, que existe en cualquier proyecto TIA Portal por defecto. Usar otra cultura (por ejemplo `es-ES`) hace que la importación falle con *"the specified culture does not exist within the current project"* salvo que el usuario añada ese idioma al proyecto. Los textos pueden seguir en español; solo la cultura cambia.
-- La [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md) lo marca con ⚠ y deja Compilado en ❌. Sale solo del frontmatter, así que no hay que editar la tabla.
-- Cuando alguien lo importe y compile de verdad, sustituye el archivo por la exportación de TIA, cambia `source` a `[xml]` y sube el `status` con la evidencia en la ficha.
+- La [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md) lo marca con ⚠ por ser escrito a mano, y pone Compilado en ✅ cuando declaras `build`. Sale solo del frontmatter, así que no hay que editar la tabla.
+- Cuando alguien lo importe y compile de verdad, sustituye el archivo por la exportación de TIA, cambia `source` a `[xml]` y sube el `status` a `available` con la evidencia en la ficha.
+- Los estados y lo que exige cada uno están en [`docs/calidad.md`](./docs/calidad.md).
 
 ### Otros archivos
 
@@ -326,7 +327,7 @@ Mini-checklist antes de abrir la PR:
 - [ ] Los tipos de datos están en MAYÚSCULAS y `STRING[N]` con corchetes.
 - [ ] Si se ofrece un `.xml`: existe, no contiene IPs, usuarios o rutas internas y su importación/compilación está documentada.
 - [ ] Si `status: available`: el `.xml` está en UTF-8 sin BOM y se ha probado importarlo en TIA Portal V20 desde cero.
-- [ ] Si el `.xml` es un borrador escrito a mano: `source: [xml-manual]`, el `status` sigue en `documented` y la ficha lo dice. `available` queda prohibido.
+- [ ] Si el `.xml` es un borrador escrito a mano: `source: [xml-manual]`, el `status` es `documented` o `imported` según se haya importado y compilado, y la ficha lo dice. `available` queda prohibido.
 - [ ] He regenerado [`CATALOG.md`](./CATALOG.md) con `python3 scripts/generate_catalog.py` y commiteado el resultado.
 - [ ] `bash scripts/validate-resources.sh`, `python3 scripts/validate-xml.py` y `python scripts/check-local-links.py` pasan localmente.
 - [ ] `npx markdownlint-cli2 --config .markdownlint-cli2.jsonc` no da errores (requiere Node.js; si no lo tienes, lo revisa CI).

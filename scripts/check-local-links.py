@@ -11,7 +11,7 @@ errors = []
 checked = 0
 
 for document in root.rglob("*.md"):
-    if ".git" in document.parts or "_plantillas" in document.parts:
+    if ".git" in document.parts or "_plantillas" in document.parts or "_interno" in document.parts:
         continue
     content = document.read_text(encoding="utf-8-sig")
     content = re.sub(r"^```.*?^```", "", content, flags=re.MULTILINE | re.DOTALL)

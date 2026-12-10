@@ -209,7 +209,7 @@ Enlaces de la comunidad y del fabricante que complementan este repositorio. Se h
 | [`SIEMENS_SIMATIC_STEP7_Classic_Algorithms`](https://github.com/LeoSunSET/SIEMENS_SIMATIC_STEP7_Classic_Algorithms) | LeoSunSET/SIEMENS_SIMATIC_STEP7_Classic_Algorithms | MIT | Colección de algoritmos clásicos para S7 en STL/SCL (S7-300/400/1200/1500). Referencia de bloques reutilizables. |
 | [`S7-Project-Explorer`](https://github.com/enlyze/S7-Project-Explorer) | enlyze/S7-Project-Explorer | MIT | Abre proyectos STEP 7 (.s7p, S7-300/400), navega variables y exporta CSV. Útil para documentar equipos legacy. |
 
-> **Licencias desconocidas o copyleft:** algunos proyectos de interés (bloques MQTT en SCL, WinCC Unified, generadores de código vía Openness) tienen licencia no declarada o GPL/AGPL. Por política de este repositorio (MIT) no se integran como código; se listan solo como referencia externa en [`docs/research/github-research.md`](./docs/research/github-research.md).
+> **Licencias desconocidas o copyleft:** algunos proyectos de interés (bloques MQTT en SCL, WinCC Unified, generadores de código vía Openness) tienen licencia no declarada o GPL/AGPL. Por política de este repositorio (MIT) no se integran como código; se listan solo como referencia externa.
 
 ## Cómo usar un recurso
 
