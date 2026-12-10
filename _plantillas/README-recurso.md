@@ -20,7 +20,8 @@ used_by: []                          # Otros recursos que lo consumen: ["bloques
 tags: [motor, control]               # Etiquetas libres para búsqueda
 status: documented                   # documented | compiled | available | verified | wip | planned
 # Opcionales: solo si la carpeta tiene artefacto. Alimentan MATRIZ-TRAZABILIDAD.md.
-source: []                           # scl | xml | xml-manual (XML escrito a mano, sin importar)
+source: []                           # scl | xml | xml-manual (XML escrito a mano)
+build:                               # resultado real de compilar en TIA, ej: 0 errores y 0 avisos
 build: ""                            # Resultado de compilación, ej: "0 errores y 0 avisos"
 run: ""                              # Resultado en CPU virtual, ej: "65/65 pasos, 9 casos"
 evidence: []                         # Ficheros de evidencia de esta carpeta, ej: [evidencia-plcsim.json]

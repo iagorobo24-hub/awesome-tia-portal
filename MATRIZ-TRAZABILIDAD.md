@@ -13,7 +13,7 @@
 
 | Columna | Significado |
 |---|---|
-| Fuente | Hay un `.scl` o un `.xml` importable en la carpeta. ⚠ marca un XML escrito a mano (los cinco importados en un proyecto TIA Portal V20 desechable con cultura `en-US`, y el PLC compiló con 0 errores; sin probar en ejecución) |
+| Fuente | Hay un `.scl` o un `.xml` importable en la carpeta. ⚠ marca un XML escrito a mano, no una exportación de TIA Portal |
 | Compilado | La fuente se compiló en TIA Portal V20 con **0 errores y 0 avisos** |
 | Ejecutado | Se descargó a una CPU **virtual** y se observaron casos de comportamiento |
 | Evidencia | Fichero de evidencia con los valores observados |
@@ -24,11 +24,11 @@
 
 | Recurso | Tipo | Fuente | Compilado | Ejecutado | Evidencia |
 |---|---|:---:|:---:|:---:|---|
-| [`udt-alarm`](./tipos-de-datos/udt-alarm/) | UDT_Alarm | ⚠ XML a mano | ❌ | ❌ | — |
-| [`udt-analog-input`](./tipos-de-datos/udt-analog-input/) | UDT_AnalogInput | ⚠ XML a mano | ❌ | ❌ | — |
-| [`udt-drive`](./tipos-de-datos/udt-drive/) | UDT_Drive | ⚠ XML a mano | ❌ | ❌ | — |
-| [`udt-motor`](./tipos-de-datos/udt-motor/) | UDT_Motor | ⚠ XML a mano | ❌ | ❌ | — |
-| [`udt-valve`](./tipos-de-datos/udt-valve/) | UDT_Valve | ⚠ XML a mano | ❌ | ❌ | — |
+| [`udt-alarm`](./tipos-de-datos/udt-alarm/) | UDT_Alarm | ⚠ XML a mano | ✅ 0 errores y 0 avisos | ❌ | — |
+| [`udt-analog-input`](./tipos-de-datos/udt-analog-input/) | UDT_AnalogInput | ⚠ XML a mano | ✅ 0 errores y 0 avisos | ❌ | — |
+| [`udt-drive`](./tipos-de-datos/udt-drive/) | UDT_Drive | ⚠ XML a mano | ✅ 0 errores y 0 avisos | ❌ | — |
+| [`udt-motor`](./tipos-de-datos/udt-motor/) | UDT_Motor | ⚠ XML a mano | ✅ 0 errores y 0 avisos | ❌ | — |
+| [`udt-valve`](./tipos-de-datos/udt-valve/) | UDT_Valve | ⚠ XML a mano | ✅ 0 errores y 0 avisos | ❌ | — |
 
 ---
 
@@ -129,7 +129,7 @@ Las cuatro condiciones que hacen falta a la vez y que no son evidentes:
 ## En resumen
 
 - **2 de 26 recursos** tienen código importable, compilado y ejecutado con evidencia: `FB_AlarmLatch`, `FC_Escalado`.
-- **5 de 26** incluyen un XML escrito a mano (los cinco importados en un proyecto TIA Portal V20 desechable con cultura `en-US` y el PLC compiló con 0 errores, sin probar en ejecución): no cuenta como fuente.
+- **5 de 26** incluyen un XML escrito a mano (los cinco UDT importan en un proyecto V20 limpio con cultura `en-US` y compilan con 0 errores; sin probar en ejecución): no cuenta como fuente exportada.
 - **19 de 26** son fichas de diseño sin código. Son útiles como especificación, y su README lo dice con claridad; no como pieza importable.
 
 El [`CATALOG.md`](./CATALOG.md) marca el estado de cada carpeta; esta tabla lo desglosa.

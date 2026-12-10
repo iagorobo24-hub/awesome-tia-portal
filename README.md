@@ -7,7 +7,7 @@
 [![Licencia: MIT](https://img.shields.io/github/license/iagorobo24-hub/awesome-tia-portal?color=blue)](./LICENSE)
 ![TIA Portal](https://img.shields.io/badge/TIA%20Portal-V20-009999)
 ![PLC](https://img.shields.io/badge/PLC-S7--1200%20%2F%20S7--1500-orange)
-![Estado](https://img.shields.io/badge/estado-2%20verified%20%7C%2024%20documented-F5A623)
+![Estado](https://img.shields.io/badge/estado-5%20UDT%20importables%20%7C%202%20verified-F5A623)
 [![PRs](https://img.shields.io/badge/PRs-bienvenidas-brightgreen)](./CONTRIBUTING.md)
 [![Validar Recursos](https://github.com/iagorobo24-hub/awesome-tia-portal/actions/workflows/check-resources.yml/badge.svg)](https://github.com/iagorobo24-hub/awesome-tia-portal/actions/workflows/check-resources.yml)
 [![Estilo Markdown](https://github.com/iagorobo24-hub/awesome-tia-portal/actions/workflows/estilo.yml/badge.svg)](https://github.com/iagorobo24-hub/awesome-tia-portal/actions/workflows/estilo.yml)
@@ -27,7 +27,7 @@ Solo piezas sueltas, no proyectos completos. Pensada para programadores de PLC q
 
 </div>
 
-> **Estado del repositorio:** estamos convirtiendo un catálogo de ideas en recursos comprobables. La mayoría de las fichas actuales son diseños documentados; **no contienen todavía un bloque importable**. Cada recurso indica exactamente qué archivo existe y qué prueba se ha realizado.
+> **Estado del repositorio:** primera versión con código importable. Los **5 UDT** (`udt-motor`, `udt-alarm`, `udt-analog-input`, `udt-drive`, `udt-valve`) se importan en un proyecto TIA Portal V20 por defecto y compilan con **0 errores y 0 avisos**. La ejecución en PLCSIM sigue pendiente. Los demás recursos son fichas de diseño, salvo `FB_AlarmLatch` y `FC_Escalado`, probados en simulación. Cada recurso indica qué archivo existe y qué prueba se ha hecho.
 
 ## Qué ofrece
 
@@ -43,6 +43,18 @@ Solo piezas sueltas, no proyectos completos. Pensada para programadores de PLC q
 
 Cada recurso vive en su carpeta con un `README.md` que explica el problema que resuelve, su interfaz, un ejemplo de uso y sus limitaciones.
 
+## Empieza aquí en 2 minutos
+
+Los cinco UDT se importan tal cual en un proyecto TIA Portal V20 por defecto, sin añadir idiomas. Descarga el `.xml` que quieras:
+
+- [`UDT_Motor`](./tipos-de-datos/udt-motor/udt-motor.xml) · [`UDT_Alarm`](./tipos-de-datos/udt-alarm/udt-alarm.xml) · [`UDT_AnalogInput`](./tipos-de-datos/udt-analog-input/udt-analog-input.xml) · [`UDT_Drive`](./tipos-de-datos/udt-drive/udt-drive.xml) · [`UDT_Valve`](./tipos-de-datos/udt-valve/udt-valve.xml)
+
+1. Abre TIA Portal V20 con cualquier proyecto (vale uno nuevo y vacío).
+2. En el árbol del proyecto, clic derecho sobre **Tipos de datos PLC** → **Importar** y elige el archivo.
+3. Compila el PLC: da 0 errores y 0 avisos.
+
+> Probado solo en TIA Portal V20 con una CPU S7-1500 (1513). V18, V19 y S7-1200 no están verificados, y no se ha ejecutado la lógica en PLCSIM.
+
 ## Cómo encajan las piezas
 
 La idea de la librería es que el **UDT sea el contrato**: el bloque de función lo recibe como parámetro `InOut` y el HMI se enlaza a él con un único *binding*, en lugar de a decenas de variables sueltas.
@@ -57,15 +69,15 @@ Un resumen honesto de lo que hay.
 
 | Pieza | Estado | Nota |
 |---|:---:|---|
-| 5 UDTs, 11 FB/FC, 3 OB, 5 HMI y 2 plantillas | 🟡 | **26 recursos:** 2 (`FB_AlarmLatch`, `FC_Escalado`) con fuentes SCL, XML y evidencias de compilación y simulación; 5 UDT con un XML escrito a mano y **sin importar**; 19 fichas documentadas sin artefacto. La reimportación limpia del XML sigue pendiente. |
-| Importación y compilación en TIA Portal V20 | 🚧 | `FB_AlarmLatch` y `FC_Escalado` cuentan con informes de compilación V20 y ejecución PLCSIM en un proyecto de demostración. **No se ha repetido la importación XML desde cero**; las demás fichas no tienen compilación demostrada. Compatibilidad V18/V19 no verificada. |
+| 5 UDTs, 11 FB/FC, 3 OB, 5 HMI y 2 plantillas | 🟢 | **26 recursos:** 5 UDT con un XML escrito a mano que **se importa y compila en V20**; 2 (`FB_AlarmLatch`, `FC_Escalado`) con fuentes SCL, XML y evidencias de compilación y simulación; 19 fichas documentadas sin artefacto. |
+| Importación y compilación en TIA Portal V20 | ✅ | Los 5 UDT se importaron en un proyecto V20 limpio y compilaron con **0 errores y 0 avisos**. `FB_AlarmLatch` y `FC_Escalado` cuentan con informes de compilación V20 y ejecución PLCSIM. **La ejecución de los UDT en PLCSIM y la compatibilidad V18/V19 no están verificadas.** |
 | Validación de estructura (`scripts/validate-resources.sh`) | ✅ | Comprueba que cada recurso tiene `README.md`, avisa si falta el `.xml` y falla si un README cita un archivo que no está en su carpeta (`scripts/check-referenced-files.py`). No analiza SCL, XML ni compatibilidad. |
 | Ejemplos SCL dentro de los README | 🟡 | Son ilustrativos: no se han compilado ni probado en un PLC ni en PLCSIM. |
 | Fichas y guías de IA + TIA Portal | 🟡 | Texto de consulta. Cifras, estrellas, precios y compatibilidades de herramientas de terceros no están verificadas y pueden haber cambiado. |
 
 ✅ comprobado · 🟡 documentado, pendiente de validar · 🚧 por hacer.
 
-<img src="docs/img/estados.svg" alt="Ciclo de vida de un recurso: planificado, documentado y disponible; hoy 24 documentados y 0 disponibles" width="100%">
+<img src="docs/img/estados.svg" alt="Ciclo de vida de un recurso: planificado, documentado y disponible; hoy 19 documentados, 5 UDT importables y 2 verificados en simulación" width="100%">
 
 > El estado de cada recurso se mantiene en [`CATALOG.md`](./CATALOG.md): 🏆 verificado en ejecución, ✅ disponible (README + `.xml`), 📝 solo documentado, ⏳ planificado. El detalle de **qué hay realmente en cada carpeta** (fuente, compilación, ejecución y evidencia) está en la [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md).
 
@@ -73,7 +85,7 @@ Un resumen honesto de lo que hay.
 
 La tabla completa, con versión y familia de PLC, está en el [catálogo](./CATALOG.md); lo que hay
 de verdad en cada carpeta, en la [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md). Hoy hay
-**2 recursos con evidencias de ejecución en simulación** (`fb-alarm-latch` y `fc-escalado`, con fuentes, XML y resultados documentados de compilación V20 y PLCSIM), **5 UDT con un XML escrito a mano que nadie ha importado** y **19 fichas de diseño** sin artefacto. Falta repetir la importación XML desde un proyecto limpio.
+**2 recursos con evidencias de ejecución en simulación** (`fb-alarm-latch` y `fc-escalado`, con fuentes, XML y resultados documentados de compilación V20 y PLCSIM), **5 UDT con un XML escrito a mano que se importa en un proyecto V20 limpio y compila con 0 errores y 0 avisos** y **19 fichas de diseño** sin artefacto. Falta ejecutar los UDT en PLCSIM y repetir la reimportación de los dos bloques probados.
 
 <details open>
 <summary><b>🏷 Tipos de datos (UDT)</b></summary>
@@ -203,10 +215,10 @@ Enlaces de la comunidad y del fabricante que complementan este repositorio. Se h
 
 1. **Elige** el recurso en el [índice](#índice-de-recursos) y lee su `README.md`: interfaz, ejemplo y limitaciones.
 2. **Respeta las dependencias**: por ejemplo, `FB_Motor` necesita `UDT_Motor` importado antes.
-3. **Importa el `.xml`** cuando exista: en TIA Portal, clic derecho en *Bloques de programa* (o *Tipos de datos PLC*) y *Importar*.
+3. **Importa el `.xml`**: en TIA Portal, clic derecho en *Bloques de programa* (o *Tipos de datos PLC*) y *Importar*. Ya funciona en los 5 UDT: entran en un proyecto V20 por defecto y compilan con 0 errores y 0 avisos.
 4. **Prueba en simulación** (PLCSIM o un equipo de pruebas) antes de acercarlo a una instalación real.
 
-> `FB_AlarmLatch` y `FC_Escalado` ya incluyen XML exportado, pero aún **no consta reimportación desde cero** en un proyecto limpio. Los otros 24 no tienen bloque probado: 5 UDT llevan un XML escrito a mano y sin importar, y 19 son fichas de diseño sin artefacto. No usar recursos de esta biblioteca en producción sin validación independiente.
+> `FB_AlarmLatch` y `FC_Escalado` incluyen XML exportado, pero aún **no consta su reimportación desde cero** en un proyecto limpio. Los 5 UDT sí se han importado desde cero y compilan en V20; no se ha ejecutado su lógica. Los otros 19 no tienen bloque probado: son fichas de diseño sin artefacto. No usar recursos de esta biblioteca en producción sin validación independiente.
 
 ¿No sabes por dónde empezar? Sigue una [ruta de aprendizaje](docs/rutas/) según tu nivel, consulta el [glosario ES↔EN](docs/glosario.md) cuando un término se te cruce y las [preguntas frecuentes](docs/faq.md) antes de abrir un issue. Para formarte fuera del repo: [vídeos y formación curada](docs/videos.md).
 >
@@ -226,7 +238,7 @@ Convención de carpetas: una carpeta en minúsculas con guiones por recurso (`ud
 
 ## Límites conocidos
 
-- **XML exportado no equivale a importación reproducible**: existen 3 XML de los dos bloques probados en simulación y 5 XML de UDT escritos a mano y nunca importados, pero no consta reimportación desde cero sobre proyecto limpio. No se extienden estas evidencias al resto de diseños ni a una máquina real.
+- **XML a mano, no exportado**: los 5 UDT llevan un XML escrito a mano que se importa en un proyecto V20 limpio y compila con 0 errores y 0 avisos; no se ha ejecutado la lógica ni probado otra versión. Los 3 XML de `FB_AlarmLatch` y `FC_Escalado` salen de TIA Portal, pero no consta su reimportación desde cero. No se extienden estas evidencias al resto de diseños ni a una máquina real.
 - Los **ejemplos SCL** de los README son ilustrativos y no se han ejecutado; revisa casos límite (parada, fallo, reset, rangos nulos) antes de copiarlos.
 - Algunas piezas tienen **dependencias o requisitos sin resolver**: `UDT_Alarm` y `Pantalla de Alarmas` necesitan un gestor de alarmas que no se incluye; `plantilla-maquina-simple` indica un panel Basic mientras otros faceplates declaran limitaciones en Basic.
 - Las **plantillas de proyecto** hablan de un archivo de proyecto comprimido, pero el repositorio excluye archivos de proyecto completos (`.gitignore`).

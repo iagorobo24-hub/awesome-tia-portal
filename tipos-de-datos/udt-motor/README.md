@@ -10,6 +10,7 @@ used_by: [bloques-de-funcion/fb-motor, hmi/faceplate-motor]
 tags: [motor, control, udt]
 status: documented
 source: [xml-manual]
+build: 0 errores y 0 avisos
 ---
 
 > **Estado: ficha de diseño con XML importable.** La carpeta incluye `udt-motor.xml`, escrito a mano con el formato SIMATIC ML de Openness a partir de esta ficha. **Se ha validado la importación en TIA Portal V20** (cultura `en-US`, que existe en un proyecto por defecto) **y la compilación del PLC con 0 errores y 0 avisos**; **no se ha probado en ejecución**. Las interfaces y ejemplos siguientes son propuestas sin prueba funcional.

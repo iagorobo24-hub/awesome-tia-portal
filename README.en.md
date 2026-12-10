@@ -6,9 +6,10 @@ Reusable pieces for Siemens TIA Portal V20: UDTs, function blocks, organization
 blocks, HMI faceplates and project templates that share one data interface. Only
 loose pieces, not full projects.
 
-**Short version:** 26 folders. 2 have source, XML and simulation evidence. 5 UDTs
-have a hand-written XML that was never imported into TIA Portal. 19 folders are
-design documents with no code at all. Read the limits before you use anything.
+**Short version:** 26 folders. 5 UDTs have a hand-written XML that imports into a
+default V20 project and compiles with 0 errors and 0 warnings. 2 blocks have source,
+XML and PLCSIM evidence. 19 folders are design documents with no code at all. Read
+the limits before you use anything.
 
 ## What is here
 
@@ -34,10 +35,10 @@ Two blocks have real evidence:
 | [`FB_AlarmLatch`](./bloques-de-funcion/fb-alarm-latch/) | SCL + XML | 0 errors, 0 warnings | 65/65 steps, 9 cases |
 | [`FC_Escalado`](./bloques-de-funcion/fc-escalado/) | SCL + XML | 0 errors, 0 warnings | 33/33 steps, 9 cases |
 
-The other 24 folders are designs. Five of them carry a hand-written `udt-*.xml` that
-no one has imported yet; the other 19 have no artifact at all.
+The 5 UDTs were imported into a new empty V20 project (`en-US` culture) and the PLC
+compiled with 0 errors and 0 warnings. Their logic was not run in PLCSIM.
 
-**Still open:** a clean import of the XML into an empty project has not been
+**Still open:** a clean re-import of the XML of the two tested blocks has not been
 repeated. V18 and V19 are not tested. Do not use any block in production without
 your own validation.
 
@@ -48,9 +49,9 @@ The full detail per folder is in
 
 1. Read the `README.md` of the folder. Check the dependencies first, for example
    `FB_Motor` needs `UDT_Motor`.
-2. Import the `.xml` when it exists: right-click *Program blocks* or *PLC data
-   types* in TIA Portal, then *Import*.
-3. Test in PLCSIM or on a test CPU.
+2. Import the `.xml`: right-click *Program blocks* or *PLC data types* in TIA
+   Portal, then *Import*. This works for the 5 UDTs in a default V20 project.
+3. Test in PLCSIM or on a test CPU. This step is still pending for the UDTs.
 
 ## Contribute
 

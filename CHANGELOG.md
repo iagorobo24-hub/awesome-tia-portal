@@ -2,15 +2,22 @@
 
 Formato compacto inspirado en Keep a Changelog. Cada versión enlaza su release en GitHub.
 
-## [Sin publicar]
+## [v0.3.0] - 2026-12-10 — Primera versión con UDT importables
+
+Los cinco UDT se importan en un proyecto TIA Portal V20 por defecto y el PLC compila con 0
+errores y 0 avisos. La ejecución de su lógica en PLCSIM sigue pendiente.
 
 ### Añadido
 
-- Cinco XML de UDT (`udt-motor`, `udt-valve`, `udt-drive`, `udt-analog-input`, `udt-alarm`),
-escritos a mano con el formato SIMATIC ML de Openness a partir de cada ficha. No son
-exportaciones de TIA Portal y no se ha probado su importación: el estado sigue en 📝 y la matriz
-marca la fuente con ⚠. El recuento pasa de «24 fichas sin artefacto» a «5 con XML a mano y 19 sin
-artefacto».
+- Los cinco XML de UDT (`udt-motor`, `udt-valve`, `udt-drive`, `udt-analog-input`, `udt-alarm`)
+se importaron en un proyecto V20 limpio con una CPU 1513 y compilaron con **0 errores y 0
+avisos**. Son borradores escritos a mano con el formato SIMATIC ML de Openness, no exportaciones
+de TIA Portal: el estado sigue en 📝 y la matriz marca la fuente con ⚠, pero la columna *Compilado*
+ya está en verde.
+- `docs/releases/v0.3.0.md`: notas de la versión, con lo que incluye, lo que está probado y lo
+que no.
+- README raíz: bloque **«Empieza aquí en 2 minutos»** con enlaces directos a los cinco `.xml`, los
+pasos de importación y la nota de que solo está probado en V20.
 
 ### Cambiado
 
@@ -20,9 +27,15 @@ artefacto».
 `scripts/generate_matrix.py`; el CI falla si se desincroniza. Cuatro campos nuevos y opcionales
 (`source`, `build`, `run`, `evidence`) llevan la trazabilidad de cada ficha: fuente incluida,
 resultado de compilación, resultado en CPU virtual y fichero de evidencia.
-- La leyenda de 📝 en el catálogo ya no dice que falte el `.xml`: cinco UDT lo tienen, sin
-importar. Lo mismo en el dibujo `docs/img/estados.svg` y en la respuesta de la FAQ sobre XML
-importables (8 archivos, 5 de ellos borradores).
+- La leyenda de 📝 en el catálogo remite a la matriz para saber si el XML importa y compila: cinco
+UDT lo hacen en V20. Lo mismo en el dibujo `docs/img/estados.svg` (19 documentados, 5 importables
+y 2 verificados) y en la respuesta de la FAQ sobre XML importables (8 archivos, 5 de ellos
+borradores ya importados).
+- Badge de estado del README, tabla «Estado del proyecto», «Índice de recursos», «Cómo usar un
+recurso», «Límites conocidos», `README.en.md` y `tipos-de-datos/README.md`: el XML de los UDT ya
+no aparece como «sin importar».
+- Frontmatter de los 5 UDT: campo `build: 0 errores y 0 avisos`, que la matriz muestra en la
+columna *Compilado*. `_plantillas/README-recurso.md` documenta ese campo.
 - `validate-resources.sh` imprime "XML PRESENTE" en vez de "EXPORTACIÓN PRESENTE": el XML puede
 ser un borrador. `generate_matrix.py` reutiliza el parser de frontmatter del catálogo en vez de
 copiarlo.
