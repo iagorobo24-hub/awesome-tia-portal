@@ -2,7 +2,7 @@
 name: ❓ Pregunta
 about: Dudas sobre cómo usar un recurso o cómo contribuir
 title: "[PREGUNTA] "
-labels: pregunta
+labels: question
 assignees: ''
 ---
 

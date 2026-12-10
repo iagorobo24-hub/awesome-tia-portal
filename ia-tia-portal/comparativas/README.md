@@ -2,6 +2,12 @@
 
 Comparativas detalladas de los diferentes proyectos de IA + TIA Portal para ayudarte a elegir el más adecuado para tus necesidades.
 
+> **Última revisión de esta página: 2026-12-10.** Las cifras de herramientas, compatibilidad,
+> licencia y prueba se copiaron de la documentación de cada proyecto y **no se han probado aquí**.
+> Los recuentos de estrellas dejaron de escribirse a mano: cada ficha indica la fecha de su última
+> comprobación. Los recuentos vigentes están en [`datos-terceros.md`](../datos-terceros.md), que
+> mantiene `scripts/refresh-third-party-stars.py`.
+
 ---
 
 ## 📑 Tabla de contenido
@@ -17,19 +23,19 @@ Comparativas detalladas de los diferentes proyectos de IA + TIA Portal para ayud
 
 ### Tabla comparativa completa
 
-| Proyecto | ⭐ | Herramientas | Modo headless | API REST | CLI | LSP | TIA V17 | TIA V18 | TIA V19 | TIA V20 | TIA V21 | Open-source | Trial |
+| Proyecto | Datos comprobados | Herramientas | Modo headless | API REST | CLI | LSP | TIA V17 | TIA V18 | TIA V19 | TIA V20 | TIA V21 | Open-source | Trial |
 |---|---:|---:|---|---|---|---|---|---|---|---|---|---|---|
-| **tiaportal-mcp** | 56 | ~20 | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ⚠ | ✅ | — |
+| [**tiaportal-mcp**](https://github.com/heilingbrunner/tiaportal-mcp) | 2026-12-10 | ~20 | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ⚠ | ✅ | — |
 | **T-IA Connect** | — | 126+ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | Freemium | 14d |
-| **totally-integrated-claude** | 8 | ~50 | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| **tia-portal-openness-mcpserver** | 11 | ~60 | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | — |
-| **multiverse-sdlc** | 5 | — | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| [**totally-integrated-claude**](https://github.com/Czarnak/totally-integrated-claude) | 2026-12-10 | ~50 | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| [**tia-portal-openness-mcpserver**](https://github.com/chewcw/tia-portal-openness-mcpserver) | 2026-12-10 | ~60 | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | — |
+| **multiverse-sdlc** | sin dato | — | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 
 ### Badges de "Mejor para"
 
 | Badge | Proyecto | Razón |
 |---|---|---|
-| 🏆 **Más popular** | tiaportal-mcp | 56⭐ en GitHub |
+| 🏆 **Más popular** | tiaportal-mcp | Comunidad más activa · comprobado el 2026-12-10 · [repo](https://github.com/heilingbrunner/tiaportal-mcp) |
 | 💪 **Más potente** | T-IA Connect | 126+ herramientas MCP |
 | 🎓 **Mejor para aprender** | totally-integrated-claude | 15+ skills, LSP server |
 | 🛠 **Mejor CLI** | tia-portal-openness-mcpserver | CLI TypeScript |
@@ -44,7 +50,7 @@ Comparativas detalladas de los diferentes proyectos de IA + TIA Portal para ayud
 
 **✅ Ventajas:**
 
-- Más popular (56⭐)
+- Repositorio con más actividad de la lista · comprobado el 2026-12-10 · [heilingbrunner/tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp)
 - Integración nativa con VS Code + GitHub Copilot
 - Open-source
 - Fácil de configurar
@@ -374,7 +380,7 @@ Responde a estas preguntas para encontrar el proyecto ideal para ti:
 
 | Categoría | 🥇 Primero | 🥈 Segundo | 🥉 Tercero |
 |---|---|---|---|
-| **Popularidad** | tiaportal-mcp (56⭐) | tia-portal-openness-mcpserver (11⭐) | totally-integrated-claude (8⭐) |
+| **Popularidad** (comprobada el 2026-12-10) | [tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) | [tia-portal-openness-mcpserver](https://github.com/chewcw/tia-portal-openness-mcpserver) | [totally-integrated-claude](https://github.com/Czarnak/totally-integrated-claude) |
 | **Herramientas** | T-IA Connect (126+) | tia-portal-openness-mcpserver (~60) | totally-integrated-claude (~50) |
 | **Facilidad de uso** | tiaportal-mcp | T-IA Connect | totally-integrated-claude |
 | **Potencia** | T-IA Connect | totally-integrated-claude | tia-portal-openness-mcpserver |

@@ -738,7 +738,7 @@ graph LR
 
 graph TB
     subgraph "tiaportal-mcp"
-        A1[⭐ 56]
+        A1[comprobado 2026-12-10]
         A2[~20 herramientas]
         A3[VS Code integration]
         A4[Open-source]
@@ -752,21 +752,21 @@ graph TB
     end
 
     subgraph "totally-integrated-claude"
-        C1[⭐ 8]
+        C1[comprobado 2026-12-10]
         C2[~50 herramientas]
         C3[LSP Server]
         C4[Open-source]
     end
 
     subgraph "tia-portal-openness-mcpserver"
-        D1[⭐ 11]
+        D1[comprobado 2026-12-10]
         D2[~60 herramientas]
         D3[CLI TypeScript]
         D4[Open-source]
     end
 
     subgraph "multiverse-sdlc"
-        E1[⭐ 5]
+        E1[sin dato]
         E2[Plataforma web]
         E3[.NET 8 + React]
         E4[Open-source]

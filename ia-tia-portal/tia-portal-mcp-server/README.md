@@ -1,8 +1,8 @@
 # TIA Portal MCP Server
 
-> **Repositorio**: [heilingbrunner/tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) (⭐ 56)
+> **Repositorio**: [heilingbrunner/tiaportal-mcp](https://github.com/heilingbrunner/tiaportal-mcp) · comprobado el 2026-12-10
 >
-> **Extensión VS Code**: [vscode-tiaportal-mcp](https://github.com/heilingbrunner/vscode-tiaportal-mcp) (⭐ 41)
+> **Extensión VS Code**: [vscode-tiaportal-mcp](https://github.com/heilingbrunner/vscode-tiaportal-mcp) · comprobado el 2026-12-10
 
 ---
 

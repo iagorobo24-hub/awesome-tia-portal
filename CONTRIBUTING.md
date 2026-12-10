@@ -4,6 +4,28 @@ Gracias por querer compartir tu conocimiento. Esta guía está diseñada para qu
 
 ---
 
+## ⏱ Empieza a contribuir en 10 minutos
+
+1. **Elige un issue** con la etiqueta [`good first issue`](https://github.com/iagorobo24-hub/awesome-tia-portal/issues?q=is%3Aissue+label%3A%22good+first+issue%22). Cada uno dice qué bloque falta.
+2. **Crea el bloque** en TIA Portal V20 siguiendo la ficha y el UDT que indica el issue.
+3. **Exporta el objeto**: clic derecho en el bloque → *Exportar bloque* → guarda el `.xml`.
+4. **Adjunta la evidencia**: captura de la compilación con 0 errores y 0 avisos, versión de TIA y familia de CPU.
+5. **Abre la PR**: sube el `.xml` a la carpeta del recurso y responde en el issue con el enlace.
+
+No hace falta tocar el código del repositorio ni el CI. Si no sabes usar Git, adjunta el `.xml` en el issue y lo integramos nosotros.
+
+### Start contributing in 10 minutes
+
+1. **Pick an issue** labelled [`good first issue`](https://github.com/iagorobo24-hub/awesome-tia-portal/issues?q=is%3Aissue+label%3A%22good+first+issue%22). Each one says which block is missing.
+2. **Build the block** in TIA Portal V20 following the page and the UDT named in the issue.
+3. **Export it**: right click on the block → *Export block* → save the `.xml`.
+4. **Attach evidence**: compile screenshot with 0 errors and 0 warnings, TIA version and CPU family.
+5. **Open the PR**: add the `.xml` to the resource folder and reply in the issue with the link.
+
+You do not need to touch the repository code or the CI. If you do not use Git, attach the `.xml` to the issue and we will add it.
+
+---
+
 ## 📖 Diccionario GitHub para Programadores de PLC
 
 Si no vienes del mundo del software, GitHub puede sonar raro. Aquí tienes una traducción:

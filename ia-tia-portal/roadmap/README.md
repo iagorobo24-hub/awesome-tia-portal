@@ -80,7 +80,6 @@ Entender los conceptos básicos de IA + TIA Portal y generar bloques simples.
 **Recursos:**
 
 - [Tutorial: Testing automatizado](../tutoriales/05-testing-automatizado.md)
-- [Galería: PLCSIM + IA](../galeria/README.md#demo-plcsim--ia)
 
 ### Proyecto práctico
 
@@ -130,7 +129,6 @@ Generar bloques complejos, automatizar tareas y mejorar productividad.
 **Recursos:**
 
 - [Tutorial: Generar bloque SCL](../tutoriales/02-generar-bloque-scl.md)
-- [Galería: Generación de bloque](../galeria/README.md#demo-generación-de-bloque)
 
 #### 2. Documentación automática
 
@@ -151,7 +149,6 @@ Generar bloques complejos, automatizar tareas y mejorar productividad.
 
 **Recursos:**
 
-- [Galería: Compilación automatizada](../galeria/README.md#demo-compilación-automatizada)
 - [Integraciones con otras herramientas](../integraciones/README.md)
 
 #### 4. Prompts efectivos
@@ -223,7 +220,6 @@ Refactorizar proyectos, integrar con otras herramientas y optimizar flujos de tr
 **Recursos:**
 
 - [Tutorial: Refactorización inteligente](../tutoriales/06-refactorizacion-inteligente.md)
-- [Galería: Análisis de proyecto](../galeria/README.md#demo-análisis-de-proyecto)
 
 #### 2. Integración con Git
 
@@ -409,7 +405,6 @@ Crear flujos de trabajo completos, optimizar procesos y liderar adopción de IA 
 - [Best practices](../best-practices/) — Mejores prácticas
 - [Troubleshooting](../troubleshooting/) — Solución de problemas
 - [Integraciones](../integraciones/) — Integración con otras herramientas
-- [Galería](../galeria/) — Demos y screenshots
 - [Plantillas](../plantillas/) — Plantillas y snippets
 
 ---

@@ -1,6 +1,6 @@
 # Totally Integrated Claude — Plugin para Claude Code
 
-> **Repositorio**: [Czarnak/totally-integrated-claude](https://github.com/Czarnak/totally-integrated-claude) (⭐ 8)
+> **Repositorio**: [Czarnak/totally-integrated-claude](https://github.com/Czarnak/totally-integrated-claude) · comprobado el 2026-12-10
 
 ---
 
