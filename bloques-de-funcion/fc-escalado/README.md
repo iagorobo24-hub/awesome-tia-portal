@@ -3,8 +3,8 @@ level: basico
 name: FC_Escalado
 type: fc
 tia_version: V20
-tia_compat: [V18, V19, V20]
-plc_family: [s7-1200, s7-1500]
+tia_compat: [V20]
+plc_family: [s7-1500]
 depends_on: []
 used_by: [bloques-de-funcion/fb-analog-input]
 tags: [escalado, analogica, fc]
@@ -20,8 +20,8 @@ evidence: [evidencia-plcsim-2026-10-21.json, evidencia-reimportacion-2026-12-10.
 > Escalado lineal genérico de un valor analógico crudo (0-27648) a un REAL en unidades de ingeniería; fuente SCL verificada en V20, con descarga a CPU virtual y nueve casos de escalado observados en PLCSIM.
 
 **Tipo:** `Función (FC)`
-**Versión TIA Portal:** V20 *(compatible con V18 y V19)*
-**Familia PLC:** S7-1200 / S7-1500
+**Versión TIA Portal:** V20 *(verificado en V20; V18 y V19 no comprobados)*
+**Familia PLC:** S7-1500 *(verificado en S7-1500; S7-1200 no comprobado)*
 
 **Fuente:** [`FC_Escalado.scl`](FC_Escalado.scl) · **XML exportado:** [`FC_Escalado.xml`](FC_Escalado.xml)
 

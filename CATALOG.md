@@ -29,11 +29,11 @@
 
 | Estado | Recurso | Descripción | TIA Portal | Familia PLC | Nivel |
 |:---:|---|---|:---:|:---:|:---:|
-| 📦 | [`udt-alarm`](./tipos-de-datos/udt-alarm/) | Estructura unificada para una alarma — activación, reconocimiento, timestamp, prioridad y texto descriptivo. | V20 | 1200 / 1500 | 🟡 medio |
-| 📦 | [`udt-analog-input`](./tipos-de-datos/udt-analog-input/) | Estructura unificada para el procesamiento de una entrada analógica: valor raw, escalado a unidades de ingeniería, alarmas HH/H/L/LL y diagnóstico. | V20 | 1200 / 1500 | 🟢 básico |
-| 📦 | [`udt-drive`](./tipos-de-datos/udt-drive/) | Estructura unificada para variadores de frecuencia (VFD) — comando, lectura, fallos comunes y configuración base. | V20 | 1200 / 1500 | 🟡 medio |
-| 📦 | [`udt-motor`](./tipos-de-datos/udt-motor/) | Estructura unificada para el control y diagnóstico de un motor digital (marcha/paro con confirmación física). | V20 | 1200 / 1500 | 🟢 básico |
-| 📦 | [`udt-valve`](./tipos-de-datos/udt-valve/) | Estructura unificada para válvulas digitales (todo/nada) con feedback de posición y vigilancia de timeout. | V20 | 1200 / 1500 | 🟢 básico |
+| 📦 | [`udt-alarm`](./tipos-de-datos/udt-alarm/) | Estructura unificada para una alarma — activación, reconocimiento, timestamp, prioridad y texto descriptivo. | V20 | 1500 | 🟡 medio |
+| 📦 | [`udt-analog-input`](./tipos-de-datos/udt-analog-input/) | Estructura unificada para el procesamiento de una entrada analógica: valor raw, escalado a unidades de ingeniería, alarmas HH/H/L/LL y diagnóstico. | V20 | 1500 | 🟢 básico |
+| 📦 | [`udt-drive`](./tipos-de-datos/udt-drive/) | Estructura unificada para variadores de frecuencia (VFD) — comando, lectura, fallos comunes y configuración base. | V20 | 1500 | 🟡 medio |
+| 📦 | [`udt-motor`](./tipos-de-datos/udt-motor/) | Estructura unificada para el control y diagnóstico de un motor digital (marcha/paro con confirmación física). | V20 | 1500 | 🟢 básico |
+| 📦 | [`udt-valve`](./tipos-de-datos/udt-valve/) | Estructura unificada para válvulas digitales (todo/nada) con feedback de posición y vigilancia de timeout. | V20 | 1500 | 🟢 básico |
 
 ---
 
@@ -44,16 +44,16 @@
 | Estado | Recurso | Descripción | TIA Portal | Familia PLC | Nivel |
 |:---:|---|---|:---:|:---:|:---:|
 | 🏆 | [`fb-alarm-latch`](./bloques-de-funcion/fb-alarm-latch/) | Enclavamiento de alarma con reconocimiento y petición de sirena; fuente SCL verificada en V20, con descarga a CPU virtual y nueve casos de comportamiento observados en PLCSIM. | V20 | 1500 | 🟡 medio |
-| 📝 | [`fb-analog-input`](./bloques-de-funcion/fb-analog-input/) | Bloque de procesado de entrada analógica — escalado, filtrado pasa-baja, alarmas HH/H/L/LL con histéresis, y simulación. | V20 | 1200 / 1500 | 🟡 medio |
-| 📝 | [`fb-control-pid`](./bloques-de-funcion/fb-control-pid/) | Controlador PID en forma paralela con anti-windup, limitación de salida y filtrado opcional de la medida. | V20 | 1200 / 1500 | 🟡 medio |
-| 📝 | [`fb-edge-counter`](./bloques-de-funcion/fb-edge-counter/) | Contador de flancos de subida con reset y configuración de límite — útil para contar ciclos de máquina, piezas producidas, paradas… | V20 | 1200 / 1500 | 🟢 básico |
-| 📝 | [`fb-estado-maquina`](./bloques-de-funcion/fb-estado-maquina/) | Máquina de estados finita genérica con hasta 16 estados, transición condicionada por entradas y salida del estado activo. | V20 | 1200 / 1500 | 🟢 básico |
-| 📝 | [`fb-hourmeter`](./bloques-de-funcion/fb-hourmeter/) | Contador de horas de funcionamiento — acumula el tiempo en el que su entrada está activa, con persistencia entre cortes de tensión. | V20 | 1200 / 1500 | 🟢 básico |
-| 📝 | [`fb-motor`](./bloques-de-funcion/fb-motor/) | Bloque de control digital de motor — gestiona marcha/paro, modo manual/auto, vigilancia de feedback con timeout, contador de horas y arranques. | V20 | 1200 / 1500 | 🟡 medio |
-| 📝 | [`fb-pulse-gen`](./bloques-de-funcion/fb-pulse-gen/) | Generador de pulsos parametrizable — produce un tren de pulsos con periodo y duty cycle configurables. Útil para parpadeos, refresco, tests, etc. | V20 | 1200 / 1500 | 🟢 básico |
-| 📝 | [`fb-secuenciador-pasos`](./bloques-de-funcion/fb-secuenciador-pasos/) | Secuenciador de hasta 16 pasos con condición de avance por paso, paso actual, paso total y reset. | V20 | 1200 / 1500 | 🟡 medio |
-| 📝 | [`fb-valve`](./bloques-de-funcion/fb-valve/) | Bloque de control de válvula digital — gestiona apertura/cierre, modo manual/auto, vigilancia de feedback con timeout, detección de posición inválida. | V20 | 1200 / 1500 | 🟡 medio |
-| 🏆 | [`fc-escalado`](./bloques-de-funcion/fc-escalado/) | Escalado lineal genérico de un valor analógico crudo (0-27648) a un REAL en unidades de ingeniería; fuente SCL verificada en V20, con descarga a CPU virtual y nueve casos de escalado observados en PLCSIM. | V20 | 1200 / 1500 | 🟢 básico |
+| 📝 | [`fb-analog-input`](./bloques-de-funcion/fb-analog-input/) | Bloque de procesado de entrada analógica — escalado, filtrado pasa-baja, alarmas HH/H/L/LL con histéresis, y simulación. | V20 | — | 🟡 medio |
+| 📝 | [`fb-control-pid`](./bloques-de-funcion/fb-control-pid/) | Controlador PID en forma paralela con anti-windup, limitación de salida y filtrado opcional de la medida. | V20 | — | 🟡 medio |
+| 📝 | [`fb-edge-counter`](./bloques-de-funcion/fb-edge-counter/) | Contador de flancos de subida con reset y configuración de límite — útil para contar ciclos de máquina, piezas producidas, paradas… | V20 | — | 🟢 básico |
+| 📝 | [`fb-estado-maquina`](./bloques-de-funcion/fb-estado-maquina/) | Máquina de estados finita genérica con hasta 16 estados, transición condicionada por entradas y salida del estado activo. | V20 | — | 🟢 básico |
+| 📝 | [`fb-hourmeter`](./bloques-de-funcion/fb-hourmeter/) | Contador de horas de funcionamiento — acumula el tiempo en el que su entrada está activa, con persistencia entre cortes de tensión. | V20 | — | 🟢 básico |
+| 📝 | [`fb-motor`](./bloques-de-funcion/fb-motor/) | Bloque de control digital de motor — gestiona marcha/paro, modo manual/auto, vigilancia de feedback con timeout, contador de horas y arranques. | V20 | — | 🟡 medio |
+| 📝 | [`fb-pulse-gen`](./bloques-de-funcion/fb-pulse-gen/) | Generador de pulsos parametrizable — produce un tren de pulsos con periodo y duty cycle configurables. Útil para parpadeos, refresco, tests, etc. | V20 | — | 🟢 básico |
+| 📝 | [`fb-secuenciador-pasos`](./bloques-de-funcion/fb-secuenciador-pasos/) | Secuenciador de hasta 16 pasos con condición de avance por paso, paso actual, paso total y reset. | V20 | — | 🟡 medio |
+| 📝 | [`fb-valve`](./bloques-de-funcion/fb-valve/) | Bloque de control de válvula digital — gestiona apertura/cierre, modo manual/auto, vigilancia de feedback con timeout, detección de posición inválida. | V20 | — | 🟡 medio |
+| 🏆 | [`fc-escalado`](./bloques-de-funcion/fc-escalado/) | Escalado lineal genérico de un valor analógico crudo (0-27648) a un REAL en unidades de ingeniería; fuente SCL verificada en V20, con descarga a CPU virtual y nueve casos de escalado observados en PLCSIM. | V20 | 1500 | 🟢 básico |
 
 ---
 
@@ -63,9 +63,9 @@
 
 | Estado | Recurso | Descripción | TIA Portal | Familia PLC | Nivel |
 |:---:|---|---|:---:|:---:|:---:|
-| 📝 | [`ob1-plantilla`](./bloques-de-organizacion/ob1-plantilla/) | Esqueleto de OB1 (`Main`) con secciones comentadas y orden de ejecución estándar — para no empezar de cero en cada proyecto. | V20 | 1200 / 1500 | 🟢 básico |
-| 📝 | [`ob100-startup`](./bloques-de-organizacion/ob100-startup/) | OB de arranque (`Startup`) con inicialización típica: textos de alarmas, configuración de equipos, valores por defecto. | V20 | 1200 / 1500 | 🟢 básico |
-| 📝 | [`ob82-85-86-errores`](./bloques-de-organizacion/ob82-85-86-errores/) | Plantillas de los OBs de **diagnóstico, fallo de programa y fallo de rack** con gestión básica de eventos: registro, alarma y modo seguro. | V20 | 1500 | 🟡 medio |
+| 📝 | [`ob1-plantilla`](./bloques-de-organizacion/ob1-plantilla/) | Esqueleto de OB1 (`Main`) con secciones comentadas y orden de ejecución estándar — para no empezar de cero en cada proyecto. | V20 | — | 🟢 básico |
+| 📝 | [`ob100-startup`](./bloques-de-organizacion/ob100-startup/) | OB de arranque (`Startup`) con inicialización típica: textos de alarmas, configuración de equipos, valores por defecto. | V20 | — | 🟢 básico |
+| 📝 | [`ob82-85-86-errores`](./bloques-de-organizacion/ob82-85-86-errores/) | Plantillas de los OBs de **diagnóstico, fallo de programa y fallo de rack** con gestión básica de eventos: registro, alarma y modo seguro. | V20 | — | 🟡 medio |
 
 ---
 
@@ -89,8 +89,8 @@
 
 | Estado | Recurso | Descripción | TIA Portal | Familia PLC | Nivel |
 |:---:|---|---|:---:|:---:|:---:|
-| 📝 | [`plantilla-linea-modular`](./plantillas-de-proyecto/plantilla-linea-modular/) | Estructura base para una línea industrial con **varios PLCs S7-1500 comunicados** entre sí y un HMI Unified central. Pensada para escalar y compartir librerías entre PLCs. | V20 | 1500 | 🔴 avanzado |
-| 📝 | [`plantilla-maquina-simple`](./plantillas-de-proyecto/plantilla-maquina-simple/) | Estructura base de proyecto TIA Portal para una máquina sencilla: **un PLC S7-1200 + un HMI Basic/Comfort pequeño**. Carpetas, convenciones de nombres y bloques vacíos listos para rellenar. | V20 | 1200 | 🟢 básico |
+| 📝 | [`plantilla-linea-modular`](./plantillas-de-proyecto/plantilla-linea-modular/) | Estructura base para una línea industrial con **varios PLCs S7-1500 comunicados** entre sí y un HMI Unified central. Pensada para escalar y compartir librerías entre PLCs. | V20 | — | 🔴 avanzado |
+| 📝 | [`plantilla-maquina-simple`](./plantillas-de-proyecto/plantilla-maquina-simple/) | Estructura base de proyecto TIA Portal para una máquina sencilla: **un PLC S7-1200 + un HMI Basic/Comfort pequeño**. Carpetas, convenciones de nombres y bloques vacíos listos para rellenar. | V20 | — | 🟢 básico |
 
 ---
 

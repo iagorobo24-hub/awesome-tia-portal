@@ -3,8 +3,8 @@ level: medio
 name: UDT_Drive
 type: udt
 tia_version: V20
-tia_compat: [V18, V19, V20]
-plc_family: [s7-1200, s7-1500]
+tia_compat: [V20]
+plc_family: [s7-1500]
 depends_on: []
 used_by: []
 tags: [variador, drive, udt]
@@ -20,8 +20,8 @@ build: 0 errores y 0 avisos
 > Estructura unificada para variadores de frecuencia (VFD) — comando, lectura, fallos comunes y configuración base.
 
 **Tipo:** `UDT`
-**Versión TIA Portal:** V20 *(compatible con V18 y V19)*
-**Familia PLC:** S7-1200 / S7-1500
+**Versión TIA Portal:** V20 *(verificado en V20; V18 y V19 no comprobados)*
+**Familia PLC:** S7-1500 *(verificado en S7-1500; S7-1200 no comprobado)*
 
 ---
 
@@ -106,7 +106,7 @@ ejecución).
 1. En TIA Portal V20, abre un proyecto desechable.
 2. Importa `udt-drive.xml` con Openness, no con un clic en el árbol: TIA Portal V20 no tiene
    «Importar» para tipos de datos PLC. Usa `tools/import-udt/`:
-   `powershell -File tools/import-udt/Import-Udt.ps1 -Xml udt-drive.xml -Project C:uta\proyecto.ap20`.
+   `powershell -File tools/import-udt/Import-Udt.ps1 -Xml udt-drive.xml -Project C:\Proyectos\Demo.ap20`.
    Alternativa sin comprobar: el espacio de trabajo VCI de V20.
 3. Comprueba que aparece el UDT con sus sub-estructuras y compila.
 4. Si la importación falla, compara con el UDT creado a mano en TIA y abre un issue con el error

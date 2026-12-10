@@ -3,8 +3,6 @@ level: basico
 name: Plantilla_MaquinaSimple
 type: plantilla
 tia_version: V20
-tia_compat: [V18, V19, V20]
-plc_family: [s7-1200]
 depends_on: []
 used_by: []
 tags: [plantilla, maquina, basic]
@@ -19,7 +17,7 @@ status: documented
 
 **Tipo:** `Plantilla de proyecto`
 **Versión TIA Portal:** V20
-**Familia PLC:** S7-1200
+**Familia PLC:** no comprobada
 **HMI:** KTP400/700/900 Basic o Comfort
 
 ---
