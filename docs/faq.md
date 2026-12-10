@@ -8,7 +8,9 @@ columna `Estado` del [catálogo](../CATALOG.md) manda; el resto es contexto.
 
 ## ¿Puedo usar estos bloques en una máquina real?
 
-**Ningún recurso está certificado para utilizarse directamente en una máquina real.** Dos (`FB_AlarmLatch` y `FC_Escalado`) tienen evidencias de pruebas en simulación, pero aún requieren reimportación limpia y validación específica antes de usarlos en un proyecto real. Lee los [límites conocidos](../README.md#límites-conocidos).
+<div class="alert alert--warn">
+  <b>No.</b> Ningún recurso está certificado para utilizarse directamente en una máquina real. Dos (`FB_AlarmLatch` y `FC_Escalado`) tienen evidencias de pruebas en simulación, pero aún requieren reimportación limpia y validación específica antes de usarlos en un proyecto real. Lee los [límites conocidos](../README.md#límites-conocidos).
+</div>
 
 ## ¿Por dónde empiezo?
 

@@ -9,6 +9,7 @@ used_by: []
 tags: [navegacion, header, footer, hmi]
 status: documented
 ---
+<span class="badge badge--documented">📝 Documentado</span>
 
 > **Estado: ficha de diseño.** Esta carpeta no incluye todavía un bloque, XML ni fuente importable. Las interfaces y ejemplos siguientes son propuestas sin compilación ni prueba funcional verificadas.
 

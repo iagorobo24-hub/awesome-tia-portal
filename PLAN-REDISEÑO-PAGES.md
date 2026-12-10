@@ -15,7 +15,7 @@
 | Punto de entrada | `index.html` (raíz) + `_coverpage.md` + `_sidebar.md` |
 | Origen del sitio | Documentos Markdown en raíz + `docs/` + carpetas de recursos |
 | CSS custom actual | `assets/site.css` (solo colores de fondo/texto/enlaces, muy básico) |
-| Assets | `banner.svg`, `arquitectura.svg`, `estados.svg`, `social-preview.png`, `empieza-aqui.gif` (236 KB), `hero-industrial-automation.png` (1,6 MB, sin usar) |
+| Assets | `banner.svg`, `arquitectura.svg`, `estados.svg`, `social-preview.png`, `empieza-aqui.gif` (236 KB) |
 | API `/pages` | 404 (Pages no expuesto como site custom; se despliega vía App) |
 | CI relacionado | `pages build and deployment` = success en `main` |
 
@@ -27,12 +27,12 @@ Fuente: API GitHub (`/deployments`), `git log`, `index.html`, `_coverpage.md`, `
 
 | # | Problema | Evidencia (archivo:línea) | Impacto |
 |---|----------|---------------------------|---------|
-| 1 | Texto gris claro sobre fondo pastel/degradado en portada, baja legibilidad | `index.html:8` (tema dark por defecto sin sobrescritura completa) | Usuario no lee la portada |
-| 2 | No hay sistema de diseño (paleta, tipografía, espaciado, componentes) | `assets/site.css` (solo 4 reglas de color) | Aspecto inconsistente entre páginas |
-| 3 | Coverpage mínima: título, cita y 3 enlaces; sin jerarquía, sin CTA, sin resumen de estado | `_coverpage.md:1-7` | Onboarding débil, no comunica qué hay realmente |
-| 4 | Sidebar lista plana larga, sin agrupación visual, sin iconografía, sin estados | `_sidebar.md:1-34` | Difícil de navegar a medida que crece el catálogo |
-| 5 | Páginas interiores son Markdown plano: tablas sin borde, sin badges de estado, sin tarjetas, sin alertas | `docs/*.md`, `tipos-de-datos/*/README.md` | Datos duros de escanear, estados no resaltan |
-| 6 | Imagen `hero-industrial-automation.png` de 1,6 MB sin usar y sin optimizar | `assets/hero-industrial-automation.png` | Peso muerto, no contribuye al diseño |
+| 1 | Texto gris claro sobre fondo pastel/degradado en portada, baja legibilidad | `index.html:8` (tema dark por defecto sin sobrescritura completa) | Usuario no lee la portada|
+| 2 | No hay sistema de diseño (paleta, tipografía, espaciado, componentes) | `assets/site.css` (solo 4 reglas de color) | Aspecto inconsistente entre páginas|
+| 3 | Coverpage mínima: título, cita y 3 enlaces; sin jerarquía, sin CTA, sin resumen de estado | `_coverpage.md:1-7` | Onboarding débil, no comunica qué hay realmente|
+| 4 | Sidebar lista plana larga, sin agrupación visual, sin iconografía, sin estados | `_sidebar.md:1-34` | Difícil de navegar a medida que crece el catálogo|
+| 5 | Páginas interiores son Markdown plano: tablas sin borde, sin badges de estado, sin tarjetas, sin alertas | `docs/*.md`, `tipos-de-datos/*/README.md` | Datos duros de escanear, estados no resaltan|
+| 6 | Imagen `hero-industrial-automation.png` de 1,6 MB sin usar y sin optimizar | `assets/hero-industrial-automation.png` | Peso muerto, no contribuye al diseño → **eliminado en Fase 6** |
 | 7 | Sin favicon, sin meta Open Graph/Twitter, sin tipografía personalizada | `index.html:3-7` | Previsualización pobre en redes y pestañas del navegador |
 | 8 | Sin toggle claro/oscuro, sin consideraciones de contraste WCAG | `index.html`, `assets/site.css` | Accesibilidad reducida |
 | 9 | Sin footer con versión, release (`v0.3.0`), licencia ni enlace al repo | `index.html` | Falta de cierre y contexto institucional |
@@ -98,14 +98,14 @@ Fuente: API GitHub (`/deployments`), `git log`, `index.html`, `_coverpage.md`, `
 
 ## 6. Roadmap de implementación (por fases)
 
-| Fase | Entregable | Criterio de aceptación |
-|------|-----------|------------------------|
-| 1 | `assets/site.css` completo: tokens, tipografía, componentes base, portada, sidebar, tablas, badges, alertas | markdownlint sigue en verde; `check-local-links` en verde; contraste WCAG AA verificado |
-| 2 | `index.html`: favicon, meta OG/Twitter, tipografía, estructura semántica, sin romper Docsify | Despliegue Pages success; carga sin errores de consola |
-| 3 | `_coverpage.md` y `_sidebar.md` reescritos con jerarquía y CTA | Portada comunica estado y tiene CTA claro; sidebar navegable |
-| 4 | Aplicar componentes (badge, tarjeta, tabla) a `CATALOG.md`, `MATRIZ-TRAZABILIDAD.md` y fichas de recurso | Estados resaltan con color; tablas escaneables |
-| 5 | Aplicar a `docs/*` y `docs/rutas/*` | Guías con tablas estilizadas y alertas |
-| 6 | Optimizar/eliminar `hero-industrial-automation.png` (1,6 MB) o reemplazar por SVG ligero | Sin archivos > 1 MB innecesarios; CI binarios verdes |
+| Fase | Entregable | Criterio de aceptación | Estado |
+|------|-----------|------------------------|--------|
+| 1 | `assets/site.css` completo: tokens, tipografía, componentes base, portada, sidebar, tablas, badges, alertas | markdownlint sigue en verde; `check-local-links` en verde; contraste WCAG AA verificado| ✅ Completado |
+| 2 | `index.html`: favicon, meta OG/Twitter, tipografía, estructura semántica, sin romper Docsify | Despliegue Pages success; carga sin errores de consola| ✅ Completado |
+| 3 | `_coverpage.md` y `_sidebar.md` reescritos con jerarquía y CTA | Portada comunica estado y tiene CTA claro; sidebar navegable| ✅ Completado |
+| 4 | Aplicar componentes (badge, tarjeta, tabla) a `CATALOG.md`, `MATRIZ-TRAZABILIDAD.md` y fichas de recurso | Estados resaltan con color; tablas escaneables| ✅ Completado |
+| 5 | Aplicar a `docs/*` y `docs/rutas/*` | Guías con tablas estilizadas y alertas| ✅ Completado |
+| 6 | `hero-industrial-automation.png` eliminado (1,6 MB, sin usar) y referencias limpiadas | Sin archivos > 1 MB innecesarios; CI binarios verdes | ✅ Completado |
 
 ---
 

@@ -2,9 +2,7 @@
 
 ## Portada
 
-[`hero-industrial-automation.png`](hero-industrial-automation.png) es una ilustración conceptual generada para este repositorio. No representa la interfaz real de TIA Portal, una instalación concreta ni una prueba de funcionamiento.
-
-**Prompt usado:** «Ilustración editorial panorámica para una biblioteca Awesome de automatización industrial: rack PLC modular genérico, pantalla HMI abstracta, sensores y válvula conectados por líneas de señal; estética técnica isométrica limpia, fondo azul noche, cian/verde azulado y acentos ámbar; espacio libre a la izquierda; sin palabras, cifras, logotipos, marcas, interfaz propietaria, personas ni marca de agua». Herramienta: `imagegen` integrada.
+No hay aún una imagen de portada publicada. Cuando se añada, será una ilustración conceptual (sin datos de cliente, rutas personales ni interfaces propietarias) con texto alternativo y explicación breve.
 
 ## Capturas reales pendientes
 

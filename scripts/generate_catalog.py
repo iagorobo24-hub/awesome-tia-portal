@@ -57,13 +57,13 @@ CATEGORIES = [
 ]
 
 STATUS_BADGE = {
-    "available": "✅",
-    "verified": "🏆",
-    "compiled": "🔧",
-    "imported": "📦",
-    "documented": "📝",
-    "wip": "⚙️",
-    "planned": "⏳",
+    "available": '<span class="badge badge--imported">📦 Importable</span>',
+    "verified": '<span class="badge badge--verified">🏆 Verificado</span>',
+    "compiled": '<span class="badge badge--verified">🔧 Compilado</span>',
+    "imported": '<span class="badge badge--imported">📦 Importable</span>',
+    "documented": '<span class="badge badge--documented">📝 Documentado</span>',
+    "wip": '<span class="badge badge--wip">⚙️ En curso</span>',
+    "planned": '<span class="badge badge--planned">⏳ Planificado</span>',
 }
 
 LEVEL_LABEL = {

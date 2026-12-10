@@ -8,6 +8,7 @@ tags: [maquina-de-estados, estado, secuenciador, fb]
 status: documented
 level: basico
 ---
+<span class="badge badge--documented">📝 Documentado</span>
 
 # FB_EstadoMaquina
 

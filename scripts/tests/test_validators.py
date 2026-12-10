@@ -139,11 +139,26 @@ class TestFrontmatter(unittest.TestCase):
 
 class TestMatrixColumns(unittest.TestCase):
     def test_fuente(self) -> None:
-        self.assertEqual(matrix.fmt_source(["scl", "xml"]), "✅ SCL + XML")
-        self.assertEqual(matrix.fmt_source(["scl"]), "✅ SCL")
-        self.assertEqual(matrix.fmt_source(["xml"]), "✅ XML")
-        self.assertEqual(matrix.fmt_source(["xml-manual"]), "⚠ XML a mano")
-        self.assertEqual(matrix.fmt_source([]), "❌")
+        self.assertEqual(
+            matrix.fmt_source(["scl", "xml"]),
+            '<span class="badge badge--verified">✅ SCL + XML</span>',
+        )
+        self.assertEqual(
+            matrix.fmt_source(["scl"]),
+            '<span class="badge badge--verified">✅ SCL</span>',
+        )
+        self.assertEqual(
+            matrix.fmt_source(["xml"]),
+            '<span class="badge badge--verified">✅ XML</span>',
+        )
+        self.assertEqual(
+            matrix.fmt_source(["xml-manual"]),
+            '<span class="badge badge--imported">📦 XML a mano</span>',
+        )
+        self.assertEqual(
+            matrix.fmt_source([]),
+            '<span class="badge badge--documented">📝 Sin código</span>',
+        )
 
     def test_evidencia_enlaza_al_fichero(self) -> None:
         rendered = matrix.fmt_evidence(
