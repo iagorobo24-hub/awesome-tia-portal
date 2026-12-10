@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "resource": "FC_Escalado.xml",
+  "kind": "reimportacion desde cero en proyecto limpio",
+  "log": "C:/Temp/tia-reimport.log",
+  "xmlSha256": "D6610D55056DCCFA8FAA008836E40C1AC524A10245899408DE5B86DFEE18C0C5",
+  "sclSha256": "2995540FC80B0298A3174E2EE5D1ADC181A698FA9975DB63CD8F29F95E6909A7",
+  "previousEvidence": "evidencia-plcsim-2026-10-21.json",
+  "environment": {
+    "engineering": "TIA Portal V20 (Openness V20, API tipada)",
+    "mode": "TiaPortalMode.WithoutUserInterface (sesion aislada)",
+    "cpuOrderNumber": "6ES7 513-1AM03-0AB0/V3.1 (CPU 1513-1 PN)",
+    "deviceName": "PLC_1",
+    "project": "C:\\Temp\\TiaReimportProj\\ReimportV20\\ReimportV20.ap20",
+    "projectKind": "proyecto nuevo y vacio; no se reutilizo ningun proyecto ni fixture anterior"
+  },
+  "checks": {
+    "freshProject": "passed",
+    "import": {
+      "api": "PlcSoftware.BlockGroup.Blocks.Import(FileInfo, ImportOptions.None)",
+      "result": "OK",
+      "block": "FC_Escalado [FC1, SCL]",
+      "udtNeeded": "no; el bloque no depende de ningun UDT"
+    },
+    "softwareCompile": {
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    "interfaceComparedWithScl": "coincide: iValorCrudo, iRawMin, iRawMax (Int), rEscalaMin, rEscalaMax (Real) de entrada y rEscalado (Real) de salida",
+    "plcsim": {
+      "status": "no ejecutado",
+      "reason": "PLCSIM Advanced V7.0 estaba en marcha, pero la descarga documentada exige una sesion Openness adjunta a TIA Portal abierto (AttachToOpenProject) y un arnes ciclico en el proyecto. Este proyecto limpio solo contiene el bloque importado: no hay OB1 con llamada ni tabla de tags, asi que no se descargo nada ni se forzo el entorno."
+    }
+  },
+  "differences": [
+    "El hash del XML publicado (D6610D55...) no coincide con el exportedXmlSha256 registrado el 2026-10-21 (B1B0AAA4...). La importacion de hoy demuestra que el XML actual es valido y su interfaz coincide con el .scl; el hash antiguo corresponde a otra copia del archivo.",
+    "El .scl publicado si coincide con el sourceSha256 de la evidencia del 2026-10-21 (2995540F...)."
+  ],
+  "scope": "Acredita que el XML publicado se importa desde cero y compila en V20. No acredita comportamiento en ejecucion."
+}

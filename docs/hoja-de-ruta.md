@@ -5,12 +5,12 @@ El repositorio crece por recursos **comprobables**, no por cantidad de fichas. E
 ## Lo que ya funciona
 
 - Los **5 UDT** (`udt-motor`, `udt-alarm`, `udt-analog-input`, `udt-drive`, `udt-valve`) se importan en un proyecto TIA Portal V20 por defecto y compilan con 0 errores y 0 avisos. Sin probar en ejecución.
-- `FB_AlarmLatch` y `FC_Escalado` tienen fuente SCL, XML y evidencia de compilación V20 y ejecución en PLCSIM.
+- `FB_AlarmLatch` y `FC_Escalado` tienen fuente SCL, XML y evidencia de compilación V20 y ejecución en PLCSIM. Sus XML publicados se reimportan desde cero en un proyecto limpio V20 y compilan con 0 errores y 0 avisos (comprobado el 2026-12-10).
 - Catálogo, matriz de trazabilidad y validadores automáticos en el CI.
 
 ## Qué viene después
 
-1. **Reimportar los dos bloques probados desde cero.** Importar el `.xml` de `FB_AlarmLatch` y `FC_Escalado` en un proyecto V20 limpio, compilar y comparar con la ficha. Hoy esa prueba no consta.
+1. **Repetir el comportamiento en PLCSIM desde la importación limpia.** La reimportación del 2026-12-10 confirma que los XML compilan desde cero; falta volver a ejecutar los casos de borde sobre ese mismo proyecto para cerrar el círculo.
 2. **Pruebas de comportamiento en PLCSIM de los UDT.** Descargar a una CPU virtual y observar casos de borde. Hasta entonces, su estado es «documentado e importable», no «probado».
 3. **Cerrar los recursos documentados.** Los issues con la etiqueta
    [`good first issue`](https://github.com/iagorobo24-hub/awesome-tia-portal/issues?q=is%3Aissue+label%3A%22good+first+issue%22)
