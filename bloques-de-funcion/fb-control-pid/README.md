@@ -8,6 +8,7 @@ tags: [pid, control, regulacion, temperatura, presion, fb]
 status: documented
 level: medio
 ---
+<span class="badge badge--documented">📝 Documentado</span>
 
 # FB_ControlPID
 

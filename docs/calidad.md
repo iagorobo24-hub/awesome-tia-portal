@@ -15,6 +15,10 @@ Este documento explica qué significa cada estado del catálogo, qué se exige p
 
 Reglas que no se negocian:
 
+<div class="alert alert--info">
+  <b>Regla de oro:</b> manda la evidencia, no la etiqueta. Si hay duda, la <a href="../MATRIZ-TRAZABILIDAD.md">matriz de trazabilidad</a> decide.
+</div>
+
 - Un `.xml` bien formado **no** demuestra que se pueda importar. Hace falta la importación desde cero en un proyecto limpio.
 - Una compilación limpia **no** demuestra comportamiento. Para eso hace falta ejecución observada.
 - La compatibilidad declarada (V18, V19, S7-1200…) no es compatibilidad probada. La ficha debe separar lo declarado de lo observado.
@@ -80,3 +84,7 @@ La nota global no sustituye la evaluación **por recurso** (interfaz, código, i
 - No se rebajan filtros de seguridad para conseguir un CI verde.
 - No se publica material de terceros sin licencia clara ni se copia código de autoría dudosa.
 - No se descarga a una CPU real sin autorización explícita.
+
+<div class="alert alert--warn">
+  <b>Nada de esto sustituye tu propia validación.</b> Cada recurso indica qué archivo existe y qué prueba se ha hecho; úsalo como referencia, no como certificado de producción.
+</div>

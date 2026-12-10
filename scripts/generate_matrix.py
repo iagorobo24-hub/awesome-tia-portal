@@ -71,14 +71,14 @@ def collect() -> dict[str, list[dict]]:
 
 def fmt_source(source: list[str]) -> str:
     if "xml-manual" in source:
-        return "⚠ XML a mano"
+        return '<span class="badge badge--imported">📦 XML a mano</span>'
     if "scl" in source and "xml" in source:
-        return "✅ SCL + XML"
+        return '<span class="badge badge--verified">✅ SCL + XML</span>'
     if "scl" in source:
-        return "✅ SCL"
+        return '<span class="badge badge--verified">✅ SCL</span>'
     if "xml" in source:
-        return "✅ XML"
-    return "❌"
+        return '<span class="badge badge--verified">✅ XML</span>'
+    return '<span class="badge badge--documented">📝 Sin código</span>'
 
 
 def fmt_evidence(resource: dict) -> str:
@@ -103,8 +103,8 @@ def render_table(resources: list[dict]) -> str:
                 path=resource["path"],
                 name=resource["name"],
                 source=fmt_source(resource["source"]),
-                build=f"✅ {resource['build']}" if resource["build"] else "❌",
-                run=f"✅ {resource['run']}" if resource["run"] else "❌",
+                build=f'<span class="badge badge--verified">✅ {resource["build"]}</span>' if resource["build"] else '<span class="badge badge--documented">❌</span>',
+                run=f'<span class="badge badge--verified">✅ {resource["run"]}</span>' if resource["run"] else '<span class="badge badge--documented">❌</span>',
                 evidence=fmt_evidence(resource),
             )
         )

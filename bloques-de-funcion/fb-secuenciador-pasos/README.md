@@ -8,6 +8,7 @@ tags: [secuenciador, pasos, receta, secuencia, fb]
 status: documented
 level: medio
 ---
+<span class="badge badge--documented">📝 Documentado</span>
 
 # FB_SecuenciadorPasos
 

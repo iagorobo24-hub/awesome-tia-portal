@@ -14,6 +14,7 @@ build: 0 errores y 0 avisos
 run: 65/65 pasos, 9 casos
 evidence: [evidencia-plcsim-2026-10-21.json, evidencia-reimportacion-2026-12-10.json]
 ---
+<span class="badge badge--verified">🏆 Verificado</span>
 
 # FB_AlarmLatch
 

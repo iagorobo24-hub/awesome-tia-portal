@@ -20,6 +20,10 @@ El repositorio crece por recursos **comprobables**, no por cantidad de fichas. E
 
 ## Qué no se promete
 
+<div class="alert alert--warn">
+  <b>Sin fechas ni compromisos de cobertura.</b> Nadie mantiene esto a jornada completa. La compatibilidad con V18, V19 o S7-1200 no se promete hasta que alguien la pruebe y lo demuestre; y no hay promesa de un bloque por cada ficha (las 19 sin `.xml` son especificaciones que pueden quedarse así).
+</div>
+
 - **Fechas de entrega.** Nadie mantiene esto a jornada completa.
 - **Compatibilidad con V18, V19 o S7-1200** hasta que alguien la pruebe y lo demuestre.
 - **Un bloque por cada ficha.** Las 19 fichas sin `.xml` son especificaciones; algunas pueden quedarse así.
