@@ -39,6 +39,10 @@ concurrency:
 
 permissions:
   contents: read
+  # gitleaks-action lee los metadatos del PR para resumir los hallazgos en PRs
+  # que llegan desde forks. Sin este permiso el job falla con "Resource not
+  # accessible by integration" en esos PRs.
+  pull-requests: read
 
 jobs:
   validate:
