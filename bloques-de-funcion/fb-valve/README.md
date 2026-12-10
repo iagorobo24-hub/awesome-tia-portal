@@ -3,8 +3,6 @@ level: medio
 name: FB_Valve
 type: fb
 tia_version: V20
-tia_compat: [V18, V19, V20]
-plc_family: [s7-1200, s7-1500]
 depends_on: [tipos-de-datos/udt-valve]
 used_by: []
 tags: [valvula, control, fb]
@@ -18,8 +16,8 @@ status: documented
 > Bloque de control de válvula digital — gestiona apertura/cierre, modo manual/auto, vigilancia de feedback con timeout, detección de posición inválida.
 
 **Tipo:** `Bloque de función (FB)`
-**Versión TIA Portal:** V20 *(compatible con V18 y V19)*
-**Familia PLC:** S7-1200 / S7-1500
+**Versión TIA Portal:** V20 *(diseño; compatibilidad con V18 y V19 no comprobada)*
+**Familia PLC:** no comprobada
 
 **Depende de:** [`UDT_Valve`](../../tipos-de-datos/udt-valve/)
 

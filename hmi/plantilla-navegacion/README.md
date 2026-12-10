@@ -3,8 +3,6 @@ level: basico
 name: Plantilla_Navegacion
 type: hmi-pantalla
 tia_version: V20
-tia_compat: [V18, V19, V20]
-plc_family: [s7-1200, s7-1500]
 hmi_panel: [comfort, unified]
 depends_on: []
 used_by: []

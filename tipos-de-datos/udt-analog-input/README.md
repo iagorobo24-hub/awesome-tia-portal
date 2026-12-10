@@ -3,8 +3,8 @@ level: basico
 name: UDT_AnalogInput
 type: udt
 tia_version: V20
-tia_compat: [V18, V19, V20]
-plc_family: [s7-1200, s7-1500]
+tia_compat: [V20]
+plc_family: [s7-1500]
 depends_on: []
 used_by: [bloques-de-funcion/fb-analog-input, hmi/faceplate-analog]
 tags: [analogica, escalado, alarmas, udt]
@@ -20,8 +20,8 @@ build: 0 errores y 0 avisos
 > Estructura unificada para el procesamiento de una entrada analógica: valor raw, escalado a unidades de ingeniería, alarmas HH/H/L/LL y diagnóstico.
 
 **Tipo:** `UDT`
-**Versión TIA Portal:** V20 *(compatible con V18 y V19)*
-**Familia PLC:** S7-1200 / S7-1500
+**Versión TIA Portal:** V20 *(verificado en V20; V18 y V19 no comprobados)*
+**Familia PLC:** S7-1500 *(verificado en S7-1500; S7-1200 no comprobado)*
 
 ---
 
@@ -107,7 +107,7 @@ ejecución).
 1. En TIA Portal V20, abre un proyecto desechable.
 2. Importa `udt-analog-input.xml` con Openness, no con un clic en el árbol: TIA Portal V20 no tiene
    «Importar» para tipos de datos PLC. Usa `tools/import-udt/`:
-   `powershell -File tools/import-udt/Import-Udt.ps1 -Xml udt-analog-input.xml -Project C:uta\proyecto.ap20`.
+   `powershell -File tools/import-udt/Import-Udt.ps1 -Xml udt-analog-input.xml -Project C:\Proyectos\Demo.ap20`.
    Alternativa sin comprobar: el espacio de trabajo VCI de V20.
 3. Comprueba que aparece el UDT con sus sub-estructuras y compila.
 4. Si la importación falla, compara con el UDT creado a mano en TIA y abre un issue con el error

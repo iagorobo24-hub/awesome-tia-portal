@@ -2,8 +2,6 @@
 name: FB_ControlPID
 type: fb
 tia_version: V20
-tia_compat: [V20]
-plc_family: [s7-1200, s7-1500]
 depends_on: []
 used_by: []
 tags: [pid, control, regulacion, temperatura, presion, fb]
@@ -21,7 +19,7 @@ Bloque de control PID reutilizable para regulación de temperatura, presión, ca
 **Lenguaje:** SCL  
 **Estado:** documentado (sin fuente SCL ni .xml todavía; es una especificación de interfaz)  
 **TIA Portal:** V20 (no verificado)  
-**Familia PLC:** S7-1200 / S7-1500  
+**Familia PLC:** no comprobada  
 
 ## ¿Qué problema resuelve?
 

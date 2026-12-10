@@ -3,8 +3,6 @@ level: medio
 name: Faceplate_Motor
 type: hmi-faceplate
 tia_version: V20
-tia_compat: [V18, V19, V20]
-plc_family: [s7-1200, s7-1500]
 hmi_panel: [comfort, unified]
 depends_on: [tipos-de-datos/udt-motor, bloques-de-funcion/fb-motor]
 used_by: []

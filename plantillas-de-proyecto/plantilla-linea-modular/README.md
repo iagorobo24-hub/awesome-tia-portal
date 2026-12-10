@@ -3,8 +3,6 @@ level: avanzado
 name: Plantilla_LineaModular
 type: plantilla
 tia_version: V20
-tia_compat: [V18, V19, V20]
-plc_family: [s7-1500]
 depends_on: []
 used_by: []
 tags: [plantilla, linea, modular]

@@ -1,0 +1,41 @@
+/* assets/site.css — Legibilidad de la portada y del cuerpo (Docsify, tema dark).
+ *
+ * Cargarse DESPUES de //cdn.jsdelivr.net/npm/docsify@4/lib/themes/dark.css
+ * en index.html para que estas reglas ganen al tema.
+ *
+ * Diseno:
+ *   - Fondo de portada: degradado oscuro (reemplaza el degradado pastel por
+ *     defecto del tema, que dejaba texto gris claro ilegible).
+ *   - Texto principal: #f2f6fa. Texto secundario: #b9c9d8. Enlaces: #4cb8ff.
+ */
+
+/* Portada (.cover = coverpage de Docsify) */
+.cover {
+  background: linear-gradient(135deg, #0e1a26, #16283a) !important;
+  color: #f2f6fa;
+}
+
+/* Texto principal de la portada */
+.cover-main h1,
+.cover-main blockquote,
+.cover-main p,
+.cover-main a {
+  color: #f2f6fa;
+}
+
+/* Texto secundario de la portada (citas y parrafos) */
+.cover-main blockquote,
+.cover-main p {
+  color: #b9c9d8;
+}
+
+/* Enlaces: portada y paginas interiores */
+.cover-main a,
+.markdown-section a {
+  color: #4cb8ff;
+}
+
+/* Cuerpo de las paginas interiores */
+.markdown-section {
+  color: #f2f6fa;
+}
