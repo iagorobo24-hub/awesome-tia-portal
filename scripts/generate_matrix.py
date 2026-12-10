@@ -127,7 +127,7 @@ HEADER = """\
 
 | Columna | Significado |
 |---|---|
-| Fuente | Hay un `.scl` o un `.xml` importable en la carpeta. ⚠ marca un XML escrito a mano (solo `udt-motor` probado en TIA Portal V20; cultura `en-US` en los cinco para importar en proyecto por defecto; sin compilar ni ejecutar) |
+| Fuente | Hay un `.scl` o un `.xml` importable en la carpeta. ⚠ marca un XML escrito a mano (los cinco importados en un proyecto TIA Portal V20 desechable con cultura `en-US`, y el PLC compiló con 0 errores; sin probar en ejecución) |
 | Compilado | La fuente se compiló en TIA Portal V20 con **0 errores y 0 avisos** |
 | Ejecutado | Se descargó a una CPU **virtual** y se observaron casos de comportamiento |
 | Evidencia | Fichero de evidencia con los valores observados |
@@ -204,8 +204,9 @@ def render() -> str:
         f"ejecutado con evidencia: {names}.\n"
     )
     parts.append(
-        f"- **{len(hand_written)} de {total}** incluyen un XML escrito a mano (solo `udt-motor` probado en TIA Portal V20; "
-        f"cultura `en-US` en los cinco para importar en proyecto por defecto, sin compilar): no cuenta como fuente.\n"
+        f"- **{len(hand_written)} de {total}** incluyen un XML escrito a mano (los cinco importados en un "
+        f"proyecto TIA Portal V20 desechable con cultura `en-US` y el PLC compiló con 0 errores, sin probar "
+        f"en ejecución): no cuenta como fuente.\n"
     )
     parts.append(
         f"- **{len(without_code)} de {total}** son fichas de diseño sin código. Son útiles como "

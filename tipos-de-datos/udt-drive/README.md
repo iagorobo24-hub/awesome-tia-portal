@@ -12,7 +12,7 @@ status: documented
 source: [xml-manual]
 ---
 
-> **Estado: ficha de diseño con XML importable.** La carpeta incluye `udt-drive.xml`, escrito a mano con el formato SIMATIC ML de Openness a partir de esta ficha. Solo `udt-motor` se probó en TIA Portal V20; el cambio de cultura a `en-US` se aplica a los cinco para que importen en un proyecto por defecto. **No se ha compilado ni probado en ejecución**. Las interfaces y ejemplos siguientes son propuestas sin prueba funcional.
+> **Estado: ficha de diseño con XML importable.** La carpeta incluye `udt-drive.xml`, escrito a mano con el formato SIMATIC ML de Openness a partir de esta ficha. **Se ha validado la importación en TIA Portal V20** (cultura `en-US`, que existe en un proyecto por defecto) **y la compilación del PLC con 0 errores y 0 avisos**; **no se ha probado en ejecución**. Las interfaces y ejemplos siguientes son propuestas sin prueba funcional.
 
 # UDT_Drive
 
@@ -98,8 +98,9 @@ Cada fabricante (Siemens G120/V20, ABB, Schneider, Yaskawa…) tiene su propio m
 
 `udt-drive.xml` se escribió a mano con el formato SIMATIC ML de Openness, a partir de la tabla de
 variables de arriba. No es una exportación de TIA Portal. Usa la cultura `en-US`, que existe en cualquier
-proyecto TIA Portal por defecto, por lo que **importa sin añadir idiomas**; trátalo como un borrador
-(no compilado ni probado en ejecución).
+proyecto TIA Portal por defecto, por lo que **importa sin añadir idiomas**. Se importó en un proyecto
+V20 desechable y el PLC compiló con 0 errores y 0 avisos; trátalo como un borrador (no probado en
+ejecución).
 
 1. En TIA Portal V20, abre un proyecto desechable.
 2. En el árbol del proyecto, clic derecho sobre **Tipos de datos PLC** → **Importar** y elige
