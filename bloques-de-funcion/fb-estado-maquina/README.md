@@ -17,11 +17,11 @@ level: basico
 
 Este bloque implementa una máquina de estados finita (FSM) sencilla y parametrizable. No depende de ningún otro recurso del repositorio, por lo que se puede importar y usar de forma independiente.
 
-- **Tipo:** Function Block (FB)
-- **Lenguaje:** SCL
-- **Estado:** documentado (sin fuente SCL ni .xml todavía; es una especificación de interfaz)
-- **TIA Portal:** V20 (no verificado)
-- **Familia PLC:** S7-1200 / S7-1500
+**Tipo:** Function Block (FB)  
+**Lenguaje:** SCL  
+**Estado:** documentado (sin fuente SCL ni .xml todavía; es una especificación de interfaz)  
+**TIA Portal:** V20 (no verificado)  
+**Familia PLC:** S7-1200 / S7-1500  
 
 ## ¿Qué problema resuelve?
 
@@ -43,14 +43,13 @@ En muchas máquinas y procesos se necesita pasar de un estado a otro según cond
 
 ## Cómo importarlo en TIA Portal
 
-Este recurso es una **ficha de diseño**: todavía no incluye fuente `.scl` ni exportación `.xml` importable.
+**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
+El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
 
-Cuando exista el archivo, los pasos son:
+Cuando exista la exportación, el procedimiento será:
 
-1. Descarga el archivo `fb-estado-maquina.xml` de esta carpeta.
-2. En TIA Portal, abre tu proyecto.
-3. Clic derecho sobre **Bloques de programa** → **Importar**.
-4. Selecciona el `.xml` y confirma.
+1. En TIA Portal, abre tu proyecto.
+2. En el árbol del proyecto, clic derecho sobre **Bloques de programa** → **Importar** → confirma.
 
 ## Ejemplo de uso
 
