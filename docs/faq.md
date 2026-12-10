@@ -43,6 +43,6 @@ inglés son bienvenidas e irán conviviendo por recurso.
 
 ## ¿Hay archivos XML importables?
 
-Hay **8 archivos XML**, en dos grupos. Tres salen de TIA Portal: los de `FB_AlarmLatch`, `FC_Escalado` y su arnés de pruebas. Los otros cinco son los UDT, **escritos a mano** y nunca importados.
+Hay **8 archivos XML**, en dos grupos. Tres salen de TIA Portal: los de `FB_AlarmLatch`, `FC_Escalado` y su arnés de pruebas. Los otros cinco son los UDT, **escritos a mano**: se importan en un proyecto TIA Portal V20 por defecto y compilan con 0 errores y 0 avisos.
 
-En ningún caso la presencia del XML demuestra una reimportación limpia desde cero: esa verificación sigue pendiente. Los otros 19 recursos son fichas de diseño, sin archivo.
+Los 5 UDT se han importado desde cero en un proyecto limpio. Falta ejecutar su lógica en PLCSIM, y la reimportación limpia de los XML exportados de los dos bloques sigue pendiente. Los otros 19 recursos son fichas de diseño, sin archivo.
