@@ -1,19 +1,31 @@
-# Hoja de ruta editorial
+# Hoja de ruta
 
-El repositorio crece por recursos **comprobables**, no por cantidad de fichas.
+El repositorio crece por recursos **comprobables**, no por cantidad de fichas. Esta página dice qué viene después y, sobre todo, qué no se promete.
 
-## Base disponible
+## Lo que ya funciona
 
-- Portada navegable, ilustración conceptual, catálogo con estados y criterios de contribución.
-- Guía de conexión IA ↔ TIA Portal V20 con límites de Openness, MCP, Computer Use y simulación.
-- Dos bloques con fuentes SCL y XML: `FB_AlarmLatch` y `FC_Escalado`, con evidencias documentadas de compilación V20 y ejecución PLCSIM; queda pendiente demostrar reimportación desde cero en un proyecto limpio.
+- Los **5 UDT** (`udt-motor`, `udt-alarm`, `udt-analog-input`, `udt-drive`, `udt-valve`) se importan en un proyecto TIA Portal V20 por defecto y compilan con 0 errores y 0 avisos. Sin probar en ejecución.
+- `FB_AlarmLatch` y `FC_Escalado` tienen fuente SCL, XML y evidencia de compilación V20 y ejecución en PLCSIM.
+- Catálogo, matriz de trazabilidad y validadores automáticos en el CI.
 
-## Próximos hitos
+## Qué viene después
 
-1. **Capturas reales:** proyecto de demostración desechable, inspección de bloques y prueba HMI compatible, con contexto y datos anonimizados.
-2. **Reimportación reproducible:** importar los XML de `FB_AlarmLatch` y `FC_Escalado` en un proyecto V20 limpio, volver a compilar y ejecutar casos de borde en PLCSIM; después incorporar otros bloques propios uno a uno.
-3. **Tutorial reproducible:** ejecutar la guía V20 en una instalación limpia y corregir los pasos que no resulten portables.
-4. **Catálogo curado:** revisar enlaces externos, licencias, versiones y criterios de admisión; actualizar fichas históricas que todavía describen capacidades no comprobadas.
-5. **Comunidad:** recibir issues y PR con pruebas, añadir traducciones y publicar demostraciones breves cuando el proceso de captura sea repetible.
+1. **Reimportar los dos bloques probados desde cero.** Importar el `.xml` de `FB_AlarmLatch` y `FC_Escalado` en un proyecto V20 limpio, compilar y comparar con la ficha. Hoy esa prueba no consta.
+2. **Pruebas de comportamiento en PLCSIM de los UDT.** Descargar a una CPU virtual y observar casos de borde. Hasta entonces, su estado es «documentado e importable», no «probado».
+3. **Cerrar los recursos documentados.** Los issues con la etiqueta
+   [`good first issue`](https://github.com/iagorobo24-hub/awesome-tia-portal/issues?q=is%3Aissue+label%3A%22good+first+issue%22)
+   piden el `.xml` de un bloque y la evidencia de compilación. Se cierran uno a uno, no en bloque.
+4. **Versión inglesa de las guías.** Empezando por la guía de conexión V20 y las rutas de aprendizaje. El resumen en inglés ya existe; falta el resto.
+5. **Capturas reales.** Proyecto de demostración desechable, con datos anonimizados y contexto de versión. Sin capturas de clientes.
 
-Para cada hito se registrará qué está verificado, qué está pendiente y la evidencia que permite reproducir la conclusión.
+## Qué no se promete
+
+- **Fechas de entrega.** Nadie mantiene esto a jornada completa.
+- **Compatibilidad con V18, V19 o S7-1200** hasta que alguien la pruebe y lo demuestre.
+- **Un bloque por cada ficha.** Las 19 fichas sin `.xml` son especificaciones; algunas pueden quedarse así.
+- **Nuevas fichas a cambio de cerrar las existentes.** El orden es cerrar primero.
+- **Código Safety** ni ejemplos pensados para producción sin validación propia.
+
+## Cómo se decide qué está verificado
+
+Las reglas, los estados y la rúbrica están en [`docs/calidad.md`](calidad.md). El detalle de cada carpeta, en la [matriz de trazabilidad](../MATRIZ-TRAZABILIDAD.md).

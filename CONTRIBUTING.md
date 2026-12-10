@@ -100,6 +100,8 @@ Vuelve a la página principal de tu repo y verás un botón que dice **"Compare 
 
 ## 📏 Reglas de Oro para que aceptemos tu aporte
 
+[Así decidimos qué está verificado](./docs/calidad.md): estados del catálogo, puertas de calidad y rúbrica de 100 puntos.
+
 - **Documentación**: el `README.md` debe explicar el problema, la interfaz, el uso, las dependencias, la versión probada y los límites.
 - **Evidencia**: distingue claramente fuente disponible, compilación, guardado y prueba funcional. Una captura sin contexto no demuestra funcionamiento.
 - **Limpieza**: no subas proyectos de cliente ni archivos masivos; comparte solo los archivos necesarios para el recurso.

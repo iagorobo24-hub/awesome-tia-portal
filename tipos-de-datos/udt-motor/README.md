@@ -8,7 +8,7 @@ plc_family: [s7-1200, s7-1500]
 depends_on: []
 used_by: [bloques-de-funcion/fb-motor, hmi/faceplate-motor]
 tags: [motor, control, udt]
-status: documented
+status: imported
 source: [xml-manual]
 build: 0 errores y 0 avisos
 ---

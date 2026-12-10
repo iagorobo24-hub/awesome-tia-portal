@@ -36,3 +36,12 @@ __pycache__/
 
 # Informe de trabajo de una sesión local: no se publica.
 docs/validacion-local-2026-11-16.md
+
+# Trabajo interno: se queda en la maquina, nunca en el repositorio publico.
+_interno/
+docs/*-local*.md
+docs/validacion-local*.md
+*.log
+*.bak
+.cursor/
+worktrees/

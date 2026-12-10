@@ -29,6 +29,7 @@
   "globs": [
     "**/*.md",
     "!node_modules",
-    "!_plantillas"
+    "!_plantillas",
+    "!_interno"
   ]
 }

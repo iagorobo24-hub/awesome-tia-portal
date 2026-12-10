@@ -3,6 +3,8 @@
 - [Rutas de aprendizaje](docs/rutas/)
 - [Glosario ES-EN](docs/glosario.md)
 - [FAQ](docs/faq.md)
+- [Criterios de calidad](docs/calidad.md)
+- [Métricas](docs/metricas.md)
 - [Vídeos y formación](docs/videos.md)
 
 - Recursos
