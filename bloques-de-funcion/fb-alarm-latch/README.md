@@ -12,7 +12,7 @@ status: verified
 source: [scl, xml]
 build: 0 errores y 0 avisos
 run: 65/65 pasos, 9 casos
-evidence: [evidencia-plcsim-2026-10-21.json]
+evidence: [evidencia-plcsim-2026-10-21.json, evidencia-reimportacion-2026-12-10.json]
 ---
 
 # FB_AlarmLatch
@@ -35,7 +35,8 @@ Enclava una alarma de proceso, conserva una alarma que ya desapareció sin recon
 - **El simulador, verificado sano (estado del 19/10, ya superado):** la instancia se inspeccionó a fondo: `PLC_1` (`nameCode 0x0`), CPU `1513` (= *1513-1 PN*, la del proyecto), IP `192.168.0.1`, una sola instancia registrada. Del lado de TIA, su configuración PG/PC guardada (`Settings.xml`) apunta al driver `PLCSIM.TCPIP.1`, que **no existe en el registro**; probarlo con otro valor no cambió ni la ruta ni el fallo. Detalle en los hallazgos H-33 a H-36 del [informe de ejecución](informe-ejecucion-2026-10-19.md).
 - **Comportamiento en PLCSIM: verificado (2026-10-21).** Los nueve casos del [protocolo](protocolo-plcsim.md) se observaron con valores reales: el plan de 65 pasos pasó **65/65** y las nueve transiciones de comportamiento son correctas. La [evidencia del 2026-10-21](evidencia-plcsim-2026-10-21.json) los recoge con los valores observados, y la [captura del Control Panel](assets/plcsim-control-panel-2026-10-21.png) deja ver la instancia `PLC_1` en marcha. La [evidencia del 2026-10-19](evidencia-plcsim-2026-10-19.json) refleja el estado anterior (compilación verificada, ejecución no) y se conserva como registro de esa tanda.
 - **Inspección del 24/09/2026:** TIA V20 abrió el fixture; la ruta PG/PC virtual de Siemens apareció en la comprobación de descarga, junto a una interfaz física. Eso **no acredita una descarga ni una ejecución**. [Registro del preflight](evidencia-preflight-2026-09-24.json).
-- **Pendiente:** importación del XML desde cero y matriz de CPU/HSP completa. La descarga y el comportamiento en PLCSIM están verificados desde el 21/10/2026. No se declara listo para producción. Documentos preparados para ejecutar: [arnés OB1](arnes-ob1.md), [protocolo PLCSIM](protocolo-plcsim.md) (+ [plantilla de evidencia](evidencia-plcsim-plantilla.json)) y [exportación XML](exportacion-xml.md).
+- **Reimportación desde cero: verificada (2026-12-10).** El `FB_AlarmLatch.xml` publicado se importó en un proyecto V20 **nuevo y vacío** (CPU 1513, `6ES7 513-1AM03-0AB0/V3.1`), creado para esta prueba y sin reutilizar fixtures anteriores. TIA creó `FB_AlarmLatch [FB2, SCL]` y el PLC compiló con **0 errores y 0 avisos**. [Evidencia de la reimportación](evidencia-reimportacion-2026-12-10.json). Esto acredita que el XML publicado corresponde a un bloque que compila; el comportamiento en PLCSIM no se repitió en esta prueba.
+- **Pendiente:** matriz de CPU/HSP completa y repetir los nueve casos en PLCSIM sobre este proyecto limpio. No se declara listo para producción. Documentos preparados para ejecutar: [arnés OB1](arnes-ob1.md), [protocolo PLCSIM](protocolo-plcsim.md) (+ [plantilla de evidencia](evidencia-plcsim-plantilla.json)) y [exportación XML](exportacion-xml.md).
 
 ![Editor SCL de FB_AlarmLatch en TIA Portal V20, proyecto de demostración](assets/tia-v20-fb-alarm-latch-2026-09-24.jpg)
 

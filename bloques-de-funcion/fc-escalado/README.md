@@ -12,7 +12,7 @@ status: verified
 source: [scl, xml]
 build: 0 errores y 0 avisos
 run: 33/33 pasos, 9 casos
-evidence: [evidencia-plcsim-2026-10-21.json]
+evidence: [evidencia-plcsim-2026-10-21.json, evidencia-reimportacion-2026-12-10.json]
 ---
 
 # FC_Escalado
@@ -38,6 +38,7 @@ evidence: [evidencia-plcsim-2026-10-21.json]
   (PLCSIM Advanced V7.0, modo TCP/IP), `GoOnline` → `Online`, y un plan de **33 pasos que pasó
   33/33** con los nueve casos de escalado correctos.
   [Evidencia estructurada](evidencia-plcsim-2026-10-21.json).
+- **Reimportación desde cero (2026-12-10):** el `FC_Escalado.xml` publicado se importó en un proyecto V20 **nuevo y vacío** (CPU 1513), creado para esta prueba, y compiló con **0 errores y 0 avisos**. TIA creó `FC_Escalado [FC1, SCL]` y la interfaz importada (`iValorCrudo`, `iRawMin`, `iRawMax`, `rEscalaMin`, `rEscalaMax`, `rEscalado`) coincide con el `.scl`. [Evidencia de la reimportación](evidencia-reimportacion-2026-12-10.json). **Diferencia anotada:** el hash del XML publicado (`D6610D55…`) no coincide con el `exportedXmlSha256` de la evidencia del 21/10 (`B1B0AAA4…`); el archivo actual es válido y compila, pero la evidencia antigua apuntaba a otra copia.
 - **Arnés:** OB1 en SCL que llama al bloque cada ciclo, con la tabla de tags `Agent_Escalado`.
   El SCL exacto que se ejecutó está en [OB1_Arnes-ejecutado.scl](OB1_Arnes-ejecutado.scl) y el
   detalle en [arnes-ob1.md](arnes-ob1.md).

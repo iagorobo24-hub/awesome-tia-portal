@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "resource": "FB_AlarmLatch.xml",
+  "kind": "reimportacion desde cero en proyecto limpio",
+  "log": "C:/Temp/tia-reimport.log",
+  "xmlSha256": "B3ADB41BF5C903360722CAEE62B7D57691C2D96A16A9AD5120C21A4479886295",
+  "sclSha256": "139D94B56F2E402A716E97C7158F94C22F7394DBA6CB34F9AE7042A215A609FE",
+  "previousEvidence": "evidencia-plcsim-2026-10-21.json",
+  "environment": {
+    "engineering": "TIA Portal V20 (Openness V20, API tipada)",
+    "mode": "TiaPortalMode.WithoutUserInterface (sesion aislada)",
+    "cpuOrderNumber": "6ES7 513-1AM03-0AB0/V3.1 (CPU 1513-1 PN)",
+    "deviceName": "PLC_1",
+    "project": "C:\\Temp\\TiaReimportProj\\ReimportV20\\ReimportV20.ap20",
+    "projectKind": "proyecto nuevo y vacio; no se reutilizo ningun proyecto ni fixture anterior"
+  },
+  "checks": {
+    "freshProject": "passed",
+    "import": {
+      "api": "PlcSoftware.BlockGroup.Blocks.Import(FileInfo, ImportOptions.None)",
+      "result": "OK",
+      "block": "FB_AlarmLatch [FB2, SCL]"
+    },
+    "softwareCompile": {
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    "plcsim": {
+      "status": "no ejecutado",
+      "reason": "PLCSIM Advanced V7.0 estaba en marcha, pero la descarga documentada exige una sesion Openness adjunta a TIA Portal abierto (AttachToOpenProject) y un arnes ciclico en el proyecto. Este proyecto limpio solo contiene el bloque importado: no hay OB1 con llamada ni tabla de tags, asi que no se descargo nada ni se forzo el entorno."
+    }
+  },
+  "differences": [
+    "La evidencia del 2026-09-23 (evidencia-tia-v20-2026-09-23.json) registra un sourceSha256 de 33 caracteres hexadecimales; no es un SHA-256 valido. El .scl actual coincide con el hash de la evidencia del 2026-10-21 (139D94B5...), que se considera el bueno."
+  ],
+  "scope": "Acredita que el XML publicado se importa desde cero y compila en V20. No acredita comportamiento en ejecucion."
+}

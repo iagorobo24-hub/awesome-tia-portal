@@ -36,7 +36,7 @@
 
 | Recurso | Tipo | Fuente | Compilado | Ejecutado | Evidencia |
 |---|---|:---:|:---:|:---:|---|
-| [`fb-alarm-latch`](./bloques-de-funcion/fb-alarm-latch/) | FB_AlarmLatch | ✅ SCL + XML | ✅ 0 errores y 0 avisos | ✅ 65/65 pasos, 9 casos | [`evidencia-plcsim-2026-10-21.json`](./bloques-de-funcion/fb-alarm-latch/evidencia-plcsim-2026-10-21.json) |
+| [`fb-alarm-latch`](./bloques-de-funcion/fb-alarm-latch/) | FB_AlarmLatch | ✅ SCL + XML | ✅ 0 errores y 0 avisos | ✅ 65/65 pasos, 9 casos | [`evidencia-plcsim-2026-10-21.json`](./bloques-de-funcion/fb-alarm-latch/evidencia-plcsim-2026-10-21.json), [`evidencia-reimportacion-2026-12-10.json`](./bloques-de-funcion/fb-alarm-latch/evidencia-reimportacion-2026-12-10.json) |
 | [`fb-analog-input`](./bloques-de-funcion/fb-analog-input/) | FB_AnalogInput | ❌ | ❌ | ❌ | — |
 | [`fb-control-pid`](./bloques-de-funcion/fb-control-pid/) | FB_ControlPID | ❌ | ❌ | ❌ | — |
 | [`fb-edge-counter`](./bloques-de-funcion/fb-edge-counter/) | FB_EdgeCounter | ❌ | ❌ | ❌ | — |
@@ -46,7 +46,7 @@
 | [`fb-pulse-gen`](./bloques-de-funcion/fb-pulse-gen/) | FB_PulseGen | ❌ | ❌ | ❌ | — |
 | [`fb-secuenciador-pasos`](./bloques-de-funcion/fb-secuenciador-pasos/) | FB_SecuenciadorPasos | ❌ | ❌ | ❌ | — |
 | [`fb-valve`](./bloques-de-funcion/fb-valve/) | FB_Valve | ❌ | ❌ | ❌ | — |
-| [`fc-escalado`](./bloques-de-funcion/fc-escalado/) | FC_Escalado | ✅ SCL + XML | ✅ 0 errores y 0 avisos | ✅ 33/33 pasos, 9 casos | [`evidencia-plcsim-2026-10-21.json`](./bloques-de-funcion/fc-escalado/evidencia-plcsim-2026-10-21.json) |
+| [`fc-escalado`](./bloques-de-funcion/fc-escalado/) | FC_Escalado | ✅ SCL + XML | ✅ 0 errores y 0 avisos | ✅ 33/33 pasos, 9 casos | [`evidencia-plcsim-2026-10-21.json`](./bloques-de-funcion/fc-escalado/evidencia-plcsim-2026-10-21.json), [`evidencia-reimportacion-2026-12-10.json`](./bloques-de-funcion/fc-escalado/evidencia-reimportacion-2026-12-10.json) |
 
 ---
 
