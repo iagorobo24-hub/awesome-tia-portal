@@ -17,11 +17,11 @@ level: medio
 
 Bloque de control PID reutilizable para regulación de temperatura, presión, caudal u otras variables de proceso. Implementa los términos proporcional, integral y derivativo de forma independiente, con protección contra el devaneo integral (anti-windup) y límite de salida configurable.
 
-- **Tipo:** Function Block (FB)
-- **Lenguaje:** SCL
-- **Estado:** documentado (sin fuente SCL ni .xml todavía; es una especificación de interfaz)
-- **TIA Portal:** V20 (no verificado)
-- **Familia PLC:** S7-1200 / S7-1500
+**Tipo:** Function Block (FB)  
+**Lenguaje:** SCL  
+**Estado:** documentado (sin fuente SCL ni .xml todavía; es una especificación de interfaz)  
+**TIA Portal:** V20 (no verificado)  
+**Familia PLC:** S7-1200 / S7-1500  
 
 ## ¿Qué problema resuelve?
 
@@ -49,14 +49,13 @@ Regular una variable de proceso (temperatura, presión, nivel, caudal) mantenié
 
 ## Cómo importarlo en TIA Portal
 
-Este recurso es una **ficha de diseño**: todavía no incluye fuente `.scl` ni exportación `.xml` importable.
+**No hay archivo importable todavía.** Esta carpeta no incluye `.xml` ni `.scl`.
+El contenido de esta ficha es un diseño, sin compilar ni probar en TIA Portal.
 
-Cuando exista el archivo, los pasos son:
+Cuando exista la exportación, el procedimiento será:
 
-1. Descarga el archivo `fb-control-pid.xml` de esta carpeta.
-2. En TIA Portal, abre tu proyecto.
-3. Clic derecho sobre **Bloques de programa** → **Importar**.
-4. Selecciona el `.xml` y confirma.
+1. En TIA Portal, abre tu proyecto.
+2. En el árbol del proyecto, clic derecho sobre **Bloques de programa** → **Importar** → confirma.
 
 ## Ejemplo de uso
 
