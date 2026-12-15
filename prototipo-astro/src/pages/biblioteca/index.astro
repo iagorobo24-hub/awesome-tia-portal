@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {toUrl} from "../../lib/paths.js";
 import Catalog from '../../components/Catalog.astro';
 
 
@@ -11,7 +12,8 @@ import Catalog from '../../components/Catalog.astro';
 >
   <header class="sl-page">
     <h1>Biblioteca de recursos</h1>
-    <p>Catálogo de piezas reutilizables para Siemens TIA Portal V20. Usa los filtros para reducir resultados y elige entre vista de tarjetas o tabla.</p>
+    <p>Catálogo de piezas reutilizables para Siemens TIA Portal V20. Combina filtros, selecciona recursos y contrasta sus interfaces y evidencias.</p>
+  <div class="library-hub-links"><a class="btn-outline" href={toUrl("/biblioteca/comparar/")}>Comparar recursos</a><a class="btn-ghost" href={toUrl("/favoritos/")}>Mis favoritos</a><a class="btn-ghost" href={toUrl("/validacion/matriz/")}>Matriz de trazabilidad</a></div>
   </header>
 
   <Catalog />
