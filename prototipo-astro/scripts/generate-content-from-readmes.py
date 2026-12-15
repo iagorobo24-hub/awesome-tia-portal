@@ -80,6 +80,21 @@ def normalize_body_for_web(body: str) -> str:
     return "".join(lines)
 
 
+def resource_summary(body: str) -> str:
+    """Use only the introductory blockquote immediately after the resource H1.
+
+    A status banner before H1 is not a description; never synthesize claims.
+    The original README and its validation metadata are unchanged.
+    """
+    match = re.search(r"(?m)^# [^\r\n]+\r?\n(?:[ \t]*\r?\n)*((?:>[^\r\n]*(?:\r?\n|$))+)", body)
+    if not match:
+        return ""
+    text = " ".join(line.lstrip("> ").strip() for line in match.group(1).splitlines())
+    text = MD_LINK_RE.sub(r"\1", text)
+    text = re.sub(r"<[^>]*>", "", text).replace("**", "").replace("\x60", "")
+    return " ".join(text.split())
+
+
 def parse_frontmatter(text: str) -> tuple[dict | None, str]:
     """Extrae frontmatter YAML y cuerpo del texto de un README."""
     m = FRONTMATTER_RE.match(text)
@@ -398,6 +413,9 @@ def generate() -> int:
 
             # title es obligatorio en el esquema de Astro; se deriva de name.
             fm["title"] = fm.get("title") or fm["name"]
+            summary = fm.get("description") or resource_summary(body)
+            if summary:
+                fm["description"] = summary
 
             # Construye el fichero generado. El frontmatter YAML debe ir al
             # principio del archivo para que Astro lo reconzca.
@@ -406,14 +424,16 @@ def generate() -> int:
             lines.append("# GENERADO AUTOMÁTICAMENTE desde el README original. NO EDITAR MANUALMENTE.")
             lines.append(f"# Fuente: {readme_file.relative_to(REPO).as_posix()}")
             # Escribe frontmatter ordenado
-            ordered_keys = ["title", "name", "type", "status", "level",
+            ordered_keys = ["title", "description", "name", "type", "status", "level",
                             "tia_version", "tia_compat", "plc_family", "hmi_panel",
                             "depends_on", "used_by", "tags", "source", "build", "run", "evidence"]
             seen: set[str] = set()
             for key in ordered_keys:
                 if key in fm:
                     val = fm[key]
-                    if isinstance(val, list):
+                    if key == "description":
+                        lines.append(f"{key}: {json.dumps(str(val), ensure_ascii=False)}")
+                    elif isinstance(val, list):
                         lines.append(f"{key}: [{', '.join(val)}]")
                     else:
                         lines.append(f"{key}: {val}")

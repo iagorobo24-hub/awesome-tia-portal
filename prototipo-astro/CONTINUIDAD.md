@@ -235,3 +235,12 @@ Acabados del bloque: clases compartidas para los metadatos de ficha y
 etiquetas de teclado; al ampliar el viewport, el menú móvil se cierra y
 restaura el foco sin dejar el contenido inerte. La prueba de experiencia
 comprueba navegación real por clic, búsqueda y cambio de viewport.
+
+Revisión visual del run 49647385988 (dd223dd): 118 pruebas de experiencia,
+242 unitarias, 526 HTML, 30 descargas, 75 Playwright, 368 históricas, 96
+variantes axe sin infracciones y Lighthouse 99–100 en rendimiento,
+100 en accesibilidad, buenas prácticas y SEO en ocho rutas. Se inspeccionaron
+capturas de portada a 320, 768 y 1366 px, en ambos temas. Se ajusta el flujo
+visual de 320 px a pasos verticales para evitar texto comprimido, y se
+obtienen las descripciones del bloque introductorio posterior al H1 de los
+README canónicos, sin inventar estados ni editar los recursos originales.
