@@ -26,7 +26,6 @@ import { browserScript } from './legacy-resolver.js';
 
 const base = BASE_PATH.replace(/\/$/, ''); // '/awesome-tia-portal'
 
-let outputDirGlobal = join(process.cwd(), 'dist');
 
 /**
  * Inyecta el resolvedor histórico de Docsify (#/) como script inline en todos
@@ -153,7 +152,7 @@ export default {
       }
       // eslint-disable-next-line no-console
       console.log(
-        `[base-url-integration] ${rewritten}/${htmlFiles} archivos HTML con URLs resueltas contra la base ${base} (${outputDir})`
+        `[base-url-integration] ${rewritten}/${htmlFiles.length} archivos HTML con URLs resueltas contra la base ${base} (${outputDir})`
       );
       // Generar e inyectar el resolvedor histórico de Docsify (#/) en todos los
       // HTML de dist. El index se construye desde la colección canónica de
@@ -170,7 +169,7 @@ export default {
       // No se publican tests, scripts de construcción, fixtures ni archivos de
       // desarrollo (CONT03.6). Si alguna dependencia de browser imprescindible
       // no pudiera publicarse, la construcción falla.
-      copiarLibARDist();
+      copiarLibARDist(outputDir);
       if (pending.length > 0) {
         throw new Error(
           `[base-url-integration] Transformación incompleta: ${pending.length} enlace(s) interno(s) raíz-relativa sin resolver:\n${pending.join('\n')}`
@@ -192,14 +191,13 @@ export default {
  * Esto satisface CONT03.6: no se publican tests ni archivos internos, pero sí
  * las dependencias de runtime indispensables para el navegador.
  */
-function copiarLibARDist() {
+function copiarLibARDist(outputDir) {
   const srcLib = join(process.cwd(), 'src', 'lib');
-  const distLib = join(outputDirGlobal, 'lib');
+  const distLib = join(outputDir, 'lib');
   const mathSrc = join(srcLib, 'math');
   const mathDist = join(distLib, 'math');
-  if (!fsExistsSync(mathSrc)) {
-    console.warn('[base-url-integration] src/lib/math/ no encontrado; no se publica /lib/');
-    return;
+  if (!existsSync(mathSrc)) {
+    throw new Error('src/lib/math/ no encontrado; runtime imprescindible');
   }
   mkdirSync(mathDist, { recursive: true });
   copyDirRecursive(mathSrc, mathDist);
@@ -208,29 +206,18 @@ function copiarLibARDist() {
   for (const nombre of ['validation.js', 'export.js']) {
     const origen = join(srcLib, nombre);
     const destino = join(distLib, nombre);
-    if (fsExistsSync(origen)) {
-      copyFileSync(origen, destino);
-    }
+    if (!existsSync(origen)) throw new Error('Módulo runtime ausente: ' + nombre);
+    copyFileSync(origen, destino);
   }
   console.log(`[base-url-integration] Módulos de runtime publicados en ${distLib}`);
   // Publicar el manifiesto de descargas para que las páginas puedan recuperarlo
   // por HTTP sin incrustar JSON en el HTML (evita que verify-downloads detecte
   // rutas falsas dentro del contenido embebido).
   const manifestSrc = join(process.cwd(), 'src', 'assets', 'downloads-manifest.json');
-  const manifestDist = join(outputDirGlobal, 'downloads-manifest.json');
-  if (fsExistsSync(manifestSrc)) {
-    copyFileSync(manifestSrc, manifestDist);
-    console.log(`[base-url-integration] Manifiesto de descargas publicado en ${manifestDist}`);
-  }
-}
-
-function fsExistsSync(p) {
-  try {
-    fs.statSync(p);
-    return true;
-  } catch (e) {
-    return false;
-  }
+  const manifestDist = join(outputDir, 'downloads-manifest.json');
+  if (!existsSync(manifestSrc)) throw new Error('Manifiesto de descargas ausente');
+  copyFileSync(manifestSrc, manifestDist);
+  console.log(`[base-url-integration] Manifiesto de descargas publicado en ${manifestDist}`);
 }
 
 function copyDirRecursive(src, dest) {
