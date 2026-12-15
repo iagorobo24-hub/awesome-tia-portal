@@ -413,6 +413,7 @@ def generate() -> int:
 
             # title es obligatorio en el esquema de Astro; se deriva de name.
             fm["title"] = fm.get("title") or fm["name"]
+            fm["repo_path"] = readme_file.relative_to(REPO).as_posix()
             summary = fm.get("description") or resource_summary(body)
             if summary:
                 fm["description"] = summary
@@ -424,14 +425,14 @@ def generate() -> int:
             lines.append("# GENERADO AUTOMÁTICAMENTE desde el README original. NO EDITAR MANUALMENTE.")
             lines.append(f"# Fuente: {readme_file.relative_to(REPO).as_posix()}")
             # Escribe frontmatter ordenado
-            ordered_keys = ["title", "description", "name", "type", "status", "level",
+            ordered_keys = ["title", "description", "repo_path", "name", "type", "status", "level",
                             "tia_version", "tia_compat", "plc_family", "hmi_panel",
                             "depends_on", "used_by", "tags", "source", "build", "run", "evidence"]
             seen: set[str] = set()
             for key in ordered_keys:
                 if key in fm:
                     val = fm[key]
-                    if key == "description":
+                    if key in {"description", "repo_path"}:
                         lines.append(f"{key}: {json.dumps(str(val), ensure_ascii=False)}")
                     elif isinstance(val, list):
                         lines.append(f"{key}: [{', '.join(val)}]")

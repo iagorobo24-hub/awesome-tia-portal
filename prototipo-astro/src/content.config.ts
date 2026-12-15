@@ -9,6 +9,7 @@ const docs = defineCollection({
     description: z.string().optional(),
     // Modelo canónico de frontmatter (WEB02.1)
     name: z.string().optional(),
+    repo_path: z.string().optional(),
     type: z.enum(['udt', 'fb', 'fc', 'ob', 'hmi-faceplate', 'hmi-pantalla', 'plantilla']).optional(),
     status: z.enum(['planned', 'documented', 'imported', 'verified', 'wip']).optional(),
     level: z.enum(['basico', 'medio', 'avanzado']).optional(),

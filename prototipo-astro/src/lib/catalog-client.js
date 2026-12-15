@@ -55,5 +55,5 @@ async function init(root){
  $('cat-export').addEventListener('click',()=>{if(!selected.size)return;const value=selectionManifest(resources,selected);const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='awesome-tia-seleccion.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);say('Manifiesto de selección generado.')});
  window.addEventListener('popstate',restore);
  window.addEventListener('storage',()=>{if(favorite.checked)render()});
- root.addEventListener('click',e=>{if(e.target.closest?.('[data-favorite]')&&favorite.checked)queueMicrotask(()=>render())});
+ document.addEventListener('portal-favorites-changed',()=>{if(favorite.checked)render()});
 }
