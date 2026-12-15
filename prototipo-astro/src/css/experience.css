@@ -106,3 +106,12 @@
 .ficha-evidence-list li{margin-bottom:.25rem}
 .ficha-relations{margin-bottom:var(--sl-space-4)}
 .ficha-relations ul{margin:.5rem 0 0;padding-left:1.2rem;color:var(--sl-color-light)}
+
+/* On narrow handsets, use the same flow as three compact vertical steps. */
+@media(max-width:380px){
+ .console-flow{grid-template-columns:1fr;gap:.35rem}
+ .console-flow>div{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;justify-items:start;text-align:left;padding:.6rem;column-gap:.6rem;row-gap:.1rem}
+ .console-flow>div>.portal-icon{grid-row:1/3;align-self:center}
+ .console-flow>div>strong,.console-flow>div>small{overflow-wrap:anywhere;min-width:0}
+ .console-flow>.portal-icon{justify-self:center;transform:rotate(90deg)}
+}

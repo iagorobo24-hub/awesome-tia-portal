@@ -13,6 +13,7 @@ const axe=require('axe-core');
   const goto=async(p)=>{const r=await page.goto(base+p,{waitUntil:'networkidle'});check(r.status()===200,'HTTP '+p)};
   await goto('/');
   check(await page.locator('.portal-hero h1').count()===1,'Hero único');
+  check(await page.locator('.home-featured .resource-card p').count()===3,'Destacados con resumen canónico');
   const metrics=await page.locator('.home-metrics .metric-value').allTextContents();
   check(metrics.length>=4&&Number(metrics[0])===metrics.slice(1).map(Number).reduce((a,b)=>a+b,0),'Métricas coherentes con estados actuales');
   const allLinks=await page.locator('.desktop-nav a,.mobile-menu a,.portal-home a').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.href))]);
@@ -49,6 +50,7 @@ const axe=require('axe-core');
    await page.setViewportSize({width,height:900});await goto('/');
    await page.evaluate(t=>{localStorage.setItem('tia-portal-theme',t);document.documentElement.setAttribute('data-theme',t)},theme);
    check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Portada sin desbordamiento '+width+' '+theme);
+   check(await page.locator('.console-flow>div').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)),'Flujo sin texto recortado '+width+' '+theme);
    await page.screenshot({path:path.join(out,'home-'+width+'-'+theme+'.png'),fullPage:true});
    if(width===320||width===1366){
     await page.addScriptTag({content:axe.source});let result=await page.evaluate(()=>axe.run());check(result.violations.length===0,'Axe portada '+width+' '+theme+' '+JSON.stringify(result.violations.map(v=>v.id)));

@@ -21,5 +21,13 @@ class MarkdownPresentationTests(unittest.TestCase):
         source = "```text\n```scl\n# still code\n```\n# heading\n"
         self.assertEqual(normalize(source), source.replace("# heading", "## heading"))
 
+    def test_summary_after_h1_not_status_banner(self):
+        source = "> **Estado:** pendiente\n\n# UDT_Motor\n\n> Estructura de motor con `marcha` y **confirmación**.\n> Segunda línea.\n\n## Interfaz\n"
+        self.assertEqual(generator.resource_summary(source), "Estructura de motor con marcha y confirmación. Segunda línea.")
+    def test_summary_preserves_colons_and_quotes(self):
+        self.assertEqual(generator.resource_summary('# Recurso\n\n> Señal: "REAL".\n'), 'Señal: "REAL".')
+    def test_no_invented_description(self):
+        self.assertEqual(generator.resource_summary('# Recurso\n\n## Interfaz\n> Otro apartado.\n'), "")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

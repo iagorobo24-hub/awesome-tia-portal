@@ -28,6 +28,7 @@ const {
   artifact,
 } = Astro.props;
 
+const levelLabel: Record<string,string> = {basico:"Básico",medio:"Intermedio",avanzado:"Avanzado"};
 const badgeClass = {
   verified: 'validation-badge--verified',
   imported: 'validation-badge--imported',
@@ -47,12 +48,12 @@ const badgeLabel = {
 
 <article class="resource-card" data-artifact={artifact ?? ''} data-name={name.toLowerCase()} data-description={(description ?? '').toLowerCase()} data-type={type ?? 'otro'} data-status={status} data-level={level ?? ''} data-tags={(tags ?? []).join(' ').toLowerCase()} data-tia-version={String(tia_version ?? '')} data-plc-family={(plc_family ?? []).join(' ')}>
   <div class="resource-card-heading"><h2><a href={href}>{name}</a></h2><FavoriteButton slug={folder} name={name}/></div>
-  <p>{description}</p>
+  {description && description !== name && <p>{description}</p>}
   <div class="meta">
     <span class={`validation-badge ${badgeClass}`}>{badgeLabel}</span>
     {tia_version && <span>{tia_version}</span>}
     {plc_family?.length && <span>{plc_family.join(' / ')}</span>}
-    {level && <span>{level}</span>}
+    {level && <span>{levelLabel[level]??level}</span>}
     {tags?.length && <span>{tags.join(', ')}</span>}
   </div>
 </article>
