@@ -16,7 +16,7 @@ export function buildLibrary(docs,manifest,interfaces){
  return docs.map(({id,data})=>{
   const artifacts=(manifest[id]??[]).map(e=>({...e,href:toUrl(e.href)}));
   const iface=Object.values(interfaces).find(x=>x.slug===id)??null;
-  return {id,name:data.name??id,description:data.description??'',type:data.type??'',status:data.status??'documented',level:data.level??'',tia:data.tia_version??'',compat:data.tia_compat??[],plc:data.plc_family??[],hmi:data.hmi_panel??[],tags:data.tags??[],sources:data.source??[],build:data.build??null,run:data.run??null,evidence:(data.evidence??[]).map(file=>({file,href:artifacts.find(a=>a.file===file&&a.type==='evidence')?.href??null})),depends:(data.depends_on??[]).map(relation),usedBy:(data.used_by??[]).map(relation),artifacts,formats:[...new Set(artifacts.map(a=>a.type))].sort(),interface:iface,href:toUrl('/biblioteca/ficha/'+id+'/')};
+  return {id,name:data.name??id,description:data.description??'',repoPath:data.repo_path??null,type:data.type??'',status:data.status??'documented',level:data.level??'',tia:data.tia_version??'',compat:data.tia_compat??[],plc:data.plc_family??[],hmi:data.hmi_panel??[],tags:data.tags??[],sources:data.source??[],build:data.build??null,run:data.run??null,evidence:(data.evidence??[]).map(file=>({file,href:artifacts.find(a=>a.file===file&&a.type==='evidence')?.href??null})),depends:(data.depends_on??[]).map(relation),usedBy:(data.used_by??[]).map(relation),artifacts,formats:[...new Set(artifacts.map(a=>a.type))].sort(),interface:iface,href:toUrl('/biblioteca/ficha/'+id+'/')};
  }).sort((a,b)=>a.name.localeCompare(b.name,'es')||a.id.localeCompare(b.id));
 }
 export function matchesResource(item,filters,saved=new Set()){

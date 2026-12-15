@@ -16,25 +16,9 @@ const toc = headings.filter(h=>h.depth===2||h.depth===3);
 // Manifiesto de descargas con nombres reales de archivo y hashes SHA-256
 // (generado deterministicamente desde las carpetas originales por el script de build).
 import downloadsManifest from '../assets/downloads-manifest.json';
-import { getCollection } from 'astro:content';
-import { claveRecurso } from '../lib/dependencies.js';
 import { toUrl } from '../lib/paths';
 import FavoriteButton from './FavoriteButton.astro';
 import ResourceDetails from './ResourceDetails.astro';
-
-// Las relaciones de los metadatos son rutas ('bloques-de-funcion/fb-motor').
-// Se resuelven a la ficha y nombre del recurso cuando existen en la colección;
-// si no, se muestra la referencia literal sin inventar un enlace.
-const docs = await getCollection('docs');
-const porClave = new Map(
-  docs.map((d) => [claveRecurso(d.id), { slug: d.id, nombre: String(d.data.name ?? d.id) }])
-);
-function resolverRelacion(ref: string) {
-  const destino = porClave.get(claveRecurso(ref));
-  return destino
-    ? { href: toUrl(`/biblioteca/ficha/${destino.slug}/`), label: destino.nombre }
-    : { label: ref };
-}
 
 const sourceLinks: { label: string; href: string; hash?: string; size?: number }[] =
   (downloadsManifest as Record<string, Array<{ label: string; href: string; hash: string; size: number }>>)[slug] ?? [];
@@ -68,10 +52,7 @@ const badgeClass = {
 const badgeLabel = statusLabels[data.status ?? 'documented'] ?? (data.status ?? 'Documentado');
 const typeLabel = typeLabels[data.type ?? ''] ?? (data.type ?? '');
 const tags: string[] = data.tags ?? [];
-const source: string[] = data.source ?? [];
 const evidence: string[] = data.evidence ?? [];
-const dependsOn: string[] = data.depends_on ?? [];
-const usedBy: string[] = data.used_by ?? [];
 ---
 
 <article class="ficha">

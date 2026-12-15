@@ -2,7 +2,7 @@ name: Estilo Markdown
 
 on:
   push:
-    branches: [ main, web/redesign-foundations, web/fin-01-03-experience ]
+    branches: [ main, web/redesign-foundations, web/fin-01-03-experience, web/fin-04-05-library ]
     paths:
       - '**/*.md'
       - '.markdownlint-cli2.jsonc'

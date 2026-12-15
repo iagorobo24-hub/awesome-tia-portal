@@ -23,7 +23,7 @@ document.addEventListener('click',event=>{
  if(!button)return;
  const slug=button.dataset.favorite;if(!slug||!/^[a-z0-9-]{1,100}$/.test(slug))return;
  const next=new Set(saved);if(next.has(slug))next.delete(slug);else next.add(slug);
- try{localStorage.setItem(key,JSON.stringify([...next]));saved=next;render();announce(saved.has(slug)?'Recurso guardado en favoritos.':'Recurso eliminado de favoritos.')}
+ try{localStorage.setItem(key,JSON.stringify([...next]));saved=next;render();document.dispatchEvent(new Event('portal-favorites-changed'));announce(saved.has(slug)?'Recurso guardado en favoritos.':'Recurso eliminado de favoritos.')}
  catch{announce('El navegador no permite guardar favoritos.')}
  if(button.closest('[data-favorite-item]')?.hidden)document.getElementById('favorites-summary')?.focus();
 });
