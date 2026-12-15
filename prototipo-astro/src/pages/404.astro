@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -15,17 +16,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </header>
     <div class="category-grid">
       <a href="/" class="category-card" aria-label="Volver a la portada">
-        <span class="cat-icon">🏠</span>
+        <span class="cat-icon"><Icon name="home"/></span>
         <h3>Portada</h3>
         <p>Regresa al inicio del portal.</p>
       </a>
       <a href="/biblioteca/" class="category-card" aria-label="Ir al catálogo">
-        <span class="cat-icon">📚</span>
+        <span class="cat-icon"><Icon name="book"/></span>
         <h3>Catálogo de recursos</h3>
         <p>Explora todos los bloques, UDTs y plantillas disponibles.</p>
       </a>
       <a href="/buscar/" class="category-card" aria-label="Buscar recursos">
-        <span class="cat-icon">🔍</span>
+        <span class="cat-icon"><Icon name="search"/></span>
         <h3>Buscador</h3>
         <p>Encuentra cualquier recurso por nombre o etiqueta.</p>
       </a>

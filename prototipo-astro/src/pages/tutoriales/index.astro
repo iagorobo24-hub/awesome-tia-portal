@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 // Centro de tutoriales (WEB15).
 // Catálogo explorable de tutoriales con plantilla universal, integración con
 // biblioteca, herramientas, centro de IA y centro de validación.
@@ -20,14 +21,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <h2>Tutoriales disponibles</h2>
       <div class="category-grid">
         <a href="/tutoriales/importar-udt/" class="category-card" aria-label="Tutorial: Importar un UDT">
-          <span class="cat-icon">📦</span>
+          <span class="cat-icon"><Icon name="download"/></span>
           <h3>Importar un UDT en TIA Portal V20</h3>
           <p>Cómo importar un archivo .xml de tipo de datos (SimaticML) en un proyecto TIA Portal mediante la herramienta <code>tools/import-udt/</code> (API de Openness), compilar y verificar el resultado.</p>
           <div class="cat-meta"><span>UDT</span><span>Openness</span><span>Verificado</span></div>
         </a>
 
         <div class="category-card" style="opacity:0.75;pointer-events:none;">
-          <span class="cat-icon">🔌</span>
+          <span class="cat-icon"><Icon name="link"/></span>
           <h3>Conexión a TIA Portal V20 por Openness</h3>
           <p>Requisitos, permisos y procedimiento para conectar una herramienta externa a TIA Portal V20 mediante la API de Openness.</p>
           <div class="cat-meta"><span>Openness</span><span>Nivel básico</span><span>Planificado</span></div>
@@ -35,7 +36,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
 
         <div class="category-card" style="opacity:0.75;pointer-events:none;">
-          <span class="cat-icon">📖</span>
+          <span class="cat-icon"><Icon name="book"/></span>
           <h3>Lectura de datos del proyecto</h3>
           <p>Cómo leer bloques, etiquetas y valores de un proyecto TIA Portal mediante Openness sin modificar nada.</p>
           <div class="cat-meta"><span>Lectura</span><span>Openness</span><span>Planificado</span></div>
@@ -43,7 +44,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
 
         <div class="category-card" style="opacity:0.75;pointer-events:none;">
-          <span class="cat-icon">⚠️</span>
+          <span class="cat-icon"><Icon name="alert"/></span>
           <h3>Escritura con validación humana</h3>
           <p>Cómo escribir cambios en el proyecto TIA Portal con paso de revisión humana antes de aplicar.</p>
           <div class="cat-meta"><span>Escritura</span><span>Validación</span><span>Planificado</span></div>
@@ -73,25 +74,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <h2>Integración con el portal</h2>
       <div class="category-grid">
         <a href="/biblioteca/" class="category-card">
-          <span class="cat-icon">📚</span>
+          <span class="cat-icon"><Icon name="book"/></span>
           <h3>Biblioteca técnica</h3>
           <p>Fichas de recursos (UDT, FB, FC, OB, HMI, plantillas) con código y evidencias.</p>
           <div class="cat-meta"><span>Recursos</span></div>
         </a>
         <a href="/herramientas/" class="category-card">
-          <span class="cat-icon">🛠️</span>
+          <span class="cat-icon"><Icon name="tools"/></span>
           <h3>Centro de herramientas</h3>
           <p>Importador UDT y snippets SCL utilizados en los tutoriales.</p>
           <div class="cat-meta"><span>Herramientas</span></div>
         </a>
         <a href="/validacion/" class="category-card">
-          <span class="cat-icon">✅</span>
+          <span class="cat-icon"><Icon name="check"/></span>
           <h3>Centro de validación</h3>
           <p>Evidencias, matriz de trazabilidad y metodología de validación.</p>
           <div class="cat-meta"><span>Validación</span></div>
         </a>
         <a href="/ia/" class="category-card">
-          <span class="cat-icon">🤖</span>
+          <span class="cat-icon"><Icon name="spark"/></span>
           <h3>IA y automatización</h3>
           <p>Arquitectura de integración, guía de conexión V20 y tutoriales de IA.</p>
           <div class="cat-meta"><span>IA</span></div>

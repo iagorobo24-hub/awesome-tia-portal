@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -16,33 +17,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section>
       <h2>Rutas de Aprendizaje por Nivel</h2>
       <div class="category-grid">
-        <a href="/aprender/rutas/avanzado/" class="category-card"><h3>Ruta avanzada</h3><p>Arquitecturas, integración y automatización.</p><div class="cat-meta"><span>Guía</span></div></a>
         <a href="/rutas-principiante/" class="category-card">
-          <span class="cat-icon">🎓</span>
+          <span class="cat-icon"><Icon name="book"/></span>
           <h3>Ruta Principiante</h3>
           <p>Comenzar desde cero con TIA Portal</p>
           <div class="cat-meta"><span>Guía</span><span>Práctica</span></div>
         </a>
         <a href="/aprender/rutas/intermedio/" class="category-card">
-          <span class="cat-icon">📚</span>
+          <span class="cat-icon"><Icon name="book"/></span>
           <h3>Ruta intermedia</h3>
           <p>Conceptos básicos y avanzados</p>
           <div class="cat-meta"><span>Guía</span><span>Práctica</span></div>
         </a>
+        <a href="/aprender/rutas/avanzado/" class="category-card"><span class="cat-icon"><Icon name="tools"/></span><h3>Ruta avanzada</h3><p>Arquitecturas, integración y automatización.</p><div class="cat-meta"><span>Guía</span></div></a>
         <a href="/aprender/guias/" class="category-card">
-          <span class="cat-icon">📝</span>
+          <span class="cat-icon"><Icon name="list"/></span>
           <h3>Guías Prácticas</h3>
           <p>Cómo hacer cosas específicas</p>
           <div class="cat-meta"><span>Guía</span><span>Práctica</span></div>
         </a>
         <a href="/aprender/glosario/" class="category-card">
-          <span class="cat-icon">📖</span>
+          <span class="cat-icon"><Icon name="book"/></span>
           <h3>Glosario Técnico</h3>
           <p>Términos y definiciones</p>
           <div class="cat-meta"><span>Referencia</span></div>
         </a>
         <a href="/aprender/referencias/" class="category-card">
-          <span class="cat-icon">🔗</span>
+          <span class="cat-icon"><Icon name="network"/></span>
           <h3>Referencias Externas</h3>
           <p>Documentación oficial de Siemens</p>
           <div class="cat-meta"><span>Externo</span></div>

@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 // WEB11.4 — Catálogo de herramientas IA.
 // Inventario normalizado de herramientas de IA aplicables a TIA Portal.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -17,22 +18,22 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <h2>Herramientas por categoría</h2>
       <div class="category-grid">
         <div class="category-card">
-          <h3>🤖 Asistentes de código SCL</h3>
+          <h3><Icon name="spark" size={20}/> Asistentes de código SCL</h3>
           <p>Herramientas de IA que generan o completan código SCL para bloques FB, FC y OB.</p>
           <div class="cat-meta"><span>Código</span><span>SCL</span><span>Asistente</span></div>
         </div>
         <div class="category-card">
-          <h3>📄 Generadores de documentación</h3>
+          <h3><Icon name="book" size={20}/> Generadores de documentación</h3>
           <p>Herramientas que generan documentación técnica, fichas de recursos y matrices de trazabilidad.</p>
           <div class="cat-meta"><span>Documentación</span><span>Generador</span></div>
         </div>
         <div class="category-card">
-          <h3>🔍 Herramientas de análisis</h3>
+          <h3><Icon name="search" size={20}/> Herramientas de análisis</h3>
           <p>Herramientas de IA para análisis de dependencias, detección de patrones y revisión de código.</p>
           <div class="cat-meta"><span>Análisis</span><span>Revisión</span></div>
         </div>
         <div class="category-card">
-          <h3>🔗 Integración con TIA Portal</h3>
+          <h3><Icon name="network" size={20}/> Integración con TIA Portal</h3>
           <p>Herramientas que se integran con TIA Portal mediante API de Openness u otras interfaces.</p>
           <div class="cat-meta"><span>Integración</span><span>Openness</span></div>
         </div>
