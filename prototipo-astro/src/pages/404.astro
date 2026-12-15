@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada — Awesome TIA Portal"
+  description="La URL solicitada no corresponde a ninguna página del portal Awesome TIA Portal."
+  breadcrumbs={[{ label: '404', path: '/404/' }]}
+  robots="noindex"
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Página no encontrada</h1>
+      <p>La URL solicitada no corresponde a ninguna página del portal.</p>
+    </header>
+    <div class="category-grid">
+      <a href="/" class="category-card" aria-label="Volver a la portada">
+        <span class="cat-icon">🏠</span>
+        <h3>Portada</h3>
+        <p>Regresa al inicio del portal.</p>
+      </a>
+      <a href="/biblioteca/" class="category-card" aria-label="Ir al catálogo">
+        <span class="cat-icon">📚</span>
+        <h3>Catálogo de recursos</h3>
+        <p>Explora todos los bloques, UDTs y plantillas disponibles.</p>
+      </a>
+      <a href="/buscar/" class="category-card" aria-label="Buscar recursos">
+        <span class="cat-icon">🔍</span>
+        <h3>Buscador</h3>
+        <p>Encuentra cualquier recurso por nombre o etiqueta.</p>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,19 @@
+WEBVTT
+
+NOTE Documentary silent visual explainer; captions describe each card.
+
+00:00:00.000 --> 00:00:06.000
+De valor crudo a unidades de ingeniería. 5 entradas · 1 salida REAL.
+
+00:00:06.000 --> 00:00:13.000
+Un punto medio comprobado. 13 824  →  50.
+
+00:00:13.000 --> 00:00:20.000
+Fuera de rango: no satura. 30 000  →  108.507.
+
+00:00:20.000 --> 00:00:27.000
+Rango degenerado. RawMin = RawMax = 1000.
+
+00:00:27.000 --> 00:00:34.000
+Alcance de la evidencia. 33 / 33 pasos · 9 casos.
+

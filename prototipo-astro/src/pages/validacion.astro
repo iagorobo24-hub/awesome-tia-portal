@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Centro de Validación — Awesome TIA Portal"
+  description="Matriz de trazabilidad, evidencias de compilación, importación y ejecución en PLCSIM para cada recurso del portal."
+  breadcrumbs={[{ label: 'Validación', path: '/validacion/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Centro de Validación</h1>
+      <p>Matriz de trazabilidad y evidencias de compilación, importación y ejecución en PLCSIM para cada recurso del portal.</p>
+    </header>
+
+    <section>
+      <h2>Modelo de Validación</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <h3>📋 Planificado</h3>
+          <p>Recurso documentado pero sin evidencia de ejecución.</p>
+        </div>
+        <div class="category-card">
+          <h3>📄 Documentado</h3>
+          <p>Recurso con documentación técnica completa.</p>
+        </div>
+        <div class="category-card">
+          <h3>📦 Importación comprobada</h3>
+          <p>XML importado en proyecto V20 limpio, compila con 0 errores y 0 avisos.</p>
+        </div>
+        <div class="category-card">
+          <h3>🔨 Compilación comprobada</h3>
+          <p>Bloque compila consistente en TIA Portal V20.</p>
+        </div>
+        <div class="category-card">
+          <h3>▶️ Ejecución en simulación</h3>
+          <p>Ejecución verificada en CPU virtual (PLCSIM) con pasos y casos documentados.</p>
+        </div>
+        <div class="category-card">
+          <h3>🏭 Validación industrial</h3>
+          <p>No hay evidencias de uso en instalación real. Ningún recurso está certificado para producción.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Matriz de Trazabilidad</h2>
+      <p class="text-muted">Los recursos verificados e importados se detallan en sus respectivas fichas técnicas del catálogo.</p>
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th>Recurso</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+            <th>Ficha técnica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FB_AlarmLatch</td>
+            <td>FB</td>
+            <td><span class="validation-badge validation-badge--verified">Verificado</span></td>
+            <td><a href="/biblioteca/ficha/fb-alarmlatch/" class="btn-outline" style="font-size:0.75rem;">Ver ficha</a></td>
+          </tr>
+          <tr>
+            <td>FC_Escalado</td>
+            <td>FC</td>
+            <td><span class="validation-badge validation-badge--verified">Verificado</span></td>
+            <td><a href="/biblioteca/ficha/fc-escalado/" class="btn-outline" style="font-size:0.75rem;">Ver ficha</a></td>
+          </tr>
+          <tr>
+            <td>UDT_Motor</td>
+            <td>UDT</td>
+            <td><span class="validation-badge validation-badge--imported">Importado</span></td>
+            <td><a href="/biblioteca/ficha/udt-motor/" class="btn-outline" style="font-size:0.75rem;">Ver ficha</a></td>
+          </tr>
+          <tr>
+            <td>UDT_AnalogInput</td>
+            <td>UDT</td>
+            <td><span class="validation-badge validation-badge--imported">Importado</span></td>
+            <td><a href="/biblioteca/ficha/udt-analoginput/" class="btn-outline" style="font-size:0.75rem;">Ver ficha</a></td>
+          </tr>
+          <tr>
+            <td>UDT_Valve</td>
+            <td>UDT</td>
+            <td><span class="validation-badge validation-badge--imported">Importado</span></td>
+            <td><a href="/biblioteca/ficha/udt-valve/" class="btn-outline" style="font-size:0.75rem;">Ver ficha</a></td>
+          </tr>
+          <tr>
+            <td>UDT_Drive</td>
+            <td>UDT</td>
+            <td><span class="validation-badge validation-badge--imported">Importado</span></td>
+            <td><a href="/biblioteca/ficha/udt-drive/" class="btn-outline" style="font-size:0.75rem;">Ver ficha</a></td>
+          </tr>
+          <tr>
+            <td>UDT_Alarm</td>
+            <td>UDT</td>
+            <td><span class="validation-badge validation-badge--imported">Importado</span></td>
+            <td><a href="/biblioteca/ficha/udt-alarm/" class="btn-outline" style="font-size:0.75rem;">Ver ficha</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Evidencias Disponibles</h2>
+      <p class="text-muted">Cada ficha técnica incluye su sección de evidencias con archivos de compilación, importación y ejecución en PLCSIM.</p>
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th>Recurso</th>
+            <th>Tipo de evidencia</th>
+            <th>Fecha</th>
+            <th>Entorno</th>
+            <th>Acceso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FB_AlarmLatch</td>
+            <td>Ejecución en PLCSIM</td>
+            <td>2026-10-21</td>
+            <td>TIA Portal V20, CPU 1513, PLCSIM Advanced V7.0</td>
+            <td><a href="/biblioteca/ficha/fb-alarmlatch/#evidencias" class="btn-outline" style="font-size:0.75rem;">Ver archivo</a></td>
+          </tr>
+          <tr>
+            <td>FB_AlarmLatch</td>
+            <td>Reimportación desde cero</td>
+            <td>2026-12-10</td>
+            <td>TIA Portal V20, CPU 1513, PLCSIM Advanced V7.0</td>
+            <td><a href="/biblioteca/ficha/fb-alarmlatch/#evidencias" class="btn-outline" style="font-size:0.75rem;">Ver archivo</a></td>
+          </tr>
+          <tr>
+            <td>FC_Escalado</td>
+            <td>Ejecución en PLCSIM</td>
+            <td>2026-10-21</td>
+            <td>TIA Portal V20, CPU 1513, PLCSIM Advanced V7.0</td>
+            <td><a href="/biblioteca/ficha/fc-escalado/#evidencias" class="btn-outline" style="font-size:0.75rem;">Ver archivo</a></td>
+          </tr>
+          <tr>
+            <td>FC_Escalado</td>
+            <td>Reimportación desde cero</td>
+            <td>2026-12-10</td>
+            <td>TIA Portal V20, CPU 1513, PLCSIM Advanced V7.0</td>
+            <td><a href="/biblioteca/ficha/fc-escalado/#evidencias" class="btn-outline" style="font-size:0.75rem;">Ver archivo</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="alert alert--warn">
+      <b>Nota:</b> ninguna evidencia acredita uso en instalación real ni certificación industrial. Todas las pruebas se realizaron en CPU virtual (PLCSIM). Ningún recurso está listo para producción sin validación independiente en el entorno destino.
+    </div>
+  </div>
+</BaseLayout>
+

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Plantillas de Proyecto — Awesome TIA Portal"
+  description="Estructuras de proyecto listas para usar: máquina simple y línea modular, listas para importar en TIA Portal V20."
+  breadcrumbs={[{ label: 'Biblioteca', path: '/biblioteca/' }, { label: 'Plantillas de proyecto', path: '/biblioteca/plantillas/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Plantillas de Proyecto</h1>
+      <p>Estructuras de proyecto prediseñadas para importar en TIA Portal V20 y acelerar el desarrollo de aplicaciones de automatización.</p>
+    </header>
+
+    <section>
+      <h2>Plantillas Disponibles</h2>
+      <div class="category-grid">
+        <a href="/biblioteca/ficha/plantilla-maquinasimple/" class="category-card" aria-label="Plantilla máquina simple">
+          <span class="cat-icon">🏭</span>
+          <h3>Máquina Simple</h3>
+          <p>Estructura básica para aplicaciones de máquina individual con ciclo de marcha/paro y control de motor.</p>
+          <div class="cat-meta"><span>TIA V20</span><span>S7-1500</span></div>
+        </a>
+        <a href="/biblioteca/ficha/plantilla-lineamodular/" class="category-card" aria-label="Plantilla línea modular">
+          <span class="cat-icon">🔧</span>
+          <h3>Línea Modular</h3>
+          <p>Estructura escalable para líneas de producción modulares con múltiples estaciones y control secuencial.</p>
+          <div class="cat-meta"><span>TIA V20</span><span>S7-1500</span></div>
+        </a>
+      </div>
+    </section>
+
+    <div class="alert alert--info">
+      <b>Nota:</b> las plantillas son estructuras de proyecto que se importan en TIA Portal V20. Cada una incluye bloques, UDTs y configuración de hardware base lista para compilar.
+    </div>
+  </div>
+</BaseLayout>
+

@@ -1,0 +1,82 @@
+---
+// WEB09.4 — Página individual de snippet: Enclavamiento de alarma.
+// Patrón basado en FB_AlarmLatch (recurso verificado).
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Snippet: Enclavamiento de Alarma — Snippets SCL — Awesome TIA Portal"
+  description="Snippet SCL de enclavamiento de alarma con reconocimiento y sirena, basado en FB_AlarmLatch para TIA Portal V20."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Snippets SCL', path: '/herramientas/snippets/' }, { label: 'Enclavamiento de alarma', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Snippet: Enclavamiento de Alarma</h1>
+      <p>Patrón de enclavamiento de alarma con reconocimiento del operador y activación de sirena, basado en el bloque <code>FB_AlarmLatch</code> verificado para Siemens TIA Portal V20.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Descripción</h2>
+      <p>Este snippet implementa el patrón de enclavamiento de alarma: al aparecer una condición de alarma se enclava y se marca como no reconocida. Solo se borra cuando la condición ha desaparecido Y el operador ha reconocido la alarma.</p>
+    </section>
+
+    <section class="tool-card">
+      <h2>Código SCL</h2>
+      <pre><code>// Enclavamiento de alarma basado en FB_AlarmLatch
+// Parámetros: Condition (Bool), CmdAck (Bool), Enable (Bool)
+// Salidas: Active, Latched, Unacked, GoneUnacked, Horn
+
+IF Condition AND Enable THEN
+  // Filtrado antirrebote (TON con OnDelay = 0 para inmediato)
+  // Enclavamiento al aparecer la alarma
+  IF tempActive AND NOT statLatched THEN
+    statLatched := TRUE;
+    statAcked   := FALSE;
+  END_IF;
+
+  // Reconocimiento del operador
+  IF CmdAck AND statLatched THEN
+    statAcked := TRUE;
+  END_IF;
+
+  // Borrado solo si la causa se fue Y fue reconocida
+  IF statLatched AND statAcked AND NOT tempActive THEN
+    statLatched := FALSE;
+    statAcked   := FALSE;
+  END_IF;
+
+  // Inhibición borra la alarma
+  IF NOT Enable THEN
+    statLatched := FALSE;
+    statAcked   := FALSE;
+  END_IF;
+
+  // Salidas
+  Active   := tempActive;
+  Latched  := statLatched;
+  Unacked  := statLatched AND NOT statAcked;
+  GoneUnacked := statLatched AND NOT statAcked AND NOT tempActive;
+  Horn     := statLatched AND NOT statAcked;
+END_IF;</code></pre>
+      <div class="alert alert--info">
+        <b>Nota:</b> este es un patrón ilustrativo basado en FB_AlarmLatch. Antes de usarlo en un proyecto real, revise el código completo, compile en TIA Portal V20 y valide en el entorno destino.
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Metadatos</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr><th>Campo</th><th>Valor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Snippet</td><td>Enclavamiento de alarma</td></tr>
+          <tr><td>Tipo de bloque</td><td>FB</td></tr>
+          <tr><td>Versión TIA</td><td>V20</td></tr>
+          <tr><td>Estado de validación</td><td><span class="validation-badge validation-badge--verified">Verificado</span></td></tr>
+          <tr><td>Recurso origen</td><td><a href="/biblioteca/ficha/fb-alarmlatch/" class="btn-outline" style="font-size:0.75rem;">FB_AlarmLatch</a></td></tr>
+          <tr><td>Patrón basado en</td><td>FB_AlarmLatch (enclavamiento, reconocimiento, sirena)</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</BaseLayout>
+

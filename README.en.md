@@ -38,9 +38,10 @@ Two blocks have real evidence:
 The 5 UDTs were imported into a new empty V20 project (`en-US` culture) and the PLC
 compiled with 0 errors and 0 warnings. Their logic was not run in PLCSIM.
 
-**Still open:** a clean re-import of the XML of the two tested blocks has not been
-repeated. V18 and V19 are not tested. Do not use any block in production without
-your own validation.
+**Still open:** repeating the PLCSIM behavior cases on the cleanly re-imported
+project. The clean re-import of the XML of the two tested blocks **was verified on
+2026-12-10** (new empty V20 project, CPU 1513, 0 errors and 0 warnings). V18 and
+V19 are not tested. Do not use any block in production without your own validation.
 
 The full detail per folder is in
 [`MATRIZ-TRAZABILIDAD.md`](./MATRIZ-TRAZABILIDAD.md) (Spanish).

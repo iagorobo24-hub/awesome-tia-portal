@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Awesome TIA Portal">
+  <!-- Logotipo principal para la cabecera de Starlight.
+       Reconstruido, no recuperado: el SVG original era un archivo no versionado
+       que se perdió. Se reutiliza la marca superviviente de Header.astro
+       (módulo PLC redondeado + tres líneas de 12/10/6) con los tokens de
+       WEB04 para mantener una identidad única en todo el portal. -->
+  <rect x="2" y="2" width="36" height="36" rx="9" fill="#0b1420" stroke="#40d5c4" stroke-width="2" />
+  <g stroke="#40d5c4" stroke-width="2.6" stroke-linecap="round">
+    <path d="M12 13h16" />
+    <path d="M12 20h13" />
+    <path d="M12 27h8" />
+  </g>
+</svg>

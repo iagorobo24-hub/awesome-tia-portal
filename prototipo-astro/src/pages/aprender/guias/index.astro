@@ -1,0 +1,77 @@
+---
+// WEB10.3 — Guías prácticas individuales.
+// Guías prácticas para tareas comunes con TIA Portal V20.
+// Cada guía incluye objetivo, requisitos, entorno, pasos, comandos y limitaciones.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Guías Prácticas — Aprender — Awesome TIA Portal"
+  description="Guías prácticas individuales para tareas comunes con Siemens TIA Portal V20: importación UDT, escalado analógico, alarmas, control de motor y más."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Aprender', path: '/aprender/' }, { label: 'Guías prácticas', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Guías Prácticas</h1>
+      <p>Guías paso a paso para tareas comunes con Siemens TIA Portal V20. Cada guía incluye objetivo, requisitos, entorno, pasos, comandos y limitaciones.</p>
+    </header>
+
+    <section>
+      <h2>Guías disponibles</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <h3>📦 Importación de UDT</h3>
+          <p>Cómo importar un archivo XML de tipo de datos de usuario (UDT) en un proyecto TIA Portal V20 mediante la API de Openness.</p>
+          <div class="cat-meta"><span>UDT</span><span>Openness</span><span>XML</span></div>
+          <a href="/tutoriales/importar-udt/" class="category-card-link">Ver guía ↗</a>
+        </div>
+        <div class="category-card">
+          <h3>📊 Escalado analógico</h3>
+          <p>Cómo configurar el escalado de una entrada analógica utilizando FC_Escalado: cálculo del valor crudo, rango de ingeniería y límites.</p>
+          <div class="cat-meta"><span>Analógico</span><span>FC_Escalado</span><span>Escalado</span></div>
+          <a href="/herramientas/calculadora-analogica/" class="category-card-link">Ver guía ↗</a>
+        </div>
+        <div class="category-card">
+          <h3>🔔 Gestión de alarmas</h3>
+          <p>Cómo definir y gestionar alarmas utilizando FB_AlarmLatch: enclavamiento, reconocimiento y estados de alarma.</p>
+          <div class="cat-meta"><span>Alarmas</span><span>FB_AlarmLatch</span><span>HMI</span></div>
+          <a href="/herramientas/asistente-alarmas/" class="category-card-link">Ver guía ↗</a>
+        </div>
+        <div class="category-card">
+          <h3>⚙ Control de motor</h3>
+          <p>Cómo implementar un patrón de control de motor con arranque, parada y confirmación de estado.</p>
+          <div class="cat-meta"><span>Motor</span><span>Control</span><span>FB</span></div>
+          <a href="/herramientas/snippets/control-motor/" class="category-card-link">Ver guía ↗</a>
+        </div>
+        <div class="category-card">
+          <h3>🔢 Conversión numérica</h3>
+          <p>Cómo convertir entre decimal, binario y hexadecimal para los tipos enteros de TIA Portal (BYTE, WORD, DWORD, SINT, INT, DINT).</p>
+          <div class="cat-meta"><span>Conversión</span><span>Numérico</span><span>PLC</span></div>
+          <a href="/herramientas/conversor-numerico/" class="category-card-link">Ver guía ↗</a>
+        </div>
+        <div class="category-card">
+          <h3>⏱ Temporizadores</h3>
+          <p>Cómo utilizar literales TIME con bloques temporizadores TON, TOF y TP en TIA Portal V20.</p>
+          <div class="cat-meta"><span>Tiempo</span><span>TON</span><span>TOF</span><span>TP</span></div>
+          <a href="/herramientas/calculadora-tiempos/" class="category-card-link">Ver guía ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Estructura de una guía práctica</h2>
+      <p>Cada guía práctica incluye las siguientes secciones:</p>
+      <ul class="learning-list">
+        <li><b>Objetivo:</b> qué se logra con la guía.</li>
+        <li><b>Requisitos:</b> software, hardware y conocimientos previos necesarios.</li>
+        <li><b>Entorno:</b> versión de TIA Portal, tipo de CPU y configuración.</li>
+        <li><b>Pasos:</b> secuencia numerada de acciones a realizar.</li>
+        <li><b>Comandos:</b> código SCL o configuraciones relevantes.</li>
+        <li><b>Limitaciones:</b> alcance y restricciones de la guía.</li>
+      </ul>
+    </section>
+
+    <div class="alert alert--info">
+      <b>Nota de rigor:</b> las guías prácticas son documentación orientativa. Antes de aplicar cualquier procedimiento en un proyecto real, valide en un entorno de laboratorio y revise la documentación oficial de Siemens.
+    </div>
+  </div>
+</BaseLayout>
+

@@ -1,0 +1,37 @@
+---
+// Componente: Figura técnica accesible (WEB13.3 / WEB13.4).
+// - Imagen con texto alternativo obligatorio y carga diferida.
+// - Pie de figura opcional.
+// - Bordes y contraste acorde al tema.
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  title?: string;
+  width?: number;
+  height?: number;
+}
+const { src, alt, caption, title, width, height } = Astro.props;
+---
+<figure class="technical-figure" style="margin:var(--sl-space-4) 0;text-align:center;">
+  {title && (
+    <h3 style="margin:0 0 var(--sl-space-1) 0;font-size:1rem;color:var(--sl-color-lightest);">{title}</h3>
+  )}
+  <img
+    src={src}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+    {width}
+    {height}
+    style="max-width:100%;height:auto;border-radius:var(--sl-radius-sm);border:1px solid var(--sl-color-medium);background:var(--sl-color-darkest);display:inline-block;"
+  />
+  {caption && (
+    <figcaption style="margin-top:var(--sl-space-1);font-size:0.85rem;color:var(--sl-color-light);">{caption}</figcaption>
+  )}
+</figure>
+
+<style>
+  .technical-figure :focus-visible { outline: 2px solid var(--sl-color-actions); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .technical-figure img { animation: none !important; } }
+</style>

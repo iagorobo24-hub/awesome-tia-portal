@@ -1,0 +1,75 @@
+---
+// Pie de página del portal (WEB05 / WEB06).
+import { toUrl } from '../lib/paths';
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      Awesome TIA Portal — Biblioteca curada para Siemens TIA Portal V20
+    </div>
+    <ul class="footer-links">
+      <li><a href={toUrl("/biblioteca/")} aria-label="Biblioteca">Biblioteca</a></li>
+      <li><a href={toUrl("/aprender/")} aria-label="Aprender">Aprender</a></li>
+      <li><a href={toUrl("/validacion/")} aria-label="Validación">Validación</a></li>
+      <li><a href={toUrl("/buscar/")} aria-label="Buscar">Buscar</a></li>
+      <li><a href="https://github.com/iagorobo24-hub/awesome-tia-portal" target="_blank" rel="noopener noreferrer" aria-label="Repositorio en GitHub (abre en ventana nueva)">GitHub ↗</a></li>
+      <li><a href="https://github.com/iagorobo24-hub/awesome-tia-portal/releases" target="_blank" rel="noopener noreferrer" aria-label="Changelog (abre en ventana nueva)">Changelog ↗</a></li>
+      <li><a href="https://github.com/iagorobo24-hub/awesome-tia-portal/security" target="_blank" rel="noopener noreferrer" aria-label="Seguridad (abre en ventana nueva)">Seguridad ↗</a></li>
+    </ul>
+    <div class="footer-note">
+      Los recursos son ejemplos técnicos para aprendizaje y prototipado.
+      Ningún recurso está certificado para uso productivo. Las pruebas de
+      ejecución se realizaron en CPU virtual (PLCSIM).
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--sl-color-medium);
+    margin-top: var(--sl-space-6);
+    padding: var(--sl-space-5) 0;
+    color: var(--sl-color-light);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--sl-space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sl-space-4);
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-weight: 700;
+    color: var(--sl-color-lightest);
+    font-size: 0.95rem;
+  }
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--sl-space-3);
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: var(--sl-color-light);
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+  .footer-links a:hover {
+    color: var(--sl-color-accent);
+    text-decoration: underline;
+  }
+  .footer-links a:focus-visible {
+    outline: 2px solid var(--sl-color-actions);
+    outline-offset: 2px;
+  }
+  .footer-note {
+    font-size: 0.78rem;
+    color: var(--sl-color-light);
+    margin-top: var(--sl-space-3);
+  }
+</style>

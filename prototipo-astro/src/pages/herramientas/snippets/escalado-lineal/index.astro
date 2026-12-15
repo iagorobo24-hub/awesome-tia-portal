@@ -1,0 +1,65 @@
+---
+// WEB09.4 — Página individual de snippet: Escalado lineal.
+// Patrón basado en FC_Escalado (recurso verificado).
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Snippet: Escalado Lineal — Snippets SCL — Awesome TIA Portal"
+  description="Snippet SCL de escalado analógico lineal basado en FC_Escalado para Siemens TIA Portal V20."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Snippets SCL', path: '/herramientas/snippets/' }, { label: 'Escalado lineal', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Snippet: Escalado Lineal</h1>
+      <p>Patrón de escalado de valor analógico crudo a unidades de ingeniería, basado en el bloque <code>FC_Escalado</code> verificado para Siemens TIA Portal V20.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Descripción</h2>
+      <p>Convierte un valor analógico crudo (INT) a unidades de ingeniería (REAL) utilizando el algoritmo de escalado lineal con protección contra división por cero y sin saturación (extrapolación permitida).</p>
+    </section>
+
+    <section class="tool-card">
+      <h2>Código SCL</h2>
+      <pre><code>// Escalado lineal basado en FC_Escalado
+// Entradas: iValorCrudo (Int), iRawMin (Int), iRawMax (Int),
+//           rEscalaMin (Real), rEscalaMax (Real)
+// Salida: rEscalado (Real)
+
+IF #iRawMax = #iRawMin THEN
+  // División por cero protegida: devolver el mínimo de escala
+  #rEscalado := #rEscalaMin;
+ELSE
+  // Escalado lineal: las restas se hacen en REAL
+  // Conversión INT→REAL antes de restar (evita overflow en rango completo INT)
+  #rEscalado := #rEscalaMin
+             + ((INT_TO_REAL(#iValorCrudo) - INT_TO_REAL(#iRawMin))
+                / (INT_TO_REAL(#iRawMax) - INT_TO_REAL(#iRawMin)))
+             * (#rEscalaMax - #rEscalaMin);
+END_IF;
+
+// No satura: permite extrapolación fuera del rango configurado.
+// Para saturar, envuelva con MIN/MAX: #rEscalado := MIN(MAX(#rEscalado, #rEscalaMin), #rEscalaMax);</code></pre>
+      <div class="alert alert--info">
+        <b>Nota:</b> este es un patrón ilustrativo basado en FC_Escalado. Antes de usarlo en un proyecto real, revise el código completo, compile en TIA Portal V20 y valide en el entorno destino.
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Metadatos</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr><th>Campo</th><th>Valor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Snippet</td><td>Escalado lineal</td></tr>
+          <tr><td>Tipo de bloque</td><td>FC</td></tr>
+          <tr><td>Versión TIA</td><td>V20</td></tr>
+          <tr><td>Estado de validación</td><td><span class="validation-badge validation-badge--verified">Verificado</span></td></tr>
+          <tr><td>Recurso origen</td><td><a href="/biblioteca/ficha/fc-escalado/" class="btn-outline" style="font-size:0.75rem;">FC_Escalado</a></td></tr>
+          <tr><td>Patrón basado en</td><td>FC_Escalado (escalado lineal INT→REAL)</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</BaseLayout>
+

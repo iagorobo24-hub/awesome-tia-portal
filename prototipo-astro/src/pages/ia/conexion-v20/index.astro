@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Guía de Conexión V20 — Awesome TIA Portal"
+  description="Procedimiento para conectar herramientas externas a Siemens TIA Portal V20 mediante la API de Openness. Requisitos, dependencias, configuración y diagnóstico."
+  breadcrumbs={[{ label: 'IA y automatización', path: '/ia/' }, { label: 'Guía de conexión V20', path: '/ia/conexion-v20/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Guía de Conexión V20</h1>
+      <p>Conectar herramientas externas a Siemens TIA Portal V20 mediante la API de Openness. Esta guía cubre requisitos, dependencias, permisos, configuración y pasos de diagnóstico.</p>
+    </header>
+
+    <section>
+      <h2>Requisitos Previos</h2>
+      <ul class="learning-list">
+        <li><strong>TIA Portal V20</strong> instalado con la opción Openness habilitada.</li>
+        <li><strong>Cuenta de usuario</strong> con permisos de administración en el equipo donde corre TIA Portal.</li>
+        <li><strong>Conectividad de red</strong> entre la herramienta externa y el PC con TIA Portal.</li>
+        <li><strong>Proyecto TIA Portal</strong> abierto o accesible para la conexión Openness.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Arquitectura de Conexión</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <h3>🔌 API de Openness</h3>
+          <p>Interfaz de programación de TIA Portal que permite lectura y escritura de objetos del proyecto desde aplicaciones externas.</p>
+        </div>
+        <div class="category-card">
+          <h3>🛡️ Modelo de Seguridad</h3>
+          <p>Todas las conexiones requieren autenticación. No se aplican cambios automáticamente sin revisión humana.</p>
+        </div>
+        <div class="category-card">
+          <h3>⚠️ Limitaciones</h3>
+          <p>Openness no permite compilación ni descarga directa a PLC. Estas operaciones requieren pasos adicionales o integración con otras herramientas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pasos de Conexión</h2>
+      <ol class="learning-list">
+        <li>Abrir el proyecto en TIA Portal V20.</li>
+        <li>Habilitar la opción Openness en la configuración del proyecto.</li>
+        <li>Configurar los permisos de red y firewall para permitir conexiones entrantes.</li>
+        <li>Conectar la herramienta externa mediante la API de Openness utilizando las credenciales configuradas.</li>
+        <li>Verificar la conexión leyendo objetos del proyecto antes de escribir cambios.</li>
+      </ol>
+    </section>
+
+    <div class="alert alert--warn">
+      <b>Nota:</b> esta guía documenta el procedimiento de conexión. No se prometen capacidades no demostradas. Todas las operaciones de escritura deben ser revisadas por un humano antes de aplicarse en un entorno real.
+    </div>
+  </div>
+</BaseLayout>
+

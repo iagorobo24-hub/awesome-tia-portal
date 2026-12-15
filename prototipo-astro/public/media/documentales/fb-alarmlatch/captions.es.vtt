@@ -1,0 +1,19 @@
+WEBVTT
+
+NOTE Documentary silent visual explainer; captions describe each card.
+
+00:00:00.000 --> 00:00:06.000
+Una alarma no se borra sola. 4 entradas · 5 salidas BOOL.
+
+00:00:06.000 --> 00:00:13.000
+Aparece una alarma. Causa presente, sin reconocer.
+
+00:00:13.000 --> 00:00:21.000
+Desaparece la causa sin ACK. La alarma sigue memorizada.
+
+00:00:21.000 --> 00:00:29.000
+Reconocimiento con la causa ida. Se libera la alarma registrada.
+
+00:00:29.000 --> 00:00:36.000
+Alcance de la evidencia. 65 / 65 pasos · 9 casos.
+

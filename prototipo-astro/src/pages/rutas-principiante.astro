@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+
+---
+<BaseLayout
+  title="Ruta Principiante — Aprender — Awesome TIA Portal"
+  description="Itinerario para principiantes: UDT base, FC_Escalado y faceplates."
+  breadcrumbs={[
+    { label: 'Aprender', path: '/aprender/' },
+    { label: 'Ruta principiante', path: '/rutas-principiante/' },
+  ]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Ruta Principiante</h1>
+      <a href="/aprender/" class="btn-ghost">← Volver a rutas</a>
+    </header>
+
+    <section>
+      <h2>Itinerario para principiantes</h2>
+      <ol>
+        <li><strong>UDT base:</strong> Importa `UDT_Motor` o `UDT_Valve` con la herramienta `tools/import-udt/` y compila con 0 errores y 0 avisos.</li>
+        <li><strong>FC_Escalado:</strong> Importa el bloque de escalado y pruébalo con valores analógicos conocidos.</li>
+        <li><strong>Faceplate:</strong> Explora cómo un faceplate se enlaza a un UDT con un único binding.</li>
+      </ol>
+    </section>
+
+    <div class="alert alert--info">
+      <b>Estado:</b> todos los recursos de esta ruta tienen al menos estado "documentado".
+      Los 5 UDT son "importable" y `FC_Escalado` es "verificado".
+    </div>
+  </div>
+</BaseLayout>
+
+
+
+<style>
+  .sl-page section { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-3); margin-bottom: var(--space-3); }
+  .sl-page h2 { margin-top: 0; color: var(--text-primary); }
+  .sl-page ol { margin: 0.5rem 0 1rem 0; padding-left: 1.5rem; }
+  .sl-page li { margin-bottom: 0.5rem; color: var(--text-secondary); line-height: 1.5; }
+  .sl-page li strong { color: var(--text-primary); }
+</style>

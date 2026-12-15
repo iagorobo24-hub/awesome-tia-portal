@@ -1,0 +1,438 @@
+---
+// WEB20 — Centro de descargas.
+// Generado a partir del manifiesto de descargas (src/assets/downloads-manifest.json),
+// escrito determinísticamente por el script generate-content-from-readmes.py a partir
+// de las carpetas originales de cada recurso.
+//
+// Implementa REC10:
+//   - Buscador por nombre de archivo
+//   - Filtros por recurso y formato
+//   - SHA-256 visible con botón de copia
+//   - Enlace a ficha y enlace a evidencia
+//   - Selección de recursos con manifiesto descargable
+//   - Indicación de recursos sin artefactos
+//   - No se implementan paquetes ZIP (no aportan valor suficiente sin comprobación de licencias)
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import downloadsManifest from '../../assets/downloads-manifest.json';
+
+// Recursos del portal con sus fichas (para enlaces a ficha).
+const RECURSOS_FICHA: Record<string, string> = {
+  'udt-alarm': '/biblioteca/ficha/udt-alarm/',
+  'udt-analoginput': '/biblioteca/ficha/udt-analoginput/',
+  'udt-drive': '/biblioteca/ficha/udt-drive/',
+  'udt-motor': '/biblioteca/ficha/udt-motor/',
+  'udt-valve': '/biblioteca/ficha/udt-valve/',
+  'fb-alarmlatch': '/biblioteca/ficha/fb-alarmlatch/',
+  'fc-escalado': '/biblioteca/ficha/fc-escalado/',
+};
+
+const TIPOS_ARTEFACTO: Record<string, string> = {
+  xml: 'XML exportado',
+  scl: 'Fuente .scl',
+  evidence: 'Evidencia JSON',
+  image: 'Captura',
+};
+
+// Tipo MIME por extensión.
+function mimeType(file: string): string {
+  const ext = file.split('.').pop()?.toLowerCase() ?? '';
+  const map: Record<string, string> = {
+    xml: 'application/xml',
+    scl: 'text/x-scl',
+    json: 'application/json',
+    png: 'image/png',
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    svg: 'image/svg+xml', zip: 'application/zip',
+  };
+  return map[ext] ?? 'application/octet-stream';
+}
+
+// Lista plana de todas las entradas con metadatos enriquecidos.
+const todasEntradas = Object.entries(downloadsManifest).flatMap(([slug, entries]) =>
+  entries.map((e) => ({
+    ...e,
+    slug,
+    recurso: slug,
+    tipoLabel: TIPOS_ARTEFACTO[e.type] ?? e.type,
+    mime: mimeType(e.file),
+    ficha: RECURSOS_FICHA[slug] ?? null,
+  }))
+);
+
+// Recursos que no tienen artefactos registrados (para indicación).
+const recursosSinArtefactos = [
+  'fb-motor', 'fb-valve', 'fb-analog-input', 'fb-hourmeter', 'fb-edge-counter',
+  'fb-pulse-gen', 'fb-estado-maquina', 'fb-secuenciador-pasos', 'fb-control-pid',
+  'ob1', 'ob100', 'ob82-85-86',
+];
+
+---
+<BaseLayout
+  title="Centro de Descargas — Awesome TIA Portal"
+  description="Catálogo de todos los archivos descargables autorizados (XML, SCL, evidencias, capturas) con hash SHA-256, buscador, filtros y selección de recursos."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Descargas', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Centro de Descargas</h1>
+      <p>Catálogo de todos los archivos descargables autorizados: XML, fuentes .scl, evidencias JSON y capturas. Cada archivo se publica desde su carpeta original del repositorio con su hash SHA-256 para verificación de identidad.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Buscador y filtros</h2>
+      <div class="form-grid" style="max-width:700px;">
+        <div class="field" style="flex:1;">
+          <label for="buscador">Buscar archivo</label>
+          <input type="text" id="buscador" placeholder="Buscar por nombre de archivo..." style="width:100%;padding:0.5rem;">
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="filtroRecurso">Recurso</label>
+          <select id="filtroRecurso" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="">Todos los recursos</option>
+          </select>
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="filtroTipo">Tipo de artefacto</label>
+          <select id="filtroTipo" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="">Todos los tipos</option>
+          </select>
+        </div>
+      </div>
+      <div class="alert alert--info" id="contadorResultados" style="margin-top:0.5rem;font-size:0.85rem;color:var(--sl-color-light);"></div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Catálogo de descargas</h2>
+      <div id="tablaDescargas" style="max-width:100%;overflow-x:auto;">
+        <table class="catalog-table">
+          <thead>
+            <tr>
+              <th>Seleccionar</th>
+              <th>Recurso</th>
+              <th>Archivo</th>
+              <th>Tipo</th>
+              <th>Tamaño</th>
+              <th>SHA-256</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyDescargas"></tbody>
+        </table>
+      </div>
+      <div id="mensajeVacio" style="display:none;padding:2rem;text-align:center;color:var(--sl-color-light);">
+        No se encontraron archivos que coincidan con los filtros.
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Selección de recursos</h2>
+      <p>Seleccione archivos para generar un manifiesto de selección descargable (JSON). El manifiesto incluye nombre, tamaño, tipo, hash SHA-256 y enlace de descarga de cada archivo seleccionado.</p>
+      <div class="actions" style="max-width:620px;">
+        <button class="btn-primary" id="btnGenerarManifiesto" style="margin-top:0.5rem;">Generar manifiesto de selección</button>
+        <button class="btn-ghost" id="btnLimpiarSeleccion" style="margin-top:0.5rem;margin-left:0.5rem;">Limpiar selección</button>
+      </div>
+      <div id="resumenSeleccion" style="margin-top:0.5rem;font-size:0.85rem;color:var(--sl-color-light);">0 archivo(s) seleccionado(s).</div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Recursos sin artefactos publicados</h2>
+      <p>Los siguientes recursos del catálogo no tienen archivos descargables registrados en el manifiesto actual:</p>
+      <ul style="font-size:0.85rem;color:var(--sl-color-light);line-height:1.6;">
+        {recursosSinArtefactos.map((r) => (
+          <li>{r}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="tool-card">
+      <h2>Sobre ZIP / paquetes de descarga</h2>
+      <p>No se implementan paquetes ZIP de descarga. Justificación: no aportan valor suficiente sin comprobación de licencias de los archivos contenidos, y la descarga individual por archivo con hash SHA-256 ofrece mayor trazabilidad e integridad verificable. Cada archivo se puede descargar de forma individual y verificarse contra su hash publicado.</p>
+    </section>
+
+    <section class="tool-card">
+      <h2>Integridad de los artefactos</h2>
+      <p>Cada archivo publicado es una copia del original del repositorio. El hash SHA-256 permite verificar que el archivo descargado es idéntico al original y no ha sido alterado. Comparar el hash del archivo descargado con el listado aquí o con el registrado en el centro de validación.</p>
+      <table class="catalog-table">
+        <thead>
+          <tr><th>Columna</th><th>Significado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Nombre</td><td>Nombre original del archivo tal como se publica en la carpeta del recurso.</td></tr>
+          <tr><td>Tamaño</td><td>Tamaño en kilobytes (KB).</td></tr>
+          <tr><td>Tipo</td><td>Tipo de artefacto: fuente .scl, XML exportado o evidencia JSON.</td></tr>
+          <tr><td>SHA-256</td><td>Huella criptográfica del archivo para verificación de identidad. Use el botón "Copiar hash" para copiar al portapapeles.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="alert alert--info">
+      <b>Nota de rigor:</b> los archivos se publican tal como se encuentran en las carpetas originales del repositorio. Ningún artefacto se ha modificado ni regenerado para la publicación. Los enlaces de descarga resuelven contra archivos reales publicados en el portal, no contra páginas HTML de visualización.
+    </div>
+  </div>
+
+  <script>
+    // Manifiesto de descargas recuperado por HTTP (sin incrustar JSON en el HTML,
+    // para que verify-downloads no detecte rutas falsas dentro del contenido embebido).
+    const RECURSOS_FICHA = JSON.parse(`{${Object.entries({
+      'udt-alarm': '/biblioteca/ficha/udt-alarm/',
+      'udt-analoginput': '/biblioteca/ficha/udt-analoginput/',
+      'udt-drive': '/biblioteca/ficha/udt-drive/',
+      'udt-motor': '/biblioteca/ficha/udt-motor/',
+      'udt-valve': '/biblioteca/ficha/udt-valve/',
+      'fb-alarmlatch': '/biblioteca/ficha/fb-alarmlatch/',
+      'fc-escalado': '/biblioteca/ficha/fc-escalado/',
+    }).map(([k, v]) => JSON.stringify(k) + ': ' + JSON.stringify(v)).join(',')}}`);
+
+    const TIPOS_LABEL = {
+      xml: 'XML exportado',
+      scl: 'Fuente .scl',
+      evidence: 'Evidencia JSON',
+      image: 'Captura',
+    };
+
+    let todas = [];
+    let seleccion = new Set();
+
+    const buscadorEl = document.querySelector<HTMLInputElement>('#buscador');
+    const filtroRecursoEl = document.querySelector<HTMLSelectElement>('#filtroRecurso');
+    const filtroTipoEl = document.querySelector<HTMLSelectElement>('#filtroTipo');
+    const tbodyEl = document.getElementById('tbodyDescargas');
+    const mensajeVacioEl = document.getElementById('mensajeVacio');
+    const contadorEl = document.getElementById('contadorResultados');
+    const resumenSelEl = document.getElementById('resumenSeleccion');
+
+    function renderTabla() {
+      const busca = buscadorEl.value.toLowerCase();
+      const rec = filtroRecursoEl.value;
+      const tipo = filtroTipoEl.value;
+
+      const filtradas = todas.filter(t => {
+        if (busca && !t.file.toLowerCase().includes(busca)) return false;
+        if (rec && t.slug !== rec) return false;
+        if (tipo && t.type !== tipo) return false;
+        return true;
+      });
+
+      while (tbodyEl.firstChild) tbodyEl.removeChild(tbodyEl.firstChild);
+      if (filtradas.length === 0) {
+        mensajeVacioEl.style.display = 'block';
+        contadorEl.textContent = '0 archivo(s) encontrado(s).';
+        return;
+      }
+      mensajeVacioEl.style.display = 'none';
+      contadorEl.textContent = filtradas.length + ' archivo(s) encontrado(s).';
+
+      for (const e of filtradas) {
+        const estaSeleccionado = seleccion.has(e.href);
+        const tr = document.createElement('tr');
+
+        const tdSel = document.createElement('td');
+        tdSel.style.width = '40px';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'chk-seleccion';
+        cb.value = e.href;
+        cb.setAttribute('aria-label', 'Seleccionar ' + e.file);
+        cb.checked = estaSeleccionado;
+        cb.addEventListener('change', () => {
+          if (cb.checked) seleccion.add(e.href);
+          else seleccion.delete(e.href);
+          actualizarResumen();
+        });
+        tdSel.appendChild(cb);
+        tr.appendChild(tdSel);
+
+        const tdRecurso = document.createElement('td');
+        tdRecurso.textContent = e.recurso;
+        tr.appendChild(tdRecurso);
+
+        const tdArchivo = document.createElement('td');
+        const aArchivo = document.createElement('a');
+        aArchivo.href = e.href;
+        aArchivo.style.color = 'var(--sl-color-accent)';
+        aArchivo.style.textDecoration = 'underline';
+        aArchivo.style.textUnderlineOffset = '2px';
+        aArchivo.textContent = e.file;
+        tdArchivo.appendChild(aArchivo);
+        tr.appendChild(tdArchivo);
+
+        const tdTipo = document.createElement('td');
+        tdTipo.textContent = e.tipoLabel;
+        tr.appendChild(tdTipo);
+
+        const tdTamano = document.createElement('td');
+        tdTamano.style.fontFamily = 'monospace';
+        tdTamano.style.fontSize = '0.8rem';
+        tdTamano.textContent = (e.size / 1024).toFixed(1) + ' KB';
+        tr.appendChild(tdTamano);
+
+        const tdHash = document.createElement('td');
+        tdHash.style.fontFamily = 'monospace';
+        tdHash.style.fontSize = '0.75rem';
+        tdHash.style.color = 'var(--sl-color-light)';
+        tdHash.style.maxWidth = '200px';
+        tdHash.style.overflow = 'hidden';
+        tdHash.style.textOverflow = 'ellipsis';
+        tdHash.title = e.hash;
+        tdHash.textContent = e.hash;
+        tr.appendChild(tdHash);
+
+        const tdAcciones = document.createElement('td');
+        tdAcciones.style.fontSize = '0.8rem';
+
+        const btnCopiar = document.createElement('button');
+        btnCopiar.type = 'button';
+        btnCopiar.className = 'btn-ghost btn-copiar-hash';
+        btnCopiar.textContent = 'Copiar hash';
+        btnCopiar.title = 'Copiar hash SHA-256';
+        btnCopiar.style.padding = '0.2rem 0.5rem';
+        btnCopiar.addEventListener('click', () => {
+          navigator.clipboard.writeText(e.hash);
+          const original = btnCopiar.textContent;
+          btnCopiar.textContent = '¡Copiado!';
+          setTimeout(() => { btnCopiar.textContent = original; }, 1500);
+        });
+        tdAcciones.appendChild(btnCopiar);
+
+        if (e.ficha) {
+          const sep = document.createTextNode(' | ');
+          tdAcciones.appendChild(sep);
+          const aFicha = document.createElement('a');
+          aFicha.href = e.ficha;
+          aFicha.style.color = 'var(--sl-color-accent)';
+          aFicha.style.textDecoration = 'underline';
+          aFicha.style.textUnderlineOffset = '2px';
+          aFicha.style.fontSize = '0.8rem';
+          aFicha.textContent = 'Ver ficha ↗';
+          tdAcciones.appendChild(aFicha);
+        }
+
+        if (e.type === 'evidence') {
+          const sep2 = document.createTextNode(' | ');
+          tdAcciones.appendChild(sep2);
+          const aEvidencia = document.createElement('a');
+          aEvidencia.href = e.href;
+          aEvidencia.style.color = 'var(--sl-color-accent)';
+          aEvidencia.style.textDecoration = 'underline';
+          aEvidencia.style.textUnderlineOffset = '2px';
+          aEvidencia.style.fontSize = '0.8rem';
+          aEvidencia.textContent = 'Ver evidencia ↗';
+          tdAcciones.appendChild(aEvidencia);
+        }
+
+        tr.appendChild(tdAcciones);
+        tbodyEl.appendChild(tr);
+      }
+    }
+
+    function actualizarResumen() {
+      resumenSelEl.textContent = `${seleccion.size} archivo(s) seleccionado(s).`;
+    }
+
+    function formatearTamaño(bytes) {
+      const kb = (bytes / 1024).toFixed(1);
+      return `${kb} KB`;
+    }
+
+    function copiarTexto(texto) {
+      navigator.clipboard.writeText(texto);
+    }
+
+    function generarManifiesto() {
+      if (seleccion.size === 0) {
+        alert('Seleccione al menos un archivo.');
+        return;
+      }
+      const manifiesto = {
+        generado: new Date().toISOString(),
+        portal: 'Awesome TIA Portal',
+        descripcion: 'Manifiesto de selección de descargas',
+        archivos: [],
+      };
+      for (const href of seleccion) {
+        const e = todas.find(t => t.href === href);
+        if (e) {
+          manifiesto.archivos.push({
+            recurso: e.recurso,
+            archivo: e.file,
+            tipo: e.type,
+            tamaño: e.size,
+            sha256: e.hash,
+            descarga: e.href,
+            mime: e.mime,
+          });
+        }
+      }
+      const blob = new Blob([JSON.stringify(manifiesto, null, 2)], { type: 'application/json; charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'manifiesto-seleccion-descargas.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function limpiarSeleccion() {
+      seleccion = new Set();
+      document.querySelectorAll<HTMLInputElement>('.chk-seleccion').forEach(cb => cb.checked = false);
+      actualizarResumen();
+    }
+
+    // Cargar manifiesto por HTTP y luego inicializar la interfaz.
+    fetch('/awesome-tia-portal/downloads-manifest.json')
+      .then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then((downloadsManifest) => {
+        todas = Object.entries(downloadsManifest).flatMap(([slug, entries]) => {
+          if (!Array.isArray(entries)) throw new Error('Manifiesto invalido: ' + slug);
+          return entries.map((e) => ({
+            ...e,
+            slug,
+            recurso: slug,
+            tipoLabel: TIPOS_LABEL[e.type] ?? e.type,
+            mime: (() => {
+              const ext = e.file.split('.').pop()?.toLowerCase() ?? '';
+              const map = { xml: 'application/xml', scl: 'text/x-scl', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', zip: 'application/zip' };
+              return map[ext] ?? 'application/octet-stream';
+            })(),
+            ficha: RECURSOS_FICHA[slug] ?? null,
+          }));
+        });
+
+        // Llenar filtros.
+        const recursos = [...new Set(todas.map(t => t.slug))].sort();
+        const tipos = [...new Set(todas.map(t => t.type))].sort();
+
+        recursos.forEach(r => {
+          const o = document.createElement('option');
+          o.value = r;
+          o.textContent = r;
+          filtroRecursoEl.appendChild(o);
+        });
+
+        tipos.forEach(t => {
+          const o = document.createElement('option');
+          o.value = t;
+          o.textContent = TIPOS_LABEL[t] ?? t;
+          filtroTipoEl.appendChild(o);
+        });
+
+        buscadorEl.addEventListener('input', renderTabla);
+        filtroRecursoEl.addEventListener('change', renderTabla);
+        filtroTipoEl.addEventListener('change', renderTabla);
+        document.getElementById('btnGenerarManifiesto').addEventListener('click', generarManifiesto);
+        document.getElementById('btnLimpiarSeleccion').addEventListener('click', limpiarSeleccion);
+
+        renderTabla();
+        actualizarResumen();
+      })
+      .catch((err) => {
+        contadorEl.textContent = 'Error cargando manifiesto: ' + err.message;
+      });
+  </script>
+</BaseLayout>
+

@@ -1,0 +1,37 @@
+---
+// Componente: Referencias de evidencia (WEB13.3 / WEB15.3).
+// - Lista de evidencias disponibles con enlace a descarga y hash cuando procede.
+interface Props {
+  items: Array<{ label: string; href?: string; hash?: string; size?: number; type?: string }>;
+  heading?: string;
+}
+const { items = [], heading = 'Evidencias disponibles' } = Astro.props;
+---
+<section class="evidence-references" style="margin:var(--sl-space-4) 0;">
+  {items.length && (
+    <>
+      <h2 style="margin:0 0 var(--sl-space-2) 0;font-size:1.1rem;color:var(--sl-color-lightest);">{heading}</h2>
+      <ul style="margin:0 0 0 0;padding-left:1.3rem;font-size:0.88rem;color:var(--sl-color-light);line-height:1.7;">
+        {items.map((item) => (
+          <li style="margin-bottom:var(--sl-space-1);">
+            {item.href ? (
+              <a href={item.href} style="color:var(--sl-color-accent);text-decoration:underline;text-underline-offset:2px;">{item.label}</a>
+            ) : (
+              <span style="color:var(--sl-color-lightest);">{item.label}</span>
+            )}
+            {item.hash && (
+              <span style="color:var(--sl-color-text-muted,var(--sl-color-light));font-size:0.8rem;margin-left:var(--sl-space-1);">SHA-256: {item.hash}</span>
+            )}
+            {item.size && (
+              <span style="color:var(--sl-color-text-muted,var(--sl-color-light));font-size:0.8rem;margin-left:var(--sl-space-1);">({(item.size / 1024).toFixed(1)} KB)</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</section>
+
+<style>
+  .evidence-references a:focus-visible { outline: 2px solid var(--sl-color-actions); outline-offset: 2px; }
+</style>

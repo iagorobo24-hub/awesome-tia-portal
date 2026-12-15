@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "fc-escalado",
+    "title": "FC_Escalado",
+    "kind": "documentary",
+    "duration": 34,
+    "source": "bloques-de-funcion/fc-escalado/evidencia-plcsim-2026-10-21.json",
+    "source_sha256": "da83b4fefb0b238792f4107472176e22573aa3ec90174e7e3596de089fbd5acd",
+    "historical_date": "2026-10-21",
+    "silent": true,
+    "transcript": "00:00 — De valor crudo a unidades de ingeniería. 5 entradas · 1 salida REAL. Función Void. La salida rEscalado se conecta mediante el operador =>. No se asigna un valor de retorno a la FC.\n\n00:06 — Un punto medio comprobado. 13 824  →  50. Rango crudo 0–27 648; escala de ingeniería 0–100. Resultado registrado: 50.\n\n00:13 — Fuera de rango: no satura. 30 000  →  108.507. Misma escala 0–100. El resultado registrado supera el máximo. El bloque no limita la salida.\n\n00:20 — Rango degenerado. RawMin = RawMax = 1000. Con ScaleMin = 7.5 y RawValue = 5000, el resultado registrado fue 7.5. Devuelve el mínimo de escala.\n\n00:27 — Alcance de la evidencia. 33 / 33 pasos · 9 casos. Registro histórico en PLCSIM con arnés dedicado. El XML publicado fue reimportado posteriormente; no equivale a repetir toda la simulación.",
+    "files": [
+      {
+        "file": "captions.es.vtt",
+        "sha256": "6ea5df90cf156f7f0aa6e99d53bebc9618a58cfbb1ee06075b90fa13ea72d8fd",
+        "size": 492
+      },
+      {
+        "file": "poster.webp",
+        "sha256": "2d647c891e4ddfe377a379cceb3b1d4c4caf1189a5763b340084125a4ee31241",
+        "size": 39362
+      },
+      {
+        "file": "transcript.txt",
+        "sha256": "0d6811b610a3f78132c44e256216ce80eaead8a3b10e37ed33f0f2d84a6a2473",
+        "size": 846
+      },
+      {
+        "file": "video.mp4",
+        "sha256": "a5cd439ff361c53f5259d6deb55baead3e6c752e012f77532f90ee6f78f0d642",
+        "size": 424223
+      }
+    ]
+  },
+  {
+    "slug": "fb-alarmlatch",
+    "title": "FB_AlarmLatch",
+    "kind": "documentary",
+    "duration": 36,
+    "source": "bloques-de-funcion/fb-alarm-latch/evidencia-plcsim-2026-10-21.json",
+    "source_sha256": "f2d2ca443c4b95d9997547bf11f59f5ce668b7ceed41b94396489576b0972354",
+    "historical_date": "2026-10-21",
+    "silent": true,
+    "transcript": "00:00 — Una alarma no se borra sola. 4 entradas · 5 salidas BOOL. El FB usa el DB de instancia AlarmPump en el arnés histórico. Separa la causa presente, la memoria y el reconocimiento.\n\n00:06 — Aparece una alarma. Causa presente, sin reconocer. El registro indica condición activa, alarma visible y sirena solicitada. Salidas en orden Active, Latched, Unacked, GoneUnacked, Horn: 1,1,1,0,1.\n\n00:13 — Desaparece la causa sin ACK. La alarma sigue memorizada. Aunque Active vuelve a 0, Latched y GoneUnacked permanecen a 1. La sirena sigue solicitada. Salidas en orden Active, Latched, Unacked, GoneUnacked, Horn: 0,1,1,1,1.\n\n00:21 — Reconocimiento con la causa ida. Se libera la alarma registrada. El registro no releyó Unacked en este caso: se muestra un guion, no un valor inventado. Salidas en orden Active, Latched, Unacked, GoneUnacked, Horn: 0,0,-,0,0.\n\n00:29 — Alcance de la evidencia. 65 / 65 pasos · 9 casos. Registro histórico de PLCSIM con arnés dedicado. No es una certificación de la planta ni de funciones de seguridad.",
+    "files": [
+      {
+        "file": "captions.es.vtt",
+        "sha256": "4084a197ff4fc4c87fcd41867341a7ff8e894b53cbe48aba796d88cbf69d0740",
+        "size": 518
+      },
+      {
+        "file": "poster.webp",
+        "sha256": "702138d7693e9fcedacf0813e11798d73529c9f8965cf3bb6c4f86a7f4118509",
+        "size": 39058
+      },
+      {
+        "file": "transcript.txt",
+        "sha256": "556729838877fa304cab9edfb2ab0c5e910dab5be206d8cbf6fc3b2aeebd73ed",
+        "size": 1052
+      },
+      {
+        "file": "video.mp4",
+        "sha256": "c07403a10f6e5369e21848801176b115957ecf7f890207b0d36346895a526031",
+        "size": 466926
+      }
+    ]
+  }
+]

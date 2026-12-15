@@ -1,0 +1,237 @@
+---
+// WEB17.3 — Conversor numérico PLC.
+// Conversión entre decimal, binario y hexadecimal para BYTE, WORD, DWORD,
+// SINT, INT, DINT, USINT, UINT, UDINT. Usa BigInt para aritmética exacta.
+// Distingue valor numérico firmado de patrón de bits.
+// No trunca ni envuelve silenciosamente valores fuera de rango.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  convertir,
+  generarLiterales,
+  PLC_TIPOS,
+} from '../../../lib/math/numeric-types.js';
+---
+<BaseLayout
+  title="Conversor Numérico PLC — Herramientas — Awesome TIA Portal"
+  description="Conversión entre decimal, binario y hexadecimal para los tipos enteros de Siemens TIA Portal V20, con representación binaria, complemento a dos y detección de desbordamiento."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Conversor numérico', path: '' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Conversor Numérico PLC</h1>
+      <p>Convierta entre decimal, binario y hexadecimal para los tipos enteros de Siemens TIA Portal V20, con representación binaria, complemento a dos y detección de desbordamiento. Utiliza aritmética BigInt para exactitud en tipos de 8, 16 y 32 bits.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Conversor</h2>
+      <div class="category-grid" style="max-width:700px;">
+        <div class="category-card" style="max-width:none;">
+          <label class="field-label" for="tipo">Tipo de dato</label>
+          <select id="tipo" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="BYTE">BYTE (8 bits, sin signo)</option>
+            <option value="WORD">WORD (16 bits, sin signo)</option>
+            <option value="DWORD">DWORD (32 bits, sin signo)</option>
+            <option value="SINT">SINT (8 bits, con signo)</option>
+            <option value="INT">INT (16 bits, con signo)</option>
+            <option value="DINT">DINT (32 bits, con signo)</option>
+            <option value="USINT">USINT (8 bits, sin signo)</option>
+            <option value="UINT">UINT (16 bits, sin signo)</option>
+            <option value="UDINT">UDINT (32 bits, sin signo)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid" style="max-width:700px;">
+        <div class="field" style="flex:1;">
+          <label>Valor</label>
+          <input type="text" id="valor" placeholder="Ej. 255, 16#FF, 2#11111111" style="width:100%;">
+          <p class="help">Acepte decimal, hexadecimal Siemens (16#FF) o binario Siemens (2#11111111). Para tipos firmados, un valor negativo se representa en complemento a dos.</p>
+        </div>
+        <div class="field" style="flex:1;align-self:end;">
+          <label style="display:block;margin-bottom:0.25rem;" for="modoEntrada">Modo de entrada</label>
+          <select id="modoEntrada" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="valor">Valor numérico (con signo)</option>
+            <option value="patron">Patrón de bits (sin signo)</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions" style="max-width:700px;">
+        <button class="btn-primary" id="convertir">Convertir</button>
+        <button class="btn-ghost" id="restablecerConv">Restablecer</button>
+      </div>
+
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Decimal</div>
+          <div class="result-value" id="resDecimal">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Binario</div>
+          <div class="result-value" id="resBinario">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Hexadecimal</div>
+          <div class="result-value" id="resHex">—</div>
+        </div>
+      </div>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Interpretación firmada</div>
+          <div class="result-value" id="resFirmado">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Interpretación sin signo</div>
+          <div class="result-value" id="resSinSigno">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Complemento a dos</div>
+          <div class="result-value" id="resComp2">—</div>
+        </div>
+      </div>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Límite inferior</div>
+          <div class="result-value" id="resMin">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Límite superior</div>
+          <div class="result-value" id="resMax">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Anchura</div>
+          <div class="result-value" id="resBits">—</div>
+        </div>
+      </div>
+      <div class="alert alert--info" id="alertaDesbordamiento" style="display:none;">
+        <b>Desbordamiento:</b> el valor excede el rango del tipo seleccionado.
+      </div>
+      <div class="alert alert--warn" id="alertaInterpretacion" style="display:none;">
+        <b>Interpretación:</b> el mismo patrón de bits se interpreta distinto como firmado o sin signo.
+      </div>
+      <div class="alert alert--error" id="alertaError" style="display:none;">
+        <b>Error:</b> <span id="errorMensaje"></span>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Literal Siemens</h2>
+      <p>Ejemplos de cómo se escribe el valor en código SCL para TIA Portal V20.</p>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Decimal</div>
+          <div class="result-value" id="litDecimal">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Hexadecimal (16#)</div>
+          <div class="result-value" id="litHex">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Binario (2#)</div>
+          <div class="result-value" id="litBin">—</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline type="module">
+    // ---------- Lógica de conversión (importada de src/lib/math/numeric-types.js) ----------
+    // Usa BigInt para aritmética exacta. Las mismas funciones que prueban los tests unitarios.
+    import {
+      convertir,
+      generarLiterales,
+      PLC_TIPOS,
+    } from '/awesome-tia-portal/lib/math/numeric-types.js';
+
+    function leerTexto(id) {
+      const e = document.getElementById(id);
+      if (e instanceof HTMLInputElement) return e.value.trim();
+      if (e instanceof HTMLSelectElement) return e.value.trim();
+      return '';
+    }
+
+    function setVal(id, v) {
+      const e = document.getElementById(id);
+      if (e instanceof HTMLInputElement) e.value = v;
+      if (e instanceof HTMLSelectElement) e.value = v;
+    }
+
+    function formatearNumero(v) {
+      if (v === null || v === undefined) return '—';
+      return String(v);
+    }
+
+    function actualizar() {
+      const tipo = leerTexto('tipo');
+      const modo = leerTexto('modoEntrada');
+      const modoPatronBits = modo === 'patron';
+      const entrada = leerTexto('valor');
+
+      const resDec = document.getElementById('resDecimal');
+      const resBin = document.getElementById('resBinario');
+      const resHex = document.getElementById('resHex');
+      const resFirmado = document.getElementById('resFirmado');
+      const resSinSigno = document.getElementById('resSinSigno');
+      const resComp2 = document.getElementById('resComp2');
+      const resMin = document.getElementById('resMin');
+      const resMax = document.getElementById('resMax');
+      const resBits = document.getElementById('resBits');
+      const alertaDes = document.getElementById('alertaDesbordamiento');
+      const alertaInterp = document.getElementById('alertaInterpretacion');
+      const alertaErr = document.getElementById('alertaError');
+      const errorMsg = document.getElementById('errorMensaje');
+      const litDec = document.getElementById('litDecimal');
+      const litHex = document.getElementById('litHex');
+      const litBin = document.getElementById('litBin');
+
+      const tipoDef = PLC_TIPOS[tipo];
+      resMin.textContent = tipoDef.min.toString();
+      resMax.textContent = tipoDef.max.toString();
+      resBits.textContent = `${tipoDef.bits} bits`;
+
+      const r = convertir(entrada, tipo, modoPatronBits);
+
+      if (!r.valido) {
+        [resDec,resBin,resHex,resFirmado,resSinSigno,resComp2,litDec,litHex,litBin].forEach(el => el.textContent = '—');
+        alertaDes.style.display = 'none';
+        alertaInterp.style.display = 'none';
+        alertaErr.style.display = 'block';
+        errorMsg.textContent = r.error;
+        return;
+      }
+
+      alertaErr.style.display = 'none';
+
+      resDec.textContent = formatearNumero(r.decimal);
+      resBin.textContent = r.binario;
+      resHex.textContent = r.hexadecimal;
+      resFirmado.textContent = r.valorFirmado !== null ? formatearNumero(r.valorFirmado) : '—';
+      resSinSigno.textContent = formatearNumero(r.valorSinSigno);
+      resComp2.textContent = r.binario; // misma representación a nivel de bits
+
+      alertaDes.style.display = r.desbordado ? 'block' : 'none';
+      alertaInterp.style.display = (tipoDef.signado && !r.desbordado) ? 'block' : 'none';
+
+      const literales = generarLiterales(r.valorBigInt, tipo);
+      if (literales) {
+        litDec.textContent = literales.decimal;
+        litHex.textContent = literales.hexadecimal;
+        litBin.textContent = literales.binario;
+      } else {
+        litDec.textContent = '—';
+        litHex.textContent = '—';
+        litBin.textContent = '—';
+      }
+    }
+
+    document.getElementById('convertir').addEventListener('click', actualizar);
+    document.getElementById('valor').addEventListener('input', actualizar);
+    document.getElementById('tipo').addEventListener('change', actualizar);
+    document.getElementById('modoEntrada').addEventListener('change', actualizar);
+    document.getElementById('restablecerConv').addEventListener('click', () => {
+      setVal('valor', '');
+      actualizar();
+    });
+    actualizar();
+  </script>
+</BaseLayout>
+

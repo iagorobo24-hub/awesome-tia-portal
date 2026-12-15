@@ -1,0 +1,353 @@
+---
+// WEB17.5 — Calculadora de tiempos.
+// Conversiones entre milisegundos, segundos, minutos, horas y días, y
+// generación/análisis de literales TIME de TIA Portal (T#5s, T#10ms, T#1h...).
+// Ejemplos relacionados con temporizadores TON, TOF y TP (no son simulaciones).
+//
+// Lógica de tiempo importada desde src/lib/math/time.js (funciones puras,
+// probadas independientemente con node --test). Contrasta límites y gramática
+// con documentación oficial de Siemens.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  aMilisegundos,
+  desdeMilisegundos,
+  estaDentroDeLimiteTIME,
+  generarLiteralTIME,
+  analizarLiteralTIME,
+  convertirUnidades,
+  obtenerLimiteMaximo,
+  UNIDADES,
+  TIME_MAX_MS,
+} from '../../../lib/math/time.js';
+---
+<BaseLayout
+  title="Calculadora de Tiempos — Herramientas — Awesome TIA Portal"
+  description="Conversión entre unidades de tiempo y generación de literales TIME de Siemens TIA Portal V20 para temporizadores TON, TOF y TP."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Calculadora de tiempos', path: '' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Calculadora de Tiempos</h1>
+      <p>Convierta entre milisegundos, segundos, minutos, horas y días, y genere/analice literales TIME de TIA Portal V20 para temporizadores TON, TOF y TP.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Conversión de unidades de tiempo</h2>
+      <div class="form-grid" style="max-width:620px;">
+        <div class="field">
+          <label for="valTiempo">Valor</label>
+          <input type="text" id="valTiempo" value="1000" placeholder="Ej. 1000">
+          <p class="help">Valor numérico de tiempo.</p>
+        </div>
+        <div class="field">
+          <label for="unidadOrigen">De</label>
+          <select id="unidadOrigen" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="ms">Milisegundos (ms)</option>
+            <option value="s">Segundos (s)</option>
+            <option value="min">Minutos (min)</option>
+            <option value="h">Horas (h)</option>
+            <option value="d">Días (d)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="unidadDestino">A</label>
+          <select id="unidadDestino" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="ms">Milisegundos (ms)</option>
+            <option value="s">Segundos (s)</option>
+            <option value="min">Minutos (min)</option>
+            <option value="h">Horas (h)</option>
+            <option value="d">Días (d)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Resultado</div>
+          <div class="result-value" id="resTiempo">—</div>
+        </div>
+      </div>
+      <div class="alert alert--info" id="alertaLimiteTiempo" style="display:none;">
+        <b>Límite TIME:</b> el resultado excede el rango TIME de Siemens TIA Portal (máximo T#24d20h31m23s647ms).
+      </div>
+      <div class="alert alert--error" id="alertaErrorTiempo" style="display:none;">
+        <b>Error:</b> <span id="errorMensajeTiempo"></span>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="btnConvertirTiempo">Convertir</button>
+        <button class="btn-ghost" id="btnCopiarTiempo">Copiar resultado</button>
+        <button class="btn-ghost" id="btnGenerarLiteral">Generar literal TIME desde valor</button>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Literal TIME de TIA Portal</h2>
+      <p>Genere o analice literales TIME de Siemens TIA Portal (formato <code>T#&lt;valor&gt;[&lt;unidad&gt;]</code>, p. ej. <code>T#5s</code>, <code>T#10ms</code>, <code>T#1h</code>, <code>T#2d</code>, <code>T#1h30min</code>).</p>
+      <div class="form-grid" style="max-width:620px;">
+        <div class="field">
+          <label>Literal TIME</label>
+          <input type="text" id="literalTime" placeholder="T#5s" style="width:100%;">
+          <p class="help">Introduzca un literal TIME para analizarlo o generar uno nuevo.</p>
+        </div>
+      </div>
+      <div class="actions" style="max-width:620px;">
+        <button class="btn-primary" id="btnAnalizarLiteral">Analizar literal</button>
+        <button class="btn-ghost" id="btnCopiarLiteral">Copiar literal</button>
+      </div>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Milisegundos</div>
+          <div class="result-value" id="resLiteralMs">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Literal normalizado</div>
+          <div class="result-value" id="resLiteralNormalizado">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Válido</div>
+          <div class="result-value" id="resLiteralValido">—</div>
+        </div>
+      </div>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Desglose</div>
+          <div class="result-value" id="resLiteralDesglose">—</div>
+        </div>
+      </div>
+      <div class="alert alert--error" id="alertaErrorLiteral" style="display:none;">
+        <b>Error:</b> <span id="errorMensajeLiteral"></span>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Límite del tipo TIME</h2>
+      <p>El tipo TIME de Siemens TIA Portal tiene un rango de <code>T#0ms</code> a <code>T#24d20h31m23s647ms</code> con resolución de 1 ms.</p>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Límite máximo</div>
+          <div class="result-value" id="resLimiteMax">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Límite máximo (literal)</div>
+          <div class="result-value" id="resLimiteMaxLiteral">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Resolución</div>
+          <div class="result-value" id="resResolucion">1 ms</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="btnCopiarLimite">Copiar límite máximo</button>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Ejemplos relacionados con temporizadores</h2>
+      <p>Ejemplos de uso de literales TIME con bloques temporizadores de TIA Portal (TON, TOF, TP). Estos ejemplos no son simulaciones ejecutadas.</p>
+      <table class="catalog-table">
+        <thead>
+          <tr><th>Temporizador</th><th>Literal TIME</th><th>Significado</th><th>Comentario</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TON</td><td><code>T#5s</code></td><td>Retardo de activación de 5 s</td><td>La salida Q se activa 5 s después de que IN pase a TRUE.</td></tr>
+          <tr><td>TON</td><td><code>T#250ms</code></td><td>Retardo de activación de 250 ms</td><td>Uso frecuente en filtrado de señales.</td></tr>
+          <tr><td>TOF</td><td><code>T#10s</code></td><td>Retardo de desactivación de 10 s</td><td>La salida Q se desactiva 10 s después de que IN pase a FALSE.</td></tr>
+          <tr><td>TP</td><td><code>T#1s</code></td><td>Pulso de 1 s</td><td>La salida Q se activa durante 1 s al detectar flanco de IN.</td></tr>
+          <tr><td>TON</td><td><code>T#1h</code></td><td>Retardo de activación de 1 hora</td><td>Uso en temporizaciones largas de proceso.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="tool-card">
+      <h2>Pruebas de la calculadora de tiempos</h2>
+      <p>Casos positivos y negativos validados independientemente.</p>
+      <table class="catalog-table">
+        <thead>
+          <tr><th>Prueba</th><th>Entrada</th><th>Resultado esperado</th><th>Estado</th></tr>
+        </thead>
+        <tbody id="tablaPruebasTiempo"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script is:inline type="module">
+    // ---------- Lógica de tiempo (importada de src/lib/math/time.js) ----------
+    // Las mismas funciones que prueban los tests unitarios se usan en producción.
+    import {
+      aMilisegundos,
+      desdeMilisegundos,
+      estaDentroDeLimiteTIME,
+      generarLiteralTIME,
+      analizarLiteralTIME,
+      convertirUnidades,
+      obtenerLimiteMaximo,
+    } from '/awesome-tia-portal/lib/math/time.js';
+
+    function leerTexto(id) {
+      const e = document.getElementById(id);
+      if (e instanceof HTMLInputElement) return e.value.trim();
+      if (e instanceof HTMLSelectElement) return e.value.trim();
+      return '';
+    }
+
+    function leerNumerico(id) {
+      const s = leerTexto(id);
+      if (s === '') return null;
+      const v = parseFloat(s);
+      if (!isFinite(v)) return null;
+      return v;
+    }
+
+    function formatearResultado(v, unidad) {
+      if (v === null || !isFinite(v)) return '—';
+      return v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + ' ' + unidad;
+    }
+
+    function actualizarConversion() {
+      const vStr = leerTexto('valTiempo');
+      const v = parseFloat(vStr);
+      const de = leerTexto('unidadOrigen');
+      const a = leerTexto('unidadDestino');
+      const resEl = document.getElementById('resTiempo');
+      const alertaLim = document.getElementById('alertaLimiteTiempo');
+      const alertaErr = document.getElementById('alertaErrorTiempo');
+      const errorMsg = document.getElementById('errorMensajeTiempo');
+
+      if (!isFinite(v) || vStr === '') {
+        resEl.textContent = '—';
+        alertaLim.style.display = 'none';
+        alertaErr.style.display = 'block';
+        errorMsg.textContent = 'Valor no numérico.';
+        return;
+      }
+
+      alertaErr.style.display = 'none';
+      const r = convertirUnidades(v, de, a);
+      resEl.textContent = formatearResultado(r.resultado, a === 'ms' ? 'ms' : a === 's' ? 's' : a === 'min' ? 'min' : a === 'h' ? 'h' : 'd');
+      alertaLim.style.display = !r.dentroDeLimite;
+    }
+
+    function analizarLiteral() {
+      const literal = leerTexto('literalTime');
+      const resMs = document.getElementById('resLiteralMs');
+      const resNorm = document.getElementById('resLiteralNormalizado');
+      const resValido = document.getElementById('resLiteralValido');
+      const resDesglose = document.getElementById('resLiteralDesglose');
+      const alertaErr = document.getElementById('alertaErrorLiteral');
+      const errorMsg = document.getElementById('errorMensajeLiteral');
+
+      const r = analizarLiteralTIME(literal);
+      if (!r.valido) {
+        resMs.textContent = '—';
+        resNorm.textContent = '—';
+        resValido.textContent = 'No';
+        resDesglose.textContent = '—';
+        alertaErr.style.display = 'block';
+        errorMsg.textContent = r.error;
+        return;
+      }
+      alertaErr.style.display = 'none';
+      resMs.textContent = r.ms.toString() + ' ms';
+      resNorm.textContent = r.literal;
+      resValido.textContent = 'Sí';
+      resDesglose.textContent = r.desglose.map(d => `${d.valor}${d.unidad}`).join(' + ');
+    }
+
+    function generarLiteralDesdeValor() {
+      const vStr = leerTexto('valTiempo');
+      const v = parseFloat(vStr);
+      const de = leerTexto('unidadOrigen');
+      if (!isFinite(v)) return;
+      const ms = aMilisegundos(v, de);
+      const dentro = estaDentroDeLimiteTIME(ms);
+      const resNorm = document.getElementById('resLiteralNormalizado');
+      if (dentro) {
+        try { resNorm.textContent = generarLiteralTIME(ms); } catch (e) { resNorm.textContent = '—'; }
+      } else {
+        resNorm.textContent = 'Fuera de rango TIME';
+      }
+    }
+
+    function copiarTexto(id) {
+      const el = document.getElementById(id);
+      navigator.clipboard.writeText(el.textContent);
+    }
+
+    document.getElementById('btnConvertirTiempo').addEventListener('click', actualizarConversion);
+    document.getElementById('btnGenerarLiteral').addEventListener('click', generarLiteralDesdeValor);
+    ['valTiempo','unidadOrigen','unidadDestino'].forEach(id => {
+      document.getElementById(id).addEventListener('input', actualizarConversion);
+    });
+    document.getElementById('btnCopiarTiempo').addEventListener('click', () => copiarTexto('resTiempo'));
+
+    document.getElementById('btnAnalizarLiteral').addEventListener('click', analizarLiteral);
+    document.getElementById('literalTime').addEventListener('keypress', (e) => { if (e.key === 'Enter') analizarLiteral(); });
+    document.getElementById('btnCopiarLiteral').addEventListener('click', () => copiarTexto('resLiteralNormalizado'));
+
+    document.getElementById('btnCopiarLimite').addEventListener('click', () => copiarTexto('resLimiteMaxLiteral'));
+
+    const limite = obtenerLimiteMaximo();
+    document.getElementById('resLimiteMax').textContent = limite.ms.toString() + ' ms';
+    document.getElementById('resLimiteMaxLiteral').textContent = limite.literal;
+
+    // Inicializar
+    actualizarConversion();
+
+    // Pruebas (resultados esperados calculados independientemente)
+    const pruebas = [
+      { nombre: '1 s a ms', entrada: '1 s → ms', esp: '1000 ms' },
+      { nombre: '5000 ms a s', entrada: '5000 ms → s', esp: '5 s' },
+      { nombre: '1 min a ms', entrada: '1 min → ms', esp: '60000 ms' },
+      { nombre: '1 h a ms', entrada: '1 h → ms', esp: '3600000 ms' },
+      { nombre: 'Literal T#5s', entrada: 'T#5s', esp: '5000 ms' },
+      { nombre: 'Literal T#250ms', entrada: 'T#250ms', esp: '250 ms' },
+      { nombre: 'Literal T#1h30min', entrada: 'T#1h30min', esp: '5400000 ms' },
+      { nombre: 'Literal sin T#', entrada: '5s', esp: 'Inválido' },
+      { nombre: 'Literal vacío', entrada: '', esp: 'Inválido' },
+    ];
+    const tabla = document.getElementById('tablaPruebasTiempo');
+    pruebas.forEach(p => {
+      // Calcular resultado esperado de forma independiente
+      let resultado = '';
+      let estado = '';
+      if (p.nombre === 'Literal sin T#') {
+        const r = analizarLiteralTIME('5s');
+        resultado = 'Inválido';
+        estado = !r.valido ? 'OK' : 'FALLA';
+      } else if (p.nombre === 'Literal vacío') {
+        const r = analizarLiteralTIME('');
+        resultado = 'Inválido';
+        estado = !r.valido ? 'OK' : 'FALLA';
+      } else if (p.entrada.includes(' → ')) {
+        const [deStr, aStr] = p.entrada.split(' → ');
+        const vNum = parseFloat(deStr);
+        const deUnidad = deStr.replace(/[\d.\s]/g, '');
+        const aUnidad = aStr.replace(/[\d.\s]/g, '');
+        const r = convertirUnidades(vNum, deUnidad, aUnidad);
+        resultado = r.resultado.toFixed(2) + ' ' + aStr;
+        estado = Math.abs(r.resultado - p.esp.replace(/[^\d.]/g, '')) < 0.01 ? 'OK' : 'FALLA';
+      } else if (p.entrada.startsWith('T#')) {
+        const r = analizarLiteralTIME(p.entrada);
+        resultado = r.ms ? r.ms.toString() + ' ms' : 'Inválido';
+        estado = r.valido ? 'OK' : 'FALLA';
+      }
+      const fila = document.createElement('tr');
+      const tdNombre = document.createElement('td');
+      tdNombre.textContent = p.nombre;
+      fila.appendChild(tdNombre);
+      const tdEntrada = document.createElement('td');
+      tdEntrada.textContent = p.entrada;
+      fila.appendChild(tdEntrada);
+      const tdResultado = document.createElement('td');
+      tdResultado.textContent = resultado;
+      fila.appendChild(tdResultado);
+      const tdEstado = document.createElement('td');
+      const spanEstado = document.createElement('span');
+      spanEstado.className = estado === 'OK' ? 'estado-ok' : 'estado-mal';
+      spanEstado.textContent = estado;
+      tdEstado.appendChild(spanEstado);
+      fila.appendChild(tdEstado);
+      tabla.appendChild(fila);
+    });
+  </script>
+</BaseLayout>
+

@@ -1,0 +1,135 @@
+---
+// Demostraciones técnicas documentales (WEB16).
+// Indexa las demostraciones basadas en evidencia real publicada: FC_Escalado,
+// FB_AlarmLatch y los UDT con evidencia de importación y compilación.
+// No se presentan resultados industriales simulados como reales.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
+import { toUrl } from '../../lib/paths.js';
+import documentaries from '../../assets/documentary-media.json';
+---
+
+<BaseLayout
+  title="Demostraciones Técnicas — Awesome TIA Portal"
+  description="Demostraciones documentales basadas en evidencia real: FC_Escalado, FB_AlarmLatch y UDT (importación, compilación y simulación en PLCSIM)."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Demostraciones', path: '' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Demostraciones Técnicas</h1>
+      <p>Demostraciones documentales construidas sobre evidencia real de importación, compilación y simulación en TIA Portal V20. Cada una relaciona tutorial → recurso → código → evidencia → limitaciones.</p>
+      <div class="alert alert--info">
+        <b>Nota de rigor:</b> las demostraciones se basan exclusivamente en evidencia documentada y acreditada. No se presentan resultados industriales simulados como reales, y ninguna comprobación se atribuye a un artefacto que no le corresponda.
+      </div>
+    </header>
+
+    <section class="tool-card documentary-section" aria-labelledby="documentary-title">
+      <h2 id="documentary-title">Demostraciones visuales documentales</h2>
+      <p>Dos explicaciones breves sin locución, elaboradas a partir de los registros originales de PLCSIM del 21/10/2026. Las tarjetas muestran resultados históricos identificados por su fuente, no una captura nueva de TIA Portal.</p>
+      {documentaries.map(clip => (
+        <article class="documentary-card">
+          <h3>{clip.title} · {clip.duration} s</h3>
+          <VideoPlayer
+            id={clip.slug}
+            title={clip.title + ' — demostración documental sin audio'}
+            src={toUrl('/media/documentales/'+clip.slug+'/video.mp4')}
+            poster={toUrl('/media/documentales/'+clip.slug+'/poster.webp')}
+            captionTracks={[{label:'Español',lang:'es',src:toUrl('/media/documentales/'+clip.slug+'/captions.es.vtt')}]}
+          />
+          <details class="documentary-transcript">
+            <summary>Transcripción y descripción completa</summary>
+            {clip.transcript.split('\n\n').map(paragraph=><p>{paragraph}</p>)}
+          </details>
+          <p>Registro histórico: <a href={toUrl('/downloads/'+clip.slug+'/evidencia-plcsim-2026-10-21.json')}>evidencia de PLCSIM</a>. <a href={toUrl('/biblioteca/ficha/'+clip.slug+'/')}>Ficha técnica</a>.</p>
+        </article>
+      ))}
+      <p class="alert alert--info">Las grabaciones nativas y la nueva demostración de importación UDT continúan pendientes de una sesión de laboratorio autorizada.</p>
+    </section>
+
+    <section>
+      <h2>FC_Escalado</h2>
+      <p>Función de escalado de valor analógico crudo a unidades de ingeniería.</p>
+      <ul class="learning-list">
+        <li>Finalidad, interfaz y comportamiento.</li>
+        <li>Casos límite y evidencia histórica de pruebas.</li>
+        <li>Limitaciones e identidad de artefactos (hash del XML publicado vs. evidencia histórica).</li>
+      </ul>
+      <div class="category-grid">
+        <a href="/biblioteca/ficha/fc-escalado/" class="category-card">
+          <span class="cat-icon">📐</span>
+          <h3>Ficha técnica FC_Escalado</h3>
+          <p>Interfaz, comportamiento, casos de prueba y descargas del código y evidencias.</p>
+          <div class="cat-meta"><span>FC</span><span>Verificado</span></div>
+        </a>
+        <a href="/validacion/evidencias/" class="category-card">
+          <span class="cat-icon">📋</span>
+          <h3>Evidencias de validación</h3>
+          <p>Registro de evidencias, hashes y diferencias documentadas.</p>
+          <div class="cat-meta"><span>Validación</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>FB_AlarmLatch</h2>
+      <p>Bloque de función de enclavamiento de alarma con reconocimiento y señalización de sirena.</p>
+      <ul class="learning-list">
+        <li>Interfaz, comportamiento, reconocimiento, enclavamiento y señalización.</li>
+        <li>Casos de prueba y evidencias originales de ejecución en PLCSIM.</li>
+        <li>Diferencia entre documentación, demostración histórica y nuevas pruebas pendientes.</li>
+      </ul>
+      <div class="category-grid">
+        <a href="/biblioteca/ficha/fb-alarmlatch/" class="category-card">
+          <span class="cat-icon">🔔</span>
+          <h3>Ficha técnica FB_AlarmLatch</h3>
+          <p>Interfaz, comportamiento, casos de prueba y descargas del código y evidencias.</p>
+          <div class="cat-meta"><span>FB</span><span>Verificado</span></div>
+        </a>
+        <a href="/validacion/evidencias/" class="category-card">
+          <span class="cat-icon">📋</span>
+          <h3>Evidencias de validación</h3>
+          <p>Registro de evidencias y cronología de pruebas documentadas.</p>
+          <div class="cat-meta"><span>Validación</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>UDT (Tipos de datos PLC)</h2>
+      <p>Estructura, utilización, importación y compilación de los UDT con evidencia registrada.</p>
+      <ul class="learning-list">
+        <li>UDT_Motor, UDT_AnalogInput, UDT_Valve, UDT_Drive, UDT_Alarm.</li>
+        <li>Evidencia de importación y compilación en TIA Portal V20.</li>
+        <li>Relaciones con otros recursos y limitaciones del entorno.</li>
+      </ul>
+      <div class="category-grid">
+        <a href="/biblioteca/udt/" class="category-card">
+          <span class="cat-icon">📘</span>
+          <h3>Catálogo de UDT</h3>
+          <p>Listado de tipos de datos con fichas individuales y enlaces a sus artefactos.</p>
+          <div class="cat-meta"><span>UDT</span><span>Biblioteca</span></div>
+        </a>
+        <a href="/tutoriales/importar-udt/" class="category-card">
+          <span class="cat-icon">📦</span>
+          <h3>Tutorial: importar un UDT</h3>
+          <p>Procedimiento paso a paso para importar un UDT mediante tools/import-udt/.</p>
+          <div class="cat-meta"><span>Tutorial</span><span>Openness</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Relación tutorial → recurso → código → evidencia → limitaciones</h2>
+      <p>Cada demostración permite navegar del tutorial formativo a la ficha técnica, al código fuente, a las evidencias de validación y a las limitaciones documentadas, manteniendo la diferencia entre contenido formativo y acreditación técnica.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+
+<style>
+.documentary-section,.documentary-card{min-width:0;max-width:100%;}
+.documentary-card{margin-block:1.75rem;}
+.documentary-transcript{margin-block:1rem;}
+.documentary-transcript summary{cursor:pointer;font-weight:600;}
+.documentary-transcript p{overflow-wrap:anywhere;}
+</style>

@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+
+// Métricas dinámicas calculadas a partir de la colección de contenido real
+// (documentos generados desde los README originales, FIX01). Nada es simulado.
+const docs = await getCollection('docs');
+
+const total = docs.length;
+const byType: Record<string, number> = {};
+const byStatus: Record<string, number> = {};
+for (const doc of docs) {
+  const t = doc.data.type ?? 'otro';
+  byType[t] = (byType[t] ?? 0) + 1;
+  const s = doc.data.status ?? 'documented';
+  byStatus[s] = (byStatus[s] ?? 0) + 1;
+}
+
+const verified = byStatus['verified'] ?? 0;
+const imported = byStatus['imported'] ?? 0;
+const documented = byStatus['documented'] ?? 0;
+const udt = byType['udt'] ?? 0;
+const fbfc = (byType['fb'] ?? 0) + (byType['fc'] ?? 0);
+const ob = byType['ob'] ?? 0;
+const hmi = (byType['hmi-faceplate'] ?? 0) + (byType['hmi-pantalla'] ?? 0);
+const plantillas = byType['plantilla'] ?? 0;
+---
+
+<section aria-label="Métricas del portal">
+  <div class="metrics-grid">
+    <article class="metric-card">
+      <div class="metric-value">{total}</div>
+      <div class="metric-label">Recursos</div>
+      <div class="metric-data" style="display:none" data-total="{total}"></div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-value">{verified}</div>
+      <div class="metric-label">Verificados</div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-value">{imported}</div>
+      <div class="metric-label">Importables</div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-value">{documented}</div>
+      <div class="metric-label">Documentados</div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-value">{udt}</div>
+      <div class="metric-label">UDT</div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-value">{fbfc}</div>
+      <div class="metric-label">FB / FC</div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-value">{ob}</div>
+      <div class="metric-label">OB</div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-value">{hmi}</div>
+      <div class="metric-label">HMI</div>
+    </article>
+  </div>
+</section>
+
+<script is:inline>
+  // Anima los contadores al hacerse visibles (Intersection Observer).
+  (function () {
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const cards = document.querySelectorAll('.metric-card');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const card = entry.target;
+          const valueEl = card.querySelector('.metric-value');
+          if (!valueEl || valueEl.dataset.animated) return;
+          const target = parseInt(valueEl.textContent?.replace(/\D/g, '') || '0', 10);
+          if (isNaN(target) || target === 0) return;
+          valueEl.dataset.animated = '1';
+          let start = 0;
+          const duration = 700;
+          const startTime = performance.now();
+          function tick(now) {
+            const elapsed = now - startTime;
+            const p = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            valueEl.textContent = Math.round(eased * target).toString();
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          observer.unobserve(card);
+        });
+      },
+      { threshold: 0.35 }
+    );
+    cards.forEach((c) => observer.observe(c));
+  })();
+</script>

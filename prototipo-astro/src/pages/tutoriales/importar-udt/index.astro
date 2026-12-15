@@ -1,0 +1,171 @@
+---
+// Tutorial: Importar un UDT en TIA Portal V20 (WEB15.6).
+// Plantilla universal de tutorial. Todo el procedimiento está basado en la
+// guía documentada de tools/import-udt/README.md y en evidencias del centro de
+// validación. No se presentan resultados industriales simulados como reales.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import VideoPlayer from '../../../components/VideoPlayer.astro';
+import TutorialSteps from '../../../components/TutorialSteps.astro';
+import EvidenceReference from '../../../components/EvidenceReference.astro';
+---
+
+<BaseLayout
+  title="Importar un UDT — Tutorial — Awesome TIA Portal"
+  description="Tutorial paso a paso para importar un tipo de datos PLC (.xml, SimaticML) en TIA Portal V20 con la herramienta tools/import-udt/ (API de Openness)."
+  breadcrumbs={[
+    { label: 'Inicio', path: '/' },
+    { label: 'Tutoriales', path: '/tutoriales/' },
+    { label: 'Importar un UDT', path: '' },
+  ]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Importar un UDT en TIA Portal V20</h1>
+      <p>Cómo importar un tipo de datos PLC (archivo .xml en formato SimaticML) en un proyecto de TIA Portal V20 usando la herramienta <code>tools/import-udt/</code> y la API de Openness, compilar el PLC y verificar el resultado.</p>
+    </header>
+
+    <section class="tutorial-meta" style="margin-bottom:var(--sl-space-5);">
+      <div class="category-grid" style="max-width:700px;">
+        <div class="category-card">
+          <h3>Objetivo</h3>
+          <p>Importar un UDT en un proyecto TIA Portal V20 y comprobar que compila con 0 errores y 0 avisos.</p>
+        </div>
+        <div class="category-card">
+          <h3>Nivel</h3>
+          <p>Básico</p>
+          <div class="cat-meta"><span>UDT</span><span>Openness</span></div>
+        </div>
+        <div class="category-card">
+          <h3>Estado</h3>
+          <p>Procedimiento documentado y verificado (evidencia 2026-12-10).</p>
+          <div class="cat-meta"><span>Verificado</span></div>
+        </div>
+        <div class="category-card">
+          <h3>Versión objetivo</h3>
+          <p>TIA Portal V20</p>
+          <div class="cat-meta"><span>CPU 1513</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Requisitos y entorno</h2>
+      <ul class="learning-list">
+        <li>Windows con <strong>TIA Portal V20 instalado con Openness</strong> (<code>Siemens.Engineering.dll</code> en <code>C:\Program Files\Siemens\Automation\Portal V20\PublicAPI\V20\</code>).</li>
+        <li>Usuario en el grupo <strong>Siemens TIA Openness</strong>.</li>
+        <li>PowerShell 5.1 y compilador <code>csc.exe</code> de .NET Framework 4.x (vienen con Windows; nada que instalar).</li>
+        <li>Archivo <strong>.xml</strong> del tipo de datos a importar (p. ej. <code>tipos-de-datos/udt-motor/udt-motor.xml</code>).</li>
+        <li>Proyecto TIA Portal (existente y <strong>cerrado en la interfaz</strong>, o carpeta para proyecto nuevo).</li>
+      </ul>
+      <div class="alert alert--info">
+        <b>Importante:</b> Openness no puede abrir un proyecto que otra sesión de TIA Portal tenga abierto. Ciérralo en la interfaz antes de importar.
+      </div>
+    </section>
+
+    <section>
+      <h2>Material audiovisual</h2>
+      <p>Hasta disponer de una grabación real autorizada (WEB14), no hay vídeo de demostración del procedimiento. El material audiovisual original del repositorio se conserva identificados como provisional:</p>
+      <ul class="learning-list">
+        <li><b>GIF original (provisional):</b> <code>docs/img/empieza-aqui.gif</code> — 1000 × 700, 129 frames, ≈10,75 s, ≈236 KiB. Conservado sin modificar como material de referencia. <b>No se declara sustituido.</b></li>
+        <li><b>Vídeo del importador UDT:</b> pendiente de autorización para grabación nativa (WEB14.4). No se han grabado ni se han inventado capturas ni resultados para sustituir esa autorización.</li>
+      </ul>
+      <div class="alert alert--warn">
+        <b>Nota de rigor:</b> este tutorial describe el procedimiento documentado. Ninguna captura de este tutorial sustituye una ejecución real observada.
+      </div>
+    </section>
+
+    <section>
+      <h2>Pasos del procedimiento</h2>
+      <TutorialSteps
+        steps={[
+          {
+            number: 1,
+            title: 'Preparar el entorno',
+            description: 'Cierra el proyecto en la interfaz de TIA Portal. Verifica que tu usuario pertenece al grupo Siemens TIA Openness y que TIA Portal V20 con Openness está instalado.',
+            check: 'TIA Portal cerrado; usuario en grupo Siemens TIA Openness.',
+          },
+          {
+            number: 2,
+            title: 'Elegir el modo de importación',
+            description: 'Desde la raíz del repositorio, prepara un destino de laboratorio nuevo y vacío con -New. No reutilices proyectos existentes ni sesiones ajenas. -Project y -Attach se documentan aparte.',
+            command: "$dest = Join-Path $env:TEMP ('AwesomeTIA-Lab-' + [guid]::NewGuid().ToString('N'))",
+            check: 'Modo de importación seleccionado y ruta del .xml válida.',
+          },
+          {
+            number: 3,
+            title: 'Ejecutar el importador',
+            description: 'En la misma terminal y desde la raíz del repositorio, ejecuta el lanzador una sola vez. Compila ImportUdt.cs si hace falta y usa Openness. No conectes hardware ni uses un proyecto de producción.',
+            command: "& .\\tools\\import-udt\\Import-Udt.ps1 -Xml .\\tipos-de-datos\\udt-motor\\udt-motor.xml -New $dest -Cpu '6ES7 513-1AM03-0AB0/V3.1' -Name 'MediaUDT'",
+            check: 'El lanzador arranca y Openness se conecta al proyecto.',
+          },
+          {
+            number: 4,
+            title: 'Verificar el resultado',
+            description: 'Comprueba el código de salida: 0 = tipo importado y PLC compilado sin errores; 1 = errores de compilación; 2 = error de entorno o importación rechazada. Refresca el árbol (F5) si usas -Attach.',
+            check: 'Código de salida 0; UDT visible en el árbol de tipos de datos PLC.',
+          },
+        ]}
+      />
+    </section>
+
+    <section>
+      <h2>Resultado esperado y comprobaciones</h2>
+      <ul class="learning-list">
+        <li>El tipo de datos (p. ej. <strong>UDT_Motor</strong>) aparece en el árbol de Tipos de datos PLC del proyecto.</li>
+        <li>El PLC compila con <strong>0 errores y 0 avisos</strong> (evidenciado el 2026-12-10 con CPU 6ES7 513-1AM03-0AB0/V3.1).</li>
+        <li>Si el XML ya existía, se sobrescribe (<code>ImportOptions.Override</code>).</li>
+        <li>Un .xml inválido devuelve código <strong>2</strong> con la ruta y descripción del error de TIA Portal.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Problemas frecuentes y limitaciones</h2>
+      <ul class="learning-list">
+        <li><strong>Proyecto abierto en la interfaz:</strong> Openness rechaza la importación. Cierra el proyecto antes de ejecutar.</li>
+        <li><strong>TIA Portal V18/V19 o S7-1200:</strong> no probado con esta herramienta (solo V20 documentado).</li>
+        <li><strong>Otros tipos de datos:</strong> no se ha probado con tipos distintos a UDT_Motor documentado.</li>
+        <li><strong>Sin grabación real:</strong> el vídeo del procedimiento está pendiente de autorización de grabación nativa; no hay sustituto simulado.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Recursos relacionados</h2>
+      <div class="category-grid">
+        <a href="/biblioteca/ficha/udt-motor/" class="category-card">
+          <span class="cat-icon">📘</span>
+          <h3>Ficha UDT_Motor</h3>
+          <p>Estructura del tipo de datos, campos y artefactos asociados.</p>
+          <div class="cat-meta"><span>UDT</span><span>Ficha</span></div>
+        </a>
+        <a href="/herramientas/" class="category-card">
+          <span class="cat-icon">🛠️</span>
+          <h3>Centro de herramientas</h3>
+          <p>Importador UDT y snippets SCL.</p>
+          <div class="cat-meta"><span>Herramientas</span></div>
+        </a>
+        <a href="/validacion/evidencias/" class="category-card">
+          <span class="cat-icon">📋</span>
+          <h3>Registro de evidencias</h3>
+          <p>Evidencias de importación, compilación y simulación registradas.</p>
+          <div class="cat-meta"><span>Validación</span></div>
+        </a>
+        <a href="/ia/conexion-v20/" class="category-card">
+          <span class="cat-icon">🔌</span>
+          <h3>Guía de conexión V20</h3>
+          <p>Conectar herramientas externas a TIA Portal por Openness.</p>
+          <div class="cat-meta"><span>IA</span><span>Openness</span></div>
+        </a>
+      </div>
+    </section>
+
+    <EvidenceReference
+      heading="Evidencias y artefactos relacionados"
+      items={[
+        { label: 'udt-motor.xml (tipo de datos a importar)', href: '/downloads/udt-motor/udt-motor.xml', type: 'xml' },
+        { label: 'Centro de validación — evidencias', href: '/validacion/evidencias/', type: 'registro' },
+        { label: 'Guía de conexión Openness V20', href: '/ia/conexion-v20/', type: 'guía' },
+      ]}
+    />
+  </div>
+</BaseLayout>
+

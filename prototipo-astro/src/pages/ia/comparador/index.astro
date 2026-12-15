@@ -1,0 +1,86 @@
+---
+// WEB11.5 — Comparador de herramientas IA.
+// Tabla comparativa de capacidades de herramientas de IA para TIA Portal.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Comparador de Herramientas IA — IA y Automatización — Awesome TIA Portal"
+  description="Tabla comparativa de capacidades de herramientas de inteligencia artificial para Siemens TIA Portal V20."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'IA y automatización', path: '/ia/' }, { label: 'Comparador', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Comparador de Herramientas IA</h1>
+      <p>Tabla comparativa de capacidades de herramientas de inteligencia artificial aplicables al desarrollo con Siemens TIA Portal V20.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Comparativa de capacidades</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr><th>Capacidad</th><th>Asistente de código SCL</th><th>Generador de documentación</th><th>Herramienta de análisis</th><th>Integración Openness</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Generación de código SCL</td>
+            <td><span class="validation-badge validation-badge--verified">Soportado</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Generación de documentación técnica</td>
+            <td>Parcial</td>
+            <td><span class="validation-badge validation-badge--verified">Soportado</span></td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Análisis de dependencias</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="validation-badge validation-badge--verified">Soportado</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Integración con TIA Portal</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
+          </tr>
+          <tr>
+            <td>Revisión de código</td>
+            <td>Parcial</td>
+            <td>—</td>
+            <td><span class="validation-badge validation-badge--verified">Soportado</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Validación industrial</td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="tool-card">
+      <h2>Criterios de evaluación</h2>
+      <ul class="learning-list">
+        <li><b>Generación de código SCL:</b> capacidad de generar bloques FB, FC y OB en lenguaje SCL.</li>
+        <li><b>Generación de documentación técnica:</b> capacidad de crear fichas, matrices y documentación de recursos.</li>
+        <li><b>Análisis de dependencias:</b> capacidad de detectar relaciones entre bloques y recursos.</li>
+        <li><b>Integración con TIA Portal:</b> capacidad de conectarse mediante API de Openness u otras interfaces.</li>
+        <li><b>Revisión de código:</b> capacidad de detectar errores o mejorar código SCL existente.</li>
+        <li><b>Validación industrial:</b> ninguna herramienta ha sido validada para uso en entornos productivos de automatización.</li>
+      </ul>
+    </section>
+
+    <div class="alert alert--info">
+      <b>Nota de rigor:</b> esta tabla comparativa es una referencia orientativa basada en información pública. Las capacidades de cada herramienta pueden variar según la versión y el proveedor. Ninguna herramienta de IA ha sido validada para uso productivo en automatización industrial sin revisión humana independiente.
+    </div>
+  </div>
+</BaseLayout>
+

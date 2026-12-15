@@ -1,0 +1,312 @@
+---
+// WEB17.4 — Explorador de bits y palabras.
+// Visualiza y edita bits individuales, bytes, words y double words con máscaras
+// binarias, interpretación hexadecimal/decimal y operaciones AND/OR/XOR/NOT y
+// desplazamientos. Distingue representación lógica, numeración de bits y orden
+// de bytes.
+//
+// Lógica de bits importada desde src/lib/math/bits.js (funciones puras,
+// probadas independientemente con node --test). Respeta la anchura seleccionada
+// (BYTE=8, WORD=16, DWORD=32). No aplica reglas implícitas de JavaScript.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  opAnd, opOr, opXor, opNot, opShl, opShr,
+  setBit, clearBit, getBit, toggleBit, bitsArray, mascaraPara,
+} from '../../../lib/math/bits.js';
+---
+<BaseLayout
+  title="Explorador de Bits y Palabras — Herramientas — Awesome TIA Portal"
+  description="Visualización y edición de bits, bytes, words y double words con máscaras binarias, interpretación hexadecimal/decimal y operaciones AND, OR, XOR, NOT y desplazamientos para TIA Portal V20."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Explorador de bits', path: '' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Explorador de Bits y Palabras</h1>
+      <p>Visualice y edite bits, bytes, words y double words con máscaras binarias, interpretación hexadecimal/decimal y operaciones AND, OR, XOR, NOT y desplazamientos.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Explorador de palabra</h2>
+      <div class="category-grid" style="max-width:700px;">
+        <div class="field" style="flex:1;">
+          <label for="tipoPalabra">Tipo de palabra</label>
+          <select id="tipoPalabra" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="BYTE">BYTE (8 bits)</option>
+            <option value="WORD">WORD (16 bits)</option>
+            <option value="DWORD">DWORD (32 bits)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid" style="max-width:700px;">
+        <div class="field" style="flex:1;">
+          <label>Valor</label>
+          <input type="text" id="valorPalabra" placeholder="0x0000" style="width:100%;">
+          <p class="help">Acepte decimal, hexadecimal (0x..) o binario (0b.. / ..2).</p>
+        </div>
+      </div>
+      <div class="actions" style="max-width:700px;">
+        <button class="btn-primary" id="aplicarPalabra">Aplicar</button>
+      </div>
+
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Hexadecimal</div>
+          <div class="result-value" id="palHex">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Decimal (sin signo)</div>
+          <div class="result-value" id="palDec">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Binario</div>
+          <div class="result-value" id="palBin">—</div>
+        </div>
+      </div>
+
+      <div class="bit-controls">
+        <label class="bits-label">Bits (haga clic para activar/desactivar):</label>
+        <div class="bit-row" id="contenedorBits"></div>
+      </div>
+      <div class="alert alert--info" id="alertaBits" style="display:none;">
+        <b>Numeración de bits:</b> el bit 0 es el menos significativo (LSB). La numeración mostrada es lógica del valor, no implica orden de almacenamiento físico en memoria. NOT de cero produce el máximo de la anchura seleccionada (no necesariamente 32 bits).
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Operaciones lógicas y desplazamientos</h2>
+      <div class="form-grid" style="max-width:700px;">
+        <div class="field" style="flex:1;">
+          <label for="opA">Operando A</label>
+          <input type="text" id="opA" placeholder="0x0000" style="width:100%;">
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="opB">Operando B</label>
+          <input type="text" id="opB" placeholder="0x0000" style="width:100%;">
+        </div>
+        <div class="field" style="flex:1;align-self:end;">
+          <label for="opTipo">Operación</label>
+          <select id="opTipo" style="width:100%;padding:0.5rem;margin-top:1.3rem;">
+            <option value="AND">AND</option>
+            <option value="OR">OR</option>
+            <option value="XOR">XOR</option>
+            <option value="NOT">NOT (sobre A)</option>
+            <option value="SHL">Desplazamiento izquierda (SHL)</option>
+            <option value="SHR">Desplazamiento derecha (SHR)</option>
+          </select>
+          <label for="opDesplazamiento" style="display:block;margin-top:0.5rem;">Desplazamiento (para SHL/SHR)</label>
+          <input type="number" id="opDesplazamiento" value="1" min="0" max="31" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+          <button class="btn-primary" id="btnOp" style="margin-top:0.7rem;width:100%;">Calcular</button>
+        </div>
+      </div>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Resultado</div>
+          <div class="result-value" id="resOp">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Binario</div>
+          <div class="result-value" id="resOpBin">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Estado</div>
+          <div class="result-value" id="resOpEstado">—</div>
+        </div>
+      </div>
+      <div class="alert alert--error" id="alertaOpError" style="display:none;">
+        <b>Error:</b> <span id="opErrorMensaje"></span>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline type="module">
+    // ---------- Lógica de bits (importada de src/lib/math/bits.js) ----------
+    // Las mismas funciones que prueban los tests unitarios se usan en producción.
+    import {
+      opAnd, opOr, opXor, opNot, opShl, opShr,
+      setBit, clearBit, getBit, toggleBit, bitsArray, mascaraPara,
+    } from '/awesome-tia-portal/lib/math/bits.js';
+
+    function leerTexto(id) {
+      const e = document.getElementById(id);
+      if (e instanceof HTMLInputElement) return e.value.trim();
+      if (e instanceof HTMLSelectElement) return e.value.trim();
+      return '';
+    }
+
+    function leerNumerico(id) {
+      const s = leerTexto(id);
+      if (s === '') return null;
+      const v = parseFloat(s);
+      if (!isFinite(v)) return null;
+      return v;
+    }
+
+    const TIPOS_BITS = { BYTE: 8, WORD: 16, DWORD: 32 };
+    let tipoActual = 'WORD';
+    let valorActual = 0n;
+
+    function parseValorPalabra(s) {
+      s = (s || '').trim();
+      if (s === '') return null;
+      if (/^0x[0-9A-Fa-f]+$/i.test(s)) return BigInt('0x' + s.slice(2));
+      if (/^0b[01]+$/i.test(s)) return BigInt('0b' + s.slice(2));
+      if (/^[01]+2$/i.test(s)) return BigInt('0b' + s.slice(0, -1));
+      const d = Number(s);
+      if (isFinite(d)) return BigInt(Math.trunc(d));
+      return null;
+    }
+
+    function formatearHex(v) {
+      const n = v.toString(16).toUpperCase();
+      return '0x' + n.padStart(Math.ceil(n.length / 2) * 2, '0');
+    }
+
+    function formatearBinario(v, bits) {
+      return v.toString(2).padStart(bits, '0');
+    }
+
+    function renderBits(valor, bits) {
+      const cont = document.getElementById('contenedorBits');
+      while (cont.firstChild) cont.removeChild(cont.firstChild);
+      const arr = bitsArray(valor, bits);
+      arr.forEach((bitVal, idx) => {
+        const bitIndex = bits - 1 - idx; // MSB primero en el array, pero índice lógico
+        const div = document.createElement('button');
+        div.type = 'button';
+        div.className = 'bit';
+        div.textContent = bitVal;
+        div.dataset.index = bitIndex;
+        div.style.background = bitVal === 1 ? '#40d5c4' : '#2a3b4f';
+        div.style.color = bitVal === 1 ? '#0b1420' : '#9fb3c8';
+        div.title = `Bit ${bitIndex}`;
+        div.setAttribute('aria-pressed', bitVal === 1 ? 'true' : 'false');
+        div.addEventListener('click', () => {
+          const r = toggleBit(valor, bitIndex, bits);
+          if (r.valido) {
+            valorActual = r.valor;
+            actualizarDesdeValor();
+          }
+        });
+        div.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const r = toggleBit(valor, bitIndex, bits);
+            if (r.valido) {
+              valorActual = r.valor;
+              actualizarDesdeValor();
+            }
+          }
+        });
+        cont.appendChild(div);
+      });
+    }
+
+    function actualizarDesdeValor() {
+      const bits = TIPOS_BITS[tipoActual];
+      document.getElementById('palHex').textContent = formatearHex(valorActual);
+      document.getElementById('palDec').textContent = valorActual.toString();
+      document.getElementById('palBin').textContent = formatearBinario(valorActual, bits);
+      renderBits(valorActual, bits);
+    }
+
+    function actualizarPalabra() {
+      const tipo = leerTexto('tipoPalabra');
+      tipoActual = tipo;
+      const bits = TIPOS_BITS[tipo];
+      const v = parseValorPalabra(leerTexto('valorPalabra'));
+      if (v === null) {
+        document.getElementById('palHex').textContent = '—';
+        document.getElementById('palDec').textContent = '—';
+        document.getElementById('palBin').textContent = '—';
+        const cont = document.getElementById('contenedorBits');
+        while (cont.firstChild) cont.removeChild(cont.firstChild);
+        valorActual = 0n;
+        return;
+      }
+      const mascara = mascaraPara(bits);
+      valorActual = v & mascara;
+      actualizarDesdeValor();
+    }
+
+    document.getElementById('tipoPalabra').addEventListener('change', actualizarPalabra);
+    document.getElementById('valorPalabra').addEventListener('input', actualizarPalabra);
+    document.getElementById('aplicarPalabra').addEventListener('click', actualizarPalabra);
+
+    // Operaciones
+    document.getElementById('btnOp').addEventListener('click', () => {
+      const tipo = leerTexto('opTipo');
+      const a = parseValorPalabra(leerTexto('opA'));
+      const b = parseValorPalabra(leerTexto('opB'));
+      const bits = TIPOS_BITS[tipoActual];
+      const resEl = document.getElementById('resOp');
+      const binEl = document.getElementById('resOpBin');
+      const estEl = document.getElementById('resOpEstado');
+      const alertaErr = document.getElementById('alertaOpError');
+      const errorMsg = document.getElementById('opErrorMensaje');
+
+      if (a === null) {
+        resEl.textContent = '—';
+        binEl.textContent = '—';
+        estEl.textContent = '—';
+        alertaErr.style.display = 'block';
+        errorMsg.textContent = 'Operando A no válido.';
+        return;
+      }
+      if (tipo !== 'NOT' && b === null) {
+        resEl.textContent = '—';
+        binEl.textContent = '—';
+        estEl.textContent = '—';
+        alertaErr.style.display = 'block';
+        errorMsg.textContent = 'Operando B no válido.';
+        return;
+      }
+      alertaErr.style.display = 'none';
+
+      let r;
+      try {
+        switch (tipo) {
+          case 'AND': r = opAnd(a, b, bits); break;
+          case 'OR': r = opOr(a, b, bits); break;
+          case 'XOR': r = opXor(a, b, bits); break;
+          case 'NOT': r = opNot(a, bits); break;
+          case 'SHL': {
+            const desp = parseInt(leerTexto('opDesplazamiento'), 10);
+            r = opShl(a, desp, bits); break;
+          }
+          case 'SHR': {
+            const desp = parseInt(leerTexto('opDesplazamiento'), 10);
+            r = opShr(a, desp, bits); break;
+          }
+        }
+      } catch (e) {
+        resEl.textContent = '—';
+        binEl.textContent = '—';
+        estEl.textContent = 'Error';
+        alertaErr.style.display = 'block';
+        errorMsg.textContent = e.message;
+        return;
+      }
+
+      if (!r.valido) {
+        resEl.textContent = '—';
+        binEl.textContent = '—';
+        estEl.textContent = 'Error';
+        alertaErr.style.display = 'block';
+        errorMsg.textContent = r.error;
+        return;
+      }
+
+      resEl.textContent = r.hexadecimal;
+      binEl.textContent = r.binario;
+      estEl.textContent = 'Válido';
+    });
+
+    // Enter en campos de operación
+    [document.getElementById('opA'), document.getElementById('opB')].forEach(el => {
+      el.addEventListener('keypress', (e) => { if (e.key === 'Enter') document.getElementById('btnOp').click(); });
+    });
+
+    actualizarPalabra();
+  </script>
+</BaseLayout>
+

@@ -1,0 +1,82 @@
+---
+// WEB11.4 — Catálogo de herramientas IA.
+// Inventario normalizado de herramientas de IA aplicables a TIA Portal.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Catálogo de Herramientas IA — IA y Automatización — Awesome TIA Portal"
+  description="Catálogo de herramientas de inteligencia artificial aplicables al desarrollo con Siemens TIA Portal V20: asistentes de código, generadores de documentación y herramientas de análisis."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'IA y automatización', path: '/ia/' }, { label: 'Catálogo de herramientas', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Catálogo de Herramientas IA</h1>
+      <p>Inventario normalizado de herramientas de inteligencia artificial aplicables al desarrollo con Siemens TIA Portal V20. Incluye asistentes de código, generadores de documentación y herramientas de análisis.</p>
+    </header>
+
+    <section>
+      <h2>Herramientas por categoría</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <h3>🤖 Asistentes de código SCL</h3>
+          <p>Herramientas de IA que generan o completan código SCL para bloques FB, FC y OB.</p>
+          <div class="cat-meta"><span>Código</span><span>SCL</span><span>Asistente</span></div>
+        </div>
+        <div class="category-card">
+          <h3>📄 Generadores de documentación</h3>
+          <p>Herramientas que generan documentación técnica, fichas de recursos y matrices de trazabilidad.</p>
+          <div class="cat-meta"><span>Documentación</span><span>Generador</span></div>
+        </div>
+        <div class="category-card">
+          <h3>🔍 Herramientas de análisis</h3>
+          <p>Herramientas de IA para análisis de dependencias, detección de patrones y revisión de código.</p>
+          <div class="cat-meta"><span>Análisis</span><span>Revisión</span></div>
+        </div>
+        <div class="category-card">
+          <h3>🔗 Integración con TIA Portal</h3>
+          <p>Herramientas que se integran con TIA Portal mediante API de Openness u otras interfaces.</p>
+          <div class="cat-meta"><span>Integración</span><span>Openness</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Tabla comparativa de capacidades</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr><th>Categoría</th><th>Ejemplo de uso</th><th>Nivel de madurez</th><th>Consideraciones</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Asistentes de código SCL</td>
+            <td>Generar bloques FC de escalado analógico</td>
+            <td>Emergente</td>
+            <td>Requiere revisión humana y compilación en TIA Portal</td>
+          </tr>
+          <tr>
+            <td>Generadores de documentación</td>
+            <td>Crear fichas técnicas de recursos</td>
+            <td>Estable</td>
+            <td>Validar contra el código fuente original</td>
+          </tr>
+          <tr>
+            <td>Herramientas de análisis</td>
+            <td>Detectar dependencias entre bloques</td>
+            <td>Emergente</td>
+            <td>Verificar con evidencias de compilación</td>
+          </tr>
+          <tr>
+            <td>Integración con TIA Portal</td>
+            <td>Importar UDT mediante API de Openness</td>
+            <td>Piloto</td>
+            <td>Requiere configuración de entorno y credenciales</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="alert alert--info">
+      <b>Nota de rigor:</b> las herramientas de IA listadas son referencias orientativas. Awesome TIA Portal no avala ninguna herramienta específica. Antes de utilizar IA en un proyecto de automatización industrial, realice una evaluación de riesgos, validación independiente y revisión de cumplimiento normativo.
+    </div>
+  </div>
+</BaseLayout>
+

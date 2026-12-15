@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Centro de Aprendizaje — Awesome TIA Portal"
+  description="Centro de formación progresiva para aprender TIA Portal: rutas por nivel, guías prácticas y glosario."
+  breadcrumbs={[{ label: 'Aprender', path: '/aprender/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Centro de Aprendizaje</h1>
+      <p>Guias estructuradas para aprender TIA Portal desde cero hasta nivel avanzado.</p>
+    </header>
+
+    <section>
+      <h2>Rutas de Aprendizaje por Nivel</h2>
+      <div class="category-grid">
+        <a href="/rutas-principiante/" class="category-card">
+          <span class="cat-icon">🎓</span>
+          <h3>Ruta Principiante</h3>
+          <p>Comenzar desde cero con TIA Portal</p>
+          <div class="cat-meta"><span>Guía</span><span>Práctica</span></div>
+        </a>
+        <a href="#" class="category-card">
+          <span class="cat-icon">📚</span>
+          <h3>Aprender TIA Portal</h3>
+          <p>Conceptos básicos y avanzados</p>
+          <div class="cat-meta"><span>Guía</span><span>Práctica</span></div>
+        </a>
+        <a href="#" class="category-card">
+          <span class="cat-icon">📝</span>
+          <h3>Guías Prácticas</h3>
+          <p>Cómo hacer cosas específicas</p>
+          <div class="cat-meta"><span>Guía</span><span>Práctica</span></div>
+        </a>
+        <a href="#" class="category-card">
+          <span class="cat-icon">📖</span>
+          <h3>Glosario Técnico</h3>
+          <p>Términos y definiciones</p>
+          <div class="cat-meta"><span>Referencia</span></div>
+        </a>
+        <a href="#" class="category-card">
+          <span class="cat-icon">🔗</span>
+          <h3>Referencias Externas</h3>
+          <p>Documentación oficial de Siemens</p>
+          <div class="cat-meta"><span>Externo</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Módulos Principiante</h2>
+      <p>Para quienes empiezan con TIA Portal.</p>
+      <ul class="learning-list">
+        <li><strong>1. Qué es TIA Portal:</strong> Visión general del ecosistema Siemens.</li>
+        <li><strong>2. Estructura de proyecto:</strong> Hardware, bloques, OB, FB, FC.</li>
+        <li><strong>3. Variables y UDT:</strong> Tipos de datos y estructuras reutilizables.</li>
+        <li><strong>4. Primer programa:</strong> Crear, compilar y simular un bloque OB1.</li>
+        <li><strong>5. Simulación con PLCSIM:</strong> Probar lógica en CPU virtual.</li>
+        <li><strong>6. HMI básico:</strong> Pantallas y faceplates vinculados a UDTs.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Guías Prácticas</h2>
+      <ul class="learning-list">
+        <li><strong>Importar un UDT:</strong> Usar tools/import-udt/ para cargar estructuras XML en tu proyecto.</li>
+        <li><strong>Compilar sin errores:</strong> Verifica 0 errores y 0 avisos antes de descargar.</li>
+        <li><strong>Ejecutar en PLCSIM:</strong> Descarga a CPU virtual y observa el comportamiento.</li>
+      </ul>
+    </section>
+
+    <div class="alert alert--info">
+      <b>Estado:</b> Centro de aprendizaje en desarrollo. Las rutas intermedio y avanzado se publicarán en próximas entregas.
+    </div>
+  </div>
+</BaseLayout>
+

@@ -1,0 +1,59 @@
+---
+interface Props {
+  name: string;
+  folder: string;
+  type?: string;
+  status?: string;
+  level?: string;
+  description?: string;
+  tia_version?: string;
+  plc_family?: string[];
+  tags?: string[];
+  href: string;
+  artifact?: string;
+}
+
+const {
+  name,
+  folder,
+  type,
+  status = 'documented',
+  level,
+  description,
+  tia_version,
+  plc_family,
+  tags,
+  href,
+  artifact,
+} = Astro.props;
+
+const badgeClass = {
+  verified: 'validation-badge--verified',
+  imported: 'validation-badge--imported',
+  documented: 'validation-badge--documented',
+  planned: 'validation-badge--planned',
+  wip: 'validation-badge--wip',
+}[status] ?? 'validation-badge--documented';
+
+const badgeLabel = {
+  verified: 'Verificado',
+  imported: 'Importable',
+  documented: 'Documentado',
+  planned: 'Planificado',
+  wip: 'En curso',
+}[status] ?? 'Documentado';
+---
+
+<article class="resource-card" data-artifact={artifact ?? ''} data-name={name.toLowerCase()} data-description={(description ?? '').toLowerCase()} data-type={type ?? 'otro'} data-status={status} data-level={level ?? ''} data-tags={(tags ?? []).join(' ').toLowerCase()} data-tia-version={String(tia_version ?? '')} data-plc-family={(plc_family ?? []).join(' ')}>
+  <h2>
+    <a href={href}>{name}</a>
+  </h2>
+  <p>{description}</p>
+  <div class="meta">
+    <span class={`validation-badge ${badgeClass}`}>{badgeLabel}</span>
+    {tia_version && <span>{tia_version}</span>}
+    {plc_family?.length && <span>{plc_family.join(' / ')}</span>}
+    {level && <span>{level}</span>}
+    {tags?.length && <span>{tags.join(', ')}</span>}
+  </div>
+</article>

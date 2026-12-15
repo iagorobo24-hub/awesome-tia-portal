@@ -1,0 +1,286 @@
+---
+// WEB18.5 — Generador de máquinas de estados.
+// Define estados, transiciones, estado inicial. Detecta destinos ausentes,
+// estados no alcanzables e identificadores duplicados. Genera tabla y
+// representación gráfica. Borrador SCL cuando procede.
+// No se presenta como control de máquina validado.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Máquina de Estados — Herramientas — Awesome TIA Portal"
+  description="Generador de máquinas de estados para TIA Portal V20. Define estados, transiciones, estado inicial. Detecta destinos ausentes, estados no alcanzables e identificadores duplicados."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Máquina de estados', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Generador de Máquina de Estados</h1>
+      <p>Defina una máquina de estados para Siemens TIA Portal V20. Configure estados, transiciones y estado inicial. Detecta destinos ausentes, estados no alcanzables e identificadores duplicados. El resultado es un borrador, no un control de máquina validado.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Definición</h2>
+      <div class="form-grid" style="max-width:620px;">
+        <div class="field" style="flex:1;">
+          <label for="estadoInicial">Estado inicial</label>
+          <input type="text" id="estadoInicial" placeholder="Ej. INICIO">
+        </div>
+        <div class="field" style="align-self:end;">
+          <button class="btn-primary" id="btnAgregarEstado" style="margin-top:1.3rem;width:100%;">Agregar estado</button>
+        </div>
+      </div>
+
+      <table class="catalog-table" style="max-width:700px;margin-top:1rem;">
+        <thead>
+          <tr><th>Estado</th><th>Inicial</th><th>Transiciones (evento → destino)</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="tbodyEstados"></tbody>
+      </table>
+
+      <div class="form-grid" style="max-width:700px;margin-top:1rem;">
+        <div class="field" style="flex:1;">
+          <label for="transEstado">Estado</label>
+          <select id="transEstado" style="width:100%;padding:0.5rem;margin-top:0.25rem;"></select>
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="transEvento">Evento</label>
+          <input type="text" id="transEvento" placeholder="Ej. START">
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="transDestino">Destino</label>
+          <select id="transDestino" style="width:100%;padding:0.5rem;margin-top:0.25rem;"></select>
+        </div>
+        <div class="field" style="align-self:end;">
+          <button class="btn-primary" id="btnAgregarTransicion" style="margin-top:1.3rem;width:100%;">Agregar transición</button>
+        </div>
+      </div>
+
+      <div class="alert alert--error" id="alertaEstados" style="display:none;margin-top:0.5rem;">
+        <b>Error:</b> <span id="errorMensajeEstados"></span>
+      </div>
+
+      <div class="actions" style="max-width:700px;">
+        <button class="btn-primary" id="btnAnalizar" style="margin-top:1rem;">Analizar máquina</button>
+        <button class="btn-ghost" id="btnLimpiar" style="margin-top:1rem;">Limpiar todo</button>
+      </div>
+    </section>
+
+    <section class="tool-card" id="resultadoAnalisis" style="display:none;">
+      <h2>Resultado del análisis</h2>
+      <div id="resAnalisisTexto"></div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Notas</h2>
+      <ul class="learning-list">
+        <li>Cada estado debe tener un identificador único.</li>
+        <li>Una transición apunta de un estado a otro mediante un evento.</li>
+        <li>Se detectan destinos ausentes (transiciones a estados no definidos).</li>
+        <li>Se detectan estados no alcanzables desde el estado inicial.</li>
+        <li>El resultado es un borrador de documentación. No se presenta como control de máquina validado.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script is:inline>
+    const estados = [];
+    const transiciones = [];
+
+    function leerTexto(id) {
+      const e = document.getElementById(id);
+      if (!e) return '';
+      return e.value.trim();
+    }
+
+    function setVal(id, v) {
+      const e = document.getElementById(id);
+      if (!e) return;
+      e.value = v;
+    }
+
+    function crearCelda(texto) {
+      const td = document.createElement('td');
+      td.textContent = texto;
+      return td;
+    }
+
+    function renderEstados() {
+      const tbody = document.getElementById('tbodyEstados');
+      const selEstado = document.getElementById('transEstado');
+      const selDestino = document.getElementById('transDestino');
+      while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+      while (selEstado.firstChild) selEstado.removeChild(selEstado.firstChild);
+      while (selDestino.firstChild) selDestino.removeChild(selDestino.firstChild);
+
+      estados.forEach((est, idx) => {
+        const esInicial = est.id === leerTexto('estadoInicial');
+        const transDe = transiciones.filter(t => t.origen === est.id);
+        const transStr = transDe.length > 0
+          ? transDe.map(t => `${t.evento} → ${t.destino}`).join(', ')
+          : '—';
+
+        const tr = document.createElement('tr');
+        tr.appendChild(crearCelda(est.id));
+        tr.appendChild(crearCelda(esInicial ? 'Sí' : ''));
+        tr.appendChild(crearCelda(transStr));
+        const tdBtn = document.createElement('td');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-ghost eliminar-estado';
+        btn.dataset.idx = String(idx);
+        btn.textContent = '\u00D7';
+        tdBtn.appendChild(btn);
+        tr.appendChild(tdBtn);
+        btn.addEventListener('click', () => {
+          estados.splice(idx, 1);
+          // Eliminar transiciones que toquen este estado
+          for (let i = transiciones.length - 1; i >= 0; i--) {
+            if (transiciones[i].origen === est.id || transiciones[i].destino === est.id) {
+              transiciones.splice(i, 1);
+            }
+          }
+          renderEstados();
+        });
+        tbody.appendChild(tr);
+
+        const o1 = document.createElement('option');
+        o1.value = est.id;
+        o1.textContent = est.id;
+        selEstado.appendChild(o1);
+
+        const o2 = document.createElement('option');
+        o2.value = est.id;
+        o2.textContent = est.id;
+        selDestino.appendChild(o2);
+      });
+    }
+
+    function agregarEstado() {
+      const id = leerTexto('estadoInicial');
+      if (!id) {
+        const alerta = document.getElementById('alertaEstados');
+        const errorMsg = document.getElementById('errorMensajeEstados');
+        alerta.style.display = 'block';
+        errorMsg.textContent = 'Escriba un nombre de estado.';
+        return;
+      }
+      if (estados.some((e) => e.id === id)) {
+        document.getElementById('alertaEstados').style.display = 'block';
+        document.getElementById('errorMensajeEstados').textContent = `El estado "${id}" ya existe.`;
+        return;
+      }
+      estados.push({ id: id, inicial: estados.length === 0 });
+      document.getElementById('alertaEstados').style.display = 'none';
+      renderEstados();
+    }
+
+    function agregarTransicion() {
+      const origen = leerTexto('transEstado');
+      const evento = leerTexto('transEvento');
+      const destino = leerTexto('transDestino');
+      if (!origen || !evento || !destino) {
+        document.getElementById('alertaEstados').style.display = 'block';
+        document.getElementById('errorMensajeEstados').textContent = 'Complete origen, evento y destino.';
+        return;
+      }
+      if (!estados.some(e => e.id === origen)) {
+        document.getElementById('alertaEstados').style.display = 'block';
+        document.getElementById('errorMensajeEstados').textContent = `Estado origen "${origen}" no existe.`;
+        return;
+      }
+      if (!estados.some(e => e.id === destino)) {
+        document.getElementById('alertaEstados').style.display = 'block';
+        document.getElementById('errorMensajeEstados').textContent = `Estado destino "${destino}" no existe.`;
+        return;
+      }
+      transiciones.push({ origen, evento, destino });
+      document.getElementById('alertaEstados').style.display = 'none';
+      setVal('transEvento', '');
+      renderEstados();
+    }
+
+    function analizar() {
+      const inicial = leerTexto('estadoInicial');
+      const resTexto = document.getElementById('resAnalisisTexto');
+      const resBox = document.getElementById('resultadoAnalisis');
+      const alerta = document.getElementById('alertaEstados');
+      const errorMsg = document.getElementById('errorMensajeEstados');
+
+      let lineas = [];
+      let hayErrores = false;
+
+      if (!inicial) {
+        alerta.style.display = 'block';
+        errorMsg.textContent = 'Defina un estado inicial.';
+        return;
+      }
+      if (!estados.some(e => e.id === inicial)) {
+        alerta.style.display = 'block';
+        errorMsg.textContent = `El estado inicial "${inicial}" no está definido.`;
+        return;
+      }
+      alerta.style.display = 'none';
+
+      // Identificadores duplicados
+      const ids = estados.map(e => e.id);
+      const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
+      if (dupes.length > 0) {
+        hayErrores = true;
+        lineas.push(`❌ Identificadores duplicados: ${dupes.join(', ')}`);
+      } else {
+        lineas.push('✅ No hay identificadores duplicados.');
+      }
+
+      // Destinos ausentes
+      const destinosAusentes = [];
+      transiciones.forEach(t => {
+        if (!estados.some(e => e.id === t.destino)) destinosAusentes.push(`${t.evento} → ${t.destino}`);
+      });
+      if (destinosAusentes.length > 0) {
+        hayErrores = true;
+        lineas.push(`❌ Destinos ausentes: ${destinosAusentes.join(', ')}`);
+      } else {
+        lineas.push('✅ Todos los destinos de transiciones existen.');
+      }
+
+      // Estados alcanzables desde inicial (BFS)
+      const alcanzables = new Set();
+      const cola = [inicial];
+      alcanzables.add(inicial);
+      while (cola.length > 0) {
+        const actual = cola.shift();
+        transiciones.filter(t => t.origen === actual).forEach(t => {
+          if (!alcanzables.has(t.destino)) {
+            alcanzables.add(t.destino);
+            cola.push(t.destino);
+          }
+        });
+      }
+      const noAlcanzables = estados.filter(e => !alcanzables.has(e.id));
+      if (noAlcanzables.length > 0) {
+        lineas.push(`⚠ Estados no alcanzables desde "${inicial}": ${noAlcanzables.map(e => e.id).join(', ')}`);
+      } else {
+        lineas.push('✅ Todos los estados son alcanzables desde el inicial.');
+      }
+
+      lineas.push(`\nResumen: ${estados.length} estado(s), ${transiciones.length} transición(es).`);
+      lineas.push('\nEste es un borrador de documentación. No es un control de máquina validado.');
+
+      resTexto.textContent = lineas.join('\n');
+      resBox.style.display = 'block';
+    }
+
+    function limpiarTodo() {
+      estados.length = 0;
+      transiciones.length = 0;
+      setVal('estadoInicial', '');
+      setVal('transEvento', '');
+      document.getElementById('resultadoAnalisis').style.display = 'none';
+      renderEstados();
+    }
+
+    document.getElementById('btnAgregarEstado').addEventListener('click', agregarEstado);
+    document.getElementById('btnAgregarTransicion').addEventListener('click', agregarTransicion);
+    document.getElementById('btnAnalizar').addEventListener('click', analizar);
+    document.getElementById('btnLimpiar').addEventListener('click', limpiarTodo);
+  </script>
+</BaseLayout>
+

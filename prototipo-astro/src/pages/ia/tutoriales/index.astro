@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Tutoriales — IA y Automatización"
+  description="Tutoriales prácticos sobre integración de IA con Siemens TIA Portal: Openness, MCP, asistentes y flujos de automatización."
+  breadcrumbs={[{ label: 'IA y automatización', path: '/ia/' }, { label: 'Tutoriales', path: '/ia/tutoriales/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Tutoriales</h1>
+      <p>Tutoriales paso a paso sobre integración de inteligencia artificial con Siemens TIA Portal V20 mediante Openness y MCP.</p>
+    </header>
+
+    <section>
+      <h2>Tutoriales disponibles</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <h3>🔌 Conexión a TIA Portal V20</h3>
+          <p>Cómo conectar una herramienta externa a TIA Portal mediante la API de Openness: requisitos, permisos, configuración y diagnóstico.</p>
+          <div class="cat-meta"><span>Openness</span><span>Nivel básico</span></div>
+        </div>
+        <div class="category-card">
+          <h3>📖 Lectura de datos del proyecto</h3>
+          <p>Cómo leer bloques, etiquetas y valores del proyecto TIA Portal mediante Openness sin modificar nada.</p>
+          <div class="cat-meta"><span>Lectura</span><span>Openness</span></div>
+        </div>
+        <div class="category-card">
+          <h3>⚠️ Escritura con validación humana</h3>
+          <p>Cómo escribir cambios en el proyecto TIA Portal con paso de revisión humana antes de aplicar.</p>
+          <div class="cat-meta"><span>Escritura</span><span>Validación</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Estado de los tutoriales</h2>
+      <p class="text-muted">Los tutoriales se están preparando basándose en las guías documentadas del repositorio. Cada tutorial incluirá:</p>
+      <ul class="learning-list">
+        <li>Requisitos previos y versión de TIA Portal</li>
+        <li>Pasos detallados con capturas de pantalla</li>
+        <li>Código de ejemplo (SCL, C# o Python)</li>
+        <li>Comprobaciones y resultado esperado</li>
+        <li>Limitaciones y problemas conocidos</li>
+      </ul>
+    </section>
+
+    <div class="alert alert--warn">
+      <b>Nota:</b> esta sección se está desarrollando. Los tutoriales completos se publicarán en entregas posteriores. No presente tutoriales inexistentes como completados.
+    </div>
+  </div>
+</BaseLayout>
+
