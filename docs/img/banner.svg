@@ -1,51 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="t d">
   <title id="t">awesome-tia-portal</title>
-  <desc id="d">Biblioteca awesome de bloques, UDTs, HMI y plantillas reutilizables para Siemens TIA Portal V20: 23 recursos documentados en cinco categorías y 16 fichas de IA con TIA Portal.</desc>
-  <defs>
-    <linearGradient id="hd" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#19d3c5"/><stop offset="1" stop-color="#ffb21e"/>
-    </linearGradient>
-  </defs>
-  <rect width="1280" height="360" rx="20" fill="#0d1020"/>
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
-    <text x="56" y="92" font-size="20" font-weight="700" fill="#19d3c5" letter-spacing="3">SIEMENS TIA PORTAL V20</text>
-    <text x="56" y="168" font-size="62" font-weight="800" fill="#f4f6ff">awesome-tia-portal</text>
-    <rect x="58" y="188" width="120" height="5" rx="2.5" fill="url(#hd)"/>
-    <text x="56" y="236" font-size="23" fill="#b9c1e6">Bloques, UDTs, HMI y plantillas reutilizables</text>
-    <text x="56" y="266" font-size="23" fill="#b9c1e6">para programar PLC con una interfaz común.</text>
-    <text x="56" y="316" font-size="16" fill="#ffb21e">Biblioteca documental · los .xml exportados están pendientes</text>
-
-    <g>
-      <rect x="720" y="56" width="164" height="104" rx="14" fill="#181d38" stroke="#2c3363"/>
-      <text x="740" y="102" font-size="40" font-weight="800" fill="#19d3c5">5</text>
-      <text x="740" y="132" font-size="17" font-weight="700" fill="#f4f6ff">UDT</text>
-      <text x="740" y="150" font-size="13" fill="#8f98c8">tipos de datos</text>
-
-      <rect x="898" y="56" width="164" height="104" rx="14" fill="#181d38" stroke="#2c3363"/>
-      <text x="918" y="102" font-size="40" font-weight="800" fill="#19d3c5">8</text>
-      <text x="918" y="132" font-size="17" font-weight="700" fill="#f4f6ff">FB / FC</text>
-      <text x="918" y="150" font-size="13" fill="#8f98c8">bloques de función</text>
-
-      <rect x="1076" y="56" width="148" height="104" rx="14" fill="#181d38" stroke="#2c3363"/>
-      <text x="1096" y="102" font-size="40" font-weight="800" fill="#19d3c5">3</text>
-      <text x="1096" y="132" font-size="17" font-weight="700" fill="#f4f6ff">OB</text>
-      <text x="1096" y="150" font-size="13" fill="#8f98c8">organización</text>
-
-      <rect x="720" y="174" width="164" height="104" rx="14" fill="#181d38" stroke="#2c3363"/>
-      <text x="740" y="220" font-size="40" font-weight="800" fill="#19d3c5">5</text>
-      <text x="740" y="250" font-size="17" font-weight="700" fill="#f4f6ff">HMI</text>
-      <text x="740" y="268" font-size="13" fill="#8f98c8">faceplates y pantallas</text>
-
-      <rect x="898" y="174" width="164" height="104" rx="14" fill="#181d38" stroke="#2c3363"/>
-      <text x="918" y="220" font-size="40" font-weight="800" fill="#19d3c5">2</text>
-      <text x="918" y="250" font-size="17" font-weight="700" fill="#f4f6ff">Plantillas</text>
-      <text x="918" y="268" font-size="13" fill="#8f98c8">de proyecto</text>
-
-      <rect x="1076" y="174" width="148" height="104" rx="14" fill="#181d38" stroke="#ffb21e"/>
-      <text x="1096" y="220" font-size="40" font-weight="800" fill="#ffb21e">16</text>
-      <text x="1096" y="250" font-size="17" font-weight="700" fill="#f4f6ff">IA + TIA</text>
-      <text x="1096" y="268" font-size="13" fill="#8f98c8">fichas y guías</text>
+  <desc id="d">Biblioteca comunitaria de recursos reutilizables para Siemens TIA Portal V20, con fuentes SCL, XML, documentación y evidencias de laboratorio.</desc>
+  <rect width="1280" height="360" rx="20" fill="#0b1420"/>
+  <path d="M910 0H1280V360H760Z" fill="#152535"/>
+  <rect x="0" y="0" width="1280" height="7" rx="3" fill="#40d5c4"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="54" y="69" fill="#40d5c4" font-size="18" font-weight="700" letter-spacing="3">BIBLIOTECA COMUNITARIA · TIA PORTAL V20</text>
+    <text x="52" y="139" fill="#e8eef6" font-size="58" font-weight="700">awesome-tia-portal</text>
+    <text x="55" y="193" fill="#b9c9d9" font-size="23">Recursos reutilizables para automatización industrial.</text>
+    <text x="55" y="229" fill="#b9c9d9" font-size="23">Fuentes SCL, XML y documentación con trazabilidad.</text>
+    <rect x="55" y="266" width="598" height="45" rx="9" fill="#152535" stroke="#36556c"/>
+    <text x="73" y="294" fill="#9fb3c8" font-size="16">MIT · S7-1200 / S7-1500 · Evidencias de laboratorio</text>
+    <g fill="#e8eef6" font-size="18" font-weight="700">
+      <g fill="#0b1420" stroke="#36556c">
+        <rect x="778" y="72" width="211" height="61" rx="10"/><rect x="1001" y="72" width="225" height="61" rx="10"/>
+        <rect x="778" y="146" width="211" height="61" rx="10"/><rect x="1001" y="146" width="225" height="61" rx="10"/>
+        <rect x="778" y="220" width="211" height="61" rx="10"/><rect x="1001" y="220" width="225" height="61" rx="10"/>
+      </g>
+      <text x="798" y="109">UDT</text><text x="1021" y="109">FB / FC</text>
+      <text x="798" y="183">OB</text><text x="1021" y="183">HMI</text>
+      <text x="798" y="257">Plantillas</text><text x="1021" y="257">IA y TIA</text>
     </g>
-    <text x="720" y="316" font-size="14" fill="#8f98c8">23 recursos industriales documentados · 0 con .xml en el repositorio</text>
+    <text x="778" y="316" fill="#9fb3c8" font-size="14">Estados de validación por recurso, no certificación.</text>
   </g>
 </svg>
