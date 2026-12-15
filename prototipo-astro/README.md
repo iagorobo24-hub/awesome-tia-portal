@@ -26,7 +26,7 @@ npm run validate
 
 El comando construye el portal y ejecuta el comprobador Astro, las pruebas
 unitarias, las pruebas de diagramas y medios, las verificaciones HTML y de
-descargas, Playwright y axe-core. En Linux puede ser necesario instalar las
+descargas, Playwright, compatibilidad histórica y axe-core. En Linux puede ser necesario instalar las
 dependencias de Chromium con `npx playwright install --with-deps chromium`.
 
 El prebuild regenera fichas, imágenes derivadas, descargas, paquetes SCL,
@@ -53,3 +53,12 @@ independientes; un artefacto web no acredita por sí solo su aprobación. La sal
 publicación es `dist/`, con base `/awesome-tia-portal/`. La publicación
 y la sustitución de Docsify son operaciones independientes, posteriores a
 la aceptación del candidato.
+
+## Recuperación y contribución
+
+Los cambios deben partir de los recursos canónicos y pasar los validadores;
+consulta [CONTRIBUTING](../CONTRIBUTING.md) y [CHANGELOG](../CHANGELOG.md).
+Para reproducir un candidato, usar su SHA y un checkout limpio con npm ci.
+Si falla una actualización, conservar el lock revisado y comparar la rama
+experimental antes de integrarla. La restauración de la web pública no se
+ensaya aquí: Docsify continúa siendo la publicación vigente.
