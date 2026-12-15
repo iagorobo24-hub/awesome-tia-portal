@@ -36,6 +36,13 @@ clasificación de auxiliares, comparación obligatoria del manifiesto con
 original/public/dist/HTTP, regresiones de hashes y texto de ZIP
 actualizado. Pendiente comprobar el nuevo commit en CI.
 
+Privacidad: se han identificado rutas locales únicamente en los campos
+`log` y `environment.project` de las dos evidencias de reimportación.
+El generador produce copias saneadas y el verificador comprueba tanto
+el hash original como la igualdad semántica salvo esos dos campos.
+Los originales y el historial de Git se conservan; no se afirma que la
+información histórica haya desaparecido.
+
 La rama fix/local-links-ignore-node-modules-20261215 diverge un commit
 desde main; el candidato ya contiene exclusiones node_modules en
 check-local-links.py y pruebas de regresión. No eliminar la rama aún.

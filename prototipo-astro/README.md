@@ -35,6 +35,15 @@ de compilación, informes locales o dependencias instaladas. Los vídeos
 documentales revisados y sus subtítulos sí son fuentes de publicación;
 consulta [su mantenimiento](scripts/README-media.md).
 
+El manifiesto inventaría cada archivo publicado con tipo, origen relativo,
+tamaño y SHA-256. Los arneses de prueba, las capturas y los CSV de ejemplo
+no son bloques industriales de biblioteca. Los tres ZIP contienen sólo
+fuentes SCL revisadas y metadatos de licencia. Las dos evidencias de
+reimportación del 10/12/2026 omiten las rutas locales de `log` y
+`environment.project` en la copia pública: `sourceHash` identifica los
+bytes originales y `hash` identifica los publicados. No se alteran los
+originales ni se elimina información del historial.
+
 El flujo [de validación web](../.github/workflows/validate-web.yml) comprueba
 el candidato sin publicar ni desplegar. La salida para una futura
 publicación es `dist/`, con base `/awesome-tia-portal/`. La publicación
