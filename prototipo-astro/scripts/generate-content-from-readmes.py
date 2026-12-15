@@ -55,6 +55,30 @@ VALID_STATUSES = {"planned", "documented", "imported", "verified", "wip"}
 VALID_LEVELS = {"basico", "medio", "avanzado"}
 
 
+def normalize_body_for_web(body: str) -> str:
+    """Only normalize heading level and unsupported SCL fence info strings.
+
+    SCL code itself stays literal. No syntax grammar is claimed.
+    """
+    fence = None
+    lines = []
+    for line in body.splitlines(keepends=True):
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})([^\r\n]*)", line)
+        if marker:
+            token, info = marker.groups()
+            if fence is None:
+                fence = token
+                # Expressive Code has no SCL grammar. Use explicit plain text.
+                if re.fullmatch(r"\s*scl\s*", info, re.IGNORECASE):
+                    line = line[:marker.start(2)] + "text" + line[marker.end(2):]
+            elif token[0] == fence[0] and len(token) >= len(fence) and not info.strip():
+                fence = None
+        elif fence is None:
+            line = re.sub(r"^( {0,3})# ", r"\1## ", line)
+        lines.append(line)
+    return "".join(lines)
+
+
 def parse_frontmatter(text: str) -> tuple[dict | None, str]:
     """Extrae frontmatter YAML y cuerpo del texto de un README."""
     m = FRONTMATTER_RE.match(text)
@@ -393,19 +417,7 @@ def generate() -> int:
             cuerpo_limpio = clean_body(
                 body, readme, assets_dir, slug, slug_to_readme, OUT_DIR, history_map
             )
-            # Ficha owns the page H1; preserve heading text/anchors.
-            fence = None
-            body_lines = []
-            for line in cuerpo_limpio.splitlines(keepends=True):
-                marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
-                if marker:
-                    token = marker.group(1)
-                    if fence is None: fence = token
-                    elif token[0] == fence[0] and len(token) >= len(fence): fence = None
-                elif fence is None:
-                    line = re.sub(r"^( {0,3})# ", r"\1## ", line)
-                body_lines.append(line)
-            cuerpo_limpio = "".join(body_lines)
+            cuerpo_limpio = normalize_body_for_web(cuerpo_limpio)
             lines.append(cuerpo_limpio)
             lines.append("")
 

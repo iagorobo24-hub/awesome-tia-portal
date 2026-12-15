@@ -103,3 +103,10 @@ css-select y svgo. No se fuerza una vuelta a Astro 5.
 Se trasladan únicamente los siete archivos de migración y el contrato
 de dependencias al candidato de desarrollo, conservando test:legacy.
 Pendiente validar todos los gates juntos sobre el nuevo SHA.
+
+## Acabados del candidato
+
+Se incorporan tokens Pagefind para ambos temas y pruebas de contraste
+WCAG de texto y placeholder, normalización de cercas SCL a texto plano
+sin modificar el código y licencia MIT disponible en el sitio estático.
+Las pruebas del nuevo SHA son obligatorias antes de darlo por cerrado.

@@ -13,7 +13,7 @@
     "predev": "python scripts/generate-content-from-readmes.py",
     "check": "astro check",
     "test:unit": "node --test src/lib/test/*.test.js",
-    "test:media": "python scripts/test_interface_diagrams.py && python scripts/test_documentary_media.py",
+    "test:media": "python scripts/test_interface_diagrams.py && python scripts/test_documentary_media.py && python scripts/test_markdown_presentation.py",
     "test:html": "node check-html.cjs",
     "test:downloads": "node verify-downloads.cjs",
     "test:browser": "node playwright_test.cjs",
