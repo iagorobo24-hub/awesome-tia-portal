@@ -20,6 +20,7 @@ import { getCollection } from 'astro:content';
 import { claveRecurso } from '../lib/dependencies.js';
 import { toUrl } from '../lib/paths';
 import FavoriteButton from './FavoriteButton.astro';
+import ResourceDetails from './ResourceDetails.astro';
 
 // Las relaciones de los metadatos son rutas ('bloques-de-funcion/fb-motor').
 // Se resuelven a la ficha y nombre del recurso cuando existen en la colección;
@@ -81,7 +82,7 @@ const usedBy: string[] = data.used_by ?? [];
           {typeLabel} · {badgeLabel} · {data.tia_version ?? ''}
           {data.plc_family?.length ? ' · ' + data.plc_family.join(' / ') : ''}
         </p>
-        <FavoriteButton slug={slug} name={data.name??slug}/>
+        <div class="ficha-heading-actions"><FavoriteButton slug={slug} name={data.name??slug}/><a class="btn-outline" href={toUrl("/biblioteca/comparar/?ids="+slug)}>Comparar recurso</a><a class="btn-ghost" href={toUrl("/biblioteca/")}>Volver al catálogo</a></div>
       </header>
     <!-- Barra lateral de metadatos -->
     <details class="ficha-evidence" open>
@@ -110,27 +111,9 @@ const usedBy: string[] = data.used_by ?? [];
         </>
       )}
 
-      {sourceLinks.length > 0 && (
-        <>
-          <h2>Archivos fuente</h2>
-          <div class="ficha-actions ficha-downloads">
-            {sourceLinks.map((link) => (
-              <a href={link.href} class="btn-outline">{link.label}</a>
-            ))}
-          </div>
-        </>
-      )}
-
-      {evidence.length > 0 && (
-        <>
-          <h2 id="evidencias">Evidencias</h2>
-          <ul class="ficha-evidence-list">
-            {evidence.map((ev) => (
-              <li>{ev}</li>
-            ))}
-          </ul>
-        </>
-      )}
+      <h2>Acceso rápido</h2>
+      <nav class="dossier-nav" aria-label="Secciones técnicas"><a href="#recurso-resumen">Estado y alcance</a><a href="#recurso-interfaz">Interfaz</a><a href="#recurso-codigo">Código SCL</a><a href="#recurso-archivos">Archivos ({sourceLinks.length})</a><a href="#recurso-relaciones">Dependencias</a><a href="#recurso-documentacion">Documentación original</a></nav>
+      {evidence.length>0&&<p id="evidencias"><a href="#recurso-archivos">Evidencias declaradas ({evidence.length})</a></p>}
 
       <div class="ficha-notice ficha-notice--info">
         <b>Ámbito:</b> este recurso es un ejemplo técnico para TIA Portal V20.
@@ -143,30 +126,8 @@ const usedBy: string[] = data.used_by ?? [];
     <div class="ficha-body">
 
 
-      {dependsOn.length > 0 && (
-        <section class="ficha-relations">
-          <h2>Depende de</h2>
-          <ul>
-            {dependsOn.map((d) => {
-              const r = resolverRelacion(d);
-              return <li>{r.href ? <a href={r.href}>{r.label}</a> : r.label}</li>;
-            })}
-          </ul>
-        </section>
-      )}
-
-      {usedBy.length > 0 && (
-        <section class="ficha-relations">
-          <h2>Usado por</h2>
-          <ul>
-            {usedBy.map((u) => {
-              const r = resolverRelacion(u);
-              return <li>{r.href ? <a href={r.href}>{r.label}</a> : r.label}</li>;
-            })}
-          </ul>
-        </section>
-      )}
-
+      <ResourceDetails slug={slug}/>
+      <section id="recurso-documentacion" class="dossier-panel documentation-intro"><h2>Documentación original</h2><p>Funcionamiento, interfaces propuestas, ejemplos, procedimientos y limitaciones conservados desde el README canónico.</p></section>
       {toc.length>1&&<details class="ficha-toc" open><summary>En esta ficha</summary><nav aria-label="Contenido de la ficha"><ul>{toc.map(h=><li class:list={[{'toc-sub':h.depth===3}]}><a href={'#'+h.slug}>{h.text}</a></li>)}</ul></nav></details>}
       <Content />
       <nav class="ficha-pager" aria-label="Recursos anterior y siguiente">{previous&&<a href={toUrl('/biblioteca/ficha/'+previous.id+'/')}><small>Anterior</small><strong>{previous.name}</strong></a>}{next&&<a href={toUrl('/biblioteca/ficha/'+next.id+'/')}><small>Siguiente</small><strong>{next.name}</strong></a>}</nav>

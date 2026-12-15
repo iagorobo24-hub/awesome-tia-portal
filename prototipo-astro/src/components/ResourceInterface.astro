@@ -1,0 +1,19 @@
+---
+import TechnicalFigure from './TechnicalFigure.astro';
+import {flattenFields} from '../lib/library-model.js';
+import {toUrl} from '../lib/paths.js';
+interface Field {name:string;type:string;direction?:string;default?:string|null;description?:string;children?:Field[]}
+interface Resource {slug:string;name:string;kind:string;source:string;sha256:string;width:number;height:number;fields:Field[]}
+interface Props {resource:Resource}
+const {resource}=Astro.props;
+const fields=flattenFields(resource.fields) as (Field&{path:string})[];
+const udt=resource.kind==='UDT';
+const directions:Record<string,string>={VAR_INPUT:'Entrada',VAR_OUTPUT:'Salida',VAR_IN_OUT:'Entrada/salida'};
+---
+<div class="resource-interface">
+ <p>{udt?`${resource.fields.length} miembros de primer nivel · ${fields.length} miembros totales, incluidas estructuras.`:`${fields.length} parámetros de interfaz · ${resource.kind==='FC'?'FC Void: conectar la salida con =>':'FB: requiere DB de instancia'}.`}</p>
+ <div class="library-scroll" role="region" aria-label={'Diagrama desplazable de '+resource.name} tabindex="0"><div class="resource-interface-canvas"><TechnicalFigure src={toUrl('/diagramas/'+resource.slug+'.svg')} alt={'Interfaz de '+resource.name+'. Tabla textual a continuación.'} width={resource.width} height={resource.height}/></div></div>
+ <details class="resource-interface-details"><summary>Consultar estructura textual completa</summary><div class="library-scroll" role="region" aria-label={'Tabla de interfaz de '+resource.name} tabindex="0"><table class="catalog-table"><thead><tr><th scope="col">Miembro</th><th scope="col">Tipo</th><th scope="col">{udt?'Clase':'Dirección'}</th>{!udt&&<><th scope="col">Inicialización explícita</th><th scope="col">Descripción</th></>}</tr></thead><tbody>{fields.map(f=><tr data-interface-member={f.path}><th scope="row"><code>{f.path}</code></th><td>{f.type}</td><td>{udt?(f.children?.length?'Estructura':'Campo'):(directions[f.direction??'']??f.direction)}</td>{!udt&&<><td>{f.default??'No declarada'}</td><td>{f.description??'—'}</td></>}</tr>)}</tbody></table></div></details>
+ <p class="resource-provenance">Fuente: <code>{resource.source}</code><br/>SHA-256 de la fuente: <code>{resource.sha256}</code></p>
+ <p class="text-muted">Representación documental de la interfaz, no cableado ni nueva prueba de ejecución.</p>
+</div>

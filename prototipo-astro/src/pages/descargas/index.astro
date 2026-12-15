@@ -15,62 +15,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import downloadsManifest from '../../assets/downloads-manifest.json';
 
-// Recursos del portal con sus fichas (para enlaces a ficha).
-const RECURSOS_FICHA: Record<string, string> = {
-  'udt-alarm': '/biblioteca/ficha/udt-alarm/',
-  'udt-analoginput': '/biblioteca/ficha/udt-analoginput/',
-  'udt-drive': '/biblioteca/ficha/udt-drive/',
-  'udt-motor': '/biblioteca/ficha/udt-motor/',
-  'udt-valve': '/biblioteca/ficha/udt-valve/',
-  'fb-alarmlatch': '/biblioteca/ficha/fb-alarmlatch/',
-  'fc-escalado': '/biblioteca/ficha/fc-escalado/',
-  'pantalla-alarmas': '/biblioteca/ficha/pantalla-alarmas/',
-};
-
-const TIPOS_ARTEFACTO: Record<string, string> = {
-  xml: 'XML exportado',
-  scl: 'Fuente .scl',
-  evidence: 'Evidencia JSON',
-  image: 'Captura',
-  harness: 'Arnés histórico',
-  csv: 'CSV de ejemplo',
-  auxiliary: 'Auxiliar',
-  zip: 'Paquete ZIP',
-};
-
-// Tipo MIME por extensión.
-function mimeType(file: string): string {
-  const ext = file.split('.').pop()?.toLowerCase() ?? '';
-  const map: Record<string, string> = {
-    xml: 'application/xml',
-    scl: 'text/x-scl',
-    json: 'application/json', csv: 'text/csv',
-    png: 'image/png',
-    jpg: 'image/jpeg',
-    jpeg: 'image/jpeg',
-    svg: 'image/svg+xml', zip: 'application/zip',
-  };
-  return map[ext] ?? 'application/octet-stream';
-}
-
-// Lista plana de todas las entradas con metadatos enriquecidos.
-const todasEntradas = Object.entries(downloadsManifest).flatMap(([slug, entries]) =>
-  entries.map((e) => ({
-    ...e,
-    slug,
-    recurso: slug,
-    tipoLabel: TIPOS_ARTEFACTO[e.type] ?? e.type,
-    mime: mimeType(e.file),
-    ficha: RECURSOS_FICHA[slug] ?? null,
-  }))
-);
-
-// Recursos que no tienen artefactos registrados (para indicación).
-const recursosSinArtefactos = [
-  'fb-motor', 'fb-valve', 'fb-analog-input', 'fb-hourmeter', 'fb-edge-counter',
-  'fb-pulse-gen', 'fb-estado-maquina', 'fb-secuenciador-pasos', 'fb-control-pid',
-  'ob1', 'ob100', 'ob82-85-86',
-];
+import {getLibrary} from '../../lib/library';
+const recursosSinArtefactos=(await getLibrary()).filter(r=>!r.artifacts.length);
 
 ---
 <BaseLayout
@@ -144,7 +90,7 @@ const recursosSinArtefactos = [
       <p>Los siguientes recursos del catálogo no tienen archivos descargables registrados en el manifiesto actual:</p>
       <ul style="font-size:0.85rem;color:var(--sl-color-light);line-height:1.6;">
         {recursosSinArtefactos.map((r) => (
-          <li>{r}</li>
+          <li><a href={r.href}>{r.name}</a></li>
         ))}
       </ul>
     </section>
@@ -156,7 +102,7 @@ const recursosSinArtefactos = [
 
     <section class="tool-card">
       <h2>Integridad de los artefactos</h2>
-      <p>Cada archivo publicado es una copia del original del repositorio. El hash SHA-256 permite verificar que el archivo descargado es idéntico al original y no ha sido alterado. Comparar el hash del archivo descargado con el listado aquí o con el registrado en el centro de validación.</p>
+      <p>Cada hash SHA-256 identifica los bytes publicados. Los archivos sin transformación coinciden con el original; las copias saneadas y los paquetes generados se identifican en el manifiesto. Comparar el hash del archivo descargado con el listado aquí o con el registrado en el centro de validación.</p>
       <table class="catalog-table">
         <thead>
           <tr><th>Columna</th><th>Significado</th></tr>
@@ -171,24 +117,14 @@ const recursosSinArtefactos = [
     </section>
 
     <div class="alert alert--info">
-      <b>Nota de rigor:</b> los archivos se publican tal como se encuentran en las carpetas originales del repositorio. Ningún artefacto se ha modificado ni regenerado para la publicación. Los enlaces de descarga resuelven contra archivos reales publicados en el portal, no contra páginas HTML de visualización.
+      <b>Nota de rigor:</b> los archivos originales no se modifican. Las copias públicas saneadas y los paquetes generados se distinguen de los originales en el manifiesto. Los enlaces de descarga resuelven contra archivos reales publicados en el portal, no contra páginas HTML de visualización.
     </div>
   </div>
 
   <script>
     // Manifiesto de descargas recuperado por HTTP (sin incrustar JSON en el HTML,
     // para que verify-downloads no detecte rutas falsas dentro del contenido embebido).
-    const RECURSOS_FICHA = JSON.parse(`{${Object.entries({
-      'udt-alarm': '/biblioteca/ficha/udt-alarm/',
-      'udt-analoginput': '/biblioteca/ficha/udt-analoginput/',
-      'udt-drive': '/biblioteca/ficha/udt-drive/',
-      'udt-motor': '/biblioteca/ficha/udt-motor/',
-      'udt-valve': '/biblioteca/ficha/udt-valve/',
-      'fb-alarmlatch': '/biblioteca/ficha/fb-alarmlatch/',
-      'fc-escalado': '/biblioteca/ficha/fc-escalado/',
-  'pantalla-alarmas': '/biblioteca/ficha/pantalla-alarmas/',
-    }).map(([k, v]) => JSON.stringify(k) + ': ' + JSON.stringify(v)).join(',')}}`);
-
+    import {toUrl} from '../../lib/paths.js';
     const TIPOS_LABEL = {
       xml: 'XML exportado',
       scl: 'Fuente .scl',
@@ -258,7 +194,7 @@ const recursosSinArtefactos = [
 
         const tdArchivo = document.createElement('td');
         const aArchivo = document.createElement('a');
-        aArchivo.href = e.href;
+        aArchivo.href = toUrl(e.href);
         aArchivo.style.color = 'var(--sl-color-accent)';
         aArchivo.style.textDecoration = 'underline';
         aArchivo.style.textUnderlineOffset = '2px';
@@ -321,7 +257,7 @@ const recursosSinArtefactos = [
           const sep2 = document.createTextNode(' | ');
           tdAcciones.appendChild(sep2);
           const aEvidencia = document.createElement('a');
-          aEvidencia.href = e.href;
+          aEvidencia.href = toUrl(e.href);
           aEvidencia.style.color = 'var(--sl-color-accent)';
           aEvidencia.style.textDecoration = 'underline';
           aEvidencia.style.textUnderlineOffset = '2px';
@@ -368,7 +304,7 @@ const recursosSinArtefactos = [
             tipo: e.type,
             tamaño: e.size,
             sha256: e.hash,
-            descarga: e.href,
+            descarga: toUrl(e.href),
             mime: e.mime,
           });
         }
@@ -391,12 +327,13 @@ const recursosSinArtefactos = [
     }
 
     // Cargar manifiesto por HTTP y luego inicializar la interfaz.
-    fetch('/awesome-tia-portal/downloads-manifest.json')
-      .then((r) => {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
+    Promise.all([fetch(toUrl('/downloads-manifest.json')),fetch(toUrl('/library-index.json'))])
+      .then(async responses => {
+        for(const r of responses)if(!r.ok)throw new Error('HTTP '+r.status);
+        return Promise.all(responses.map(r=>r.json()));
       })
-      .then((downloadsManifest) => {
+      .then(([downloadsManifest,library]) => {
+        const fichaBySlug=new Map<string,string>(library.resources.map(r=>[r.id,r.href]));
         todas = Object.entries(downloadsManifest).flatMap(([slug, entries]) => {
           if (!Array.isArray(entries)) throw new Error('Manifiesto invalido: ' + slug);
           return entries.map((e) => ({
@@ -409,7 +346,7 @@ const recursosSinArtefactos = [
               const map = { xml: 'application/xml', scl: 'text/x-scl', json: 'application/json', csv: 'text/csv', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', zip: 'application/zip' };
               return map[ext] ?? 'application/octet-stream';
             })(),
-            ficha: RECURSOS_FICHA[slug] ?? null,
+            ficha: fichaBySlug.get(slug) ?? null,
           }));
         });
 
@@ -437,6 +374,8 @@ const recursosSinArtefactos = [
         document.getElementById('btnGenerarManifiesto').addEventListener('click', generarManifiesto);
         document.getElementById('btnLimpiarSeleccion').addEventListener('click', limpiarSeleccion);
 
+        const query = new URLSearchParams(location.search).get("recurso");
+        if(query&&recursos.includes(query))filtroRecursoEl.value=query;
         renderTabla();
         actualizarResumen();
       })

@@ -20,8 +20,9 @@
     "test:browser": "node playwright_test.cjs",
     "test:legacy": "node scripts/test-legacy-routes.mjs",
     "test:a11y": "node audit-a11y.cjs",
-    "validate": "npm run build && npm run check && npm run test:unit && npm run test:media && npm run test:licenses && npm run test:html && npm run test:downloads && npm run test:browser && npm run test:legacy && npm run test:a11y && npm run test:experience",
-    "test:experience": "node scripts/test-experience.cjs"
+    "validate": "npm run build && npm run check && npm run test:unit && npm run test:media && npm run test:licenses && npm run test:html && npm run test:downloads && npm run test:browser && npm run test:legacy && npm run test:a11y && npm run test:experience && npm run test:library",
+    "test:experience": "node scripts/test-experience.cjs",
+    "test:library": "node scripts/test-library.cjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.3",

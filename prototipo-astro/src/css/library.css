@@ -1,0 +1,50 @@
+/* WEB-FIN 04/05 — biblioteca y documentación técnica. */
+.library-catalog [hidden],#compare-output[hidden]{display:none!important}
+.library-catalog{display:grid;gap:1rem;min-width:0}
+.library-toolbar{display:grid;gap:1rem;background:var(--portal-surface);border:1px solid var(--portal-border);border-radius:var(--portal-radius);padding:clamp(.8rem,2vw,1.3rem)}
+.library-toolbar label,.compare-selectors label{display:block;color:var(--portal-text);font-size:.82rem;font-weight:650;margin-bottom:.3rem}
+.library-toolbar input:not([type=checkbox]),.library-toolbar select,.compare-selectors select{width:100%;min-width:0;min-height:44px;background:var(--sl-color-darkest);color:var(--portal-text);border:1px solid var(--portal-border);border-radius:8px;padding:.5rem .65rem;font:inherit}
+.library-toolbar input::placeholder{color:var(--sl-color-text-muted);opacity:1}
+.library-filters,.compare-selectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.75rem}
+.library-controls,.library-hub-links,.selection-actions,.ficha-heading-actions,.source-toolbar{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.library-controls>div{min-width:0}.library-controls .view-toggle button{min-height:40px;padding:.5rem;display:inline-flex;align-items:center;gap:.35rem}
+.library-selection{background:var(--portal-surface);border:1px solid var(--portal-border);border-radius:var(--portal-radius);padding:.85rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+.library-selection p{margin:.25rem 0;color:var(--sl-color-light);font-size:.86rem}
+#cat-feedback:empty,#source-copy-status:empty,#hash-copy-status:empty{display:none}
+.library-catalog button:disabled{opacity:.55;cursor:not-allowed}
+.resource-availability{display:flex;gap:.35rem;flex-wrap:wrap;margin:.4rem 0 .7rem}
+.resource-select{display:flex!important;align-items:center;gap:.5rem;min-height:38px;font-size:.84rem;color:var(--portal-text);cursor:pointer}
+.resource-select input,.library-catalog input[type=checkbox]{width:19px;height:19px;accent-color:var(--sl-color-accent);flex:none}
+.resource-card>.resource-select{margin-top:.65rem;border-top:1px solid var(--portal-border);padding-top:.45rem}
+.library-catalog .catalog-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.library-catalog .catalog-cards.is-compact{grid-template-columns:minmax(0,1fr);gap:.5rem}
+.is-compact .resource-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:.35rem .7rem;align-items:center;padding:.65rem .8rem}
+.is-compact .resource-card-heading{grid-column:1/2;margin:0}.is-compact .resource-card>p{grid-column:1/2;margin:0;font-size:.83rem}
+.is-compact .resource-availability{grid-column:2/3;grid-row:1;margin:0}.is-compact .meta{grid-column:2/3;margin:0}.is-compact .resource-select{grid-column:3/4;grid-row:1/3;border:0;margin:0;padding:0}
+.library-scroll{overflow:auto;max-width:100%;min-width:0;overscroll-behavior-inline:contain}
+.library-scroll table{min-width:760px}.matrix-table td,.matrix-table th{vertical-align:top}.matrix-table ul,#compare-table ul{padding-left:1rem;margin:0}
+#compare-table{min-width:680px;table-layout:fixed}#compare-table th:first-child{width:145px}#compare-table td,#compare-table th{overflow-wrap:anywhere;vertical-align:top;padding:.65rem}
+#compare-table code{white-space:normal;overflow-wrap:anywhere}
+.ficha-heading-actions{margin-top:.7rem}.ficha-heading-actions .btn-outline,.ficha-heading-actions .btn-ghost{font-size:.85rem}
+.technical-dossier{display:grid;gap:1rem;min-width:0;margin-bottom:1rem}
+.dossier-panel{background:var(--sl-color-darkest);border:1px solid var(--portal-border);border-radius:var(--portal-radius);padding:clamp(.75rem,2vw,1.25rem);min-width:0;scroll-margin-top:85px}
+.dossier-panel>header{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;color:var(--sl-color-accent)}
+.dossier-panel>header h2{color:var(--portal-text);margin:0;border:0;padding:0;font-size:1.18rem}
+.dossier-panel>p,.dossier-note{color:var(--sl-color-light);overflow-wrap:anywhere}
+.dossier-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6rem;margin:1rem 0}
+.dossier-facts>div{padding:.75rem;border:1px solid var(--portal-border);background:var(--portal-surface);border-radius:9px;min-width:0;overflow-wrap:anywhere}
+.dossier-facts dt{color:var(--sl-color-light);font-size:.78rem;font-weight:650}.dossier-facts dd{margin:.35rem 0 0;color:var(--portal-text);font-size:.9rem;font-weight:600}
+.dossier-note{border-left:3px solid var(--sl-color-accent);padding:.65rem .8rem;background:var(--portal-surface)}
+.dossier-nav{display:grid;gap:.4rem;font-size:.86rem}.dossier-nav a{padding:.28rem 0;overflow-wrap:anywhere}
+.dossier-files{display:grid;gap:.6rem}.dossier-file{border:1px solid var(--portal-border);border-radius:10px;padding:.8rem;background:var(--portal-surface);min-width:0}
+.dossier-file-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}.dossier-file-head>div{min-width:0;overflow-wrap:anywhere}.dossier-file-head strong{font-size:.9rem}.dossier-file-head p{font-size:.78rem;margin:.25rem 0;color:var(--sl-color-light)}
+.dossier-file summary,.source-preview summary,.resource-interface-details summary{cursor:pointer;font-size:.87rem;font-weight:650;padding:.5rem 0;color:var(--portal-text)}
+.resource-provenance{overflow-wrap:anywhere;font-size:.8rem;color:var(--sl-color-light)}.resource-provenance code{white-space:normal;overflow-wrap:anywhere}
+.resource-interface-canvas{min-width:720px}.resource-interface .library-scroll table{min-width:460px}
+.source-preview{border:1px solid var(--portal-border);padding:.65rem;border-radius:8px;margin:.65rem 0;min-width:0}
+.source-code{max-width:100%;max-height:26rem;overflow:auto;background:var(--portal-surface);color:var(--portal-text);border:1px solid var(--portal-border);padding:.8rem;border-radius:8px;font-size:.8rem;white-space:pre}
+.source-code code{white-space:pre;font:inherit}.source-toolbar{margin:.5rem 0}
+.ficha-body .dossier-panel table{display:table;max-width:none;overflow:visible}
+.interface-card{min-width:0;margin-block:1.2rem}
+@media(max-width:768px){.is-compact .resource-card{display:flex;flex-direction:column;align-items:stretch}.library-controls>*,.selection-actions{min-width:0}.library-controls .view-toggle{width:auto}.selection-actions>button{flex:1 1 140px}.ficha-heading-actions>*{flex:1 1 100%}}
+@media(min-width:1024px){.ficha-evidence{max-height:calc(100vh - 92px);overflow:auto}}
