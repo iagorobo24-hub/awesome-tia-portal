@@ -15,6 +15,14 @@ const {chromium}=require('playwright');const {startServer,server,BASE}=require('
   check(resources.length===26&&byId.size===26,'26 recursos únicos');
   check(resources.filter(r=>r.status==='verified').length===2&&resources.filter(r=>r.status==='imported').length===5&&resources.filter(r=>r.status==='documented').length===19,'Estados canónicos 2/5/19');
   check(resources.filter(r=>r.interface).length===7,'Siete interfaces');
+  for(const r of resources){
+   check(typeof r.repoPath==='string'&&/^(tipos-de-datos|bloques-de-funcion|bloques-de-organizacion|hmi|plantillas-de-proyecto)\/[^/]+\/README\.md$/.test(r.repoPath),'Ruta canónica '+r.id);
+   const src=fs.readFileSync(path.join(__dirname,'..','..',r.repoPath),'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
+   const front=src.match(/^---\n([\s\S]*?)\n---\n/);check(!!front,'Frontmatter '+r.id);
+   const data=Object.fromEntries(front[1].split('\n').filter(l=>l.includes(':')&&!l.startsWith('#')).map(l=>{const i=l.indexOf(':');return [l.slice(0,i).trim(),l.slice(i+1).split('#',1)[0].trim()]}));
+   check(r.name===data.name&&r.status===data.status&&(r.build??null)===(data.build??null)&&(r.run??null)===(data.run??null),'Metadatos coinciden con README '+r.id);
+   if(r.sources.includes('xml-manual'))check(r.artifacts.filter(a=>a.type==='xml').every(a=>a.label==='XML escrito a mano'),'XML manual identificado '+r.id);
+  }
   for(const r of resources){check(r.artifacts.length===(manifest[r.id]??[]).length,'Archivos reconciliados '+r.id);for(const a of r.artifacts){const m=manifest[r.id].find(x=>x.file===a.file);check(m.hash===a.hash&&m.size===a.size&&a.href===BASE.replace(/\/$/,'')+m.href,'Hash y URL '+a.file)}}
   await goto('/biblioteca/');await page.locator('#catalog[data-ready=true]').waitFor();
   const cards=page.locator('#cat-cards-view .resource-card:not([hidden])');
@@ -31,6 +39,7 @@ const {chromium}=require('playwright');const {startServer,server,BASE}=require('
   check(content.resources.length===2&&content.resources.every(r=>r.artifacts.every(a=>manifest[r.id].some(m=>m.hash===a.hash&&m.file===a.file))),'Exportación de selección real con hashes');
   await page.locator('#cat-compare').click();await page.waitForURL('**/biblioteca/comparar/?ids=*');await page.locator('#resource-comparison[data-ready=true]').waitFor();
   check(await page.locator('#compare-table thead th').count()===3,'Comparación desde selección');
+  check((await page.locator('#compare-table thead th').allTextContents()).slice(1).join(',')==='FC_Escalado,FB_AlarmLatch','Orden de columnas coincide con selección');
   check((await page.locator('#compare-table').innerText()).includes('rEscalado')&&(await page.locator('#compare-table').innerText()).includes('65/65'),'Interfaces y ejecución reales');
   await page.locator('#compare-2').selectOption('fc-escalado');check(!(await page.locator('#compare-output').isVisible()),'Duplicados rechazados');
   await page.locator('#compare-2').selectOption('udt-motor');await page.locator('#compare-3').selectOption('fb-motor');await page.locator('#compare-4').selectOption('fb-alarmlatch');
@@ -56,6 +65,7 @@ const {chromium}=require('playwright');const {startServer,server,BASE}=require('
   await page.locator('.dossier-file details summary').first().click();await page.locator('.dossier-file [data-copy-hash]').first().click();await page.waitForFunction(()=>document.querySelector('#hash-copy-status').textContent.includes('copiado'));
   check(await page.evaluate(()=>navigator.clipboard.readText())===await page.locator('.dossier-file [data-copy-hash]').first().getAttribute('data-copy-hash'),'Copia de hash');
   await page.locator('.resource-interface-details summary').click();check(await page.locator('[data-interface-member]').count()===6,'Interfaz FC completa');
+  await page.addScriptTag({content:axe.source});const openAudit=await page.evaluate(()=>axe.run());check(openAudit.violations.length===0,'Axe ficha con código, hash e interfaz abiertos '+JSON.stringify(openAudit.violations.map(v=>v.id)));
   await page.locator('#recurso-archivos a[href*="/descargas/?recurso="]').click();await page.waitForFunction(()=>document.querySelector('#filtroRecurso')?.value==='fc-escalado');check(await page.locator('#tbodyDescargas tr').count()===byId.get('fc-escalado').artifacts.length,'Centro descargas filtrado desde ficha');
   for(const width of [320,768,1366])for(const theme of ['dark','light']){
    await page.setViewportSize({width,height:900});await page.evaluate(t=>localStorage.setItem('tia-portal-theme',t),theme);
