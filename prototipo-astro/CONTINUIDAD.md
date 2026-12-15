@@ -260,3 +260,13 @@ conserva íntegro el README renderizado. Las fechas en archivos de evidencia
 no se presentan como historial de versiones. Se corrigen listas manuales
 del centro de descargas. No se publican proyectos TIA ni se realizan nuevas
 pruebas industriales. Pendientes resultados de CI y revisión visual.
+
+Primera campaña (52b1b28, run 49654479780): compilación, tipos, unitarias,
+HTML, descargas, navegador y experiencia previa superados. Las pruebas de
+biblioteca verificaron selección, comparador, manifiesto, las 26 fichas,
+código y hash; fallaron al llegar a axe en tema claro. El informe de 112
+variantes detectó contraste de enlaces de encabezados del comparador y
+matriz, y del aviso de matriz (4 variantes). Corregido con color heredado
+de la superficie contrastada y subrayado explícito. Se distingue asimismo
+XML manual de XML exportado y se conserva el orden de comparación elegido.
+La campaña posterior debe repetir todos los controles, sin excluir reglas.

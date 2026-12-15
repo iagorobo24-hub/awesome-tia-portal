@@ -48,3 +48,10 @@
 .interface-card{min-width:0;margin-block:1.2rem}
 @media(max-width:768px){.is-compact .resource-card{display:flex;flex-direction:column;align-items:stretch}.library-controls>*,.selection-actions{min-width:0}.library-controls .view-toggle{width:auto}.selection-actions>button{flex:1 1 140px}.ficha-heading-actions>*{flex:1 1 100%}}
 @media(min-width:1024px){.ficha-evidence{max-height:calc(100vh - 92px);overflow:auto}}
+
+/* Header-cell and alert links inherit the already contrasting surface text.
+   Keep the underline: links must remain identifiable without relying on color. */
+.library-scroll table.catalog-table th a,.sl-page .alert--info a{
+ color:inherit!important;text-decoration:underline;text-underline-offset:3px
+}
+.library-scroll table.catalog-table th a:hover,.sl-page .alert--info a:hover{text-decoration-thickness:2px}
