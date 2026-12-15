@@ -230,3 +230,8 @@ Hallazgo separado para WEB-FIN-04/05: la matriz web de trazabilidad se
 presenta como completa, pero su tabla está escrita a mano y no enumera
 los 26 recursos. Reconciliarla con la colección y la matriz canónica en
 la siguiente fase, sin cambiar estados industriales ni añadir evidencias.
+
+Acabados del bloque: clases compartidas para los metadatos de ficha y
+etiquetas de teclado; al ampliar el viewport, el menú móvil se cierra y
+restaura el foco sin dejar el contenido inerte. La prueba de experiencia
+comprueba navegación real por clic, búsqueda y cambio de viewport.

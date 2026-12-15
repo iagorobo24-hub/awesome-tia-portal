@@ -92,3 +92,17 @@
 .category-card .cat-icon .portal-icon,.category-card h3>.portal-icon{color:var(--sl-color-accent);vertical-align:-.2em;margin-right:.25rem}
 .category-card:not(.portal-card) .cat-meta{flex-wrap:wrap}
 @media(max-width:480px){.favorite-label{display:none}.favorite-toggle{min-width:36px}.ficha-pager{grid-template-columns:1fr}}
+
+/* Shared presentation for technical metadata; no duplicated inline rules. */
+.mobile-brand{font-size:1rem}
+.ficha-heading{margin-bottom:var(--sl-space-4)}
+.ficha-heading h1{margin:0 0 var(--sl-space-2);font-size:clamp(1.5rem,3vw,2rem);color:var(--portal-text);overflow-wrap:anywhere}
+.ficha-subtitle{margin:.4rem 0 .65rem}
+.ficha-identifier{font-family:var(--sl-font-mono);font-size:.85rem;overflow-wrap:anywhere;margin:0 0 var(--sl-space-3)}
+.ficha-tags{margin-bottom:var(--sl-space-3)}
+.ficha-downloads{flex-direction:column;gap:.4rem}
+.ficha-downloads .btn-outline{width:100%;justify-content:flex-start;overflow-wrap:anywhere}
+.ficha-evidence-list{margin:0 0 var(--sl-space-3);padding-left:1.1rem;font-size:.85rem;color:var(--sl-color-light);overflow-wrap:anywhere}
+.ficha-evidence-list li{margin-bottom:.25rem}
+.ficha-relations{margin-bottom:var(--sl-space-4)}
+.ficha-relations ul{margin:.5rem 0 0;padding-left:1.2rem;color:var(--sl-color-light)}
