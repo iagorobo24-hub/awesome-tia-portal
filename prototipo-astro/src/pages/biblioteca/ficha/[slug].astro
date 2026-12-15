@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Ficha from '../../../components/Ficha.astro';
 
@@ -11,7 +11,7 @@ import Ficha from '../../../components/Ficha.astro';
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
   return docs.map((doc) => ({
-    params: { slug: doc.slug },
+    params: { slug: doc.id },
     props: { data: doc.data },
   }));
 }
@@ -26,14 +26,14 @@ const { data } = Astro.props;
 
 // Renderizar el contenido markdown del documento original (FIX01).
 const docs = await getCollection('docs');
-const doc = docs.find((d) => d.slug === slug);
+const doc = docs.find((d) => d.id === slug);
 
 if (!doc) {
   // Slug no cubierto por getStaticPaths: destino 404 del portal.
   return Astro.redirect('/404.html?from=' + encodeURIComponent('/biblioteca/ficha/' + slug + '/'));
 }
 
-const { Content } = await doc.render();
+const { Content } = await render(doc);
 
 const breadcrumbs = [
   { label: 'Biblioteca', path: '/biblioteca/' },
