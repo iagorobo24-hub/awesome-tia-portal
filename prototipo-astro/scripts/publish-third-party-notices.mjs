@@ -1,0 +1,59 @@
+import { readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+export const pagefindSourceHash = '688dac2e53bfb755b82a5fb6c1382fcbd7fa6a94a0da4db8d2d70b779fe1ad61';
+const names = [
+  'astro', '@astrojs/runtime', '@astrojs/starlight',
+  '@expressive-code/core', '@expressive-code/plugin-frames',
+  '@expressive-code/plugin-shiki', '@expressive-code/plugin-text-markers',
+  'astro-expressive-code', 'expressive-code', 'rehype-expressive-code',
+  'pagefind', '@pagefind/default-ui',
+];
+
+export function collectNotices() {
+  const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'));
+  const pinned = ['pagefind', '@pagefind/default-ui'];
+  for (const name of pinned) {
+    if (lock.packages['node_modules/' + name]?.version !== '1.6.0') {
+      throw Error('Review prebundled Pagefind license sources for new version: ' + name);
+    }
+  }
+  const archived = readFileSync(join(root, 'licenses/pagefind-1.6.0-notices.txt'));
+  if (sha256(archived) !== pagefindSourceHash) throw Error('Reviewed Pagefind notice bytes changed');
+  const chunks = [
+    'THIRD-PARTY NOTICES — AWESOME TIA PORTAL',
+    'Project license: LICENSE.txt. Third-party software retains its own terms.',
+    'Vite bundle licenses: THIRD-PARTY-BUNDLED.txt. The following additionally covers',
+    'packages that generate or supply browser assets outside the Vite bundler.',
+    'The source-lock Pagefind inventory is conservative, not a byte-level SBOM.',
+  ];
+  for (const name of names) {
+    const dir = join(root, 'node_modules', name);
+    const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+    if (lock.packages['node_modules/' + name]?.version !== pkg.version) throw Error('License package version mismatch: ' + name);
+    const files = readdirSync(dir).filter(n => /^(licen[cs]e|copying|notice|copyright)(?:$|[._-])/i.test(n)).sort();
+    const notices = [];
+    for (const file of files) {
+      const path = join(dir, file);
+      if (statSync(path).isFile()) notices.push(file + '\n' + readFileSync(path, 'utf8'));
+      else if (statSync(path).isDirectory()) {
+        for (const sub of readdirSync(path).sort()) {
+          if (statSync(join(path, sub)).isFile()) notices.push(file + '/' + sub + '\n' + readFileSync(join(path, sub), 'utf8'));
+        }
+      }
+    }
+    if (!notices.length && !pinned.includes(name)) throw Error('No license text found for ' + name);
+    chunks.push('\n' + '='.repeat(72) + '\n' + name + ' ' + pkg.version + ' | ' + pkg.license);
+    chunks.push(...(notices.length ? notices : ['See the exact Pagefind upstream source license in the section below.']));
+  }
+  chunks.push(archived.toString('utf8'));
+  chunks.push(readFileSync(join(root, 'licenses/pagefind-1.6.0-supplement.txt'), 'utf8'));
+  return chunks.join('\n') + '\n';
+}
+export function publishThirdPartyNotices(outputDir) {
+  writeFileSync(join(outputDir, 'THIRD-PARTY-NOTICES.txt'), collectNotices(), 'utf8');
+}

@@ -147,6 +147,13 @@ async function main() {
   } else {
     log('PASS', 'Licencia servida', 'bytes idénticos');
   }
+  for (const file of ['THIRD-PARTY-NOTICES.txt', 'THIRD-PARTY-BUNDLED.txt']) {
+    const local = path.join(PROTO, 'dist', file);
+    const served = await fetchPublic(BASE.replace(/\/$/, '') + '/' + file);
+    if (!fs.existsSync(local) || fs.statSync(local).size === 0 || served.status !== 200 || !served.body.equals(fs.readFileSync(local))) {
+      log('FAIL', 'Aviso servido: ' + file, 'dist o HTTP incorrectos');
+    } else log('PASS', 'Aviso servido: ' + file, 'bytes idénticos');
+  }
   for (const e of todasEntradas) {
     const nombre = e.file;
     const slug = e.slug;

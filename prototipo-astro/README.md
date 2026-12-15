@@ -60,6 +60,18 @@ publicación es `dist/`, con base `/awesome-tia-portal/`. La publicación
 y la sustitución de Docsify son operaciones independientes, posteriores a
 la aceptación del candidato.
 
+## Licencias de distribución
+
+El candidato publica el LICENSE del proyecto, los avisos de los paquetes
+de runtime y Expressive Code, los avisos de código empaquetado generados
+por Vite y el inventario conservador de las fuentes preempaquetadas de
+Pagefind 1.6.0. Los textos se derivan de los paquetes fijados por el lock y
+de los archivos de origen con integridad verificada. La documentación de
+procedencia está en [licenses](licenses/README.md). La prueba
+`npm run test:licenses` impide que una actualización de Pagefind reutilice
+los avisos de una versión anterior. Los avisos de paquetes de build no
+implican que esos paquetes se distribuyan al navegador.
+
 ## Recuperación y contribución
 
 Los cambios deben partir de los recursos canónicos y pasar los validadores;

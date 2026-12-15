@@ -23,6 +23,7 @@ import { fileURLToPath } from 'url';
 import { BASE_PATH } from './paths.js';
 import { buildHistoryIndex } from './legacy-routes.js';
 import { browserScript } from './legacy-resolver.js';
+import { publishThirdPartyNotices } from '../../scripts/publish-third-party-notices.mjs';
 
 const base = BASE_PATH.replace(/\/$/, ''); // '/awesome-tia-portal'
 
@@ -170,6 +171,7 @@ export default {
       // desarrollo (CONT03.6). Si alguna dependencia de browser imprescindible
       // no pudiera publicarse, la construcción falla.
       copiarLibARDist(outputDir);
+      publishThirdPartyNotices(outputDir);
       if (pending.length > 0) {
         throw new Error(
           `[base-url-integration] Transformación incompleta: ${pending.length} enlace(s) interno(s) raíz-relativa sin resolver:\n${pending.join('\n')}`

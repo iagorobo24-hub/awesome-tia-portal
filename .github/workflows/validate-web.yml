@@ -48,6 +48,8 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: npm run test:media
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      - run: npm run test:licenses
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: npm run test:html
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: npm run test:downloads
