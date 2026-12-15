@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, web/redesign-foundations]
+    branches: [main, web/redesign-foundations, web/fin-01-03-experience]
   workflow_dispatch:
 
 permissions:
@@ -55,6 +55,8 @@ jobs:
       - run: npm run test:downloads
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: npm run test:browser
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      - run: npm run test:experience
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: npm run test:legacy
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}

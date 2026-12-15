@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import ResourceCard from './ResourceCard.astro';
+import Icon from './Icon.astro';
 import downloadsManifest from '../assets/downloads-manifest.json';
 
 // Catálogo interactivo de recursos (WEB07).
@@ -44,8 +45,8 @@ const urlType = catalogUrl.searchParams.get('type') ?? '';
 const initialStatus = catalogUrl.searchParams.get('status') ?? '';
 const initialLevel = catalogUrl.searchParams.get('level') ?? '';
 const initialArtifact = catalogUrl.searchParams.get('artifact') ?? '';
-const initialTiaVersion = catalogUrl.searchParams.get('tia') ?? '';
-const initialPlcFamily = catalogUrl.searchParams.get('plc') ?? '';
+const initialTiaVersion = catalogUrl.searchParams.get('tiaVersion') ?? catalogUrl.searchParams.get('tia') ?? '';
+const initialPlcFamily = catalogUrl.searchParams.get('plcFamily') ?? catalogUrl.searchParams.get('plc') ?? '';
 const initialSort = catalogUrl.searchParams.get('sort') ?? 'name';
 const initialView = catalogUrl.searchParams.get('view') ?? 'cards';
 
@@ -162,13 +163,14 @@ const initialFiltered = sortedDocs.filter((d) =>
         <option value="status" selected={initialSort === 'status'}>Estado</option>
       </select>
       <div class="view-toggle" role="group" aria-label="Vista">
-        <button id="cat-view-cards" class={initialView === 'cards' ? 'active' : undefined} title="Tarjetas">┃┃</button>
-        <button id="cat-view-table" class={initialView === 'table' ? 'active' : undefined} title="Tabla">≡</button>
+        <button id="cat-view-cards" class={initialView === 'cards' ? 'active' : undefined} title="Tarjetas" aria-label="Vista de tarjetas" aria-pressed={initialView === 'cards'}><Icon name="grid" size={18}/></button>
+        <button id="cat-view-table" class={initialView === 'table' ? 'active' : undefined} title="Tabla" aria-label="Vista de tabla" aria-pressed={initialView === 'table'}><Icon name="list" size={18}/></button>
       </div>
+      <button id="cat-reset" type="button" class="btn-ghost">Limpiar filtros</button>
     </div>
   </div>
 
-  <div id="cat-summary" class="catalog-summary">
+  <div id="cat-summary" class="catalog-summary" aria-live="polite">
     {initialFiltered.length} recurso{initialFiltered.length !== 1 ? 's' : ''}
   </div>
 
@@ -199,7 +201,7 @@ const initialFiltered = sortedDocs.filter((d) =>
     ))}
     {initialFiltered.length === 0 && (
       <div class="empty-state">
-        <span class="empty-icon">🔍</span>
+        <span class="empty-icon"><Icon name="search"/></span>
         <h3>No se encontraron recursos</h3>
         <p>Prueba con otro término de filtro o limpia los filtros actuales.</p>
       </div>
@@ -283,6 +285,8 @@ const initialFiltered = sortedDocs.filter((d) =>
 
     function setView(view) {
       if (!cardsView || !tableView || !btnCards || !btnTable) return;
+      btnCards.setAttribute('aria-pressed',String(view!=='table'));
+      btnTable.setAttribute('aria-pressed',String(view==='table'));
       if (view === 'table') {
         cardsView.style.display = 'none';
         tableView.style.display = '';
@@ -299,6 +303,7 @@ const initialFiltered = sortedDocs.filter((d) =>
     function updateURL(params) {
       const url = new URL(window.location);
       Object.entries(params).forEach(([k, v]) => { if (v === '') url.searchParams.delete(k); else url.searchParams.set(k, v); });
+      url.searchParams.delete('tia');url.searchParams.delete('plc');
       const path = url.pathname + url.search + url.hash;
       if(path !== location.pathname+location.search+location.hash) history.pushState({}, '', path);
     }
@@ -374,7 +379,8 @@ const initialFiltered = sortedDocs.filter((d) =>
         div.className = 'empty-state';
         const icon = document.createElement('span');
         icon.className = 'empty-icon';
-        icon.textContent = '🔍';
+        icon.textContent = '⌕';
+        icon.setAttribute('aria-hidden','true');
         div.appendChild(icon);
         const h3 = document.createElement('h3');
         h3.textContent = 'No se encontraron recursos';
@@ -410,9 +416,13 @@ const initialFiltered = sortedDocs.filter((d) =>
 
     function restore(){
       const q = new URLSearchParams(location.search);
-      for(const [key,el,def] of [['q',searchInput,''],['type',selType,scopeList.length===1?scopeList[0]:''],['status',selStatus,''],['level',selLevel,''],['artifact',selArtifact,''],['tiaVersion',selTia,''],['plcFamily',selPlc,''],['sort',selSort,'name']]) if(el){el.value=q.get(key)??def;if(el.tagName==='SELECT'&&el.selectedIndex<0)el.value=def;}
+      for(const [key,el,def] of [['q',searchInput,''],['type',selType,scopeList.length===1?scopeList[0]:''],['status',selStatus,''],['level',selLevel,''],['artifact',selArtifact,''],['tiaVersion',selTia,''],['plcFamily',selPlc,''],['sort',selSort,'name']]) if(el){el.value=q.get(key)??(key==='tiaVersion'?q.get('tia'):key==='plcFamily'?q.get('plc'):null)??def;if(el.tagName==='SELECT'&&el.selectedIndex<0)el.value=def;}
       setView(q.get('view')==='table'?'table':'cards');render(false);
     }
+    document.getElementById('cat-reset')?.addEventListener('click',()=>{
+      for(const el of inputs)el.value=el===selSort?'name':el===selType&&scopeList.length===1?scopeList[0]:'';
+      setView('cards');render();searchInput.focus();
+    });
     window.addEventListener('popstate',restore);restore();
   })();
 </script>

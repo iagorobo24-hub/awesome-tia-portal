@@ -33,7 +33,10 @@ if (!doc) {
   return Astro.redirect('/404.html?from=' + encodeURIComponent('/biblioteca/ficha/' + slug + '/'));
 }
 
-const { Content } = await render(doc);
+const { Content, headings } = await render(doc);
+const ordered=[...docs].sort((a,b)=>(a.data.name??a.id).localeCompare(b.data.name??b.id));
+const index=ordered.findIndex(d=>d.id===slug);
+const neighbor=(offset:number)=>{const d=ordered[index+offset];return d?{id:d.id,name:d.data.name??d.id}:undefined};
 
 const breadcrumbs = [
   { label: 'Biblioteca', path: '/biblioteca/' },
@@ -46,6 +49,6 @@ const breadcrumbs = [
   description={data.description ?? data.title}
   breadcrumbs={breadcrumbs}
 >
-  <Ficha data={data} slug={slug} Content={Content} />
+  <Ficha data={data} slug={slug} Content={Content} headings={headings} previous={neighbor(-1)} next={neighbor(1)} />
 </BaseLayout>
 

@@ -1,3 +1,4 @@
+import {BASE_PATH} from './paths.js';
 /** Navegación compartida entre cabecera, menú móvil, portada y enlaces internos. */
 export const NAV_GROUPS = [
   {
@@ -209,5 +210,9 @@ export const RESOURCE_ROUTES:RouteEntry[]=[];
 export function getNavEntry(id:string){return NAVIGATION.find(n=>n.id===id)}
 export function getAvailableNav(){return NAVIGATION.filter(n=>n.status==='available')}
 export function getAllNav(){return NAVIGATION}
-export function normalizeRoute(path:string){return ('/'+path.replace(/^\\/awesome-tia-portal(?:\\/|$)/,'').replace(/^\\/+|\\/+$/g,'' )).replace(/\\/+$ /,'')}
+export function normalizeRoute(path:string){
+ const clean=path.split(/[?#]/,1)[0];
+ const relative=clean===BASE_PATH.slice(0,-1)?'':clean.startsWith(BASE_PATH)?clean.slice(BASE_PATH.length):clean;
+ return '/'+relative.split('/').filter(Boolean).join('/');
+}
 export function isRouteActive(current:string,path:string){const c=normalizeRoute(current),p=normalizeRoute(path);return p==='/'?c==='/':c===p||c.startsWith(p+'/')}
