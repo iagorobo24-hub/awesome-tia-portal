@@ -1,43 +1,27 @@
-name: Experiment Astro security upgrade
+name: Review Pagefind prebundled license sources
 on:
   push:
     branches: [experiment/astro7-security-20261215]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  migration:
+  notices:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: prototipo-astro
-    env:
-      CI: 'true'
-      ASTRO_TELEMETRY_DISABLED: '1'
-      PYTHONUTF8: '1'
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
-        with:
-          node-version: '24'
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - name: Verify recovered npm output
-        run: |
-          echo 'dece04e84fbd091686a2e6fc1195523d6412444f24d0f5818367dac044c45605  package.json' | sha256sum -c -
-          echo '1dd5f277eb97e0808c34a6e9a016bef7180269671d29a81cffda007f5a9bf400  package-lock.json' | sha256sum -c -
-      - run: npm ci
-        id: install
-      - name: Audit candidate
-        if: steps.install.outcome == 'success'
-        run: npm audit --audit-level=high
-      - run: npm run build
-        id: build
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-      - run: npx playwright install --with-deps chromium
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-      - run: npm run validate
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      - run: python prototipo-astro/scripts/license-review/collect.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pagefind-notices-review
+          path: |
+            prototipo-astro/scripts/license-review/pagefind-notices.txt
+            prototipo-astro/scripts/license-review/pagefind-notice-report.json
+          if-no-files-found: error
+          retention-days: 14
