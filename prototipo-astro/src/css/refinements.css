@@ -1,0 +1,45 @@
+/* PAR13-15: compact navigation, filters and evidence layout. */
+.catalog-toolbar .toolbar-left,.catalog-toolbar .toolbar-right{min-width:0;}
+@media(max-width:768px){
+ .catalog-toolbar .toolbar-left,.catalog-toolbar .toolbar-right{flex:0 1 auto;justify-content:flex-start}
+ .catalog-toolbar #cat-search{flex:0 0 auto;min-height:44px;height:44px}
+ main .sl-page>.section-header:first-child{margin-top:0;}
+ .catalog-toolbar{gap:12px;}
+}
+#theme-toggle svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.site-header .mobile-menu-toggle{display:inline-flex;}
+.site-header nav{overflow:visible;}
+@media(max-width:1279px){.site-header nav{display:none;}}
+.ficha-heading{grid-column:1/-1;}
+.ficha-evidence{min-width:0;}
+.ficha-evidence summary{cursor:pointer;padding:.65rem;}
+.ficha-evidence summary[hidden]{display:none;}
+.ficha-evidence .ficha-sidebar{position:static;width:auto;}
+@media(min-width:1024px){.ficha-layout{grid-template-columns:260px minmax(0,1fr);}.ficha-evidence{position:sticky;top:76px;align-self:start;}}
+@media(max-width:1023px){.ficha-layout{grid-template-columns:minmax(0,1fr);}}
+main .category-grid:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));}
+main .category-grid:has(> :nth-child(5):last-child){grid-template-columns:repeat(auto-fit,minmax(180px,1fr));}
+@media(max-width:480px){main .category-grid:has(> :nth-child(4):last-child),main .category-grid:has(> :nth-child(5):last-child){grid-template-columns:minmax(0,1fr);}}
+@media(prefers-reduced-motion:reduce){.mobile-menu{transition:none;}}
+
+/* Pagefind shares the portal's semantic theme tokens, including OS mode. */
+#pagefind-search {
+  --pagefind-ui-primary: var(--sl-color-accent);
+  --pagefind-ui-text: var(--sl-color-lightest);
+  --pagefind-ui-background: var(--sl-color-dark);
+  --pagefind-ui-border: var(--sl-color-medium);
+  --pagefind-ui-tag: var(--sl-color-darkest);
+}
+#pagefind-search .pagefind-ui__search-input {
+  background-color: var(--sl-color-dark);
+  color: var(--sl-color-lightest);
+  border-color: var(--sl-color-medium);
+}
+#pagefind-search .pagefind-ui__search-input::placeholder {
+  color: var(--sl-color-text-muted);
+  opacity: 1;
+}
+#pagefind-search .pagefind-ui__search-input:focus-visible {
+  outline: 2px solid var(--sl-color-actions);
+  outline-offset: 2px;
+}

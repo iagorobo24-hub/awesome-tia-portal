@@ -1,0 +1,106 @@
+/* ==========================================================================
+   WEB04 — Tokens del sistema de diseño
+   Reconstruidos a partir de la especificación documentada en
+   docs/rediseño-web/WEB04-sistema-diseno.md (paleta WEB04.2 y tokens WEB04.4).
+   Sin este bloque, custom.css referenciaba variables inexistentes y los
+   componentes caían a colores heredados (texto y superficies sin contraste).
+
+   Nomenclatura: los tokens "darkest/dark/light/lightest" describen el valor
+   de luminancia del rol, no el tema. En modo claro se invierten los roles de
+   superficie y texto para conservar el contraste.
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Superficies y texto */
+  --sl-color-darkest: #0b1420;
+  --sl-color-dark: #152535;
+  --sl-color-medium: #2a3b4f;
+  --sl-color-light: #9fb3c8;
+  --sl-color-lightest: #e8eef6;
+  --sl-color-text-muted: #8ea1b6;
+
+  /* Identidad (WEB04.2: #40D5C4) y acciones (#569CF5) */
+  --sl-color-accent: #40d5c4;
+  --sl-color-code-text: #40d5c4;
+  --sl-color-accent-hover: #7ee8dc;
+  --sl-color-actions: #569cf5;
+  --sl-color-actions-hover: #8ab9f8;
+
+  /* Estados del catálogo (WEB04.2) */
+  --sl-color-state-verified: #22c55e;
+  --sl-color-state-imported: #3b82f6;
+  --sl-color-state-documented: #a78bfa;
+  --sl-color-state-planned: #f59e0b;
+
+  /* Espaciado, radios y sombras (WEB04.4) */
+  --sl-space-1: 0.4rem;
+  --sl-space-2: 0.8rem;
+  --sl-space-3: 1.2rem;
+  --sl-space-4: 1.6rem;
+  --sl-space-5: 2.4rem;
+  --sl-space-6: 3.2rem;
+  --sl-radius: 10px;
+  --sl-radius-sm: 6px;
+  --sl-shadow-sm: 0 2px 8px rgba(2, 6, 12, 0.45);
+
+  /* Tipografía monoespaciada (WEB04.4) */
+  --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+}
+
+/* Modo claro: mismos roles, luminancias invertidas. Valores elegidos para
+   mantener >= 4.5:1 en texto normal sobre sus superficies. */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --sl-color-darkest: #eef3f8;
+  --sl-color-dark: #ffffff;
+  --sl-color-medium: #c3cedb;
+  --sl-color-light: #46586d;
+  --sl-color-lightest: #0b1420;
+  --sl-color-text-muted: #4a5a6e;
+
+  --sl-color-accent: #0b7a6f;
+  --sl-color-code-text: #075b53;
+  --sl-color-accent-hover: #0a6a60;
+  --sl-color-actions: #1d4ed8;
+  --sl-color-actions-hover: #1a45bd;
+
+  --sl-color-state-verified: #166534;
+  --sl-color-state-imported: #1d4ed8;
+  --sl-color-state-documented: #6d28d9;
+  --sl-color-state-planned: #b45309;
+
+  --sl-shadow-sm: 0 2px 8px rgba(11, 20, 32, 0.12);
+}
+
+/* Elección "sistema" en las páginas propias: sin data-theme, decide el SO. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+
+    --sl-color-darkest: #eef3f8;
+    --sl-color-dark: #ffffff;
+    --sl-color-medium: #c3cedb;
+    --sl-color-light: #46586d;
+    --sl-color-lightest: #0b1420;
+    --sl-color-text-muted: #4a5a6e;
+
+    --sl-color-accent: #0b7a6f;
+    --sl-color-code-text: #075b53;
+    --sl-color-accent-hover: #0a6a60;
+    --sl-color-actions: #1d4ed8;
+    --sl-color-actions-hover: #1a45bd;
+
+    --sl-color-state-verified: #166534;
+    --sl-color-state-imported: #1d4ed8;
+    --sl-color-state-documented: #6d28d9;
+    --sl-color-state-planned: #b45309;
+
+    --sl-shadow-sm: 0 2px 8px rgba(11, 20, 32, 0.12);
+  }
+}
+

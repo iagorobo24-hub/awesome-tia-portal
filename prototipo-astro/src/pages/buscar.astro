@@ -49,7 +49,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     if (unavailable) unavailable.style.display = 'none';
     while (container.firstChild) container.removeChild(container.firstChild);
     try {
-      new window.PagefindUI({
+      const params = new URLSearchParams(location.search);
+      const ui = new window.PagefindUI({
         element: '#pagefind-search',
         baseUrl: BASE_PATH,
         bundlePath: BASE_PATH.replace(/\/$/, '') + '/pagefind/',
@@ -62,6 +63,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         if (!input || !label) return false;
         input.id = 'pagefind-query';
         label.hidden = false;
+        const initial = params.get('q')?.slice(0,200) ?? '';
+        if (initial) ui.triggerSearch(initial);
+        if (params.get('focus') === '1') input.focus();
+        input.addEventListener('input', () => {
+          const url = new URL(location.href);
+          if(input.value.trim()) url.searchParams.set('q',input.value.slice(0,200)); else url.searchParams.delete('q');
+          url.searchParams.delete('focus');
+          history.replaceState(null,'',url);
+        });
         return true;
       }
       if (!labelSearchInput()) {
