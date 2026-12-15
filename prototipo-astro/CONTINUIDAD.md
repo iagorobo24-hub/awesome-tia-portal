@@ -92,3 +92,14 @@ escaneo explícito del historial completo con el binario de la acción.
 Run 49610442531 (75a1ccd): Markdownlint comprobó 101 archivos, 0 problemas.
 Se añade prueba permanente de todo el índice de rutas históricas y
 navegación real, independiente de las cifras históricas de pruebas locales.
+
+## Migración de seguridad validada
+
+El run 49611998513 sobre cad2545 confirmó Astro 7.5.1 y Starlight
+0.43.3: npm ci, audit con umbral alto, 73 páginas, 242 pruebas unitarias,
+519 controles HTML, 26 de descargas, 73 Playwright y 96 variantes axe
+sin infracciones. Quedan seis avisos moderados en la cadena css-what,
+css-select y svgo. No se fuerza una vuelta a Astro 5.
+Se trasladan únicamente los siete archivos de migración y el contrato
+de dependencias al candidato de desarrollo, conservando test:legacy.
+Pendiente validar todos los gates juntos sobre el nuevo SHA.
