@@ -5,9 +5,13 @@ interface Props {
   data: Record<string, any>;
   Content: any;
   slug: string;
+  headings?: {depth:number;slug:string;text:string}[];
+  previous?: {id:string;name:string};
+  next?: {id:string;name:string};
 }
 
-const { data, Content, slug } = Astro.props;
+const { data, Content, slug, headings=[], previous, next } = Astro.props;
+const toc = headings.filter(h=>h.depth===2||h.depth===3);
 
 // Manifiesto de descargas con nombres reales de archivo y hashes SHA-256
 // (generado deterministicamente desde las carpetas originales por el script de build).
@@ -15,6 +19,7 @@ import downloadsManifest from '../assets/downloads-manifest.json';
 import { getCollection } from 'astro:content';
 import { claveRecurso } from '../lib/dependencies.js';
 import { toUrl } from '../lib/paths';
+import FavoriteButton from './FavoriteButton.astro';
 
 // Las relaciones de los metadatos son rutas ('bloques-de-funcion/fb-motor').
 // Se resuelven a la ficha y nombre del recurso cuando existen en la colección;
@@ -76,6 +81,7 @@ const usedBy: string[] = data.used_by ?? [];
           {typeLabel} · {badgeLabel} · {data.tia_version ?? ''}
           {data.plc_family?.length ? ' · ' + data.plc_family.join(' / ') : ''}
         </p>
+        <FavoriteButton slug={slug} name={data.name??slug}/>
       </header>
     <!-- Barra lateral de metadatos -->
     <details class="ficha-evidence" open>
@@ -161,7 +167,9 @@ const usedBy: string[] = data.used_by ?? [];
         </section>
       )}
 
+      {toc.length>1&&<details class="ficha-toc" open><summary>En esta ficha</summary><nav aria-label="Contenido de la ficha"><ul>{toc.map(h=><li class:list={[{'toc-sub':h.depth===3}]}><a href={'#'+h.slug}>{h.text}</a></li>)}</ul></nav></details>}
       <Content />
+      <nav class="ficha-pager" aria-label="Recursos anterior y siguiente">{previous&&<a href={toUrl('/biblioteca/ficha/'+previous.id+'/')}><small>Anterior</small><strong>{previous.name}</strong></a>}{next&&<a href={toUrl('/biblioteca/ficha/'+next.id+'/')}><small>Siguiente</small><strong>{next.name}</strong></a>}</nav>
     </div>
   </div>
 </article>

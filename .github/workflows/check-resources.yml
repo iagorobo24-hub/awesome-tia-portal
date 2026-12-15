@@ -2,7 +2,7 @@ name: Validar Recursos
 
 on:
   push:
-    branches: [ main, web/redesign-foundations ]
+    branches: [ main, web/redesign-foundations, web/fin-01-03-experience ]
     paths:
       - 'bloques-de-funcion/**'
       - 'tipos-de-datos/**'

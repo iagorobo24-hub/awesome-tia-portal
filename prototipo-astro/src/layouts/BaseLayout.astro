@@ -63,19 +63,23 @@ const socialImage = `https://iagorobo24-hub.github.io${toUrl('/docs/img/social-p
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
     <Header currentPath={Astro.url.pathname} />
     {breadcrumbs && breadcrumbs.length > 0 && (
-      <nav class="sl-page" style="padding-top:0;padding-bottom:0.4rem;">
+      <div class="sl-page breadcrumb-wrap">
         <Breadcrumbs crumbs={breadcrumbs} />
-      </nav>
+      </div>
     )}
     <main id="main-content">
       <slot />
     </main>
     <Footer />
+    <div id="favorite-status" class="portal-live-status" role="status" aria-live="polite"></div>
+    <script>import "../lib/favorites.js";</script>
     <script is:inline>
       (function () {
         'use strict';
         var html = document.documentElement;
-        var saved = localStorage.getItem('tia-portal-theme');
+        var saved = null;
+        try { saved = localStorage.getItem('tia-portal-theme'); } catch(e) {}
+        function storeTheme(value) { try { localStorage.setItem('tia-portal-theme', value); } catch(e) {} }
         var isSystem = saved === 'system';
         var isLight = saved === 'light';
         var isDark = saved === 'dark' || saved === null;
@@ -112,15 +116,15 @@ const socialImage = `https://iagorobo24-hub.github.io${toUrl('/docs/img/social-p
               if (isLight) {
                 // light → dark
                 isLight = false; isDark = true; isSystem = false;
-                localStorage.setItem('tia-portal-theme', 'dark');
+                storeTheme('dark');
               } else if (isDark) {
                 // dark → system
                 isLight = false; isDark = false; isSystem = true;
-                localStorage.setItem('tia-portal-theme', 'system');
+                storeTheme('system');
               } else {
                 // system → light
                 isLight = true; isDark = false; isSystem = false;
-                localStorage.setItem('tia-portal-theme', 'light');
+                storeTheme('light');
               }
               applyTheme();
             };

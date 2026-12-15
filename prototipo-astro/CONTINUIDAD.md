@@ -207,3 +207,15 @@ Se comprueban casos limpio y positivo sintético en un Git temporal;
 se reduce el permiso del workflow a contents: read. Sin tokens extra,
 licencias de la acción, bypass ni continue-on-error. Pendiente comprobar
 los nuevos runs push/PR antes de integrar.
+
+## WEB-FIN-01 a 03 — Experiencia de portal
+
+Rama independiente web/fin-01-03-experience, base estable 4e0644a.
+Se preserva la PR #22 y main. CSS dividido por capas conservando orden;
+componentes Icon y PortalCard sin fuentes externas; portada con métricas y
+recursos de la colección, herramientas, diagramas, vídeos, rutas y accesos
+rápidos. Menús agrupados, navegación activa, búsqueda Ctrl/⌘+K y consulta
+por URL; favoritos locales, índices y anterior/siguiente de fichas.
+Corregidos destinos vacíos de aprendizaje e IA y afirmaciones no acreditadas
+de plantillas. CI incorpora pruebas de experiencia y capturas en cinco
+anchuras y ambos temas. Pendiente comprobar resultados del candidato.

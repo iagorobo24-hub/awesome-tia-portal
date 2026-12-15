@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props {slug:string;name:string}
+const {slug,name}=Astro.props;
+---
+<button type="button" class="favorite-toggle" data-favorite={slug} data-resource-name={name} aria-label={'Guardar '+name+' en favoritos'} aria-pressed="false" title="Guardar en favoritos"><Icon name="bookmark" size={18}/><span class="favorite-label">Guardar</span></button>

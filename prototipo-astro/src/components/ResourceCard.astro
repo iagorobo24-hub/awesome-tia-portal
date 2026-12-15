@@ -1,4 +1,5 @@
 ---
+import FavoriteButton from "./FavoriteButton.astro";
 interface Props {
   name: string;
   folder: string;
@@ -45,9 +46,7 @@ const badgeLabel = {
 ---
 
 <article class="resource-card" data-artifact={artifact ?? ''} data-name={name.toLowerCase()} data-description={(description ?? '').toLowerCase()} data-type={type ?? 'otro'} data-status={status} data-level={level ?? ''} data-tags={(tags ?? []).join(' ').toLowerCase()} data-tia-version={String(tia_version ?? '')} data-plc-family={(plc_family ?? []).join(' ')}>
-  <h2>
-    <a href={href}>{name}</a>
-  </h2>
+  <div class="resource-card-heading"><h2><a href={href}>{name}</a></h2><FavoriteButton slug={folder} name={name}/></div>
   <p>{description}</p>
   <div class="meta">
     <span class={`validation-badge ${badgeClass}`}>{badgeLabel}</span>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import {getCollection} from 'astro:content';
+import {toUrl} from '../../lib/paths.js';
+const docs=(await getCollection('docs')).sort((a,b)=>(a.data.name??a.id).localeCompare(b.data.name??b.id));
+---
+<BaseLayout title="Favoritos — Awesome TIA Portal" description="Biblioteca personal guardada exclusivamente en este navegador." robots="noindex" breadcrumbs={[{label:'Biblioteca',path:'/biblioteca/'},{label:'Favoritos',path:''}]}>
+ <div class="sl-page"><header class="section-header"><h1>Mis recursos guardados</h1><p>Los favoritos se guardan en este navegador. No se envían a ningún servidor ni se sincronizan entre dispositivos.</p><a class="btn-ghost" href={toUrl('/biblioteca/')}>Explorar biblioteca</a></header>
+ <p id="favorites-summary" aria-live="polite" tabindex="-1">Recursos guardados</p>
+ <div id="favorites-empty" class="empty-state"><h2>Todavía no hay favoritos</h2><p>Guarda recursos desde el catálogo o sus fichas técnicas.</p></div>
+ <div class="catalog-cards">{docs.map(d=><div data-favorite-item={d.id} hidden><ResourceCard name={d.data.name??d.id} folder={d.id} description={d.data.description??d.data.title} type={d.data.type} status={d.data.status} level={d.data.level} tia_version={d.data.tia_version} plc_family={d.data.plc_family} tags={d.data.tags} href={toUrl('/biblioteca/ficha/'+d.id+'/')}/></div>)}</div>
+ <noscript><p>Activa JavaScript para consultar los favoritos almacenados localmente.</p></noscript>
+ </div>
+</BaseLayout>
