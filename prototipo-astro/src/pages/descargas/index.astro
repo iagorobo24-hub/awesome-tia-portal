@@ -11,7 +11,7 @@
 //   - Enlace a ficha y enlace a evidencia
 //   - Selección de recursos con manifiesto descargable
 //   - Indicación de recursos sin artefactos
-//   - No se implementan paquetes ZIP (no aportan valor suficiente sin comprobación de licencias)
+//   - Paquetes ZIP SCL de composición revisada y hash verificable
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import downloadsManifest from '../../assets/downloads-manifest.json';
 
@@ -24,6 +24,7 @@ const RECURSOS_FICHA: Record<string, string> = {
   'udt-valve': '/biblioteca/ficha/udt-valve/',
   'fb-alarmlatch': '/biblioteca/ficha/fb-alarmlatch/',
   'fc-escalado': '/biblioteca/ficha/fc-escalado/',
+  'pantalla-alarmas': '/biblioteca/ficha/pantalla-alarmas/',
 };
 
 const TIPOS_ARTEFACTO: Record<string, string> = {
@@ -31,6 +32,10 @@ const TIPOS_ARTEFACTO: Record<string, string> = {
   scl: 'Fuente .scl',
   evidence: 'Evidencia JSON',
   image: 'Captura',
+  harness: 'Arnés histórico',
+  csv: 'CSV de ejemplo',
+  auxiliary: 'Auxiliar',
+  zip: 'Paquete ZIP',
 };
 
 // Tipo MIME por extensión.
@@ -39,7 +44,7 @@ function mimeType(file: string): string {
   const map: Record<string, string> = {
     xml: 'application/xml',
     scl: 'text/x-scl',
-    json: 'application/json',
+    json: 'application/json', csv: 'text/csv',
     png: 'image/png',
     jpg: 'image/jpeg',
     jpeg: 'image/jpeg',
@@ -146,7 +151,7 @@ const recursosSinArtefactos = [
 
     <section class="tool-card">
       <h2>Sobre ZIP / paquetes de descarga</h2>
-      <p>No se implementan paquetes ZIP de descarga. Justificación: no aportan valor suficiente sin comprobación de licencias de los archivos contenidos, y la descarga individual por archivo con hash SHA-256 ofrece mayor trazabilidad e integridad verificable. Cada archivo se puede descargar de forma individual y verificarse contra su hash publicado.</p>
+      <p>Hay tres paquetes ZIP SCL: FC_Escalado, FB_AlarmLatch y el paquete inicial que reúne ambos. Incluyen fuentes revisadas, licencia MIT y manifiesto interno; no incluyen proyectos TIA, XML ni evidencias privadas. Comprueba el SHA-256 publicado. La integridad no acredita una nueva compilación ni simulación industrial.</p>
     </section>
 
     <section class="tool-card">
@@ -181,6 +186,7 @@ const recursosSinArtefactos = [
       'udt-valve': '/biblioteca/ficha/udt-valve/',
       'fb-alarmlatch': '/biblioteca/ficha/fb-alarmlatch/',
       'fc-escalado': '/biblioteca/ficha/fc-escalado/',
+  'pantalla-alarmas': '/biblioteca/ficha/pantalla-alarmas/',
     }).map(([k, v]) => JSON.stringify(k) + ': ' + JSON.stringify(v)).join(',')}}`);
 
     const TIPOS_LABEL = {
@@ -188,6 +194,10 @@ const recursosSinArtefactos = [
       scl: 'Fuente .scl',
       evidence: 'Evidencia JSON',
       image: 'Captura',
+  harness: 'Arnés histórico',
+  csv: 'CSV de ejemplo',
+  auxiliary: 'Auxiliar',
+  zip: 'Paquete ZIP',
     };
 
     let todas = [];
@@ -396,7 +406,7 @@ const recursosSinArtefactos = [
             tipoLabel: TIPOS_LABEL[e.type] ?? e.type,
             mime: (() => {
               const ext = e.file.split('.').pop()?.toLowerCase() ?? '';
-              const map = { xml: 'application/xml', scl: 'text/x-scl', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', zip: 'application/zip' };
+              const map = { xml: 'application/xml', scl: 'text/x-scl', json: 'application/json', csv: 'text/csv', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', zip: 'application/zip' };
               return map[ext] ?? 'application/octet-stream';
             })(),
             ficha: RECURSOS_FICHA[slug] ?? null,

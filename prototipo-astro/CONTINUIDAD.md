@@ -23,5 +23,22 @@ Python 3.12 y Chromium de Playwright. Las fuentes industriales originales
 y sus hashes deben mantenerse intactos. Las herramientas generan ayudas
 y borradores, no certificaciones industriales.
 
+## Intervención remota del 15 de diciembre de 2026
+
+El run 49569163233 sobre 3d06ffd confirmó npm ci, build y Playwright
+(73/73); falló axe por cuatro variantes del tutorial UDT. La instalación
+reportó 12 vulnerabilidades (1 crítica, 3 altas). Los validadores Python
+posteriores no llegaron a ejecutarse.
+
+Candidato de corrección: encabezados del tutorial y verificación de
+un H1, inventario completo de descargas con origen relativo y
+clasificación de auxiliares, comparación obligatoria del manifiesto con
+original/public/dist/HTTP, regresiones de hashes y texto de ZIP
+actualizado. Pendiente comprobar el nuevo commit en CI.
+
+La rama fix/local-links-ignore-node-modules-20261215 diverge un commit
+desde main; el candidato ya contiene exclusiones node_modules en
+check-local-links.py y pruebas de regresión. No eliminar la rama aún.
+
 Resolver los pendientes antes de consolidar main. El workflow de esta rama
 solo valida; no publica. Los informes internos se conservan fuera de Git.

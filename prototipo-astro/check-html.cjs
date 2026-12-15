@@ -217,12 +217,10 @@ async function checkPage(pagePath, html) {
     log('PASS', `${pagePath} tiene <title>`);
   }
 
-  // h1
-  if (!/<h1[^>]*>/i.test(html)) {
-    log('FAIL', `${pagePath} h1`, '<h1> ausente');
-  } else {
-    log('PASS', `${pagePath} tiene <h1>`);
-  }
+  // Contar encabezados reales, no cadenas dentro de scripts o comentarios.
+  const headingHtml = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  const h1Count = (headingHtml.match(/<h1(?:\s[^>]*|)>/gi) || []).length;
+  log(h1Count === 1 ? 'PASS' : 'FAIL', `${pagePath} h1`, `${h1Count} encabezados (esperado: 1)`);
 
   // IDs duplicados
   const ids = extractIds(html);
