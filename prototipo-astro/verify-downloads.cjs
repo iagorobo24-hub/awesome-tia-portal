@@ -105,9 +105,30 @@ const SLUG_TO_ORIGINAL_DIR = {
   'udt-drive': 'tipos-de-datos/udt-drive',
   'udt-motor': 'tipos-de-datos/udt-motor',
   'udt-valve': 'tipos-de-datos/udt-valve',
+  'pantalla-alarmas': 'hmi/pantalla-alarmas',
 };
 
+function hashDefects({expected, original, required, publicHash, distHash, httpHash, status, html}) {
+  const details = [];
+  if (typeof expected !== 'string' || !/^[a-f0-9]{64}$/.test(expected)) details.push('hash de manifiesto inválido');
+  if (required && (!original || original !== expected)) details.push('original ausente o distinto del manifiesto');
+  if (!publicHash || publicHash !== expected) details.push('public ausente o distinto del manifiesto');
+  if (!distHash || distHash !== expected) details.push('dist ausente o distinto del manifiesto');
+  if (status !== 200 || html || !httpHash || httpHash !== expected) details.push('HTTP inválido o distinto del manifiesto');
+  return details;
+}
+
 async function main() {
+  const assert = require('node:assert/strict');
+  const hash = sha256Buffer(Buffer.from('fixture'));
+  const other = sha256Buffer(Buffer.from('alterado'));
+  const valid = {expected: hash, original: hash, required: true, publicHash: hash, distHash: hash, httpHash: hash, status: 200, html: false};
+  assert.deepEqual(hashDefects(valid), []);
+  for (const change of [{original: null}, {expected: other}, {publicHash: other}, {distHash: other}, {httpHash: other}, {html: true}, {status: 404}]) {
+    assert.ok(hashDefects({...valid, ...change}).length, 'Regresión de integridad no detectada: ' + JSON.stringify(change));
+  }
+  assert.deepEqual(hashDefects({...valid, required: false, original: null}), []);
+  console.log('Regresiones de comparación de hashes: OK');
   PORT = await startServer();
   for (const e of todasEntradas) {
     const nombre = e.file;
@@ -115,15 +136,18 @@ async function main() {
     const hashManifiesto = e.hash;
     const href = e.href;
 
-    // 1. Hash del archivo original en el repositorio (resuelto por carpeta canónica).
-    let hashOriginal = null;
-    let originalPath = null;
+    // Los únicos artefactos generados sin original individual son los ZIP
+    // de composición revisada por build_download_packages.py.
+    const generated = slug === 'paquetes-scl' && e.type === 'zip' &&
+      ['fc-escalado-scl.zip', 'fb-alarmlatch-scl.zip', 'awesome-tia-portal-scl-inicial.zip'].includes(nombre);
     const originalDir = SLUG_TO_ORIGINAL_DIR[slug];
-    if (originalDir) {
-      const candidato = path.join(REPO_ROOT, originalDir, nombre);
-      if (fs.existsSync(candidato)) {
-        originalPath = candidato;
-        hashOriginal = sha256File(candidato);
+    let hashOriginal = null;
+    if (!generated && originalDir && typeof e.source === 'string') {
+      const candidate = path.resolve(REPO_ROOT, e.source);
+      const parent = path.resolve(REPO_ROOT, originalDir);
+      if (candidate.startsWith(parent + path.sep) && path.basename(candidate) === nombre &&
+          fs.existsSync(candidate) && fs.realpathSync(candidate) === candidate) {
+        hashOriginal = sha256File(candidate);
       }
     }
 
@@ -149,66 +173,13 @@ async function main() {
       }
     }
 
-    // Comparar hashes.
-    let todosIguales = true;
-    let detalles = [];
-
-    // Exigir hash presente en el manifiesto.
-    if (!hashManifiesto) {
-      detalles.push('manifiesto sin hash');
-      todosIguales = false;
-    }
-
-    // Determinar si hay original en el repositorio (solo para entradas con mapeo en SLUG_TO_ORIGINAL_DIR).
-    const tieneOriginal = hashOriginal !== null;
-
-    // Original debe existir y tener hash (cuando aplica).
-    if (tieneOriginal && hashOriginal === null) {
-      detalles.push('original no encontrado');
-      todosIguales = false;
-    }
-
-    // Public debe existir y coincidir con el manifiesto (y con original cuando aplica).
-    if (hashPublic === null) {
-      detalles.push('public no encontrado');
-      todosIguales = false;
-    } else if (tieneOriginal && hashPublic !== hashOriginal) {
-      detalles.push(`public (${hashPublic.slice(0,12)}…) ≠ original (${hashOriginal.slice(0,12)}…)`);
-      todosIguales = false;
-    } else if (!tieneOriginal && hashPublic !== hashManifiesto) {
-      detalles.push(`public (${hashPublic.slice(0,12)}…) ≠ manifiesto (${hashManifiesto.slice(0,12)}…)`);
-      todosIguales = false;
-    }
-
-    // Dist debe existir y coincidir con el manifiesto (y con original cuando aplica).
-    if (hashDist === null) {
-      detalles.push('dist no encontrado');
-      todosIguales = false;
-    } else if (tieneOriginal && hashDist !== hashOriginal) {
-      detalles.push(`dist (${hashDist.slice(0,12)}…) ≠ original (${hashOriginal.slice(0,12)}…)`);
-      todosIguales = false;
-    } else if (!tieneOriginal && hashDist !== hashManifiesto) {
-      detalles.push(`dist (${hashDist.slice(0,12)}…) ≠ manifiesto (${hashManifiesto.slice(0,12)}…)`);
-      todosIguales = false;
-    }
-
-    // HTTP debe ser 200, no HTML, y hash debe coincidir con el manifiesto (y con original cuando aplica).
-    if (httpResp.status !== 200) {
-      detalles.push(`HTTP ${httpResp.status}`);
-      todosIguales = false;
-    } else if (esHTMLError) {
-      detalles.push('respuesta HTML en lugar de archivo');
-      todosIguales = false;
-    } else if (hashHTTP === null) {
-      detalles.push('hash HTTP no calculado');
-      todosIguales = false;
-    } else if (tieneOriginal && hashHTTP !== hashOriginal) {
-      detalles.push(`HTTP (${hashHTTP.slice(0,12)}…) ≠ original (${hashOriginal.slice(0,12)}…)`);
-      todosIguales = false;
-    } else if (!tieneOriginal && hashHTTP !== hashManifiesto) {
-      detalles.push(`HTTP (${hashHTTP.slice(0,12)}…) ≠ manifiesto (${hashManifiesto.slice(0,12)}…)`);
-      todosIguales = false;
-    }
+    const tieneOriginal = !generated;
+    const detalles = hashDefects({
+      expected: hashManifiesto, original: hashOriginal, required: tieneOriginal,
+      publicHash: hashPublic, distHash: hashDist, httpHash: hashHTTP,
+      status: httpResp.status, html: esHTMLError,
+    });
+    const todosIguales = detalles.length === 0;
 
     const nombreTest = `${slug}/${nombre}`;
     if (todosIguales) {
@@ -273,22 +244,9 @@ async function main() {
 
   const esperados = new Set(todasEntradas.map((e) => `${e.slug}/${e.file}`));
 
-  // El contenido también enlaza artefactos que no son entradas del catálogo de
-  // descargas (p. ej. una captura de evidencia o un CSV). Se publican porque
-  // están referenciados y se consideran esperados; lo demás es residuo.
-  const DIST_ROOT = path.join(PROTO, 'dist');
-  (function recolectarReferencias(dir) {
-    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, e.name);
-      if (e.isDirectory()) recolectarReferencias(full);
-      else if (e.name.endsWith('.html')) {
-        const html = fs.readFileSync(full, 'utf8');
-        for (const m of html.matchAll(/\/downloads\/([^"'#?]+)/g)) {
-          esperados.add(m[1]);
-        }
-      }
-    }
-  })(DIST_ROOT);
+  // El manifiesto es el inventario completo; las referencias HTML no pueden
+  // autorizar por sí mismas un archivo no inventariado.
+  if (esperados.size !== todasEntradas.length) log('FAIL', 'Manifiesto', 'rutas duplicadas');
 
   const revisarDirectorio = (dir, etiqueta) => {
     for (const f of listarArchivos(dir)) {

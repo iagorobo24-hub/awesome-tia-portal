@@ -432,7 +432,8 @@ def generate() -> int:
                 low = name.lower()
                 dst_dir = downloads_dir / slug
                 dst_dir.mkdir(parents=True, exist_ok=True)
-                # Sólo las categorías significativas entran en el manifiesto de descargas UI.
+                # Todo archivo publicado debe quedar inventariado; los auxiliares
+                # se distinguen de las fuentes de biblioteca revisadas.
                 if low.endswith(".scl") and "arnes" not in low:
                     label = "Fuente .scl"
                     ftype = "scl"
@@ -449,16 +450,27 @@ def generate() -> int:
                 # contenido; el resto no se expone como descarga.
                 if label is None and name not in referenciados:
                     continue
+                if name in publicados:
+                    errors.append(f"Colisión de artefacto publicado: {slug}/{name}")
+                    continue
+                if label is None:
+                    if low.endswith(".scl") and "arnes" in low:
+                        label, ftype = "Arnés histórico de prueba (no bloque de biblioteca)", "harness"
+                    elif low.endswith((".png", ".jpg", ".jpeg")):
+                        label, ftype = "Captura de evidencia", "image"
+                    elif low.endswith(".csv"):
+                        label, ftype = "CSV de ejemplo", "csv"
+                    else:
+                        label, ftype = "Artefacto auxiliar referenciado", "auxiliary"
                 shutil.copy2(f, dst_dir / name)
                 publicados.add(name)
-                if label is None:
-                    continue
                 href = f"/downloads/{slug}/{name}"
                 artifact_entries.append({
                     "label": label,
                     "href": href,
                     "file": name,
                     "type": ftype,
+                    "source": f.relative_to(REPO).as_posix(),
                     "hash": hashlib.sha256(f.read_bytes()).hexdigest(),
                     "size": f.stat().st_size,
                 })
