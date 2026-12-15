@@ -110,3 +110,30 @@ Se incorporan tokens Pagefind para ambos temas y pruebas de contraste
 WCAG de texto y placeholder, normalización de cercas SCL a texto plano
 sin modificar el código y licencia MIT disponible en el sitio estático.
 Las pruebas del nuevo SHA son obligatorias antes de darlo por cerrado.
+
+## Revisión de privacidad y licencias
+
+Se inspeccionaron las cuatro capturas históricas de laboratorio del árbol
+Git. Dos JPEG del editor TIA muestran una ruta local en la barra superior.
+La copia web elimina los primeros 24 píxeles de altura, verificando el
+blob original y las dimensiones, sin modificar la evidencia original ni
+su historial. Se rechaza la descarga directa de esos originales y se
+prueba la copia generada. Las otras dos muestran una dirección privada de
+la CPU virtual de demostración, no una credencial; no se cambia su registro.
+La miniatura social histórica de la raíz conserva cifras antiguas y queda
+pendiente de actualización separada. No se altera la web Docsify vigente.
+
+El LICENSE MIT canónico se copia al portal y a los tres ZIP SCL.
+El proyecto distingue código propio, demostraciones documentales y capturas
+de software ajeno. Las dos fuentes SCL de los ZIP y el LICENSE tienen hashes
+revisados en build_download_packages.py. No se redistribuyen DLL de Siemens,
+proyectos TIA, fuentes tipográficas ni herramientas nativas en esos ZIP.
+La revisión no es una autorización jurídica de las capturas de terceros.
+
+Dependencias: el lock de Astro 7 fija svgo 4.1.0, css-select 6.0.0 y
+css-what 7.0.0. Los tres avisos directos moderados de css-what afectan a
+selectores CSS; seis paquetes quedan marcados por propagación. La entrada
+de build es contenido de Git revisado, no un servicio remoto de SVG/CSS;
+el portal es estático y no acepta archivos SVG subidos por visitantes.
+Se conserva el gate de npm audit alto/crítico; los avisos moderados siguen
+visibles y no se usan overrides fuera del contrato semver ni audit fix force.

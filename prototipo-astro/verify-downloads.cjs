@@ -138,6 +138,15 @@ async function main() {
   } else {
     log('PASS', 'Manifiesto servido', 'bytes idénticos');
   }
+  const licenseBytes = fs.readFileSync(path.join(REPO_ROOT, 'LICENSE'));
+  const servedLicense = await fetchPublic(BASE.replace(/\/$/, '') + '/LICENSE.txt');
+  const distLicense = path.join(PROTO, 'dist', 'LICENSE.txt');
+  if (servedLicense.status !== 200 || !servedLicense.body.equals(licenseBytes) ||
+      !fs.existsSync(distLicense) || !fs.readFileSync(distLicense).equals(licenseBytes)) {
+    log('FAIL', 'Licencia servida', 'dist o HTTP difieren de LICENSE');
+  } else {
+    log('PASS', 'Licencia servida', 'bytes idénticos');
+  }
   for (const e of todasEntradas) {
     const nombre = e.file;
     const slug = e.slug;
