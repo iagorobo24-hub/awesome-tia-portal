@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../../components/Icon.astro';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 ---
 
@@ -22,32 +23,32 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
       <h2>Módulos</h2>
       <div class="category-grid">
         <div class="category-card">
-          <h3>🧩 Programación modular</h3>
+          <h3><Icon name="bits" size={20}/> Programación modular</h3>
           <p>Creación y uso de FB y FC con interfaces definidas, paso de parámetros y gestión de DB de instancia.</p>
           <div class="cat-meta"><span>FB/FC</span><span>Interfaz</span></div>
         </div>
         <div class="category-card">
-          <h3>🏷 Estructuras de datos (UDT)</h3>
+          <h3><Icon name="chip" size={20}/> Estructuras de datos (UDT)</h3>
           <p>Diseño de UDTs complejos con alarmas, temporizadores y señales analógicas. Vinculación con faceplates HMI.</p>
           <div class="cat-meta"><span>UDT</span><span>Estructuras</span></div>
         </div>
         <div class="category-card">
-          <h3>🔔 Alarmas y enclavamientos</h3>
+          <h3><Icon name="alert" size={20}/> Alarmas y enclavamientos</h3>
           <p>Implementación de alarmas con reconocimiento, temporizadores TON/TOF y bloques de enclavamiento tipo FB_AlarmLatch.</p>
           <div class="cat-meta"><span>Alarmas</span><span>FB_AlarmLatch</span></div>
         </div>
         <div class="category-card">
-          <h3>🔄 Secuencias y ciclos</h3>
+          <h3><Icon name="cycle" size={20}/> Secuencias y ciclos</h3>
           <p>Programación de secuenciadores de pasos, temporización y control de máquinas con estados definidos.</p>
           <div class="cat-meta"><span>Secuenciador</span><span>Estados</span></div>
         </div>
         <div class="category-card">
-          <h3>📊 HMI y diagnóstico</h3>
+          <h3><Icon name="chart" size={20}/> HMI y diagnóstico</h3>
           <p>Faceplates vinculados a UDTs, pantalla de alarmas y navegación entre pantallas para diagnóstico de errores.</p>
           <div class="cat-meta"><span>HMI</span><span>Faceplate</span></div>
         </div>
         <div class="category-card">
-          <h3>🔍 Diagnóstico de errores</h3>
+          <h3><Icon name="search" size={20}/> Diagnóstico de errores</h3>
           <p>Interpretación de códigos de error de CPU, bloques OB82/OB85/OB86 y herramientas de diagnóstico en tiempo de ejecución.</p>
           <div class="cat-meta"><span>OB de error</span><span>Diagnóstico</span></div>
         </div>
@@ -65,19 +66,19 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
       <h2>Recursos relacionados</h2>
       <div class="category-grid">
         <a href="/biblioteca/ficha/fb-alarmlatch/" class="category-card">
-          <span class="cat-icon">🔔</span>
+          <span class="cat-icon"><Icon name="alert"/></span>
           <h3>FB_AlarmLatch</h3>
           <p>Bloque de enclavamiento de alarma verificado en simulación.</p>
           <div class="cat-meta"><span>Verificado</span><span>FB</span></div>
         </a>
         <a href="/biblioteca/ficha/fc-escalado/" class="category-card">
-          <span class="cat-icon">📊</span>
+          <span class="cat-icon"><Icon name="chart"/></span>
           <h3>FC_Escalado</h3>
           <p>Bloque de escalado analógico verificado en simulación.</p>
           <div class="cat-meta"><span>Verificado</span><span>FC</span></div>
         </a>
         <a href="/biblioteca/ficha/udt-motor/" class="category-card">
-          <span class="cat-icon">🏷</span>
+          <span class="cat-icon"><Icon name="chip"/></span>
           <h3>UDT_Motor</h3>
           <p>Estructura de datos para control de motor, importable en V20.</p>
           <div class="cat-meta"><span>Importado</span><span>UDT</span></div>

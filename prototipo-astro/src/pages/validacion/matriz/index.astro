@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 ---
 
@@ -17,19 +18,19 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <h2>Resumen de estados</h2>
       <div class="category-grid">
         <div class="category-card">
-          <h3>🟢 2 Verificados</h3>
+          <h3><Icon name="check" size={20}/> 2 Verificados</h3>
           <p>Evidencia de ejecución en simulación (PLCSIM).</p>
         </div>
         <div class="category-card">
-          <h3>🔵 5 Importados</h3>
+          <h3><Icon name="download" size={20}/> 5 Importados</h3>
           <p>Importación y compilación comprobadas en V20.</p>
         </div>
         <div class="category-card">
-          <h3>🟣 19 Documentados</h3>
+          <h3><Icon name="book" size={20}/> 19 Documentados</h3>
           <p>Documentación técnica sin código ejecutable.</p>
         </div>
         <div class="category-card">
-          <h3>📊 26 Totales</h3>
+          <h3><Icon name="chart" size={20}/> 26 Totales</h3>
           <p>Recursos en el catálogo del portal.</p>
         </div>
       </div>

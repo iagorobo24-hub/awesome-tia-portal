@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 ---
 
@@ -17,17 +18,17 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <h2>Tutoriales disponibles</h2>
       <div class="category-grid">
         <div class="category-card">
-          <h3>🔌 Conexión a TIA Portal V20</h3>
+          <h3><Icon name="link" size={20}/> Conexión a TIA Portal V20</h3>
           <p>Cómo conectar una herramienta externa a TIA Portal mediante la API de Openness: requisitos, permisos, configuración y diagnóstico.</p>
           <div class="cat-meta"><span>Openness</span><span>Nivel básico</span></div>
         </div>
         <div class="category-card">
-          <h3>📖 Lectura de datos del proyecto</h3>
+          <h3><Icon name="book" size={20}/> Lectura de datos del proyecto</h3>
           <p>Cómo leer bloques, etiquetas y valores del proyecto TIA Portal mediante Openness sin modificar nada.</p>
           <div class="cat-meta"><span>Lectura</span><span>Openness</span></div>
         </div>
         <div class="category-card">
-          <h3>⚠️ Escritura con validación humana</h3>
+          <h3><Icon name="alert" size={20}/> Escritura con validación humana</h3>
           <p>Cómo escribir cambios en el proyecto TIA Portal con paso de revisión humana antes de aplicar.</p>
           <div class="cat-meta"><span>Escritura</span><span>Validación</span></div>
         </div>

@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 ---
 
@@ -16,24 +17,24 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     <section>
       <h2>Catálogo de Snippets</h2>
       <div class="category-grid">
-        <div class="category-card">
-          <span class="cat-icon">🔔</span>
+        <a class="category-card" href="/herramientas/snippets/enclavamiento-alarma/">
+          <span class="cat-icon"><Icon name="alert"/></span>
           <h3>Enclavamiento de alarma</h3>
-          <p>Patrono de enclavamiento de alarma con reconocimiento y petición de sirena, basado en FB_AlarmLatch.</p>
+          <p>Patrón de enclavamiento de alarma con reconocimiento y petición de sirena, basado en FB_AlarmLatch.</p>
           <div class="cat-meta"><span>FB</span><span>V20</span><span>Verificado</span></div>
-        </div>
-        <div class="category-card">
-          <span class="cat-icon">📊</span>
+        </a>
+        <a class="category-card" href="/herramientas/snippets/escalado-lineal/">
+          <span class="cat-icon"><Icon name="chart"/></span>
           <h3>Escalado lineal</h3>
           <p>Escalado de valor analógico crudo a unidades de ingeniería, basado en FC_Escalado.</p>
           <div class="cat-meta"><span>FC</span><span>V20</span><span>Verificado</span></div>
-        </div>
-        <div class="category-card" style="opacity:0.6;pointer-events:none;">
-          <span class="cat-icon">🔧</span>
+        </a>
+        <a class="category-card" href="/herramientas/snippets/control-motor/">
+          <span class="cat-icon"><Icon name="tools"/></span>
           <h3>Control de motor</h3>
-          <p>Patrono de control de motor con marcha/paro y confirmación.</p>
+          <p>Patrón de control de motor con marcha/paro y confirmación.</p>
           <div class="cat-meta"><span>FB</span><span>V20</span><span>Diseño</span></div>
-        </div>
+        </a>
       </div>
     </section>
 
@@ -76,7 +77,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     </section>
 
     <div class="alert alert--warn">
-      <b>Nota:</b> los snippets son fragmentos de código ilustrativos extraídos de los recursos verificados. Antes de usarlos en un proyecto real, revise el código completo, compile en TIA Portal V20 y valide en el entorno destino.
+      <b>Nota:</b> los snippets son fragmentos de código ilustrativos vinculados a los recursos; el estado del recurso no acredita por sí solo cada ejemplo. Antes de usarlos en un proyecto real, revise el código completo, compile en TIA Portal V20 y valide en el entorno destino.
     </div>
   </div>
 </BaseLayout>
