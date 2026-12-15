@@ -462,7 +462,25 @@ def generate() -> int:
                         label, ftype = "CSV de ejemplo", "csv"
                     else:
                         label, ftype = "Artefacto auxiliar referenciado", "auxiliary"
-                shutil.copy2(f, dst_dir / name)
+                source_bytes = f.read_bytes()
+                published_bytes = source_bytes
+                provenance = {}
+                # Sólo estas dos evidencias históricas requieren una copia pública
+                # saneada. Nunca se modifica el original ni el resultado industrial.
+                if slug in {"fc-escalado", "fb-alarmlatch"} and name == "evidencia-reimportacion-2026-12-10.json":
+                    evidence = json.loads(source_bytes)
+                    if not isinstance(evidence.get("log"), str) or not isinstance(evidence.get("environment", {}).get("project"), str):
+                        raise ValueError(f"Esquema de evidencia cambiado: {slug}/{name}")
+                    evidence["log"] = "[ruta local omitida]"
+                    evidence["environment"]["project"] = "[ruta local omitida]"
+                    published_bytes = (json.dumps(evidence, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+                    provenance = {
+                        "sourceHash": hashlib.sha256(source_bytes).hexdigest(),
+                        "transformation": "redact-local-paths-v1",
+                        "redactedFields": ["log", "environment.project"],
+                    }
+                    label += " (copia pública saneada)"
+                (dst_dir / name).write_bytes(published_bytes)
                 publicados.add(name)
                 href = f"/downloads/{slug}/{name}"
                 artifact_entries.append({
@@ -471,8 +489,9 @@ def generate() -> int:
                     "file": name,
                     "type": ftype,
                     "source": f.relative_to(REPO).as_posix(),
-                    "hash": hashlib.sha256(f.read_bytes()).hexdigest(),
-                    "size": f.stat().st_size,
+                    "hash": hashlib.sha256(published_bytes).hexdigest(),
+                    "size": len(published_bytes),
+                    **provenance,
                 })
             # Retira copias obsoletas de ejecuciones anteriores para este slug:
             # public/downloads es un artefacto generado, no una fuente.

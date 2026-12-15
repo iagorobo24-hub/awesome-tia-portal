@@ -130,6 +130,14 @@ async function main() {
   assert.deepEqual(hashDefects({...valid, required: false, original: null}), []);
   console.log('Regresiones de comparación de hashes: OK');
   PORT = await startServer();
+  const manifestBytes = fs.readFileSync(MANIFEST);
+  const servedManifest = await fetchPublic(BASE.replace(/\/$/, '') + '/downloads-manifest.json');
+  if (servedManifest.status !== 200 || !servedManifest.body.equals(manifestBytes) ||
+      !fs.readFileSync(path.join(PROTO, 'dist', 'downloads-manifest.json')).equals(manifestBytes)) {
+    log('FAIL', 'Manifiesto servido', 'dist o HTTP difieren del manifiesto generado');
+  } else {
+    log('PASS', 'Manifiesto servido', 'bytes idénticos');
+  }
   for (const e of todasEntradas) {
     const nombre = e.file;
     const slug = e.slug;
@@ -147,7 +155,33 @@ async function main() {
       const parent = path.resolve(REPO_ROOT, originalDir);
       if (candidate.startsWith(parent + path.sep) && path.basename(candidate) === nombre &&
           fs.existsSync(candidate) && fs.realpathSync(candidate) === candidate) {
-        hashOriginal = sha256File(candidate);
+        const original = fs.readFileSync(candidate);
+        const sanitized = ['fc-escalado', 'fb-alarmlatch'].includes(slug) &&
+          nombre === 'evidencia-reimportacion-2026-12-10.json';
+        if (sanitized) {
+          // Validación independiente: los dos campos autorizados son las únicas
+          // diferencias semánticas. El hash original y el público son distintos.
+          const publicFile = path.join(PUBLIC, slug, nombre);
+          if (e.transformation === 'redact-local-paths-v1' &&
+              e.sourceHash === sha256Buffer(original) && fs.existsSync(publicFile) &&
+              JSON.stringify(e.redactedFields) === JSON.stringify(['log', 'environment.project'])) {
+            try {
+              const expected = JSON.parse(original);
+              if (typeof expected.log !== 'string' || typeof expected.environment?.project !== 'string') {
+                throw new Error('Esquema original inválido');
+              }
+              expected.log = '[ruta local omitida]';
+              expected.environment.project = '[ruta local omitida]';
+              const published = fs.readFileSync(publicFile);
+              require('node:assert/strict').deepEqual(JSON.parse(published), expected);
+              hashOriginal = sha256Buffer(published);
+            } catch {
+              hashOriginal = null;
+            }
+          }
+        } else if (!e.transformation && !e.sourceHash && !e.redactedFields) {
+          hashOriginal = sha256Buffer(original);
+        }
       }
     }
 
@@ -179,6 +213,12 @@ async function main() {
       publicHash: hashPublic, distHash: hashDist, httpHash: hashHTTP,
       status: httpResp.status, html: esHTMLError,
     });
+    if (!Number.isSafeInteger(e.size) || e.size < 0 ||
+        httpResp.body.length !== e.size ||
+        (fs.existsSync(publicPath) && fs.statSync(publicPath).size !== e.size) ||
+        (fs.existsSync(distPath) && fs.statSync(distPath).size !== e.size)) {
+      detalles.push('tamaño distinto del manifiesto');
+    }
     const todosIguales = detalles.length === 0;
 
     const nombreTest = `${slug}/${nombre}`;
