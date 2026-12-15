@@ -145,7 +145,10 @@ export const NAV_GROUPS = [
       {
         "label": "Snippets SCL",
         "path": "/herramientas/snippets/"
-      }
+      },
+      {"label":"Snippet: enclavamiento de alarma","path":"/herramientas/snippets/enclavamiento-alarma/"},
+      {"label":"Snippet: escalado lineal","path":"/herramientas/snippets/escalado-lineal/"},
+      {"label":"Snippet: control de motor","path":"/herramientas/snippets/control-motor/"}
     ]
   },
   {

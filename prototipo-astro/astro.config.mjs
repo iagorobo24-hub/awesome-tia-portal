@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { BASE_PATH } from './src/lib/paths.js';
 import baseUrlIntegration from './src/lib/base-url-integration.js';
+import { NAV_GROUPS } from './src/lib/routes.ts';
 
 export default defineConfig({
   // Ruta base para GitHub Pages bajo /awesome-tia-portal/
@@ -34,119 +35,10 @@ export default defineConfig({
           lang: 'en',
         },
       },
-      // Navegación de Starlight
-      sidebar: [
-        {
-          label: 'Inicio',
-          link: '/',
-        },
-        {
-          label: 'Biblioteca',
-          items: [
-            {
-              label: 'UDTs',
-              link: '/biblioteca/udt/',
-            },
-            {
-              label: 'FB / FC',
-              link: '/biblioteca/fb-fc/',
-            },
-            {
-              label: 'OB',
-              link: '/biblioteca/ob/',
-            },
-            {
-              label: 'HMI',
-              link: '/biblioteca/hmi/',
-            },
-            {
-              label: 'Plantillas de proyecto',
-              link: '/biblioteca/plantillas/',
-            },
-          ],
-        },
-        {
-          label: 'Aprender',
-          items: [
-            {
-              label: 'Ruta principiante',
-              link: '/aprender/rutas/principiante/',
-            },
-            {
-              label: 'Ruta intermedio',
-              link: '/aprender/rutas/intermedio/',
-            },
-            {
-              label: 'Ruta avanzado',
-              link: '/aprender/rutas/avanzado/',
-            },
-          ],
-        },
-        {
-          label: 'Tutoriales',
-          link: '/tutoriales/',
-        },
-        {
-          label: 'Demostraciones',
-          link: '/demostraciones/',
-        },
-        {
-          label: 'Herramientas',
-          items: [
-            {
-              label: 'Snippets SCL',
-              link: '/herramientas/snippets/',
-            },
-          ],
-        },
-        {
-          label: 'IA y automatización',
-          items: [
-            {
-              label: 'Guía de conexión V20',
-              link: '/ia/conexion-v20/',
-            },
-            {
-              label: 'Tutoriales',
-              link: '/ia/tutoriales/',
-            },
-          ],
-        },
-        {
-          label: 'Validación',
-          items: [
-            {
-              label: 'Matriz de trazabilidad',
-              link: '/validacion/matriz/',
-            },
-            {
-              label: 'Evidencias',
-              link: '/validacion/evidencias/',
-            },
-          ],
-        },
-        {
-          label: 'Proyecto',
-          items: [
-            {
-              label: 'Contribuir',
-              link: '/proyecto/contribuir/',
-            },
-            {
-              label: 'Guía de estilo',
-              link: '/proyecto/estilo/',
-            },
-            {
-              label: 'Historial de cambios',
-              link: '/proyecto/changelog/',
-            },
-            {
-              label: 'Seguridad',
-              link: '/proyecto/seguridad/',
-            },
-          ],
-        },
-      ],
+      // Misma jerarquía que la cabecera y el menú móvil; sin rutas provisionales.
+      sidebar: NAV_GROUPS.map(g => g.children.length
+        ? {label:g.label,items:[{label:'Ver '+g.label,link:g.path},...g.children.map(c=>({label:c.label,link:c.path}))]}
+        : {label:g.label,link:g.path}),
     }),
     baseUrlIntegration,
   ],
