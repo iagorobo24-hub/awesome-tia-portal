@@ -45,7 +45,11 @@ bytes originales y `hash` identifica los publicados. No se alteran los
 originales ni se elimina información del historial.
 
 El flujo [de validación web](../.github/workflows/validate-web.yml) comprueba
-el candidato sin publicar ni desplegar. La salida para una futura
+el candidato sin publicar ni desplegar. Añade Lighthouse en ocho rutas,
+audit npm con fallo ante severidad alta o crítica y comparación de dos
+builds por SHA-256. Los informes y capturas se conservan como artefactos de
+CI, no como fuentes. Los flujos de recursos y estilo Markdown son gates
+independientes; un artefacto web no acredita por sí solo su aprobación. La salida para una futura
 publicación es `dist/`, con base `/awesome-tia-portal/`. La publicación
 y la sustitución de Docsify son operaciones independientes, posteriores a
 la aceptación del candidato.
