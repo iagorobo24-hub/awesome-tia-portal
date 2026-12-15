@@ -12,3 +12,5 @@ test('combined filter matches accents, tokens, status, format and PLC',()=>{asse
 test('selection deduplicates unknown ids and preserves hashes and provenance',()=>{const out=selectionManifest(library,['fc-escalado','fc-escalado','unknown']);assert.equal(out.resources.length,1);assert.equal(out.resources[0].artifacts[1].sourceHash,'c'.repeat(64));assert.equal(out.resources[0].artifacts[0].href,'/awesome-tia-portal/downloads/fc-escalado/a.scl');assert.equal(selectedResources(library,library.map(r=>r.id),2).length,2)});
 test('flatten nested fields retains paths and explicit defaults',()=>assert.deepEqual(flattenFields([{name:'A',type:'Struct',children:[{name:'B',type:'Bool',default:'TRUE'}]}]).map(f=>[f.path,f.default]),[['A',undefined],['A.B','TRUE']]));
 test('missing evidence is not fabricated',()=>{assert.equal(udt.run,null);assert.deepEqual(udt.evidence,[]);assert.equal(udt.interface,null)});
+
+test('comparison follows chosen resource order',()=>assert.deepEqual(selectedResources(library,['udt-motor','fc-escalado','udt-motor']).map(r=>r.id),['udt-motor','fc-escalado']));

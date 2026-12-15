@@ -487,7 +487,7 @@ def generate() -> int:
                     label = "Fuente .scl"
                     ftype = "scl"
                 elif low.endswith(".xml") and "arnes" not in low:
-                    label = "XML exportado"
+                    label = "XML escrito a mano" if "xml-manual" in fm.get("source", []) else "XML exportado"
                     ftype = "xml"
                 elif low.startswith("evidencia-") and low.endswith(".json"):
                     label = f"Evidencia: {name[:-5]}"

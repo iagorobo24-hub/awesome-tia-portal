@@ -29,7 +29,7 @@ export function matchesResource(item,filters,saved=new Set()){
  &&(!filters.format||item.formats.includes(filters.format))&&(!filters.favorite||saved.has(item.id));
 }
 export function selectedResources(resources,ids,max=resources.length){
- const selected=new Set(ids);return resources.filter(r=>selected.has(r.id)).slice(0,max);
+ const byId=new Map(resources.map(r=>[r.id,r]));return [...new Set(ids)].filter(id=>byId.has(id)).slice(0,max).map(id=>byId.get(id));
 }
 export function selectionManifest(resources,ids){
  return {schemaVersion:1,portal:'Awesome TIA Portal',scope:'Selección documental; no es un proyecto importable ni acredita compatibilidad conjunta.',resources:selectedResources(resources,ids).map(r=>({id:r.id,name:r.name,status:r.status,tia:r.tia,compat:r.compat,plc:r.plc,depends:r.depends,href:r.href,artifacts:r.artifacts}))};

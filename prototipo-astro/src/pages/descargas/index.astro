@@ -13,7 +13,6 @@
 //   - Indicación de recursos sin artefactos
 //   - Paquetes ZIP SCL de composición revisada y hash verificable
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import downloadsManifest from '../../assets/downloads-manifest.json';
 
 import {getLibrary} from '../../lib/library';
 const recursosSinArtefactos=(await getLibrary()).filter(r=>!r.artifacts.length);
@@ -110,7 +109,7 @@ const recursosSinArtefactos=(await getLibrary()).filter(r=>!r.artifacts.length);
         <tbody>
           <tr><td>Nombre</td><td>Nombre original del archivo tal como se publica en la carpeta del recurso.</td></tr>
           <tr><td>Tamaño</td><td>Tamaño en kilobytes (KB).</td></tr>
-          <tr><td>Tipo</td><td>Tipo de artefacto: fuente .scl, XML exportado o evidencia JSON.</td></tr>
+          <tr><td>Tipo</td><td>Tipo de artefacto: fuente .scl, XML (manual o exportado) o evidencia JSON.</td></tr>
           <tr><td>SHA-256</td><td>Huella criptográfica del archivo para verificación de identidad. Use el botón "Copiar hash" para copiar al portapapeles.</td></tr>
         </tbody>
       </table>
@@ -126,7 +125,7 @@ const recursosSinArtefactos=(await getLibrary()).filter(r=>!r.artifacts.length);
     // para que verify-downloads no detecte rutas falsas dentro del contenido embebido).
     import {toUrl} from '../../lib/paths.js';
     const TIPOS_LABEL = {
-      xml: 'XML exportado',
+      xml: 'XML',
       scl: 'Fuente .scl',
       evidence: 'Evidencia JSON',
       image: 'Captura',
@@ -340,7 +339,7 @@ const recursosSinArtefactos=(await getLibrary()).filter(r=>!r.artifacts.length);
             ...e,
             slug,
             recurso: slug,
-            tipoLabel: TIPOS_LABEL[e.type] ?? e.type,
+            tipoLabel: e.type==='xml'?(e.label??'XML'):(TIPOS_LABEL[e.type]??e.type),
             mime: (() => {
               const ext = e.file.split('.').pop()?.toLowerCase() ?? '';
               const map = { xml: 'application/xml', scl: 'text/x-scl', json: 'application/json', csv: 'text/csv', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', zip: 'application/zip' };
