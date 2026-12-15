@@ -1,29 +1,12 @@
 ---
-import { getAvailableNav, getAllNav } from '../lib/routes';
-import { toUrl, BASE_PATH } from '../lib/paths';
+import {NAV_GROUPS,isRouteActive} from '../lib/routes';
+import {toUrl} from '../lib/paths.js';
 import ThemeToggle from './ThemeToggle.astro';
-
-interface Props {
-  currentPath?: string;
-}
-
-const { currentPath = '/' } = Astro.props;
-
-const nav = getAvailableNav();
-const primary = new Set(['/','/biblioteca/','/aprender/','/herramientas/','/ia/','/validacion/','/proyecto/'].map(p=>p.replace(/\/$/, '')));
-const primaryNav = nav.filter(item=>primary.has(item.path.replace(/\/$/,'')));
-
-// Entradas pendientes sin página propia: se enlazan a su documento fuente
-// externo (GitHub) para no dejar enlaces internos rotos.
-const pendingExternal = getAllNav().filter((n) => n.status === 'pending' && n.docsUrl);
-
-const isActive = (path: string) => {
-  const withBase = BASE_PATH + path.replace(/^\//, '');
-  if (path === '/') {
-    return currentPath === '/' || currentPath === BASE_PATH || currentPath === BASE_PATH.slice(0, -1);
-  }
-  return currentPath === path || currentPath === withBase || currentPath.startsWith(path + '/') || currentPath.startsWith(withBase + '/') || currentPath.startsWith(path + '?');
-};
+import Icon from './Icon.astro';
+interface Props {currentPath?:string}
+const {currentPath='/'}=Astro.props;
+const isActive=(path:string)=>isRouteActive(currentPath,path);
+const groupActive=(g:typeof NAV_GROUPS[number])=>isActive(g.path)||g.children.some(c=>isActive(c.path));
 ---
 
 <header class="site-header">
@@ -36,15 +19,16 @@ const isActive = (path: string) => {
       <span class="brand-mark">TIA</span><span class="brand-name">Portal</span>
     </a>
 
-    <nav aria-label="Navegación principal">
+    <nav aria-label="Navegación principal" class="desktop-nav">
       <ul class="nav-list">
-        {primaryNav.map((item) => (
-          <li>
-            <a href={toUrl(item.path)} class={isActive(item.path) ? 'is-active' : undefined} aria-current={isActive(item.path) ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))}
+        {NAV_GROUPS.filter(g=>g.id!=='inicio').map(g=><li class="nav-group">
+          {g.children.length ? <details class="nav-dropdown">
+            <summary class:list={['nav-summary',{'is-active':groupActive(g)}]}><span>{g.label}</span><Icon name="chevron" size={14}/></summary>
+            <div class="nav-panel"><a class:list={['nav-overview',{'is-active':isActive(g.path)}]} href={toUrl(g.path)} aria-current={currentPath===toUrl(g.path)?'page':undefined}>Ver {g.label.toLowerCase()} <Icon name="arrow" size={16}/></a>
+              {g.children.map(c=><a href={toUrl(c.path)} class:list={[{'is-active':isActive(c.path)}]} aria-current={currentPath===toUrl(c.path)?'page':undefined}>{c.label}</a>)}
+            </div>
+          </details>:<a href={toUrl(g.path)} class:list={[{'is-active':isActive(g.path)}]} aria-current={isActive(g.path)?'page':undefined}>{g.label}</a>}
+        </li>)}
       </ul>
     </nav>
 
@@ -57,7 +41,7 @@ const isActive = (path: string) => {
       </a>
       <ThemeToggle />
       <a href="https://github.com/iagorobo24-hub/awesome-tia-portal" target="_blank" rel="noopener noreferrer" class="icon-button" aria-label="Repositorio en GitHub" title="GitHub">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.8m0 0L9.6 12.9m0 0L4.9 16.7m0 0L8.6 5m12.4 8l3.6-1.1m0 0L16 11m0 0l-2.4-3m0 0l3.6 1.1M9 16L3.2 13m0 0l-1.3 2.4M13 4l-2.3 3m0 0l2.3 3M5 9v3m0 0l3 2m0 0l-3 2M9 16l3-2m0 0l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 19c-4 1-4-2-6-2m15 5v-4a3 3 0 0 0-1-2c3-.4 6-1.6 6-6a5 5 0 0 0-1.4-3.5 5 5 0 0 0-.2-3.5S20 2.6 17 4a14 14 0 0 0-10 0C4 2.6 2.6 3 2.6 3a5 5 0 0 0-.2 3.5A5 5 0 0 0 1 10c0 4.4 3 5.6 6 6a3 3 0 0 0-1 2v4" transform="translate(2 1) scale(.83)"/></svg>
       </a>
     </div>
   </div>
@@ -71,22 +55,9 @@ const isActive = (path: string) => {
     <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Cerrar menú">✕</button>
   </div>
   <nav aria-label="Menú móvil">
-    <ul class="nav-list">
-      {nav.map((item) => (
-        <li>
-          <a href={toUrl(item.path)} class={isActive(item.path) ? 'is-active' : undefined}>
-            {item.label}
-          </a>
-        </li>
-      ))}
-      {pendingExternal.map((item) => (
-        <li>
-          <a href={item.docsUrl!} target="_blank" rel="noopener noreferrer" class={isActive(item.path) ? 'is-active' : undefined} aria-label={item.label + ' (enlace externo)'}>
-            {item.label} <span aria-hidden="true" style="opacity:0.7;">↗</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    {NAV_GROUPS.map(g=><div class="mobile-nav-group"><a class:list={['mobile-group-title',{'is-active':groupActive(g)}]} href={toUrl(g.path)} aria-current={currentPath===toUrl(g.path)?'page':undefined}><Icon name={g.icon} size={19}/>{g.label}</a>
+      {g.children.length>0&&<ul class="nav-list">{g.children.map(c=><li><a href={toUrl(c.path)} class:list={[{'is-active':isActive(c.path)}]} aria-current={currentPath===toUrl(c.path)?'page':undefined}>{c.label}</a></li>)}</ul>}
+    </div>)}
   </nav>
 </div>
 
@@ -117,6 +88,18 @@ const isActive = (path: string) => {
    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
   }
+ });
+})();
+</script>
+
+<script is:inline define:vars={{searchUrl:toUrl('/buscar/')}}>
+(function(){
+ const menus=[...document.querySelectorAll('.nav-dropdown')];
+ menus.forEach(menu=>menu.addEventListener('toggle',()=>{if(menu.open)menus.filter(m=>m!==menu).forEach(m=>m.open=false)}));
+ document.addEventListener('click',e=>menus.forEach(m=>{if(m.open&&!m.contains(e.target))m.open=false}));
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){const menu=menus.find(m=>m.open);if(menu){menu.open=false;menu.querySelector('summary').focus();}}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.altKey&&!e.shiftKey){e.preventDefault();const input=document.querySelector('#pagefind-query');if(input)input.focus();else location.href=searchUrl+'?focus=1';}
  });
 })();
 </script>

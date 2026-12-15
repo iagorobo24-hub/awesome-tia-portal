@@ -1,169 +1,66 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Metrics from '../components/Metrics.astro';
+import PortalCard from '../components/PortalCard.astro';
+import Icon from '../components/Icon.astro';
 import ResourceCard from '../components/ResourceCard.astro';
-
-import { toUrl } from '../lib/paths';
-import { getCollection } from 'astro:content';
-
-// Los totales de la portada se calculan de la misma colección que alimenta el
-// catálogo y las métricas: así no pueden desviarse de los datos publicados.
-const docs = await getCollection('docs');
-const totalRecursos = docs.length;
-const porEstado = docs.reduce<Record<string, number>>((acc, d) => {
-  const s = String(d.data.status ?? 'documented');
-  acc[s] = (acc[s] ?? 0) + 1;
-  return acc;
-}, {});
-const totalUdt = docs.filter((d) => d.data.type === 'udt').length;
-const totalVerificados = porEstado['verified'] ?? 0;
-const totalDocumentados = porEstado['documented'] ?? 0;
-
-const featured = [
-  {
-    name: 'FC_Escalado',
-    href: '/biblioteca/ficha/fc-escalado/',
-    description: 'Escalado lineal genérico de valor analógico crudo a unidades de ingeniería. Verificado en PLCSIM (33/33 pasos, 9 casos).',
-    status: 'verified',
-    tia_version: 'V20',
-    plc_family: ['s7-1500'],
-    tags: ['escalado', 'analogica', 'fc'],
-  },
-  {
-    name: 'FB_AlarmLatch',
-    href: '/biblioteca/ficha/fb-alarmlatch/',
-    description: 'Enclavamiento de alarma con reconocimiento y petición de sirena. Verificado en PLCSIM (65/65 pasos, 9 casos).',
-    status: 'verified',
-    tia_version: 'V20',
-    plc_family: ['s7-1500'],
-    tags: ['alarma', 'enclavamiento', 'fb'],
-  },
-  {
-    name: 'UDT_Motor',
-    href: '/biblioteca/ficha/udt-motor/',
-    description: 'Estructura unificada para control y diagnóstico de motor digital. Importable y compilable en V20 con 0 errores y 0 avisos.',
-    status: 'imported',
-    tia_version: 'V20',
-    plc_family: ['s7-1500'],
-    tags: ['motor', 'control', 'udt'],
-  },
+import {getCollection} from 'astro:content';
+import {toUrl} from '../lib/paths.js';
+import interfaces from '../assets/interfaces.json';
+import documentaries from '../assets/documentary-media.json';
+const docs=await getCollection('docs');
+const count=(...types:string[])=>docs.filter(d=>types.includes(d.data.type??'')).length;
+const byStatus=(status:string)=>docs.filter(d=>(d.data.status??'documented')===status).length;
+const categories=[
+ {title:'Tipos de datos',icon:'chip',href:'/biblioteca/udt/',description:'Estructuras UDT para señales y equipos.',meta:count('udt')+' UDT',kind:'udt'},
+ {title:'Bloques FB / FC',icon:'code',href:'/biblioteca/fb-fc/',description:'Control, señales, escalado y lógica reutilizable.',meta:count('fb','fc')+' bloques',kind:'blocks'},
+ {title:'Organización',icon:'cycle',href:'/biblioteca/ob/',description:'Ciclo principal, arranque y diagnóstico.',meta:count('ob')+' OB',kind:'ob'},
+ {title:'HMI y faceplates',icon:'screen',href:'/biblioteca/hmi/',description:'Interfaces de operación y visualización.',meta:count('hmi-faceplate','hmi-pantalla')+' recursos',kind:'hmi'},
+ {title:'Plantillas de proyecto',icon:'folder',href:'/biblioteca/plantillas/',description:'Arquitecturas documentadas de máquina y línea.',meta:count('plantilla')+' plantillas',kind:'template'}
 ];
-
+const featured=['fc-escalado','fb-alarmlatch','udt-motor'].map(id=>docs.find(d=>d.id===id)).filter(d=>d!==undefined);
+const tools=[
+ {title:'Escalado analógico',icon:'chart',href:'/herramientas/calculadora-analogica/',description:'Convierte valores crudos en unidades de ingeniería.',meta:'Calculadora'},
+ {title:'Explorador de bits',icon:'bits',href:'/herramientas/explorador-bits/',description:'Inspecciona máscaras y operaciones binarias.',meta:'Utilidad PLC'},
+ {title:'Calculadora TIME',icon:'clock',href:'/herramientas/calculadora-tiempos/',description:'Convierte tiempos y prepara literales TIA.',meta:'Temporizadores'},
+ {title:'Generador de llamadas',icon:'code',href:'/herramientas/generador-llamadas/',description:'Prepara llamadas a partir de interfaces documentadas.',meta:'Generador SCL'}
+];
+const levels=[
+ {title:'Principiante',icon:'book',href:'/rutas-principiante/',description:'UDT, primer bloque y estructura de proyecto.',meta:'01 · Fundamentos'},
+ {title:'Intermedio',icon:'network',href:'/aprender/rutas/intermedio/',description:'Modularidad, HMI y diagnóstico.',meta:'02 · Integración'},
+ {title:'Avanzado',icon:'tools',href:'/aprender/rutas/avanzado/',description:'Arquitecturas, Openness y verificación.',meta:'03 · Ingeniería'}
+];
+const interfaceCount=Object.keys(interfaces).length;
 ---
-<BaseLayout
-  title="Inicio — Awesome TIA Portal"
-  description="Biblioteca curada de piezas reutilizables para Siemens TIA Portal V20: UDTs, bloques de función, OB, faceplates HMI y plantillas de proyecto, con estado verificado por recurso."
-  breadcrumbs={[{ label: 'Inicio', path: '/' }]}
->
-  <section>
-    <div class="hero">
-      <h1>Awesome TIA Portal</h1>
-      <p class="lead">
-        Biblioteca curada de piezas reutilizables para <strong>Siemens TIA Portal V20</strong>:
-        tipos de datos (UDT), bloques de función (FB/FC), bloques de organización (OB),
-        faceplates HMI y plantillas de proyecto, cada uno con su <strong>estado verificado por recurso</strong>
-        y evidencia de compilación y ejecución.
-      </p>
-      <div class="status-band">
-        <span class="validation-badge validation-badge--verified">Verificado en simulación</span>
-        <span class="validation-badge validation-badge--imported">Importable en V20</span>
-        <span style="font-size: 0.9rem;">{totalRecursos} recursos · {totalUdt} UDT · {totalVerificados} verificados · {totalDocumentados} documentados</span>
-      </div>
-      <nav class="cta-group" aria-label="Acciones principales">
-        <a href={toUrl("/biblioteca/")} class="btn-primary">Ver catálogo</a>
-        <a href={toUrl("/rutas-principiante/")} class="btn-ghost">Ruta de aprendizaje</a>
-        <a href={toUrl("/buscar/")} class="btn-ghost">Buscar recursos</a>
-      </nav>
-    </div>
+<BaseLayout title="Inicio — Awesome TIA Portal" description="Biblioteca y herramientas de ingeniería para Siemens TIA Portal V20 con documentación, artefactos y evidencias trazables.">
+ <div class="portal-home">
+  <section class="portal-hero" aria-labelledby="home-title">
+   <div class="hero-copy">
+    <span class="eyebrow"><span class="status-dot"></span> BIBLIOTECA ABIERTA · TIA PORTAL V20</span>
+    <h1 id="home-title">Awesome <span>TIA Portal</span></h1>
+    <p class="hero-tagline">Ingeniería reutilizable. Evidencia trazable.</p>
+    <p class="lead">Consulta recursos PLC y HMI, utiliza herramientas de cálculo y aprende con documentación técnica vinculada a sus fuentes.</p>
+    <div class="cta-group"><a class="btn-primary" href={toUrl('/biblioteca/')}>Explorar biblioteca <Icon name="arrow" size={18}/></a><a class="btn-ghost" href={toUrl('/herramientas/')}><Icon name="tools" size={18}/> Herramientas</a></div>
+    <form class="hero-search" role="search" action={toUrl('/buscar/')} method="get"><label for="home-search">Buscar recursos y documentación</label><div><Icon name="search" size={20}/><input id="home-search" name="q" type="search" placeholder="Ej. FC_Escalado, UDT, alarmas" required/><button type="submit" class="btn-primary">Buscar</button></div><small>Acceso rápido: Ctrl/⌘ + K</small></form>
+   </div>
+   <div class="hero-console" aria-label="Flujo documental de ingeniería">
+    <div class="console-head"><span class="eyebrow">01 / FLUJO DE INGENIERÍA</span><span class="console-version">V20</span></div>
+    <div class="console-flow"><div><Icon name="chip"/><strong>Interfaz</strong><small>UDT / XML</small></div><Icon name="arrow" size={20}/><div><Icon name="code"/><strong>Lógica</strong><small>FB / FC / SCL</small></div><Icon name="arrow" size={20}/><div><Icon name="screen"/><strong>Operación</strong><small>HMI</small></div></div>
+    <div class="console-evidence"><Icon name="check" size={30}/><div><strong>Validación por recurso</strong><small>Documentación, importación y simulación diferenciadas.</small></div></div>
+    <a class="console-link" href={toUrl('/validacion/')}>Consultar evidencias <Icon name="arrow" size={16}/></a>
+   </div>
   </section>
-
-  <Metrics />
-
-  <section>
-    <div class="section-header">
-      <h2>Categorías de recursos</h2>
-    </div>
-    <div class="category-grid">
-      <a href={toUrl("/biblioteca/udt/")} class="category-card">
-        <span class="cat-icon">🏷</span>
-        <h3>Tipos de datos (UDT)</h3>
-        <p>Estructuras estándar (motor, válvula, analógico, variador, alarma) con XML que se importa en TIA Portal V20 y compila con 0 errores y 0 avisos.</p>
-        <div class="cat-meta"><span>5 recursos</span><span>Importable</span></div>
-      </a>
-      <a href="/biblioteca/fb-fc/" class="category-card">
-        <span class="cat-icon">🧩</span>
-        <h3>Bloques de función (FB/FC)</h3>
-        <p>Bloques que consumen los UDTs: motor, válvula, analógico, escalado, contadores y pulso. Dos verificados en simulación.</p>
-        <div class="cat-meta"><span>11 recursos</span><span>2 verificados</span></div>
-      </a>
-      <a href="/biblioteca/ob/" class="category-card">
-        <span class="cat-icon">⚙</span>
-        <h3>Bloques de organización (OB)</h3>
-        <p>Plantillas de ciclo principal, arranque y control de errores para la organización del programa en CPU.</p>
-        <div class="cat-meta"><span>3 recursos</span><span>Documentado</span></div>
-      </a>
-      <a href="/biblioteca/hmi/" class="category-card">
-        <span class="cat-icon">🖥</span>
-        <h3>HMI y faceplates</h3>
-        <p>Faceplates vinculados a los UDTs, pantalla de alarmas y plantilla de navegación para paneles Comfort y Unified.</p>
-        <div class="cat-meta"><span>5 recursos</span><span>Documentado</span></div>
-      </a>
-      <a href="/biblioteca/plantillas/" class="category-card">
-        <span class="cat-icon">📁</span>
-        <h3>Plantillas de proyecto</h3>
-        <p>Estructuras de proyecto listas para usar: máquina simple y línea modular, listas para importar en V20.</p>
-        <div class="cat-meta"><span>2 recursos</span><span>Documentado</span></div>
-      </a>
-    </div>
+  <section class="home-metrics" aria-label="Estado de la biblioteca">
+    {[['Recursos',docs.length,'grid','/biblioteca/'],['Verificados en simulación',byStatus('verified'),'check','/biblioteca/?status=verified'],['Importables',byStatus('imported'),'download','/biblioteca/?status=imported'],['Documentados',byStatus('documented'),'book','/biblioteca/?status=documented']].map(([label,value,icon,href])=><a href={toUrl(String(href))} class="metric-card"><Icon name={String(icon)} size={20}/><strong class="metric-value">{value}</strong><span class="metric-label">{label}</span></a>)}
   </section>
-
-  <section>
-    <div class="section-header">
-      <h2>Recursos destacados</h2>
-    </div>
-    <div class="category-grid">
-      {featured.map((r) => (
-        <ResourceCard
-          name={r.name}
-          folder={r.name.toLowerCase().replace('_', '-')}
-          type={r.tags.includes('fc') ? 'fc' : r.tags.includes('fb') ? 'fb' : 'udt'}
-          status={r.status}
-          level="basico"
-          description={r.description}
-          tia_version={r.tia_version}
-          plc_family={r.plc_family}
-          tags={r.tags}
-          href={r.href}
-        />
-      ))}
-    </div>
-  </section>
-
-  <section>
-    <div class="section-header">
-      <h2>Primeros pasos</h2>
-    </div>
-    <div class="category-grid">
-      <a href="/rutas-principiante/" class="category-card">
-        <span class="cat-icon">🎓</span>
-        <h3>Ruta de aprendizaje</h3>
-        <p>Itinerario guiado para principiantes: importa un UDT, compila con 0 errores y 0 avisos, y prueba FC_Escalado con valores conocidos.</p>
-        <div class="cat-meta"><span>3 pasos</span><span>Nivel básico</span></div>
-      </a>
-      <a href="/validacion/" class="category-card">
-        <span class="cat-icon">✓</span>
-        <h3>Centro de validación</h3>
-        <p>Evidencias de compilación, importación y ejecución en PLCSIM para cada recurso verificado del portal.</p>
-        <div class="cat-meta"><span>Evidencias</span><span>PLCSIM</span></div>
-      </a>
-      <a href="/buscar/" class="category-card">
-        <span class="cat-icon">🔍</span>
-        <h3>Buscador de recursos</h3>
-        <p>Encuentra rápidamente cualquier bloque, UDT o faceplate por nombre, etiqueta o estado con filtros y ordenado.</p>
-        <div class="cat-meta"><span>Pagefind</span><span>Ctrl+K</span></div>
-      </a>
-    </div>
-  </section>
+  <section class="home-section"><header class="home-section-head"><div><span class="eyebrow">01 / BIBLIOTECA</span><h2>Recursos de automatización</h2><p>Explora por familia y comprueba el estado de cada recurso.</p></div><a href={toUrl('/biblioteca/')} class="section-link">Ver biblioteca <Icon name="arrow" size={18}/></a></header><div class="home-grid category-grid">{categories.map(c=><PortalCard {...c}/>)}</div></section>
+  <section class="home-section"><header class="home-section-head"><div><span class="eyebrow">02 / RECURSOS DESTACADOS</span><h2>De la documentación a la evidencia</h2></div></header><div class="home-featured">{featured.map(d=>d&&<ResourceCard name={d.data.name??d.id} folder={d.id} type={d.data.type} status={d.data.status} level={d.data.level} description={d.data.description??d.data.title} tia_version={d.data.tia_version} plc_family={d.data.plc_family} tags={d.data.tags} href={toUrl('/biblioteca/ficha/'+d.id+'/')}/>)}</div></section>
+  <section class="home-section"><header class="home-section-head"><div><span class="eyebrow">03 / LABORATORIO WEB</span><h2>Herramientas para el trabajo diario</h2><p>Utilidades de ingeniería ejecutadas en el navegador.</p></div><a class="section-link" href={toUrl('/herramientas/')}>Todas las herramientas <Icon name="arrow" size={18}/></a></header><div class="home-grid category-grid">{tools.map(t=><PortalCard {...t} kind="tool"/>)}</div></section>
+  <section class="home-section"><header class="home-section-head"><div><span class="eyebrow">04 / VISUALIZACIÓN</span><h2>Interfaces y demostraciones</h2><p>Representaciones documentales vinculadas al código y a las pruebas originales.</p></div></header><div class="home-media">
+   <a class="media-feature" href={toUrl('/biblioteca/diagramas/')}><img src={toUrl('/diagramas/fc-escalado.svg')} alt="Diagrama documental de la interfaz FC_Escalado" width="720" height="420" loading="lazy"/><div><Icon name="network"/><h3>Diagramas de interfaces</h3><p>{interfaceCount} esquemas generados desde las fuentes.</p><span class="section-link">Explorar diagramas <Icon name="arrow" size={18}/></span></div></a>
+   {documentaries.slice(0,1).map(clip=><a class="media-feature" href={toUrl('/demostraciones/')}><img src={toUrl('/media/documentales/'+clip.slug+'/poster.webp')} alt="" width="720" height="405" loading="lazy"/><div><Icon name="play"/><h3>Demostraciones documentales</h3><p>{documentaries.length} vídeos basados en evidencias históricas; no son grabaciones nativas.</p><span class="section-link">Ver demostraciones <Icon name="arrow" size={18}/></span></div></a>)}
+  </div></section>
+  <section class="home-section"><header class="home-section-head"><div><span class="eyebrow">05 / APRENDIZAJE</span><h2>Una ruta para cada nivel</h2></div><a class="section-link" href={toUrl('/aprender/')}>Centro de aprendizaje <Icon name="arrow" size={18}/></a></header><div class="home-grid category-grid">{levels.map(l=><PortalCard {...l}/>)}</div></section>
+  <section class="home-section home-bottom"><PortalCard title="IA y automatización" description="Consulta guías de conexión, Openness y modelos de integración con revisión humana." href="/ia/" icon="spark" meta="Explorar IA"/><PortalCard title="Actividad y validación" description="Revisa la cronología de evidencias y la matriz de trazabilidad." href="/validacion/cronologia/" icon="check" meta="Consultar actividad"/><PortalCard title="Proyecto abierto" description="Licencias, contribuciones, historial y límites de la biblioteca." href="/proyecto/" icon="folder" meta="Participar"/></section>
+  <p class="home-disclaimer"><Icon name="alert" size={19}/> Recursos de aprendizaje y prototipado. La verificación en CPU virtual no equivale a certificación industrial.</p>
+ </div>
 </BaseLayout>
-
-

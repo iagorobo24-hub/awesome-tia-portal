@@ -1,0 +1,31 @@
+---
+interface Props { name: string; size?: number }
+const {name,size=24}=Astro.props;
+const paths: Record<string,string> = {
+  "grid": "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  "chip": "M7 7h10v10H7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4",
+  "code": "m8 6-6 6 6 6 M16 6l6 6-6 6 M14 4l-4 16",
+  "cycle": "M20 8a8 8 0 0 0-14-2L3 9 M3 4v5h5 M4 16a8 8 0 0 0 14 2l3-3 M21 20v-5h-5",
+  "screen": "M3 4h18v13H3z M8 21h8 M12 17v4",
+  "folder": "M3 5h7l2 3h9v12H3z",
+  "book": "M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3z M12 6v15",
+  "check": "M12 2l9 4v6c0 5-9 10-9 10S3 17 3 12V6z m-5 10 3 3 6-6",
+  "search": "M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
+  "tools": "M4 20l9-9 M13 4a5 5 0 0 0 6 6l3-3a7 7 0 0 1-9 9l-7 6-4-4 7-7a7 7 0 0 1 9-9z",
+  "chart": "M3 3v18h18 M5 17l5-6 4 3 6-9",
+  "clock": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M12 6v6l4 2",
+  "bits": "M3 4h7v6H3z M14 4h7v6h-7z M3 14h7v6H3z M14 14h7v6h-7z M6 6v2 M17 16v2",
+  "download": "M12 3v12 m-5-5 5 5 5-5 M4 16v5h16v-5",
+  "network": "M9 2h6v6H9z M2 16h6v6H2z M16 16h6v6h-6z M12 8v4H5v4 M12 12h7v4",
+  "play": "M4 5h16v14H4z m6 3 5 4-5 4z",
+  "spark": "M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z",
+  "arrow": "M4 12h16 m-6-6 6 6-6 6",
+  "chevron": "m6 9 6 6 6-6",
+  "bookmark": "M6 3h12v18l-6-4-6 4z",
+  "home": "M3 11l9-8 9 8 M5 10v11h14V10",
+  "alert": "M12 3 2 21h20z M12 9v5 M12 17h.01",
+  "list": "M8 5h13 M8 12h13 M8 19h13 M3 5h.01 M3 12h.01 M3 19h.01",
+  "link": "M10 13l4-4 M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0 M13 17a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2"
+};
+---
+<svg class="portal-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={paths[name] ?? paths.grid}/></svg>
