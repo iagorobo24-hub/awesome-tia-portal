@@ -1,0 +1,65 @@
+name: Experiment Astro security upgrade
+on:
+  push:
+    branches: [experiment/astro7-security-20261215]
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: prototipo-astro
+    env:
+      CI: 'true'
+      ASTRO_TELEMETRY_DISABLED: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Inspect dependency contracts
+        run: |
+          npm view astro@7.5.1 engines --json
+          npm view @astrojs/starlight@0.43.3 peerDependencies --json
+          npm view @astrojs/check@latest version peerDependencies engines --json
+      - name: Generate candidate manifest and lock with npm
+        id: generate
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-exact astro@7.5.1 @astrojs/starlight@0.43.3
+          git diff -- package.json
+          sha256sum package.json package-lock.json
+      - name: Recover generated files without write credentials
+        if: steps.generate.outcome == 'success'
+        run: |
+          for f in package.json package-lock.json; do
+            echo "GENERATED_START $f"
+            base64 -w 120 "$f"
+            echo "GENERATED_END $f"
+          done
+      - name: Upload generated manifest and lock
+        if: steps.generate.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: generated-dependency-candidate
+          path: |
+            prototipo-astro/package.json
+            prototipo-astro/package-lock.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: npm ci
+        id: install
+      - name: Audit candidate
+        if: steps.install.outcome == 'success'
+        run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      - run: npm run validate
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
