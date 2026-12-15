@@ -35,6 +35,10 @@ export const NAV_GROUPS = [
         "path": "/biblioteca/plantillas/"
       },
       {
+        "label": "Comparar recursos",
+        "path": "/biblioteca/comparar/"
+      },
+      {
         "label": "Diagramas de interfaces",
         "path": "/biblioteca/diagramas/"
       },

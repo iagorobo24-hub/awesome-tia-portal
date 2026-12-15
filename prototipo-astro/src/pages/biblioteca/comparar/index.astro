@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {getLibrary} from '../../../lib/library';
+import {toUrl} from '../../../lib/paths.js';
+const resources=await getLibrary();
+---
+<BaseLayout title="Comparar recursos — Awesome TIA Portal" description="Compara interfaces, archivos, compatibilidad declarada y evidencias de dos a cuatro recursos." robots="noindex" breadcrumbs={[{label:'Biblioteca',path:'/biblioteca/'},{label:'Comparador',path:''}]}>
+ <div class="sl-page"><header class="section-header"><h1>Comparador de recursos</h1><p>Selecciona entre dos y cuatro fichas para contrastar sus metadatos y fuentes. La comparación no acredita interoperabilidad ni sustituye las pruebas en TIA Portal.</p><a href={toUrl('/biblioteca/')} class="btn-ghost">Volver a biblioteca</a></header>
+ <section class="tool-card" id="resource-comparison" data-index={toUrl('/library-index.json')}>
+  <h2>Selección de recursos</h2><div class="compare-selectors">{[1,2,3,4].map(n=><div><label for={'compare-'+n}>Recurso {n}{n>2?' (opcional)':''}</label><select id={'compare-'+n}><option value="">Sin seleccionar</option>{resources.map(r=><option value={r.id}>{r.name}</option>)}</select></div>)}</div>
+  <p id="compare-status" role="status">Selecciona al menos dos recursos distintos.</p>
+  <div id="compare-output" class="library-scroll" role="region" aria-label="Comparación de recursos" tabindex="0" hidden><table class="catalog-table" id="compare-table"></table></div>
+ </section><noscript><p>La comparación interactiva necesita JavaScript. Las fichas están disponibles en la biblioteca.</p></noscript></div>
+</BaseLayout>
+<script>import '../../../lib/compare-client.js';</script>

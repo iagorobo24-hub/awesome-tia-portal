@@ -1,5 +1,6 @@
 ---
 import FavoriteButton from "./FavoriteButton.astro";
+import {formatLabels} from "../lib/library-model.js";
 interface Props {
   name: string;
   folder: string;
@@ -12,6 +13,9 @@ interface Props {
   tags?: string[];
   href: string;
   artifact?: string;
+  selectable?: boolean;
+  formats?: string[];
+  dependencies?: number;
 }
 
 const {
@@ -25,7 +29,7 @@ const {
   plc_family,
   tags,
   href,
-  artifact,
+  artifact, selectable=false, formats=[], dependencies,
 } = Astro.props;
 
 const levelLabel: Record<string,string> = {basico:"Básico",medio:"Intermedio",avanzado:"Avanzado"};
@@ -46,9 +50,10 @@ const badgeLabel = {
 }[status] ?? 'Documentado';
 ---
 
-<article class="resource-card" data-artifact={artifact ?? ''} data-name={name.toLowerCase()} data-description={(description ?? '').toLowerCase()} data-type={type ?? 'otro'} data-status={status} data-level={level ?? ''} data-tags={(tags ?? []).join(' ').toLowerCase()} data-tia-version={String(tia_version ?? '')} data-plc-family={(plc_family ?? []).join(' ')}>
+<article class="resource-card" data-resource={folder} data-artifact={artifact ?? ''} data-name={name.toLowerCase()} data-description={(description ?? '').toLowerCase()} data-type={type ?? 'otro'} data-status={status} data-level={level ?? ''} data-tags={(tags ?? []).join(' ').toLowerCase()} data-tia-version={String(tia_version ?? '')} data-plc-family={(plc_family ?? []).join(' ')}>
   <div class="resource-card-heading"><h2><a href={href}>{name}</a></h2><FavoriteButton slug={folder} name={name}/></div>
   {description && description !== name && <p>{description}</p>}
+  {selectable&&<div class="resource-availability"><span class="chip">{type?.toUpperCase()??"Recurso"}</span>{formats.length?formats.map(f=><span class="chip">{formatLabels[f]??f}</span>):<span class="chip">Sin descargas</span>}{dependencies!==undefined&&<span class="chip">{dependencies} dependencias declaradas</span>}</div>}
   <div class="meta">
     <span class={`validation-badge ${badgeClass}`}>{badgeLabel}</span>
     {tia_version && <span>{tia_version}</span>}
@@ -56,4 +61,5 @@ const badgeLabel = {
     {level && <span>{levelLabel[level]??level}</span>}
     {tags?.length && <span>{tags.join(', ')}</span>}
   </div>
+  {selectable&&<label class="resource-select"><input type="checkbox" data-select-resource={folder} aria-label={"Seleccionar "+name}/> Seleccionar</label>}
 </article>
