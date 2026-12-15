@@ -7,7 +7,7 @@ las pruebas web.
 
 ## Desarrollo y comprobación
 
-Requisitos: Node.js 24 recomendado (mínimo 22.19) y Python 3.12 en PATH.
+Requisitos: Node.js 24 recomendado (mínimo 22.23.4) y Python 3.12 en PATH.
 
 Desde esta carpeta:
 

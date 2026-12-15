@@ -96,8 +96,8 @@ function matches(
   if (type && (doc.data.type ?? '') !== type) return false;
   if (status && (doc.data.status ?? '') !== status) return false;
   if (level && (doc.data.level ?? '') !== level) return false;
-  if (artifact === 'yes' && !artifactSlugs.has(doc.slug)) return false;
-  if (artifact === 'no' && artifactSlugs.has(doc.slug)) return false;
+  if (artifact === 'yes' && !artifactSlugs.has(doc.id)) return false;
+  if (artifact === 'no' && artifactSlugs.has(doc.id)) return false;
   if (tiaVersion && String(doc.data.tia_version ?? '') !== tiaVersion) return false;
   if (plcFamily && !(doc.data.plc_family ?? []).includes(plcFamily)) return false;
   return true;
@@ -176,8 +176,8 @@ const initialFiltered = sortedDocs.filter((d) =>
   <div id="cat-cards-view" class="catalog-cards">
     {initialFiltered.map((doc) => (
       <ResourceCard
-        name={doc.data.name ?? doc.slug}
-        folder={doc.slug}
+        name={doc.data.name ?? doc.id}
+        folder={doc.id}
         type={doc.data.type}
         status={doc.data.status}
         level={doc.data.level}
@@ -185,16 +185,16 @@ const initialFiltered = sortedDocs.filter((d) =>
         tia_version={doc.data.tia_version}
         plc_family={doc.data.plc_family}
         tags={doc.data.tags}
-        href={`/biblioteca/ficha/${doc.slug}/`}
+        href={`/biblioteca/ficha/${doc.id}/`}
         data-type={doc.data.type ?? 'otro'}
         data-status={doc.data.status ?? 'documented'}
         data-level={doc.data.level ?? ''}
         data-tags={(doc.data.tags ?? []).join(' ')}
-        data-name={(doc.data.name ?? doc.slug).toLowerCase()}
+        data-name={(doc.data.name ?? doc.id).toLowerCase()}
         data-description={(doc.data.description ?? doc.data.title).toLowerCase()}
         data-tia-version={String(doc.data.tia_version ?? '')}
         data-plc-family={(doc.data.plc_family ?? []).join(' ')}
-        artifact={artifactSlugs.has(doc.slug) ? 'yes' : 'no'}
+        artifact={artifactSlugs.has(doc.id) ? 'yes' : 'no'}
       />
     ))}
     {initialFiltered.length === 0 && (
@@ -227,13 +227,13 @@ const initialFiltered = sortedDocs.filter((d) =>
             data-status={doc.data.status ?? 'documented'}
             data-level={doc.data.level ?? ''}
             data-tags={(doc.data.tags ?? []).join(' ')}
-            data-name={(doc.data.name ?? doc.slug).toLowerCase()}
+            data-name={(doc.data.name ?? doc.id).toLowerCase()}
             data-description={(doc.data.description ?? doc.data.title).toLowerCase()}
             data-tia-version={String(doc.data.tia_version ?? '')}
             data-plc-family={(doc.data.plc_family ?? []).join(' ')}
-            data-artifact={artifactSlugs.has(doc.slug) ? 'yes' : 'no'}
+            data-artifact={artifactSlugs.has(doc.id) ? 'yes' : 'no'}
           >
-            <td><a href={`/biblioteca/ficha/${doc.slug}/`}>{doc.data.name ?? doc.slug}</a></td>
+            <td><a href={`/biblioteca/ficha/${doc.id}/`}>{doc.data.name ?? doc.id}</a></td>
             <td>{typeLabels[doc.data.type ?? ''] ?? (doc.data.type ?? '')}</td>
             <td><span class={`validation-badge ${{
               verified: 'validation-badge--verified',

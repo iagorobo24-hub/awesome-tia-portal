@@ -21,7 +21,7 @@ import { toUrl } from '../lib/paths';
 // si no, se muestra la referencia literal sin inventar un enlace.
 const docs = await getCollection('docs');
 const porClave = new Map(
-  docs.map((d) => [claveRecurso(d.slug), { slug: d.slug, nombre: String(d.data.name ?? d.slug) }])
+  docs.map((d) => [claveRecurso(d.id), { slug: d.id, nombre: String(d.data.name ?? d.id) }])
 );
 function resolverRelacion(ref: string) {
   const destino = porClave.get(claveRecurso(ref));
