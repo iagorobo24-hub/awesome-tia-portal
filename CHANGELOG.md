@@ -4,6 +4,17 @@ Formato compacto inspirado en Keep a Changelog. Cada versión enlaza su release 
 
 ## [Sin publicar]
 
+### Candidato web Astro (en revisión, sin despliegue)
+
+- Portal estático con biblioteca, búsqueda, herramientas, fichas, diagramas,
+  demostraciones, paquetes SCL y compatibilidad histórica.
+- Jerarquía accesible del tutorial UDT e inventario íntegro de descargas.
+- Copias públicas saneadas de dos evidencias, con trazabilidad al original.
+- CI de Linux con pruebas de navegador y accesibilidad, Lighthouse,
+  auditoría de dependencias y comparación de builds por SHA-256.
+- Pendiente resolver dependencias vulnerables y aprobar todos los gates;
+  el portal público y los estados de validación industrial no cambian.
+
 ### Añadido
 
 - `tools/import-udt/`: herramienta de línea de comandos (PowerShell + C#) que importa un `.xml`

@@ -63,3 +63,32 @@ comprobarse antes de aprobar el candidato.
 
 Resolver los pendientes antes de consolidar main. El workflow de esta rama
 solo valida; no publica. Los informes internos se conservan fuera de Git.
+
+## Resultados de CI ampliada
+
+Run 49609599665 (fcdf946): 26 controles de descargas, 96/96
+variantes accesibles, Lighthouse 99–100 en rendimiento y 100 en
+accesibilidad, buenas prácticas y SEO en las ocho rutas. LCP de 1,05 a
+2,14 s; recursos transferidos de 65 a 201 kB. Los dos builds tienen
+manifiestos SHA-256 idénticos. Diagnóstico disponible como artefacto.
+No se inspeccionaron manualmente las capturas.
+
+La auditoría npm del lock real falla: Astro (crítica, GHSA-26w7-cxv4-gfx2,
+optimización AVIF), Sharp (alta, librerías nativas de imágenes), Zod
+(alta, agotamiento de memoria) y zod-to-ts (alta, dependencia de Zod).
+También hay avisos de SSRF y XSS en Astro. El candidato es estático y no
+configura adaptador SSR ni un servicio remoto de optimización; eso limita
+la superficie desplegada, pero no acredita seguridad del entorno de
+desarrollo, CI ni del HTML generado. No publicar. npm recomienda Astro
+7.5.1 y Starlight 0.43.3. Se abrió una rama experimental separada para
+generar el lock con npm, sin desactivar las comprobaciones peer.
+
+Run 49610442517 (75a1ccd): validadores de recursos y secretos correctos;
+26 recursos (19 documentados, 5 importados, 2 verificados), 8 XML y 4 SCL
+revisados, catálogo y matriz sincronizados, 482 enlaces sin roturas,
+22 pruebas Python. Gitleaks solo escaneó el commit de push; se añade
+escaneo explícito del historial completo con el binario de la acción.
+
+Run 49610442531 (75a1ccd): Markdownlint comprobó 101 archivos, 0 problemas.
+Se añade prueba permanente de todo el índice de rutas históricas y
+navegación real, independiente de las cifras históricas de pruebas locales.
