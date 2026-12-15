@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 // WEB10.3 — Guías prácticas individuales.
 // Guías prácticas para tareas comunes con TIA Portal V20.
 // Cada guía incluye objetivo, requisitos, entorno, pasos, comandos y limitaciones.
@@ -18,37 +19,37 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <h2>Guías disponibles</h2>
       <div class="category-grid">
         <div class="category-card">
-          <h3>📦 Importación de UDT</h3>
+          <h3><Icon name="download" size={20}/> Importación de UDT</h3>
           <p>Cómo importar un archivo XML de tipo de datos de usuario (UDT) en un proyecto TIA Portal V20 mediante la API de Openness.</p>
           <div class="cat-meta"><span>UDT</span><span>Openness</span><span>XML</span></div>
           <a href="/tutoriales/importar-udt/" class="category-card-link">Ver guía ↗</a>
         </div>
         <div class="category-card">
-          <h3>📊 Escalado analógico</h3>
+          <h3><Icon name="chart" size={20}/> Escalado analógico</h3>
           <p>Cómo configurar el escalado de una entrada analógica utilizando FC_Escalado: cálculo del valor crudo, rango de ingeniería y límites.</p>
           <div class="cat-meta"><span>Analógico</span><span>FC_Escalado</span><span>Escalado</span></div>
           <a href="/herramientas/calculadora-analogica/" class="category-card-link">Ver guía ↗</a>
         </div>
         <div class="category-card">
-          <h3>🔔 Gestión de alarmas</h3>
+          <h3><Icon name="alert" size={20}/> Gestión de alarmas</h3>
           <p>Cómo definir y gestionar alarmas utilizando FB_AlarmLatch: enclavamiento, reconocimiento y estados de alarma.</p>
           <div class="cat-meta"><span>Alarmas</span><span>FB_AlarmLatch</span><span>HMI</span></div>
           <a href="/herramientas/asistente-alarmas/" class="category-card-link">Ver guía ↗</a>
         </div>
         <div class="category-card">
-          <h3>⚙ Control de motor</h3>
+          <h3><Icon name="cycle" size={20}/> Control de motor</h3>
           <p>Cómo implementar un patrón de control de motor con arranque, parada y confirmación de estado.</p>
           <div class="cat-meta"><span>Motor</span><span>Control</span><span>FB</span></div>
           <a href="/herramientas/snippets/control-motor/" class="category-card-link">Ver guía ↗</a>
         </div>
         <div class="category-card">
-          <h3>🔢 Conversión numérica</h3>
+          <h3><Icon name="bits" size={20}/> Conversión numérica</h3>
           <p>Cómo convertir entre decimal, binario y hexadecimal para los tipos enteros de TIA Portal (BYTE, WORD, DWORD, SINT, INT, DINT).</p>
           <div class="cat-meta"><span>Conversión</span><span>Numérico</span><span>PLC</span></div>
           <a href="/herramientas/conversor-numerico/" class="category-card-link">Ver guía ↗</a>
         </div>
         <div class="category-card">
-          <h3>⏱ Temporizadores</h3>
+          <h3><Icon name="clock" size={20}/> Temporizadores</h3>
           <p>Cómo utilizar literales TIME con bloques temporizadores TON, TOF y TP en TIA Portal V20.</p>
           <div class="cat-meta"><span>Tiempo</span><span>TON</span><span>TOF</span><span>TP</span></div>
           <a href="/herramientas/calculadora-tiempos/" class="category-card-link">Ver guía ↗</a>
