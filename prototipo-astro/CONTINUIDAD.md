@@ -270,3 +270,10 @@ matriz, y del aviso de matriz (4 variantes). Corregido con color heredado
 de la superficie contrastada y subrayado explícito. Se distingue asimismo
 XML manual de XML exportado y se conserva el orden de comparación elegido.
 La campaña posterior debe repetir todos los controles, sin excluir reglas.
+
+La inspección de capturas a 320/1366 px y del Lighthouse inicial reveló
+CLS 0,288 en ficha: su panel lateral se cerraba después de parsear el cuerpo.
+El panel empieza cerrado y se ajusta al viewport antes de parsear el dossier.
+Se exige CLS <= 0,1 y rendimiento >= 90 en la ficha representativa; Lighthouse
+incluye también comparador y matriz. Se afinan rejilla de filtros, etiquetas
+de métricas móviles y títulos de filas sin mayúsculas forzadas.

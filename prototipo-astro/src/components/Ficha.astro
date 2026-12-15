@@ -66,7 +66,7 @@ const evidence: string[] = data.evidence ?? [];
         <div class="ficha-heading-actions"><FavoriteButton slug={slug} name={data.name??slug}/><a class="btn-outline" href={toUrl("/biblioteca/comparar/?ids="+slug)}>Comparar recurso</a><a class="btn-ghost" href={toUrl("/biblioteca/")}>Volver al catálogo</a></div>
       </header>
     <!-- Barra lateral de metadatos -->
-    <details class="ficha-evidence" open>
+    <details class="ficha-evidence">
       <summary>Archivos, metadatos y evidencias</summary>
     <aside class="ficha-sidebar">
       <div class="ficha-meta-row">
@@ -102,6 +102,15 @@ const evidence: string[] = data.evidence ?? [];
       </div>
     </aside>
     </details>
+    <script is:inline>
+  (function(){
+    const details=document.querySelector('.ficha-evidence');
+    if(!details)return;
+    const desktop=matchMedia('(min-width:1024px)');
+    function adjust(){details.open=desktop.matches;details.querySelector('summary').hidden=desktop.matches;}
+    adjust();desktop.addEventListener('change',adjust);
+  })();
+</script>
 
     <!-- Cuerpo: contenido del markdown -->
     <div class="ficha-body">
@@ -116,12 +125,4 @@ const evidence: string[] = data.evidence ?? [];
   </div>
 </article>
 
-<script is:inline>
-  (function(){
-    const details=document.querySelector('.ficha-evidence');
-    if(!details)return;
-    const desktop=matchMedia('(min-width:1024px)');
-    function adjust(){details.open=desktop.matches;details.querySelector('summary').hidden=desktop.matches;}
-    adjust();desktop.addEventListener('change',adjust);
-  })();
-</script>
+
