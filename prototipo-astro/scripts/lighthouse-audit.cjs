@@ -12,6 +12,7 @@ const routes = {
   herramienta: 'herramientas/calculadora-analogica/', busqueda: 'buscar/',
   descargas: 'descargas/', diagramas: 'biblioteca/diagramas/',
   multimedia: 'demostraciones/',
+  comparador: 'biblioteca/comparar/?ids=fc-escalado,fb-alarmlatch', matriz: 'validacion/matriz/',
 };
 const output = path.join(__dirname, '..', 'reports', 'lighthouse');
 const cli = path.join(__dirname, '..', 'node_modules', 'lighthouse', 'cli', 'index.js');
@@ -37,8 +38,9 @@ async function main() {
         if (report.runtimeError) throw Error(report.runtimeError.message);
         const scores = Object.fromEntries(Object.entries(report.categories).map(([k, v]) => [k, v.score]));
         if (Object.keys(scores).length !== 4 || Object.values(scores).some(x => !Number.isFinite(x))) throw Error('Missing Lighthouse category scores');
-        summary[name] = { scores, bytes: report.audits['total-byte-weight']?.numericValue, lcpMs: report.audits['largest-contentful-paint']?.numericValue, version: report.lighthouseVersion };
+        summary[name] = { scores, bytes: report.audits['total-byte-weight']?.numericValue, lcpMs: report.audits['largest-contentful-paint']?.numericValue, cls: report.audits['cumulative-layout-shift']?.numericValue, version: report.lighthouseVersion };
         console.log(name, JSON.stringify(summary[name]));
+        if(name==='ficha' && (!Number.isFinite(summary[name].cls) || summary[name].cls>0.1 || scores.performance<0.90)) throw Error('Ficha fuera del presupuesto: CLS <= 0.1 y rendimiento >= 90');
       } catch (error) {
         failures.push(name);
         console.error(name, error.message);

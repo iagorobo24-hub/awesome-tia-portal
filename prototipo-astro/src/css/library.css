@@ -55,3 +55,11 @@
  color:inherit!important;text-decoration:underline;text-underline-offset:3px
 }
 .library-scroll table.catalog-table th a:hover,.sl-page .alert--info a:hover{text-decoration-thickness:2px}
+
+/* Finishing touches found in real desktop/mobile captures. */
+.library-filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+.matrix-metrics{margin-block:0 1rem}
+.matrix-metrics .metric-label{letter-spacing:0;text-transform:none;font-size:.78rem}
+.library-scroll table.catalog-table th[scope=row]{text-transform:none;letter-spacing:0;font-size:.85rem}
+#compare-table th:first-child{width:160px}
+@media(max-width:480px){.matrix-metrics .metric-card{padding:.75rem;gap:.2rem}.matrix-metrics .metric-label{font-size:.72rem}.ficha-heading-actions .favorite-label{display:inline}}
