@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 ---
 
@@ -27,15 +28,15 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <h2>Arquitectura de Conexión</h2>
       <div class="category-grid">
         <div class="category-card">
-          <h3>🔌 API de Openness</h3>
+          <h3><Icon name="link" size={20}/> API de Openness</h3>
           <p>Interfaz de programación de TIA Portal que permite lectura y escritura de objetos del proyecto desde aplicaciones externas.</p>
         </div>
         <div class="category-card">
-          <h3>🛡️ Modelo de Seguridad</h3>
+          <h3><Icon name="check" size={20}/> Modelo de Seguridad</h3>
           <p>Todas las conexiones requieren autenticación. No se aplican cambios automáticamente sin revisión humana.</p>
         </div>
         <div class="category-card">
-          <h3>⚠️ Limitaciones</h3>
+          <h3><Icon name="alert" size={20}/> Limitaciones</h3>
           <p>Openness no permite compilación ni descarga directa a PLC. Estas operaciones requieren pasos adicionales o integración con otras herramientas.</p>
         </div>
       </div>
