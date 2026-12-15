@@ -1,0 +1,42 @@
+# Portal web Astro
+
+El portal es una vista de los recursos canónicos del repositorio. La
+documentación, fuentes SCL, XML y evidencias originales permanecen en sus
+carpetas de recurso. Los estados de validación industrial no se deducen de
+las pruebas web.
+
+## Desarrollo y comprobación
+
+Requisitos: Node.js 24 recomendado (mínimo 22.19) y Python 3.12 en PATH.
+
+Desde esta carpeta:
+
+```bash
+npm ci
+npx playwright install chromium
+npm run dev
+```
+
+Para comprobar un candidato estático, detener el servidor de desarrollo y
+ejecutar:
+
+```bash
+npm run validate
+```
+
+El comando construye el portal y ejecuta el comprobador Astro, las pruebas
+unitarias, las pruebas de diagramas y medios, las verificaciones HTML y de
+descargas, Playwright y axe-core. En Linux puede ser necesario instalar las
+dependencias de Chromium con `npx playwright install --with-deps chromium`.
+
+El prebuild regenera fichas, imágenes derivadas, descargas, paquetes SCL,
+manifiesto y diagramas. No editar esas copias ni versionar los resultados
+de compilación, informes locales o dependencias instaladas. Los vídeos
+documentales revisados y sus subtítulos sí son fuentes de publicación;
+consulta [su mantenimiento](scripts/README-media.md).
+
+El flujo [de validación web](../.github/workflows/validate-web.yml) comprueba
+el candidato sin publicar ni desplegar. La salida para una futura
+publicación es `dist/`, con base `/awesome-tia-portal/`. La publicación
+y la sustitución de Docsify son operaciones independientes, posteriores a
+la aceptación del candidato.

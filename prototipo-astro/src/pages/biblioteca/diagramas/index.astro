@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TechnicalFigure from '../../../components/TechnicalFigure.astro';
+import { toUrl } from '../../../lib/paths.js';
+import interfaces from '../../../assets/interfaces.json';
+
+interface Field { name: string; type: string; direction?: string; default?: string | null; description?: string; children?: Field[]; }
+interface Resource { slug: string; name: string; kind: string; source: string; sha256: string; width: number; height: number; fields: Field[]; }
+const resources = Object.values(interfaces) as Resource[];
+function rows(fields: Field[], prefix = ''): (Field & {path: string})[] {
+  return fields.flatMap(f => [{ ...f, path: prefix + f.name }, ...rows(f.children ?? [], prefix + f.name + '.')]);
+}
+const directionLabels: Record<string, string> = { VAR_INPUT: 'Entrada', VAR_OUTPUT: 'Salida', VAR_IN_OUT: 'Entrada/salida' };
+---
+<BaseLayout title="Diagramas de interfaces — Biblioteca — Awesome TIA Portal"
+ description="Interfaces SCL y estructuras UDT generadas directamente desde sus fuentes originales, con diagramas SVG y tablas accesibles."
+ breadcrumbs={[{label:'Inicio',path:'/'},{label:'Biblioteca',path:'/biblioteca/'},{label:'Diagramas de interfaces',path:''}]}>
+ <div class="sl-page">
+  <header class="section-header">
+   <h1>Diagramas de interfaces</h1>
+   <p>Siete esquemas documentales obtenidos de los archivos SCL y XML originales. Cada figura incluye una alternativa textual completa y un enlace a la ficha del recurso.</p>
+   <p>Los grupos Struct se cuentan por separado de sus miembros internos. Las inicializaciones explícitas no deben confundirse con valores de ejemplo.</p>
+  </header>
+  {resources.map(resource => {
+   const fields = rows(resource.fields);
+   const udt = resource.kind === 'UDT';
+   return <section class="tool-card interface-card" aria-labelledby={'title-'+resource.slug}>
+    <h2 id={'title-'+resource.slug}>{resource.name}</h2>
+    <p>{udt ? `${resource.fields.length} miembros de primer nivel · ${fields.length} miembros totales, incluidas estructuras.` : `${fields.length} parámetros de interfaz · ${resource.kind === 'FC' ? 'FC Void: conectar la salida con =>' : 'FB: requiere DB de instancia'}.`}</p>
+    <p class="scroll-hint">En pantallas estrechas, desplaza la figura horizontalmente para leerla a tamaño útil.</p>
+    <div class="interface-scroll" role="region" aria-label={'Diagrama desplazable de '+resource.name} tabindex="0">
+      <div class="interface-canvas">
+       <TechnicalFigure src={toUrl('/diagramas/'+resource.slug+'.svg')} alt={'Interfaz de '+resource.name+'. Alternativa textual completa a continuación.'} width={resource.width} height={resource.height}/>
+      </div>
+    </div>
+    <details class="interface-details">
+     <summary>Ver estructura textual completa</summary>
+     <div class="interface-scroll" role="region" aria-label={'Tabla de '+resource.name} tabindex="0">
+      <table class="interface-table">
+       <thead><tr><th scope="col">Miembro</th><th scope="col">Tipo</th><th scope="col">{udt?'Clase':'Dirección'}</th>{!udt&&<><th scope="col">Inicialización explícita</th><th scope="col">Descripción</th></>}</tr></thead>
+       <tbody>{fields.map(field => <tr><th scope="row"><code>{field.path}</code></th><td>{field.type}</td><td>{udt?(field.children?.length?'Estructura':'Campo'):(directionLabels[field.direction??'']??field.direction)}</td>{!udt&&<><td>{field.default??'No declarada'}</td><td>{field.description??'—'}</td></>}</tr>)}</tbody>
+      </table>
+     </div>
+    </details>
+    <p class="interface-source">Fuente: <code>{resource.source}</code><br/>SHA-256: <code>{resource.sha256}</code></p>
+    <a class="btn-outline" href={toUrl('/biblioteca/ficha/'+resource.slug+'/')}>Ver ficha de {resource.name}</a>
+   </section>
+  })}
+  <div class="alert alert--info"><strong>Alcance:</strong> estos diagramas describen interfaces y estructuras. No representan cableado, una ejecución PLC ni una nueva validación industrial.</div>
+ </div>
+</BaseLayout>
+<style>
+.interface-card {min-width:0;max-width:100%;margin-block:1.5rem;}
+.interface-scroll {max-width:100%;overflow:auto;min-width:0;}
+.interface-canvas {min-width:720px;}
+.interface-scroll:focus-visible, .interface-details summary:focus-visible {outline:2px solid var(--sl-color-actions);outline-offset:3px;}
+.interface-details {margin-block:1rem;min-width:0;}
+.interface-details summary {cursor:pointer;font-weight:600;}
+.interface-table {width:100%;border-collapse:collapse;min-width:460px;margin-block:.6rem;}
+.interface-table th,.interface-table td {text-align:left;padding:.55rem;border-bottom:1px solid var(--sl-color-medium);vertical-align:top;overflow-wrap:anywhere;}
+.interface-source,.scroll-hint {font-size:.875rem;overflow-wrap:anywhere;}
+</style>

@@ -1,0 +1,122 @@
+---
+import { getAvailableNav, getAllNav } from '../lib/routes';
+import { toUrl, BASE_PATH } from '../lib/paths';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const nav = getAvailableNav();
+const primary = new Set(['/','/biblioteca/','/aprender/','/herramientas/','/ia/','/validacion/','/proyecto/'].map(p=>p.replace(/\/$/, '')));
+const primaryNav = nav.filter(item=>primary.has(item.path.replace(/\/$/,'')));
+
+// Entradas pendientes sin página propia: se enlazan a su documento fuente
+// externo (GitHub) para no dejar enlaces internos rotos.
+const pendingExternal = getAllNav().filter((n) => n.status === 'pending' && n.docsUrl);
+
+const isActive = (path: string) => {
+  const withBase = BASE_PATH + path.replace(/^\//, '');
+  if (path === '/') {
+    return currentPath === '/' || currentPath === BASE_PATH || currentPath === BASE_PATH.slice(0, -1);
+  }
+  return currentPath === path || currentPath === withBase || currentPath.startsWith(path + '/') || currentPath.startsWith(withBase + '/') || currentPath.startsWith(path + '?');
+};
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href={toUrl("/")} class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" x="1" y="1" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M10 8h12M10 16h10M10 24h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-mark">TIA</span><span class="brand-name">Portal</span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="nav-list">
+        {primaryNav.map((item) => (
+          <li>
+            <a href={toUrl(item.path)} class={isActive(item.path) ? 'is-active' : undefined} aria-current={isActive(item.path) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-right">
+      <button class="icon-button mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <a href={toUrl("/buscar/")} class="icon-button" aria-label="Buscar en el portal" title="Buscar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </a>
+      <ThemeToggle />
+      <a href="https://github.com/iagorobo24-hub/awesome-tia-portal" target="_blank" rel="noopener noreferrer" class="icon-button" aria-label="Repositorio en GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.8m0 0L9.6 12.9m0 0L4.9 16.7m0 0L8.6 5m12.4 8l3.6-1.1m0 0L16 11m0 0l-2.4-3m0 0l3.6 1.1M9 16L3.2 13m0 0l-1.3 2.4M13 4l-2.3 3m0 0l2.3 3M5 9v3m0 0l3 2m0 0l-3 2M9 16l3-2m0 0l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Menú móvil -->
+<div id="mobile-menu-overlay" class="mobile-menu-overlay" aria-hidden="true"></div>
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu completo" aria-hidden="true" inert>
+  <div class="mobile-menu-header">
+    <span class="brand" style="font-size:1rem;">TIA<span class="brand-mark">Portal</span></span>
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Cerrar menú">✕</button>
+  </div>
+  <nav aria-label="Menú móvil">
+    <ul class="nav-list">
+      {nav.map((item) => (
+        <li>
+          <a href={toUrl(item.path)} class={isActive(item.path) ? 'is-active' : undefined}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+      {pendingExternal.map((item) => (
+        <li>
+          <a href={item.docsUrl!} target="_blank" rel="noopener noreferrer" class={isActive(item.path) ? 'is-active' : undefined} aria-label={item.label + ' (enlace externo)'}>
+            {item.label} <span aria-hidden="true" style="opacity:0.7;">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<script is:inline>
+(function(){
+ const toggle=document.getElementById('mobile-menu-toggle'),closeBtn=document.getElementById('mobile-menu-close'),menu=document.getElementById('mobile-menu'),overlay=document.getElementById('mobile-menu-overlay');
+ if(!toggle||!menu||!closeBtn||!overlay)return;
+ let previous=null,oldOverflow='',inerted=[];
+ const focusables=()=>[...menu.querySelectorAll('a[href],button:not([disabled])')].filter(e=>e.getClientRects().length);
+ function open(){
+  if(menu.classList.contains('is-open'))return;
+  previous=document.activeElement;oldOverflow=document.body.style.overflow;
+  menu.inert=false;menu.classList.add('is-open');overlay.classList.add('is-open');toggle.setAttribute('aria-expanded','true');menu.setAttribute('aria-hidden','false');
+  inerted=[...document.body.children].filter(e=>e!==menu&&e!==overlay&&e.tagName!=='SCRIPT'&&!e.contains(menu)&&!e.inert);
+  inerted.forEach(e=>e.inert=true);document.body.style.overflow='hidden';closeBtn.focus();
+ }
+ function close(){
+  if(!menu.classList.contains('is-open'))return;
+  menu.classList.remove('is-open');menu.inert=true;overlay.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true');
+  inerted.forEach(e=>e.inert=false);inerted=[];document.body.style.overflow=oldOverflow;
+  (previous?.isConnected?previous:toggle).focus();
+ }
+ toggle.addEventListener('click',open);closeBtn.addEventListener('click',close);overlay.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{
+  if(!menu.classList.contains('is-open'))return;
+  if(e.key==='Escape'){e.preventDefault();close();return}
+  if(e.key==='Tab'){const xs=focusables(),first=xs[0],last=xs.at(-1);
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+ });
+})();
+</script>

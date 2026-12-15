@@ -1,0 +1,7 @@
+{
+  "extends": "./node_modules/astro/tsconfigs/base.json",
+  "exclude": [
+    "dist",
+    "node_modules"
+  ]
+}

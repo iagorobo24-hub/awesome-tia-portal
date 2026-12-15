@@ -45,3 +45,27 @@ docs/validacion-local*.md
 *.bak
 .cursor/
 worktrees/
+
+# Build output (regenerado en cada despliegue)
+dist/
+node_modules/
+
+# Capturas de pantalla de pruebas (no se publican)
+screenshots/
+screenshots_cont/
+screenshots_rec/
+screenshots_qg/
+screenshots_final/
+
+# Informe de pruebas locales
+prototipo-astro/*.txt
+
+# Local web audit history and session-only tooling (preserved on disk).
+/docs/rediseño-web/
+/prototipo-astro/docs/rediseño-web/
+/scripts/regenerar-manifiesto.py
+/scripts/verificar-manifiesto.py
+/analisis_contenido_gif.py
+/analizar_gif.py
+/extraer_frames_gif.py
+/fix_css.py

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+
+---
+<BaseLayout
+  title="Proyecto — Awesome TIA Portal"
+  description="Información del proyecto Awesome TIA Portal: contribuir, guía de estilo, changelog, seguridad y métricas."
+  breadcrumbs={[{ label: 'Proyecto', path: '/proyecto/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Proyecto</h1>
+      <p>Awesome TIA Portal es una biblioteca curada de piezas reutilizables para Siemens TIA Portal V20.</p>
+    </header>
+    <section>
+      <h2>Contribuir</h2>
+      <p>¿Quieres aportar un bloque, UDT o faceplate? Consulta la guía de contribución del repositorio.</p>
+      <a href="https://github.com/iagorobo24-hub/awesome-tia-portal/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="btn-primary">Ver CONTRIBUTING.md ↗</a>
+    </section>
+    <section>
+      <h2>Historial de cambios</h2>
+      <p>Changelog del proyecto y versiones de los recursos.</p>
+      <a href="https://github.com/iagorobo24-hub/awesome-tia-portal/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" class="btn-ghost">Ver CHANGELOG.md ↗</a>
+    </section>
+    <section>
+      <h2>Seguridad</h2>
+      <p>Política de seguridad y cómo reportar vulnerabilidades.</p>
+      <a href="https://github.com/iagorobo24-hub/awesome-tia-portal/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" class="btn-ghost">Ver SECURITY.md ↗</a>
+    </section>
+    <div class="alert alert--warn">
+      <b>Nota:</b> ninguna evidencia acredita uso en instalación real ni certificación industrial.
+      Todas las pruebas se realizaron en CPU virtual (PLCSIM).
+    </div>
+  </div>
+</BaseLayout>
+
+

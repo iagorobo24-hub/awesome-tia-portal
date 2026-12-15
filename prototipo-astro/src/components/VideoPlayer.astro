@@ -1,0 +1,72 @@
+---
+// Componente: Reproductor de vídeo accesible (WEB13.3 / WEB13.4).
+// - Sin reproducción automática.
+// - Controles nativos (teclado + ratón + táctil).
+// - Póster y pista de subtítulos opcional.
+// - Respeta prefers-reduced-motion (sin animaciones de fondo).
+// - Transcripción asociada opcional.
+interface Props {
+  id: string;
+  src: string;
+  poster?: string;
+  title?: string;
+  transcript?: string;
+  captionTracks?: Array<{ label: string; src: string; lang: string }>;
+}
+const {
+  id,
+  src,
+  poster,
+  title = 'Vídeo',
+  transcript,
+  captionTracks = [],
+} = Astro.props;
+
+if (!/^[a-z][a-z0-9-]*$/.test(id)) throw new Error('Stable video ID required');
+const videoId = 'video-' + id;
+---
+<figure class="video-player" aria-labelledby={`${videoId}-title`} style="margin:var(--sl-space-4) 0;">
+  <div class="video-player__wrap" style="position:relative;display:inline-block;max-width:100%;background:var(--sl-color-darkest);border:1px solid var(--sl-color-medium);border-radius:var(--sl-radius);">
+    <video
+      id={videoId}
+      controls
+      preload="none"
+      playsinline
+      poster={poster || undefined}
+      style="width:100%;height:auto;display:block;border-radius:var(--sl-radius);background:var(--sl-color-darkest);"
+    >
+      <source src={src} type="video/mp4" />
+      {captionTracks.map((track) => (
+        <track kind="captions" label={track.label} srclang={track.lang} src={track.src} />
+      ))}
+      <p class="text-muted" style="padding:var(--sl-space-3);text-align:center;font-size:0.9rem;">
+        Tu navegador no soporta la reproducción de vídeo. Descarga el archivo: <a href={src}>{src}</a>
+      </p>
+    </video>
+    {poster && (
+      <div class="video-player__poster-label" style="position:absolute;bottom:0.5rem;left:0.5rem;right:0.5rem;background:rgba(2,6,12,0.6);color:var(--sl-color-lightest);font-size:0.8rem;padding:0.2rem 0.4rem;border-radius:var(--sl-radius-sm);pointer-events:none;">
+        {title}
+      </div>
+    )}
+  </div>
+  <figcaption id={`${videoId}-title`} style="margin-top:var(--sl-space-1);font-size:0.9rem;color:var(--sl-color-lightest);">{title}</figcaption>
+</figure>
+
+{transcript && (
+  <section class="video-transcription" style="margin-top:var(--sl-space-3);border:1px solid var(--sl-color-medium);border-radius:var(--sl-radius);background:var(--sl-color-dark);overflow:hidden;">
+    <button class="video-transcription__toggle" aria-expanded="false" aria-controls={`${videoId}-transcript`} style="width:100%;display:flex;align-items:center;gap:var(--sl-space-2);background:transparent;border:none;padding:var(--sl-space-2) var(--sl-space-3);font-weight:700;color:var(--sl-color-accent);cursor:pointer;text-align:left;">
+      <span>📄 Transcripción</span>
+      <span aria-hidden="true">▾</span>
+    </button>
+    <div id={`${videoId}-transcript`} hidden style="padding:var(--sl-space-3);font-size:0.9rem;color:var(--sl-color-light);line-height:1.7;white-space:pre-wrap;">
+      {transcript}
+    </div>
+  </section>
+)}
+
+<style>
+  .video-player :focus-visible { outline: 2px solid var(--sl-color-actions); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .video-player__wrap { animation: none !important; transition: none !important; }
+  }
+</style>

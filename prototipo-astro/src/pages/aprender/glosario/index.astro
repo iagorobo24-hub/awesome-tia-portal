@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Glosario Técnico — Aprender TIA Portal"
+  description="Términos técnicos de Siemens TIA Portal con definición, equivalencia español/inglés y recursos relacionados."
+  breadcrumbs={[{ label: 'Aprender', path: '/aprender/' }, { label: 'Glosario', path: '/aprender/glosario/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Glosario Técnico</h1>
+      <p>Términos fundamentales de Siemens TIA Portal con su definición, equivalencia en español e inglés, y recursos relacionados.</p>
+    </header>
+
+    <section>
+      <h2>Términos por categoría</h2>
+
+      <h3>📦 Bloques y elementos del programa</h3>
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th>Término</th>
+            <th>Español</th>
+            <th>Inglés</th>
+            <th>Definición</th>
+            <th>Recurso relacionado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>OB</td>
+            <td>Bloque de Organización</td>
+            <td>Organization Block</td>
+            <td>Bloque que gestiona eventos del sistema (arranque, ciclo, errores) y organiza la ejecución del programa en la CPU.</td>
+            <td><a href="/biblioteca/ob/" class="btn-outline" style="font-size:0.75rem;">Ver OB</a></td>
+          </tr>
+          <tr>
+            <td>FB</td>
+            <td>Bloque de Función</td>
+            <td>Function Block</td>
+            <td>Bloque con memoria retentiva (DB de instancia) que mantiene el estado entre llamadas. Ideal para lógica con estado.</td>
+            <td><a href="/biblioteca/fb-fc/" class="btn-outline" style="font-size:0.75rem;">Ver FB/FC</a></td>
+          </tr>
+          <tr>
+            <td>FC</td>
+            <td>Función</td>
+            <td>Function</td>
+            <td>Bloque sin memoria retentiva. Siempre devuelve al mismo estado para las mismas entradas. Ideal para cálculos.</td>
+            <td><a href="/biblioteca/fb-fc/" class="btn-outline" style="font-size:0.75rem;">Ver FB/FC</a></td>
+          </tr>
+          <tr>
+            <td>UDT</td>
+            <td>Tipo de Dato Definido por el Usuario</td>
+            <td>User Defined Data Type</td>
+            <td>Estructura de datos personalizada que agrupa variables de diferentes tipos bajo un nombre común.</td>
+            <td><a href="/biblioteca/udt/" class="btn-outline" style="font-size:0.75rem;">Ver UDT</a></td>
+          </tr>
+          <tr>
+            <td>DB</td>
+            <td>Bloque de Datos</td>
+            <td>Data Block</td>
+            <td>Bloque que almacena datos. Puede ser global o asociado a un FB como DB de instancia.</td>
+            <td><a href="/biblioteca/ficha/fb-alarmlatch/" class="btn-outline" style="font-size:0.75rem;">Ejemplo FB</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h3>🔌 Comunicación e integración</h3>
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th>Término</th>
+            <th>Español</th>
+            <th>Inglés</th>
+            <th>Definición</th>
+            <th>Recurso relacionado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Openness</td>
+            <td>Openness</td>
+            <td>Openness</td>
+            <td>API de TIA Portal que permite acceso programático a objetos del proyecto desde aplicaciones externas (C#, VB.NET, etc.).</td>
+            <td><a href="/ia/conexion-v20/" class="btn-outline" style="font-size:0.75rem;">Guía V20</a></td>
+          </tr>
+          <tr>
+            <td>PLCSIM</td>
+            <td>PLCSIM</td>
+            <td>PLCSIM</td>
+            <td>Simulador de CPU de Siemens para probar programas TIA Portal sin hardware físico.</td>
+            <td><a href="/validacion/" class="btn-outline" style="font-size:0.75rem;">Validación</a></td>
+          </tr>
+          <tr>
+            <td>MCP</td>
+            <td>Protocolo de Contexto de Modelo</td>
+            <td>Model Context Protocol</td>
+            <td>Protocolo abierto para conectar asistentes de IA con herramientas y fuentes de datos externos.</td>
+            <td><a href="/ia/" class="btn-outline" style="font-size:0.75rem;">Centro IA</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h3>🖥 HMI y visualización</h3>
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th>Término</th>
+            <th>Español</th>
+            <th>Inglés</th>
+            <th>Definición</th>
+            <th>Recurso relacionado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HMI</td>
+            <td>Interfaz Hombre-Máquina</td>
+            <td>Human-Machine Interface</td>
+            <td>Sistema de visualización y operación para monitorizar y controlar procesos industriales.</td>
+            <td><a href="/biblioteca/hmi/" class="btn-outline" style="font-size:0.75rem;">Ver HMI</a></td>
+          </tr>
+          <tr>
+            <td>Faceplate</td>
+            <td>Carátula / Panel frontal</td>
+            <td>Faceplate</td>
+            <td>Elemento gráfico reutilizable en HMI que encapsula la visualización y operación de un tipo de dispositivo.</td>
+            <td><a href="/biblioteca/ficha/faceplate-motor/" class="btn-outline" style="font-size:0.75rem;">Ejemplo</a></td>
+          </tr>
+          <tr>
+            <td>ET 200</td>
+            <td>Sistema E/S distribuido</td>
+            <td>Distributed I/O</td>
+            <td>Familia de módulos de entrada/salida distribuida de Siemens para automatización descentralizada.</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="alert alert--info">
+      <b>Nota:</b> este glosario se basa en la terminología estándar de Siemens TIA Portal. Para definiciones oficiales, consulte la documentación de Siemens.
+    </div>
+  </div>
+</BaseLayout>
+

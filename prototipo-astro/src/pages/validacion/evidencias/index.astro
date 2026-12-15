@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Registro de Evidencias — Validación"
+  description="Inventario de evidencias de compilación, importación y ejecución en simulación para recursos verificados de Awesome TIA Portal."
+  breadcrumbs={[{ label: 'Validación', path: '/validacion/' }, { label: 'Evidencias', path: '/validacion/evidencias/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Registro de Evidencias</h1>
+      <p>Inventario de archivos de evidencia con identificador, fecha, entorno, CPU, resultado y hashes para verificación de identidad de artefactos.</p>
+    </header>
+
+    <section>
+      <h2>Evidencias de compilación e importación</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th>Identificador</th>
+            <th>Recurso</th>
+            <th>Tipo</th>
+            <th>Fecha</th>
+            <th>Entorno</th>
+            <th>Resultado</th>
+            <th>Artefacto</th>
+            <th>Acceso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>evidencia-tia-v20-2026-09-23</td>
+            <td>FB_AlarmLatch</td>
+            <td>Compilación</td>
+            <td>2026-09-23</td>
+            <td>TIA Portal V20, CPU S7-1500</td>
+            <td>0 errores, 0 avisos</td>
+            <td>FB_AlarmLatch [FB1, SCL]</td>
+            <td><a href="/downloads/fb-alarmlatch/evidencia-tia-v20-2026-09-23.json" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>evidencia-preflight-2026-09-24</td>
+            <td>FB_AlarmLatch</td>
+            <td>Pre-flight</td>
+            <td>2026-09-24</td>
+            <td>TIA Portal V20</td>
+            <td>Descarga verificada</td>
+            <td>Configuración PG/PC</td>
+            <td><a href="/downloads/fb-alarmlatch/evidencia-preflight-2026-09-24.json" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>evidencia-plcsim-2026-10-21</td>
+            <td>FB_AlarmLatch</td>
+            <td>Ejecución PLCSIM</td>
+            <td>2026-10-21</td>
+            <td>CPU 1513, PLCSIM Advanced V7.0</td>
+            <td>65/65 pasos, 9 casos</td>
+            <td>Ejecución en CPU virtual</td>
+            <td><a href="/downloads/fb-alarmlatch/evidencia-plcsim-2026-10-21.json" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>evidencia-plcsim-2026-10-19</td>
+            <td>FB_AlarmLatch</td>
+            <td>Ejecución PLCSIM (anterior)</td>
+            <td>2026-10-19</td>
+            <td>CPU 1513, PLCSIM Advanced V7.0</td>
+            <td>Estado previo</td>
+            <td>Ejecución en CPU virtual</td>
+            <td><a href="/downloads/fb-alarmlatch/evidencia-plcsim-2026-10-19.json" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>evidencia-reimportacion-2026-12-10</td>
+            <td>FB_AlarmLatch</td>
+            <td>Reimportación</td>
+            <td>2026-12-10</td>
+            <td>TIA Portal V20, CPU 1513</td>
+            <td>0 errores, 0 avisos</td>
+            <td>FB_AlarmLatch.xml importado</td>
+            <td><a href="/downloads/fb-alarmlatch/evidencia-reimportacion-2026-12-10.json" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>evidencia-plcsim-2026-10-21</td>
+            <td>FC_Escalado</td>
+            <td>Ejecución PLCSIM</td>
+            <td>2026-10-21</td>
+            <td>CPU 1513, PLCSIM Advanced V7.0</td>
+            <td>33/33 pasos, 9 casos</td>
+            <td>Ejecución en CPU virtual</td>
+            <td><a href="/downloads/fc-escalado/evidencia-plcsim-2026-10-21.json" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>evidencia-reimportacion-2026-12-10</td>
+            <td>FC_Escalado</td>
+            <td>Reimportación</td>
+            <td>2026-12-10</td>
+            <td>TIA Portal V20, CPU 1513</td>
+            <td>0 errores, 0 avisos</td>
+            <td>FC_Escalado.xml importado</td>
+            <td><a href="/downloads/fc-escalado/evidencia-reimportacion-2026-12-10.json" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Evidencias de archivos fuente</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th>Archivo</th>
+            <th>Recurso</th>
+            <th>Tipo</th>
+            <th>Acceso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FB_AlarmLatch.scl</td>
+            <td>FB_AlarmLatch</td>
+            <td>Fuente SCL</td>
+            <td><a href="/downloads/fb-alarmlatch/FB_AlarmLatch.scl" class="btn-outline" style="font-size:0.75rem;">Descargar</a></td>
+          </tr>
+          <tr>
+            <td>FB_AlarmLatch.xml</td>
+            <td>FB_AlarmLatch</td>
+            <td>XML exportado</td>
+            <td><a href="/downloads/fb-alarmlatch/FB_AlarmLatch.xml" class="btn-outline" style="font-size:0.75rem;">Descargar</a></td>
+          </tr>
+          <tr>
+            <td>FC_Escalado.scl</td>
+            <td>FC_Escalado</td>
+            <td>Fuente SCL</td>
+            <td><a href="/downloads/fc-escalado/FC_Escalado.scl" class="btn-outline" style="font-size:0.75rem;">Descargar</a></td>
+          </tr>
+          <tr>
+            <td>FC_Escalado.xml</td>
+            <td>FC_Escalado</td>
+            <td>XML exportado</td>
+            <td><a href="/downloads/fc-escalado/FC_Escalado.xml" class="btn-outline" style="font-size:0.75rem;">Descargar</a></td>
+          </tr>
+          <tr>
+            <td>udt-motor.xml</td>
+            <td>UDT_Motor</td>
+            <td>XML importable</td>
+            <td><a href="/downloads/udt-motor/udt-motor.xml" class="btn-outline" style="font-size:0.75rem;">Descargar</a></td>
+          </tr>
+          <tr>
+            <td>udt-analog-input.xml</td>
+            <td>UDT_AnalogInput</td>
+            <td>XML importable</td>
+            <td><a href="/downloads/udt-analoginput/udt-analog-input.xml" class="btn-outline" style="font-size:0.75rem;">Descargar</a></td>
+          </tr>
+          <tr>
+            <td>udt-valve.xml</td>
+            <td>UDT_Valve</td>
+            <td>XML importable</td>
+            <td><a href="/downloads/udt-valve/udt-valve.xml" class="btn-outline" style="font-size:0.75rem;">Descargar</a></td>
+          </tr>
+          <tr>
+            <td>udt-drive.xml</td>
+            <td>UDT_Drive</td>
+            <td>XML importable</td>
+            <td><a href="/downloads/udt-drive/udt-drive.xml" class="btn-outline" style="font-size:0.75rem;">Descargar</a></td>
+          </tr>
+          <tr>
+            <td>udt-alarm.xml</td>
+            <td>UDT_Alarm</td>
+            <td>XML importable</td>
+            <td><a href="/downloads/udt-alarm/udt-alarm.xml" class="btn-outline" style="font-size:0.75rem;">Descargar</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Identidad de artefactos y hashes</h2>
+      <p class="text-muted">Los hashes SHA-256 permiten verificar la identidad de los artefactos. El hash de un archivo publicado puede diferir del hash asociado a una evidencia histórica si el archivo se modificó entre la publicación y la generación de la evidencia.</p>
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th>Recurso</th>
+            <th>Diferencia de hash documentada</th>
+            <th>Explicación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FB_AlarmLatch</td>
+            <td>Sí — XML publicado vs. evidencia reimportación 10/12/2026</td>
+            <td>El XML publicado puede haber cambiado tras la generación de la evidencia histórica. El comportamiento en PLCSIM no se repitió en la prueba de reimportación limpia.</td>
+          </tr>
+          <tr>
+            <td>FC_Escalado</td>
+            <td>Sí — XML publicado vs. evidencia reimportación 10/12/2026</td>
+            <td>Mismo caso que FB_AlarmLatch: diferencia de hash documentada, comportamiento no repetido en reimportación.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="alert alert--warn">
+      <b>Nota:</b> ninguna evidencia acredita uso en instalación real ni certificación industrial. Todas las pruebas se realizaron en CPU virtual (PLCSIM) o en proyectos desechables de TIA Portal.
+    </div>
+  </div>
+</BaseLayout>
+

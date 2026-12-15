@@ -115,7 +115,7 @@ Un resumen honesto de lo que hay.
 
 La tabla completa, con versión y familia de PLC, está en el [catálogo](./CATALOG.md); lo que hay
 de verdad en cada carpeta, en la [matriz de trazabilidad](./MATRIZ-TRAZABILIDAD.md). Hoy hay
-**2 recursos con evidencias de ejecución en simulación** (`fb-alarm-latch` y `fc-escalado`, con fuentes, XML y resultados documentados de compilación V20 y PLCSIM), **5 UDT con un XML escrito a mano que se importa en un proyecto V20 limpio y compila con 0 errores y 0 avisos** y **19 fichas de diseño** sin artefacto. Falta ejecutar los UDT en PLCSIM y repetir la reimportación de los dos bloques probados.
+**2 recursos con evidencias de ejecución en simulación** (`fb-alarm-latch` y `fc-escalado`, con fuentes, XML y resultados documentados de compilación V20 y PLCSIM), **5 UDT con un XML escrito a mano que se importa en un proyecto V20 limpio y compila con 0 errores y 0 avisos** y **19 fichas de diseño** sin artefacto. Falta ejecutar los UDT en PLCSIM. La reimportación limpia de `fb-alarm-latch` y `fc-escalado` se verificó el 2026-12-10; falta repetir las pruebas de comportamiento sobre el proyecto reimportado.
 
 <details open>
 <summary><b>🏷 Tipos de datos (UDT)</b></summary>
@@ -146,7 +146,7 @@ Carpeta: [`bloques-de-funcion/`](./bloques-de-funcion/)
 | [`FB_Hourmeter`](./bloques-de-funcion/fb-hourmeter/) | Contador de horas con persistencia. |
 | [`FB_EdgeCounter`](./bloques-de-funcion/fb-edge-counter/) | Contador de flancos con reset. |
 | [`FB_PulseGen`](./bloques-de-funcion/fb-pulse-gen/) | Generador de pulsos parametrizable (Hz o periodo). |
-| [`FB_AlarmLatch`](./bloques-de-funcion/fb-alarm-latch/) 🏆 | Enclavamiento de alarma con reconocimiento; SCL, XML y evidencias de compilación V20 y ejecución PLCSIM. Reimportación limpia pendiente. |
+| [`FB_AlarmLatch`](./bloques-de-funcion/fb-alarm-latch/) 🏆 | Enclavamiento de alarma con reconocimiento; SCL, XML y evidencias de compilación V20 y ejecución PLCSIM. Reimportación limpia verificada 2026-12-10; repetir pruebas de comportamiento sobre el proyecto reimportado. |
 | [`FB_EstadoMaquina`](./bloques-de-funcion/fb-estado-maquina/) | Diseño de máquina de estados, sin fuente SCL ni prueba en TIA. |
 | [`FB_SecuenciadorPasos`](./bloques-de-funcion/fb-secuenciador-pasos/) | Diseño de secuenciador, sin fuente SCL ni prueba en TIA. |
 | [`FB_ControlPID`](./bloques-de-funcion/fb-control-pid/) | Diseño de regulador PID; contrato de muestreo aún por definir, sin código probado. |
@@ -248,7 +248,7 @@ Enlaces de la comunidad y del fabricante que complementan este repositorio. Se h
 3. **Importa el `.xml` con Openness**: TIA Portal no tiene «Importar» en el árbol para estos archivos. Usa [`tools/import-udt/`](./tools/import-udt/README.md); los 5 UDT entran en un proyecto V20 por defecto y compilan con 0 errores y 0 avisos. Alternativa no comprobada: el espacio de trabajo VCI de V20.
 4. **Prueba en simulación** (PLCSIM o un equipo de pruebas) antes de acercarlo a una instalación real.
 
-> `FB_AlarmLatch` y `FC_Escalado` incluyen XML exportado, pero aún **no consta su reimportación desde cero** en un proyecto limpio. Los 5 UDT sí se han importado desde cero y compilan en V20; no se ha ejecutado su lógica. Los otros 19 no tienen bloque probado: son fichas de diseño sin artefacto. No usar recursos de esta biblioteca en producción sin validación independiente.
+> `FB_AlarmLatch` y `FC_Escalado` incluyen XML exportado y su **reimportación desde cero se verificó el 2026-12-10** en un proyecto V20 limpio (CPU 1513), compilando con 0 errores y 0 avisos. Los 5 UDT sí se han importado desde cero y compilan en V20; no se ha ejecutado su lógica en PLCSIM. Los otros 19 no tienen bloque probado: son fichas de diseño sin artefacto. No usar recursos de esta biblioteca en producción sin validación independiente.
 
 ¿No sabes por dónde empezar? Sigue una [ruta de aprendizaje](docs/rutas/) según tu nivel, consulta el [glosario ES↔EN](docs/glosario.md) cuando un término se te cruce y las [preguntas frecuentes](docs/faq.md) antes de abrir un issue. Para formarte fuera del repo: [vídeos y formación curada](docs/videos.md).
 >
@@ -268,7 +268,7 @@ Convención de carpetas: una carpeta en minúsculas con guiones por recurso (`ud
 
 ## Límites conocidos
 
-- **XML a mano, no exportado**: los 5 UDT llevan un XML escrito a mano que se importa en un proyecto V20 limpio y compila con 0 errores y 0 avisos; no se ha ejecutado la lógica ni probado otra versión. Los 3 XML de `FB_AlarmLatch` y `FC_Escalado` salen de TIA Portal, pero no consta su reimportación desde cero. No se extienden estas evidencias al resto de diseños ni a una máquina real.
+- **XML a mano, no exportado**: los 5 UDT llevan un XML escrito a mano que se importa en un proyecto V20 limpio y compila con 0 errores y 0 avisos; no se ha ejecutado la lógica ni probado otra versión. Los XML de `FB_AlarmLatch` y `FC_Escalado` salen de TIA Portal y su **reimportación desde cero se verificó el 2026-12-10** en un proyecto V20 limpio (CPU 1513), compilando con 0 errores y 0 avisos. No se extienden estas evidencias al resto de diseños ni a una máquina real.
 - Los **ejemplos SCL** de los README son ilustrativos y no se han ejecutado; revisa casos límite (parada, fallo, reset, rangos nulos) antes de copiarlos.
 - Algunas piezas tienen **dependencias o requisitos sin resolver**: `UDT_Alarm` y `Pantalla de Alarmas` necesitan un gestor de alarmas que no se incluye; `plantilla-maquina-simple` indica un panel Basic mientras otros faceplates declaran limitaciones en Basic.
 - Las **plantillas de proyecto** hablan de un archivo de proyecto comprimido, pero el repositorio excluye archivos de proyecto completos (`.gitignore`).

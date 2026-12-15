@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Catalog from '../../../components/Catalog.astro';
+
+
+---
+<BaseLayout
+  title="HMI — Biblioteca — Awesome TIA Portal"
+  description="Faceplates HMI y pantallas para Siemens TIA Portal V20."
+  breadcrumbs={[
+    { label: 'Biblioteca', path: '/biblioteca/' },
+    { label: 'HMI', path: '/biblioteca/hmi/' },
+  ]}
+>
+  <header class="sl-page">
+    <h1>HMI y faceplates</h1>
+    <p>Faceplates vinculados a los UDTs, pantalla de alarmas y plantilla de navegación para paneles Comfort y Unified.</p>
+  </header>
+
+  <Catalog scopeTypes="hmi-faceplate,hmi-pantalla" />
+
+</BaseLayout>
+
+

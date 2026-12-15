@@ -1,0 +1,133 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { toUrl } from '../lib/paths';
+import '../css/custom.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  breadcrumbs?: { label: string; path: string }[];
+  robots?: string;
+}
+
+const {
+  title = 'Awesome TIA Portal',
+  description =
+    'Awesome TIA Portal — Biblioteca curada de piezas reutilizables para Siemens TIA Portal V20',
+  breadcrumbs,
+  robots,
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1420" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {robots && <meta name="robots" content={robots} />}
+    {robots !== 'noindex' && <link rel="canonical" href={`https://iagorobo24-hub.github.io${Astro.url.pathname}`} />}
+    <link rel="icon" type="image/svg+xml" href={toUrl("/logo.svg")} />
+    <script is:inline>
+      (function () {
+        'use strict';
+        try {
+          var html = document.documentElement;
+          var saved = localStorage.getItem('tia-portal-theme');
+          if (saved === 'light') {
+            html.setAttribute('data-theme', 'light');
+          } else if (saved === 'system') {
+            html.removeAttribute('data-theme');
+          } else {
+            // Por defecto: modo oscuro (incluye 'dark' y sin preferencia)
+            html.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    <Header currentPath={Astro.url.pathname} />
+    {breadcrumbs && breadcrumbs.length > 0 && (
+      <nav class="sl-page" style="padding-top:0;padding-bottom:0.4rem;">
+        <Breadcrumbs crumbs={breadcrumbs} />
+      </nav>
+    )}
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      (function () {
+        'use strict';
+        var html = document.documentElement;
+        var saved = localStorage.getItem('tia-portal-theme');
+        var isSystem = saved === 'system';
+        var isLight = saved === 'light';
+        var isDark = saved === 'dark' || saved === null;
+
+        function applyTheme() {
+          var btn = document.getElementById('theme-toggle');
+          var sun = document.getElementById('theme-icon-sun');
+          var moon = document.getElementById('theme-icon-moon');
+          if (isLight) {
+            html.setAttribute('data-theme', 'light');
+            if (btn) btn.setAttribute('aria-label', 'Cambiar a tema oscuro');
+            if (sun) sun.style.display = 'none';
+            if (moon) moon.style.display = 'block';
+          } else if (isDark) {
+            // Modo oscuro: por defecto o seleccionado explícitamente
+            html.setAttribute('data-theme', 'dark');
+            if (btn) btn.setAttribute('aria-label', 'Cambiar a tema sistema');
+            if (sun) sun.style.display = 'block';
+            if (moon) moon.style.display = 'none';
+          } else {
+            // system: el usuario eligió explícitamente 'system'; deja que el CSS decida
+            html.removeAttribute('data-theme');
+            if (btn) btn.setAttribute('aria-label', 'Cambiar a tema claro');
+            if (sun) sun.style.display = 'block';
+            if (moon) moon.style.display = 'none';
+          }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+          applyTheme();
+          var btn = document.getElementById('theme-toggle');
+          if (btn) {
+            btn.onclick = function () {
+              if (isLight) {
+                // light → dark
+                isLight = false; isDark = true; isSystem = false;
+                localStorage.setItem('tia-portal-theme', 'dark');
+              } else if (isDark) {
+                // dark → system
+                isLight = false; isDark = false; isSystem = true;
+                localStorage.setItem('tia-portal-theme', 'system');
+              } else {
+                // system → light
+                isLight = true; isDark = false; isSystem = false;
+                localStorage.setItem('tia-portal-theme', 'light');
+              }
+              applyTheme();
+            };
+          }
+        });
+      })();
+    </script>
+    <!-- Hace focusables las tablas y bloques de código con desplazamiento (regla axe scrollable-region-focusable, WCAG 2.2 AA). -->
+    <script is:inline>
+      (function () {
+        'use strict';
+        document.querySelectorAll('table, pre').forEach(function (t) {
+          if (!t.hasAttribute('tabindex')) {
+            t.setAttribute('tabindex', '0');
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

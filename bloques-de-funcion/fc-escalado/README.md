@@ -113,7 +113,12 @@ Dos decisiones que no son obvias:
 
 1. Descarga el archivo [`FC_Escalado.xml`](FC_Escalado.xml).
 2. En TIA Portal, abre tu proyecto.
-3. En el árbol del proyecto, clic derecho sobre **Bloques de programa** → **Importar** → confirma.
+3. Para importar el XML del FC en V20, usa Openness mediante
+   `PlcSoftware.BlockGroup.Blocks.Import(FileInfo, ImportOptions.None)`.
+   La [evidencia de reimportación del 2026-12-10](evidencia-reimportacion-2026-12-10.json)
+   registra la importación en un proyecto limpio y la compilación sin errores ni avisos.
+   `tools/import-udt/` importa tipos de datos PLC, no FC ni FB; no uses ese lanzador
+   para este bloque. No se acredita un procedimiento de importación XML desde la interfaz.
 4. O, desde un fuente SCL: importa [`FC_Escalado.scl`](FC_Escalado.scl) como fuente externa y
    genera los bloques desde ella.
 
@@ -122,13 +127,17 @@ Dos decisiones que no son obvias:
 ## Ejemplo de uso
 
 ```scl
-// Sensor de pH (0-10V) escalado a 0.0-14.0 pH
-"DB_Proceso".rPH_Reactor := "FC_Escalado"(iValorCrudo := %IW64,
-                                           iRawMin     := 0,
-                                           iRawMax     := 27648,
-                                           rEscalaMin  := 0.0,
-                                           rEscalaMax  := 14.0,
-                                           rEscalado   => "DB_Proceso".rPH_Reactor);
+// Sensor de pH (0-10V) escalado a 0.0-14.0 pH.
+// Ejemplo ilustrativo de llamada a FUNCTION con salida VAR_OUTPUT.
+// No se ha compilado este ejemplo concreto; se incluye para mostrar la interfaz.
+"FC_Escalado"(
+    iValorCrudo := %IW64,
+    iRawMin     := 0,
+    iRawMax     := 27648,
+    rEscalaMin  := 0.0,
+    rEscalaMax  := 14.0,
+    rEscalado   => "DB_Proceso".rPH_Reactor
+);
 ```
 
 ---

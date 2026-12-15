@@ -32,6 +32,7 @@ referenced = load("check_referenced_files", "check-referenced-files.py")
 xml_check = load("validate_xml", "validate-xml.py")
 catalog = load("generate_catalog", "generate_catalog.py")
 matrix = load("generate_matrix", "generate_matrix.py")
+local_links = load("check_local_links", "check-local-links.py")
 
 
 class Fixture(unittest.TestCase):
@@ -170,6 +171,35 @@ class TestMatrixColumns(unittest.TestCase):
 
     def test_sin_evidencia(self) -> None:
         self.assertEqual(matrix.fmt_evidence({"path": "x", "evidence": []}), "—")
+
+
+class TestLocalLinks(Fixture):
+    def write(self, name: str, content: str) -> None:
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+    def test_ignora_dependencias_y_contenido_astro_generado(self) -> None:
+        for folder in ("node_modules/pkg", "prototipo-astro/node_modules/pkg",
+                       "prototipo-astro/src/content/docs", "prototipo-astro/dist",
+                       "prototipo-astro/.astro", "_interno"):
+            self.write(folder + "/README.md", "[roto](/ruta/virtual/)")
+        self.write("README.md", "[ok](./archivo.txt)")
+        self.write("archivo.txt", "ok")
+        self.assertEqual(local_links.check_links(self.root), (1, []))
+
+    def test_no_oculta_enlaces_propios(self) -> None:
+        self.write("README.md", "[roto](./no-existe.md)")
+        self.write("prototipo-astro/scripts/README.md", "[roto](./otro.md)")
+        checked, errors = local_links.check_links(self.root)
+        self.assertEqual(checked, 2)
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any("no-existe.md" in error for error in errors))
+        self.assertTrue(any("otro.md" in error for error in errors))
+
+    def test_enlaces_externos_y_codigo_no_se_tratan_como_archivos(self) -> None:
+        self.write("README.md", "[web](https://example.com)\n[ancla](#a)\n```\n[x](no.md)\n```\n")
+        self.assertEqual(local_links.check_links(self.root), (0, []))
 
 
 if __name__ == "__main__":

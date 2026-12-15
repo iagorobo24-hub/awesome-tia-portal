@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Catalog from '../../../components/Catalog.astro';
+
+
+---
+<BaseLayout
+  title="FB / FC — Biblioteca — Awesome TIA Portal"
+  description="Bloques de función (FB) y funciones (FC) para Siemens TIA Portal V20."
+  breadcrumbs={[
+    { label: 'Biblioteca', path: '/biblioteca/' },
+    { label: 'FB / FC', path: '/biblioteca/fb-fc/' },
+  ]}
+>
+  <header class="sl-page">
+    <h1>Bloques de función (FB / FC)</h1>
+    <p>Bloques que consumen los UDTs: motor, válvula, analógico, escalado, contadores y pulso.</p>
+  </header>
+
+  <Catalog scopeTypes="fb,fc" />
+
+</BaseLayout>
+
+

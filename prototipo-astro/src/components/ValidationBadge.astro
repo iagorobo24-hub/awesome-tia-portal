@@ -1,0 +1,19 @@
+---
+interface Props {
+  status: 'verified' | 'imported' | 'documented' | 'planned' | 'wip';
+}
+
+const { status } = Astro.props;
+
+const badgeConfig: Record<string, { class: string; label: string }> = {
+  verified: { class: 'validation-badge--verified', label: 'Verificado' },
+  imported: { class: 'validation-badge--imported', label: 'Importable' },
+  documented: { class: 'validation-badge--documented', label: 'Documentado' },
+  planned: { class: 'validation-badge--planned', label: 'Planificado' },
+  wip: { class: 'validation-badge--wip', label: 'En curso' },
+};
+
+const config = badgeConfig[status] ?? badgeConfig.documented;
+---
+
+<span class={`validation-badge ${config.class}`}>{config.label}</span>

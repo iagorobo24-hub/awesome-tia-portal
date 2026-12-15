@@ -1,0 +1,236 @@
+---
+// WEB18.2 — Generador de estructuras UDT.
+// Permite definir nombre, campos, tipos, comentarios, orden y valores iniciales.
+// Genera una especificación estructurada y una fuente textual.
+// No es obligatorio generar SimaticML. El resultado es un borrador,
+// no se declara importable sin verificación industrial.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Generador de Estructuras UDT — Herramientas — Awesome TIA Portal"
+  description="Generador de estructuras de tipos de datos de usuario (UDT) para TIA Portal V20. Define campos, tipos, comentarios, orden y valores iniciales."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Generador UDT', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Generador de Estructuras UDT</h1>
+      <p>Defina una estructura de tipo de datos de usuario (UDT) para Siemens TIA Portal V20. Configure campos, tipos, comentarios y valores iniciales. El resultado es un borrador de especificación, pendiente de validación industrial.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Definición de la UDT</h2>
+      <div class="form-grid" style="max-width:620px;">
+        <div class="field">
+          <label>Nombre de la UDT</label>
+          <input type="text" id="udtNombre" value="UDT_Ejemplo" placeholder="Ej. UDT_Motor">
+          <p class="help">Nombre del tipo de datos de usuario.</p>
+        </div>
+        <div class="field">
+          <label>Comentario</label>
+          <input type="text" id="udtComentario" value="" placeholder="Descripción opcional">
+        </div>
+      </div>
+
+      <div class="actions" style="max-width:620px;">
+        <button class="btn-primary" id="btnAgregarCampo">Agregar campo</button>
+        <button class="btn-ghost" id="btnLimpiarCampos">Limpiar campos</button>
+        <button class="btn-primary" id="btnGenerarUDT" style="margin-top:1rem;">Generar especificación UDT</button>
+      </div>
+
+      <div id="camposContainer"></div>
+
+      <div class="result-row" id="resultadoUDT" style="display:none;margin-top:1rem;">
+        <div class="result-box">
+          <div class="result-label">Especificación estructurada (JSON)</div>
+          <div class="result-value" id="resUDTJson" style="font-family:monospace;font-size:0.8rem;white-space:pre-wrap;max-width:100%;overflow:auto;background:#1e1e1e;color:#d4d4d4;padding:1rem;border-radius:4px;">—</div>
+        </div>
+      </div>
+      <div class="result-row" id="resultadoUDTText" style="display:none;margin-top:1rem;">
+        <div class="result-box">
+          <div class="result-label">Fuente textual (estructura UDT)</div>
+          <div class="result-value" id="resUDTText" style="font-family:monospace;font-size:0.8rem;white-space:pre-wrap;max-width:100%;overflow:auto;background:#1e1e1e;color:#d4d4d4;padding:1rem;border-radius:4px;">—</div>
+        </div>
+      </div>
+      <div class="actions" style="max-width:620px;">
+        <button class="btn-ghost" id="btnCopiarUDTJson" style="display:none;">Copiar JSON</button>
+        <button class="btn-ghost" id="btnCopiarUDTText" style="display:none;">Copiar fuente textual</button>
+      </div>
+
+      <div class="alert alert--info" id="alertaUDT" style="display:none;margin-top:1rem;">
+        <b>Borrador:</b> este resultado es un borrador de especificación UDT. No se declara importable en TIA Portal sin verificación industrial. No se genera SimaticML automáticamente.
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Tipos de datos soportados</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr><th>Tipo</th><th>Descripción</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>BOOL</td><td>Booleano (verdadero/falso)</td></tr>
+          <tr><td>BYTE</td><td>8 bits, sin signo</td></tr>
+          <tr><td>WORD</td><td>16 bits, sin signo</td></tr>
+          <tr><td>DWORD</td><td>32 bits, sin signo</td></tr>
+          <tr><td>SINT</td><td>8 bits, con signo</td></tr>
+          <tr><td>INT</td><td>16 bits, con signo</td></tr>
+          <tr><td>DINT</td><td>32 bits, con signo</td></tr>
+          <tr><td>REAL</td><td>Punto flotante 32 bits</td></tr>
+          <tr><td>TIME</td><td>Tiempo (resolución 1 ms)</td></tr>
+          <tr><td>DATE</td><td>Fecha</td></tr>
+          <tr><td>TIME_OF_DAY</td><td>Hora del día</td></tr>
+          <tr><td>STRING</td><td>Cadena de caracteres</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script is:inline>
+    let contadorCampos = 0;
+    const campos = [];
+
+    function leerTexto(id) {
+      const e = document.getElementById(id);
+      if (!e) return '';
+      return e.value.trim();
+    }
+
+    function agregarCampo() {
+      const id = 'campo_' + contadorCampos++;
+      const div = document.createElement('div');
+      div.className = 'campo-fila';
+      div.style.display = 'flex';
+      div.style.gap = '0.5rem';
+      div.style.marginBottom = '0.5rem';
+      div.style.flexWrap = 'wrap';
+      div.id = id;
+
+      const inputNombre = document.createElement('input');
+      inputNombre.type = 'text';
+      inputNombre.className = 'campo-nombre';
+      inputNombre.placeholder = 'Nombre';
+      inputNombre.style = 'flex:1;padding:0.5rem;';
+      div.appendChild(inputNombre);
+      const selectTipo = document.createElement('select');
+      selectTipo.className = 'campo-tipo';
+      selectTipo.setAttribute('aria-label', 'Tipo de dato del campo');
+      selectTipo.style = 'padding:0.5rem;';
+      ['BOOL','BYTE','WORD','DWORD','SINT','INT','DINT','REAL','TIME','DATE','TIME_OF_DAY','STRING'].forEach(t => {
+        const o = document.createElement('option');
+        o.value = t;
+        o.textContent = t;
+        selectTipo.appendChild(o);
+      });
+      div.appendChild(selectTipo);
+      const inputValor = document.createElement('input');
+      inputValor.type = 'text';
+      inputValor.className = 'campo-valor';
+      inputValor.placeholder = 'Valor inicial';
+      inputValor.style = 'flex:1;padding:0.5rem;';
+      div.appendChild(inputValor);
+      const inputComentario = document.createElement('input');
+      inputComentario.type = 'text';
+      inputComentario.className = 'campo-comentario';
+      inputComentario.placeholder = 'Comentario';
+      inputComentario.style = 'flex:1;padding:0.5rem;';
+      div.appendChild(inputComentario);
+      const btnElim = document.createElement('button');
+      btnElim.type = 'button';
+      btnElim.className = 'btn-ghost eliminar-campo';
+      btnElim.title = 'Eliminar campo';
+      btnElim.textContent = '\u00D7';
+      div.appendChild(btnElim);
+
+      div.querySelector('.eliminar-campo').addEventListener('click', () => {
+        div.remove();
+        const idx = campos.findIndex(c => c.id === id);
+        if (idx !== -1) campos.splice(idx, 1);
+      });
+
+      document.getElementById('camposContainer').appendChild(div);
+    }
+
+    function generarUDT() {
+      const nombre = leerTexto('udtNombre');
+      const comentario = leerTexto('udtComentario');
+      const resJson = document.getElementById('resUDTJson');
+      const resText = document.getElementById('resUDTText');
+      const resBox = document.getElementById('resultadoUDT');
+      const resBoxText = document.getElementById('resultadoUDTText');
+      const btnJson = document.getElementById('btnCopiarUDTJson');
+      const btnText = document.getElementById('btnCopiarUDTText');
+      const alerta = document.getElementById('alertaUDT');
+
+      resJson.textContent='';resText.textContent='';resBox.style.display='none';resBoxText.style.display='none';btnJson.style.display='none';btnText.style.display='none';alerta.style.display='none';
+      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(nombre)) {
+        alert('El nombre de la UDT es obligatorio.');
+        return;
+      }
+
+      const listaCampos = [];
+      document.querySelectorAll('.campo-fila').forEach(fila => {
+        const nombreCampo = fila.querySelector('.campo-nombre').value.trim();
+        const tipo = fila.querySelector('.campo-tipo').value;
+        const valor = fila.querySelector('.campo-valor').value.trim();
+        const coment = fila.querySelector('.campo-comentario').value.trim();
+        if (!nombreCampo) return;
+        listaCampos.push({ nombre: nombreCampo, tipo, valor, comentario: coment });
+      });
+
+      if (listaCampos.length === 0) {
+        alert('Agregue al menos un campo.');
+        return;
+      }
+
+      if(listaCampos.some(c=>!/^[A-Za-z_][A-Za-z0-9_]*$/.test(c.nombre)) || new Set(listaCampos.map(c=>c.nombre.toLowerCase())).size!==listaCampos.length){alert('Nombres de campos invalidos o duplicados.');return;}
+      const udt = {
+        nombre,
+        comentario,
+        fecha: new Date().toISOString(),
+        version: '0.1',
+        estado: 'borrador',
+        campos: listaCampos,
+      };
+
+      resJson.textContent = JSON.stringify(udt, null, 2);
+      resBox.style.display = 'block';
+      btnJson.style.display = 'inline-block';
+
+      // Fuente textual tipo UDT de TIA Portal
+      let text = `TYPE "${nombre}" :\n  STRUCT\n`;
+      listaCampos.forEach((c, i) => {
+        const coma = ';';
+        text += `    ${c.nombre} : ${c.tipo}`;
+        if (c.valor) text += ` := ${c.valor}`;
+        text += coma;
+        if (c.comentario) text += ' // '+c.comentario;
+        text += '\n';
+      });
+      text += `  END_STRUCT;\nEND_TYPE\n`;
+      resText.textContent = text;
+      resBoxText.style.display = 'block';
+      btnText.style.display = 'inline-block';
+      alerta.style.display = 'block';
+    }
+
+    function limpiarCampos() {
+      const cc = document.getElementById('camposContainer');
+      while (cc.firstChild) cc.removeChild(cc.firstChild);
+      campos.length = 0;
+      contadorCampos = 0;
+    }
+
+    document.getElementById('btnAgregarCampo').addEventListener('click', agregarCampo);
+    document.getElementById('btnLimpiarCampos').addEventListener('click', limpiarCampos);
+    document.getElementById('btnGenerarUDT').addEventListener('click', generarUDT);
+    document.getElementById('btnCopiarUDTJson').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('resUDTJson').textContent);
+    });
+    document.getElementById('btnCopiarUDTText').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('resUDTText').textContent);
+    });
+
+    // Agregar un campo inicial
+    agregarCampo();
+  </script>
+</BaseLayout>
+

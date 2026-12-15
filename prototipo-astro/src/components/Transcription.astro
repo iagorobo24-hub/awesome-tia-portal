@@ -1,0 +1,32 @@
+---
+// Componente: Transcripción de contenido audiovisual (WEB13.4).
+// - Bloque de transcripción ampliable, accesible por teclado.
+// - Nunca es el único medio de transmitir instrucciones (complemento).
+interface Props {
+  content: string;
+  label?: string;
+  open?: boolean;
+}
+const { content, label = 'Transcripción', open = false } = Astro.props;
+const btnId = `transcription-toggle-${Math.random().toString(36).slice(2)}`;
+const panelId = `transcription-panel-${Math.random().toString(36).slice(2)}`;
+---
+<section class="transcription" style="margin:var(--sl-space-4) 0;border:1px solid var(--sl-color-medium);border-radius:var(--sl-radius);background:var(--sl-color-dark);overflow:hidden;">
+  <button
+    id={btnId}
+    class="transcription__toggle"
+    aria-expanded={open}
+    aria-controls={panelId}
+    style="width:100%;display:flex;align-items:center;gap:var(--sl-space-2);background:transparent;border:none;padding:var(--sl-space-2) var(--sl-space-3);font-weight:700;color:var(--sl-color-accent);cursor:pointer;text-align:left;font-size:0.9rem;"
+  >
+    <span>{open ? 'Ocultar' : 'Mostrar'} {label}</span>
+    <span aria-hidden="true" style="font-size:0.8rem;">{open ? '▾' : '▸'}</span>
+  </button>
+  <div id={panelId} hidden={!open} style="padding:var(--sl-space-3);font-size:0.9rem;color:var(--sl-color-light);line-height:1.7;white-space:pre-wrap;outline:none;">
+    {content}
+  </div>
+</section>
+
+<style>
+  .transcription__toggle:focus-visible { outline: 2px solid var(--sl-color-actions); outline-offset: 2px; }
+</style>

@@ -1,0 +1,418 @@
+---
+import { getCollection } from 'astro:content';
+import ResourceCard from './ResourceCard.astro';
+import downloadsManifest from '../assets/downloads-manifest.json';
+
+// Catálogo interactivo de recursos (WEB07).
+// Filtros, ordenado, vistas tarjeta/tabla y persistencia de estado en la URL.
+// `scopeTypes` (opcional, separadas por coma) acota una categoría (p.ej. fb-fc).
+interface Props {
+  scopeTypes?: string;
+}
+
+const { scopeTypes = '' } = Astro.props;
+const docs: any = await getCollection('docs');
+
+const typeLabels: Record<string, string> = {
+  udt: 'Tipos de datos (UDT)',
+  fb: 'Bloques de función (FB)',
+  fc: 'Funciones (FC)',
+  ob: 'Bloques de organización (OB)',
+  'hmi-faceplate': 'Faceplates HMI',
+  'hmi-pantalla': 'Pantallas HMI',
+  plantilla: 'Plantillas de proyecto',
+  otro: 'Otros',
+};
+
+const statusLabels: Record<string, string> = {
+  verified: 'Verificado',
+  imported: 'Importable',
+  documented: 'Documentado',
+  planned: 'Planificado',
+  wip: 'En curso',
+};
+
+const levelLabels: Record<string, string> = {
+  basico: 'Básico',
+  medio: 'Medio',
+  avanzado: 'Avanzado',
+};
+
+const catalogUrl = new URL(Astro.request.url);
+const initialSearch = (catalogUrl.searchParams.get('q') ?? '').toLowerCase();
+const urlType = catalogUrl.searchParams.get('type') ?? '';
+const initialStatus = catalogUrl.searchParams.get('status') ?? '';
+const initialLevel = catalogUrl.searchParams.get('level') ?? '';
+const initialArtifact = catalogUrl.searchParams.get('artifact') ?? '';
+const initialTiaVersion = catalogUrl.searchParams.get('tia') ?? '';
+const initialPlcFamily = catalogUrl.searchParams.get('plc') ?? '';
+const initialSort = catalogUrl.searchParams.get('sort') ?? 'name';
+const initialView = catalogUrl.searchParams.get('view') ?? 'cards';
+
+const types: string[] = [...new Set(docs.map((d) => String(d.data.type ?? 'otro')) as string[])].sort();
+const statuses: string[] = [...new Set(docs.map((d) => String(d.data.status ?? 'documented')) as string[])].sort();
+const levels: string[] = [...new Set(docs.map((d) => String(d.data.level ?? 'documented')) as string[])].sort();
+const tiaVersions: string[] = [...new Set(docs.map((d) => String(d.data.tia_version ?? '')).filter(Boolean) as string[])].sort();
+const plcFamilies: string[] = [...new Set(docs.flatMap((d) => (d.data.plc_family ?? []).map(String)) as string[])].sort();
+
+// Artefactos publicados: slugs que tienen entrada en el manifiesto de descargas
+// (generado deterministicamente en el prebuild desde las carpetas originales).
+const manifest: Record<string, unknown> = downloadsManifest ?? {};
+const artifactSlugs: Set<string> = new Set(Object.keys(manifest));
+
+// Doc elegibles para esta vista (ámbito de categoría si procede).
+const scopeList = scopeTypes ? scopeTypes.split(',').map((s) => s.trim()).filter(Boolean) : [];
+let eligibleDocs = docs;
+if (scopeList.length) {
+  eligibleDocs = docs.filter((d) => scopeList.includes(d.data.type ?? ''));
+}
+
+// Si no hay type en URL pero hay ámbito de categoría de un solo tipo, lo preselecciona.
+const effectiveInitialType = urlType || (scopeList.length === 1 ? scopeList[0] : '');
+
+function sortDocs(list: typeof docs, sort: string) {
+  return [...list].sort((a, b) => {
+    const A = a.data; const B = b.data;
+    if (sort === 'name') return String(A.name ?? '').localeCompare(String(B.name ?? ''));
+    if (sort === 'type') return String(A.type ?? '').localeCompare(String(B.type ?? ''));
+    if (sort === 'status') return String(A.status ?? '').localeCompare(String(B.status ?? ''));
+    return 0;
+  });
+}
+const sortedDocs = sortDocs(eligibleDocs, initialSort);
+
+function matches(
+  doc: typeof docs[number],
+  q: string,
+  type: string,
+  status: string,
+  level: string,
+  artifact: string,
+  tiaVersion: string,
+  plcFamily: string,
+) {
+  const text = ((doc.data.name ?? '') + ' ' + (doc.data.description ?? '') + ' ' + (doc.data.tags ?? []).join(' ')).toLowerCase();
+  if (q && !text.includes(q)) return false;
+  if (type && (doc.data.type ?? '') !== type) return false;
+  if (status && (doc.data.status ?? '') !== status) return false;
+  if (level && (doc.data.level ?? '') !== level) return false;
+  if (artifact === 'yes' && !artifactSlugs.has(doc.slug)) return false;
+  if (artifact === 'no' && artifactSlugs.has(doc.slug)) return false;
+  if (tiaVersion && String(doc.data.tia_version ?? '') !== tiaVersion) return false;
+  if (plcFamily && !(doc.data.plc_family ?? []).includes(plcFamily)) return false;
+  return true;
+}
+const initialFiltered = sortedDocs.filter((d) =>
+  matches(d, initialSearch, effectiveInitialType, initialStatus, initialLevel, initialArtifact, initialTiaVersion, initialPlcFamily),
+);
+---
+
+<div class="catalog" id="catalog" data-scope-types={scopeTypes}>
+  <div class="catalog-toolbar">
+    <div class="toolbar-left">
+      <label for="cat-search">Buscar</label>
+      <input type="search" id="cat-search" placeholder="Nombre, etiqueta, tipo…" value={initialSearch} />
+      <label for="cat-type">Tipo</label>
+      <select id="cat-type">
+        <option value="">Todos</option>
+        {types.map((t) => (
+          <option value={t} selected={t === effectiveInitialType}>{typeLabels[t] ?? t}</option>
+        ))}
+      </select>
+      <label for="cat-status">Estado</label>
+      <select id="cat-status">
+        <option value="">Todos</option>
+        {statuses.map((s) => (
+          <option value={s} selected={s === initialStatus}>{statusLabels[s] ?? s}</option>
+        ))}
+      </select>
+      <label for="cat-level">Nivel</label>
+      <select id="cat-level">
+        <option value="">Todos</option>
+        {levels.map((l) => (
+          <option value={l} selected={l === initialLevel}>{levelLabels[l] ?? l}</option>
+        ))}
+      </select>
+      <label for="cat-tia">Versión TIA</label>
+      <select id="cat-tia">
+        <option value="">Todas</option>
+        {tiaVersions.map((v) => (
+          <option value={v} selected={v === initialTiaVersion}>{v}</option>
+        ))}
+      </select>
+      <label for="cat-plc">Familia PLC</label>
+      <select id="cat-plc">
+        <option value="">Todas</option>
+        {plcFamilies.map((f) => (
+          <option value={f} selected={f === initialPlcFamily}>{f}</option>
+        ))}
+      </select>
+      <label for="cat-artifact">Artefactos</label>
+      <select id="cat-artifact">
+        <option value="">Todos</option>
+        <option value="yes" selected={initialArtifact === 'yes'}>Descargables</option>
+        <option value="no" selected={initialArtifact === 'no'}>Sin artefactos</option>
+      </select>
+    </div>
+    <div class="toolbar-right">
+      <label for="cat-sort">Ordenar</label>
+      <select id="cat-sort">
+        <option value="name" selected={initialSort === 'name'}>Nombre</option>
+        <option value="type" selected={initialSort === 'type'}>Tipo</option>
+        <option value="status" selected={initialSort === 'status'}>Estado</option>
+      </select>
+      <div class="view-toggle" role="group" aria-label="Vista">
+        <button id="cat-view-cards" class={initialView === 'cards' ? 'active' : undefined} title="Tarjetas">┃┃</button>
+        <button id="cat-view-table" class={initialView === 'table' ? 'active' : undefined} title="Tabla">≡</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cat-summary" class="catalog-summary">
+    {initialFiltered.length} recurso{initialFiltered.length !== 1 ? 's' : ''}
+  </div>
+
+  <!-- Vista tarjetas -->
+  <div id="cat-cards-view" class="catalog-cards">
+    {initialFiltered.map((doc) => (
+      <ResourceCard
+        name={doc.data.name ?? doc.slug}
+        folder={doc.slug}
+        type={doc.data.type}
+        status={doc.data.status}
+        level={doc.data.level}
+        description={doc.data.description ?? doc.data.title}
+        tia_version={doc.data.tia_version}
+        plc_family={doc.data.plc_family}
+        tags={doc.data.tags}
+        href={`/biblioteca/ficha/${doc.slug}/`}
+        data-type={doc.data.type ?? 'otro'}
+        data-status={doc.data.status ?? 'documented'}
+        data-level={doc.data.level ?? ''}
+        data-tags={(doc.data.tags ?? []).join(' ')}
+        data-name={(doc.data.name ?? doc.slug).toLowerCase()}
+        data-description={(doc.data.description ?? doc.data.title).toLowerCase()}
+        data-tia-version={String(doc.data.tia_version ?? '')}
+        data-plc-family={(doc.data.plc_family ?? []).join(' ')}
+        artifact={artifactSlugs.has(doc.slug) ? 'yes' : 'no'}
+      />
+    ))}
+    {initialFiltered.length === 0 && (
+      <div class="empty-state">
+        <span class="empty-icon">🔍</span>
+        <h3>No se encontraron recursos</h3>
+        <p>Prueba con otro término de filtro o limpia los filtros actuales.</p>
+      </div>
+    )}
+  </div>
+
+  <!-- Vista tabla -->
+  <div id="cat-table-view" class="catalog-table-view" style="display:none;">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>Recurso</th>
+          <th>Tipo</th>
+          <th>Estado</th>
+          <th>Nivel</th>
+          <th>TIA</th>
+          <th>PLC</th>
+          <th>Etiquetas</th>
+        </tr>
+      </thead>
+      <tbody>
+        {initialFiltered.map((doc) => (
+          <tr
+            data-type={doc.data.type ?? 'otro'}
+            data-status={doc.data.status ?? 'documented'}
+            data-level={doc.data.level ?? ''}
+            data-tags={(doc.data.tags ?? []).join(' ')}
+            data-name={(doc.data.name ?? doc.slug).toLowerCase()}
+            data-description={(doc.data.description ?? doc.data.title).toLowerCase()}
+            data-tia-version={String(doc.data.tia_version ?? '')}
+            data-plc-family={(doc.data.plc_family ?? []).join(' ')}
+            data-artifact={artifactSlugs.has(doc.slug) ? 'yes' : 'no'}
+          >
+            <td><a href={`/biblioteca/ficha/${doc.slug}/`}>{doc.data.name ?? doc.slug}</a></td>
+            <td>{typeLabels[doc.data.type ?? ''] ?? (doc.data.type ?? '')}</td>
+            <td><span class={`validation-badge ${{
+              verified: 'validation-badge--verified',
+              imported: 'validation-badge--imported',
+              documented: 'validation-badge--documented',
+              planned: 'validation-badge--planned',
+              wip: 'validation-badge--wip',
+            }[doc.data.status ?? 'documented'] ?? 'validation-badge--documented'}`}>
+              {statusLabels[doc.data.status ?? 'documented'] ?? (doc.data.status ?? '')}
+            </span></td>
+            <td>{levelLabels[doc.data.level ?? ''] ?? (doc.data.level ?? '')}</td>
+            <td>{doc.data.tia_version ?? '—'}</td>
+            <td>{doc.data.plc_family?.join(' / ') ?? '—'}</td>
+            <td>{(doc.data.tags ?? []).join(', ')}</td>
+          </tr>
+        ))}
+        {initialFiltered.length === 0 && (
+          <tr><td colspan="7" class="empty-state" style="padding:var(--sl-space-5);">No se encontraron recursos.</td></tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    'use strict';
+    const container = document.getElementById('catalog');
+    const scopeTypes = container ? (container.dataset.scopeTypes ?? '') : '';
+    const scopeList = scopeTypes ? scopeTypes.split(',').map((s) => s.trim()).filter(Boolean) : [];
+    const cardsView = document.getElementById('cat-cards-view');
+    const tableView = document.getElementById('cat-table-view');
+    const btnCards = document.getElementById('cat-view-cards');
+    const btnTable = document.getElementById('cat-view-table');
+    const summary = document.getElementById('cat-summary');
+    const searchInput = document.getElementById('cat-search');
+    const selType = document.getElementById('cat-type');
+    const selStatus = document.getElementById('cat-status');
+    const selLevel = document.getElementById('cat-level');
+    const selTia = document.getElementById('cat-tia');
+    const selPlc = document.getElementById('cat-plc');
+    const selArtifact = document.getElementById('cat-artifact');
+    const selSort = document.getElementById('cat-sort');
+
+    const cards = cardsView ? Array.from(cardsView.querySelectorAll('.resource-card')) : [];
+    const rows = tableView ? Array.from(tableView.querySelectorAll('tbody tr[data-name]')) : [];
+
+    function setView(view) {
+      if (!cardsView || !tableView || !btnCards || !btnTable) return;
+      if (view === 'table') {
+        cardsView.style.display = 'none';
+        tableView.style.display = '';
+        btnCards.classList.remove('active');
+        btnTable.classList.add('active');
+      } else {
+        cardsView.style.display = '';
+        tableView.style.display = 'none';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+      }
+    }
+
+    function updateURL(params) {
+      const url = new URL(window.location);
+      Object.entries(params).forEach(([k, v]) => { if (v === '') url.searchParams.delete(k); else url.searchParams.set(k, v); });
+      const path = url.pathname + url.search + url.hash;
+      if(path !== location.pathname+location.search+location.hash) history.pushState({}, '', path);
+    }
+
+    function render(syncURL=true) {
+      const q = (searchInput ? searchInput.value : '').toLowerCase();
+      const type = selType ? selType.value : '';
+      const status = selStatus ? selStatus.value : '';
+      const level = selLevel ? selLevel.value : '';
+      const artifact = selArtifact ? selArtifact.value : '';
+      const tiaVersion = selTia ? selTia.value : '';
+      const plcFamily = selPlc ? selPlc.value : '';
+      const sort = selSort ? selSort.value : 'name';
+
+      if(syncURL === true) updateURL({
+        q, type, status, level, artifact, tiaVersion, plcFamily, sort,
+        view: (btnTable && btnTable.classList.contains('active')) ? 'table' : 'cards',
+      });
+
+      const items = cards.map((card) => ({
+        el: card,
+        name: card.dataset.name ?? '',
+        description: card.dataset.description ?? '',
+        type: card.dataset.type ?? '',
+        status: card.dataset.status ?? '',
+        level: card.dataset.level ?? '',
+        tia: card.dataset.tiaVersion ?? '',
+        plc: card.dataset.plcFamily ?? '',
+        artifact: card.dataset.artifact ?? '',
+        tags: card.dataset.tags ?? '',
+      }));
+
+      items.forEach((it) => {
+        const scopeMatch = scopeList.length ? scopeList.includes(it.type) : true;
+        const match =
+          scopeMatch &&
+          (!q || it.name.includes(q) || it.description.includes(q) || it.tags.includes(q)) &&
+          (!type || it.type === type) &&
+          (!status || it.status === status) &&
+          (!level || it.level === level) &&
+          (!artifact || it.artifact === artifact) &&
+          (!tiaVersion || it.tia === tiaVersion) &&
+          (!plcFamily || it.plc.split(' ').includes(plcFamily));
+        it.el.style.display = match ? '' : 'none';
+      });
+
+      rows.forEach((row) => {
+        const scopeMatch = scopeList.length ? scopeList.includes(row.dataset.type ?? '') : true;
+        const match =
+          scopeMatch &&
+          (!q || (row.dataset.name ?? '').includes(q) || (row.dataset.description ?? '').includes(q) || (row.dataset.tags ?? '').includes(q)) &&
+          (!type || row.dataset.type === type) &&
+          (!status || row.dataset.status === status) &&
+          (!level || row.dataset.level === level) &&
+          (!artifact || row.dataset.artifact === artifact) &&
+          (!tiaVersion || row.dataset.tiaVersion === tiaVersion) &&
+          (!plcFamily || (row.dataset.plcFamily ?? '').split(' ').includes(plcFamily));
+        row.style.display = match ? '' : 'none';
+      });
+
+      const activeCount = (btnTable && btnTable.classList.contains('active'))
+        ? rows.filter((row) => row.style.display !== 'none').length
+        : cards.filter((card) => card.style.display !== 'none').length;
+      if (summary) summary.textContent = activeCount + ' recurso' + (activeCount !== 1 ? 's' : '') + (activeCount === 0 ? '' : ' encontrado' + (activeCount !== 1 ? 's' : ''));
+
+      function cmp(a,b){const key=sort==='type'?'type':sort==='status'?'status':'name';return (a.dataset[key]||'').localeCompare(b.dataset[key]||'')||(a.dataset.name||'').localeCompare(b.dataset.name||'');}
+      if(cardsView) [...cards].sort(cmp).forEach(el=>cardsView.appendChild(el));
+      if(tableView&&rows.length) [...rows].sort(cmp).forEach(el=>rows[0].parentElement.appendChild(el));
+      const empty = cardsView ? cardsView.querySelector('.empty-state') : null;
+      if (empty && activeCount > 0) empty.remove();
+      if (empty === null && cardsView && activeCount === 0 && cardsView.style.display !== 'none') {
+        const div = document.createElement('div');
+        div.className = 'empty-state';
+        const icon = document.createElement('span');
+        icon.className = 'empty-icon';
+        icon.textContent = '🔍';
+        div.appendChild(icon);
+        const h3 = document.createElement('h3');
+        h3.textContent = 'No se encontraron recursos';
+        div.appendChild(h3);
+        const p = document.createElement('p');
+        p.textContent = 'Prueba con otro término de filtro o limpia los filtros actuales.';
+        div.appendChild(p);
+        cardsView.appendChild(div);
+      }
+      const tableEmpty = tableView ? tableView.querySelector('tbody tr td[colspan]') : null;
+      if (tableView && tableView.style.display !== 'none') {
+        if (activeCount === 0 && !tableEmpty) {
+          const tbody = tableView.querySelector('tbody');
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 7;
+          td.className = 'empty-state';
+          td.style.padding = 'var(--sl-space-5)';
+          td.textContent = 'No se encontraron recursos.';
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+        } else if (activeCount > 0 && tableEmpty) {
+          tableEmpty.closest('tr')?.remove();
+        }
+      }
+    }
+
+    const inputs = [searchInput, selType, selStatus, selLevel, selTia, selPlc, selArtifact, selSort].filter(Boolean);
+    inputs.forEach((input) => input.addEventListener('change', () => render()));
+    searchInput.addEventListener('input', () => render());
+    btnCards.addEventListener('click', () => { setView('cards'); render(); });
+    btnTable.addEventListener('click', () => { setView('table'); render(); });
+
+    function restore(){
+      const q = new URLSearchParams(location.search);
+      for(const [key,el,def] of [['q',searchInput,''],['type',selType,scopeList.length===1?scopeList[0]:''],['status',selStatus,''],['level',selLevel,''],['artifact',selArtifact,''],['tiaVersion',selTia,''],['plcFamily',selPlc,''],['sort',selSort,'name']]) if(el){el.value=q.get(key)??def;if(el.tagName==='SELECT'&&el.selectedIndex<0)el.value=def;}
+      setView(q.get('view')==='table'?'table':'cards');render(false);
+    }
+    window.addEventListener('popstate',restore);restore();
+  })();
+</script>

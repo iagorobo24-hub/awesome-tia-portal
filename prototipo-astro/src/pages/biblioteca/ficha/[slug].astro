@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Ficha from '../../../components/Ficha.astro';
+
+/**
+ * Generacion estatica de las 26 fichas tecnicas (WEB08 / R03).
+ * Exporta una ruta por documento de la coleccion 'docs', usando el slug
+ * como identificador estable y canonical.
+ */
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((doc) => ({
+    params: { slug: doc.slug },
+    props: { data: doc.data },
+  }));
+}
+
+const slug = Astro.params.slug ?? '';
+
+interface Props {
+  data: Record<string, any>;
+}
+
+const { data } = Astro.props;
+
+// Renderizar el contenido markdown del documento original (FIX01).
+const docs = await getCollection('docs');
+const doc = docs.find((d) => d.slug === slug);
+
+if (!doc) {
+  // Slug no cubierto por getStaticPaths: destino 404 del portal.
+  return Astro.redirect('/404.html?from=' + encodeURIComponent('/biblioteca/ficha/' + slug + '/'));
+}
+
+const { Content } = await doc.render();
+
+const breadcrumbs = [
+  { label: 'Biblioteca', path: '/biblioteca/' },
+  { label: data.type === 'udt' ? 'UDT' : data.type === 'ob' ? 'OB' : data.type === 'plantilla' ? 'Plantillas' : 'Recursos', path: '/biblioteca/' },
+  { label: data.name ?? slug, path: '' },
+];
+---
+<BaseLayout
+  title={(data.name ?? slug) + ' — Ficha técnica — Awesome TIA Portal'}
+  description={data.description ?? data.title}
+  breadcrumbs={breadcrumbs}
+>
+  <Ficha data={data} slug={slug} Content={Content} />
+</BaseLayout>
+

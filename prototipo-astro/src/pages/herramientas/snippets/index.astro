@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Snippets SCL — Awesome TIA Portal"
+  description="Catálogo de fragmentos de código SCL reutilizables para Siemens TIA Portal V20: bloques de función, bloques de organización y patrones de programación."
+  breadcrumbs={[{ label: 'Herramientas', path: '/herramientas/' }, { label: 'Snippets SCL', path: '/herramientas/snippets/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Snippets SCL</h1>
+      <p>Fragmentos de código SCL (Structured Control Language) reutilizables para bloques de función (FB/FC) y bloques de organización (OB) en Siemens TIA Portal V20.</p>
+    </header>
+
+    <section>
+      <h2>Catálogo de Snippets</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <span class="cat-icon">🔔</span>
+          <h3>Enclavamiento de alarma</h3>
+          <p>Patrono de enclavamiento de alarma con reconocimiento y petición de sirena, basado en FB_AlarmLatch.</p>
+          <div class="cat-meta"><span>FB</span><span>V20</span><span>Verificado</span></div>
+        </div>
+        <div class="category-card">
+          <span class="cat-icon">📊</span>
+          <h3>Escalado lineal</h3>
+          <p>Escalado de valor analógico crudo a unidades de ingeniería, basado en FC_Escalado.</p>
+          <div class="cat-meta"><span>FC</span><span>V20</span><span>Verificado</span></div>
+        </div>
+        <div class="category-card" style="opacity:0.6;pointer-events:none;">
+          <span class="cat-icon">🔧</span>
+          <h3>Control de motor</h3>
+          <p>Patrono de control de motor con marcha/paro y confirmación.</p>
+          <div class="cat-meta"><span>FB</span><span>V20</span><span>Diseño</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Clasificación</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <td>Snippet</td>
+            <td>Tipo de bloque</td>
+            <td>Versión TIA</td>
+            <td>Estado de validación</td>
+            <td>Recurso origen</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Enclavamiento de alarma</td>
+            <td>FB</td>
+            <td>V20</td>
+            <td><span class="validation-badge validation-badge--verified">Verificado</span></td>
+            <td><a href="/biblioteca/ficha/fb-alarmlatch/" class="btn-outline" style="font-size:0.75rem;">FB_AlarmLatch</a></td>
+          </tr>
+          <tr>
+            <td>Escalado lineal</td>
+            <td>FC</td>
+            <td>V20</td>
+            <td><span class="validation-badge validation-badge--verified">Verificado</span></td>
+            <td><a href="/biblioteca/ficha/fc-escalado/" class="btn-outline" style="font-size:0.75rem;">FC_Escalado</a></td>
+          </tr>
+          <tr>
+            <td>Control de motor</td>
+            <td>FB</td>
+            <td>V20</td>
+            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
+            <td><a href="/biblioteca/ficha/fb-motor/" class="btn-outline" style="font-size:0.75rem;">FB_Motor</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="alert alert--warn">
+      <b>Nota:</b> los snippets son fragmentos de código ilustrativos extraídos de los recursos verificados. Antes de usarlos en un proyecto real, revise el código completo, compile en TIA Portal V20 y valide en el entorno destino.
+    </div>
+  </div>
+</BaseLayout>
+

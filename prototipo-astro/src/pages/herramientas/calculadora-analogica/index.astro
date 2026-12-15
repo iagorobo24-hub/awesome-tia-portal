@@ -1,0 +1,585 @@
+---
+// WEB17.2 — Calculadora de escalado analógico (relacionada con FC_Escalado).
+// Implementa el algoritmo real documentado en bloques-de-funcion/fc-escalado/FC_Escalado.scl.
+//   EscalaMin + ((Raw - RawMin) / (RawMax - RawMin)) * (EscalaMax - EscalaMin)
+// con las restas y la division hechas en REAL, conversion INT->REAL antes de restar,
+// y proteccion contra division por cero (devuelve EscalaMin si RawMax = RawMin).
+// No satura: permite extrapolacion fuera del rango configurado.
+//
+// Lógica de cálculo importada desde src/lib/math/scaling.js (funciones puras,
+// probadas independientemente con node --test).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  escalar,
+  escalarInverso,
+  generarPuntosGrafica,
+  esIntValido,
+  INT_MIN,
+  INT_MAX,
+} from '../../../lib/math/scaling.js';
+---
+<BaseLayout
+  title="Calculadora de Escalado Analógico — Herramientas — Awesome TIA Portal"
+  description="Calculadora de escalado lineal de valor analógico crudo a unidades de ingeniería, basada en el algoritmo real de FC_Escalado para Siemens TIA Portal V20."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Calculadora analógica', path: '' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Calculadora de Escalado Analógico</h1>
+      <p>Convierte un valor analógico crudo a unidades de ingeniería utilizando el algoritmo real de <code>FC_Escalado</code> para Siemens TIA Portal V20.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Calculadora</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="raw">Valor crudo (Raw)</label>
+          <input type="text" id="raw" value="0" data-tipo="int">
+          <p class="help">Valor entero leído de la entrada analógica (p. ej. 0..27648). Rango INT: -32768..32767.</p>
+        </div>
+        <div class="field">
+          <label for="rawMin">Raw mínimo</label>
+          <input type="text" id="rawMin" value="0" data-tipo="int">
+          <p class="help">Valor crudo que corresponde al mínimo de escala.</p>
+        </div>
+        <div class="field">
+          <label for="rawMax">Raw máximo</label>
+          <input type="text" id="rawMax" value="27648" data-tipo="int">
+          <p class="help">Valor crudo que corresponde al máximo de escala.</p>
+        </div>
+        <div class="field">
+          <label for="escalaMin">Escala de ingeniería mínima</label>
+          <input type="text" id="escalaMin" value="0" data-tipo="real">
+          <p class="help">Unidad de ingeniería del raw mínimo.</p>
+        </div>
+        <div class="field">
+          <label for="escalaMax">Escala de ingeniería máxima</label>
+          <input type="text" id="escalaMax" value="10" data-tipo="real">
+          <p class="help">Unidad de ingeniería del raw máximo.</p>
+        </div>
+        <div class="field">
+          <label for="unidad">Unidad de ingeniería</label>
+          <input type="text" id="unidad" value="bar" maxlength="10">
+          <p class="help">Etiqueta mostrada junto al resultado (p. ej. bar, °C, l/min).</p>
+        </div>
+      </div>
+
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Resultado escalado</div>
+          <div class="result-value" id="resultado"><span id="resultadoValor">0.00</span> <span id="resultadoUnidad">bar</span></div>
+          <div class="result-meta" id="resultadoMeta"></div>
+          <button class="btn-copy" id="copiarResultado" title="Copiar resultado">Copiar</button>
+        </div>
+      </div>
+
+      <div class="alert alert--info" id="alertaRango" style="display:none;">
+        <b>Rango degenerado:</b> Raw máximo igual al raw mínimo. No hay escala posible; se devuelve el mínimo de escala.
+      </div>
+      <div class="alert alert--warn" id="alertaFueraRango" style="display:none;">
+        <b>Fuera de escala:</b> el valor crudo está fuera del intervalo configurado. El resultado se extrapola (FC_Escalado no satura).
+      </div>
+      <div class="alert alert--error" id="alertaError" style="display:none;">
+        <b>Error de entrada:</b> <span id="errorMensaje"></span>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="calcular">Calcular</button>
+        <button class="btn-ghost" id="restablecer">Restablecer</button>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Cálculo inverso</h2>
+      <p>Calcula el valor crudo que produciría una dada unidad de ingeniería (útil para generar setpoints). Si EscalaMax = EscalaMin no existe solución única.</p>
+      <div class="form-grid" style="grid-template-columns: 1fr 1fr auto;">
+        <div class="field">
+          <label for="valorObjetivo">Valor de ingeniería objetivo</label>
+          <input type="text" id="valorObjetivo" value="5" data-tipo="real">
+        </div>
+        <div class="field" style="align-self:end;">
+          <button class="btn-primary" id="calcularInverso">Calcular crudo</button>
+        </div>
+      </div>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Valor crudo inverso</div>
+          <div class="result-value" id="resultadoInverso">—</div>
+          <div class="result-meta" id="inversoMeta"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Gráfica de la escala</h2>
+      <p>Representación de la función de escalado. El punto rojo indica la posición del valor crudo actual.</p>
+      <svg id="graficaEscala" class="escala-svg" viewBox="0 0 560 240" role="img" aria-label="Gráfica de escalado"></svg>
+    </section>
+
+    <section class="tool-card">
+      <h2>Pruebas de la calculadora</h2>
+      <p>Comportamiento contrastado con el código SCL de <code>FC_Escalado</code> y sus evidencias. Resultados esperados calculados de forma independiente.</p>
+      <div class="tabla-scroll" tabindex="0">
+        <table class="catalog-table">
+          <thead>
+            <tr><th>Prueba</th><th>Raw</th><th>Raw mín.</th><th>Raw máx.</th><th>Escala mín.</th><th>Escala máx.</th><th>Resultado esperado</th><th>Estado</th></tr>
+          </thead>
+          <tbody id="tablaPruebas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Llamada SCL correspondiente</h2>
+      <p>Ejemplo de llamada al bloque <code>FC_Escalado</code> con los valores configurados. La salida se conecta con <code>=&gt;</code> a una variable destino, igual que en el arnés original (<code>OB1_Arnes-ejecutado.scl</code>). FC_Escalado es Void: no se asigna su valor de retorno.</p>
+      <pre id="codigoSCL"><code>FC_Escalado(
+  iValorCrudo := 0,
+  iRawMin := 0,
+  iRawMax := 27648,
+  rEscalaMin := 0,
+  rEscalaMax := 10,
+  rEscalado => "ValorEscalado"
+);</code></pre>
+      <div class="actions">
+        <button class="btn-copy" id="copiarSCL" title="Copiar llamada SCL">Copiar código SCL</button>
+      </div>
+      <p class="estado-copia" id="estadoCopia" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="tool-card">
+      <h2>Presets de señales analógicas</h2>
+      <p>Configuraciones documentadas de señales analógicas comunes. Cada preset indica su fuente, hipótesis y ámbito de aplicación. No se presupone que todos los módulos Siemens utilicen la misma representación digital.</p>
+      <div class="category-grid" id="presets"></div>
+      <div class="alert alert--info">
+        <b>Nota de rigor:</b> las rangos son ejemplos ilustrativos. Verifique el rango real de su módulo de entrada analógica antes de usar en un proyecto.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ---------- Lógica de cálculo (módulos compartidos empaquetados por Vite) ----------
+    // Las mismas funciones que prueban las unitarias se usan en producción.
+    import {
+      escalar,
+      escalarInverso,
+      generarPuntosGrafica,
+    } from '../../../lib/math/scaling.js';
+    import { generarLlamadaSCL } from '../../../lib/scl-generation.js';
+    import { copiarTexto, anunciarCopia } from '../../../lib/clipboard.js';
+
+    function setVal(id, v) {
+      const e = document.getElementById(id);
+      if (e instanceof HTMLInputElement) e.value = v;
+      if (e instanceof HTMLSelectElement) e.value = v;
+    }
+
+    function leerTexto(id) {
+      const e = document.getElementById(id);
+      if (e instanceof HTMLInputElement) return e.value.trim();
+      if (e instanceof HTMLSelectElement) return e.value.trim();
+      return '';
+    }
+
+    function leerNumerico(id) {
+      const s = leerTexto(id);
+      if (s === '') return null;
+      const v = parseFloat(s);
+      if (!isFinite(v)) return null;
+      return v;
+    }
+
+    function esEnteroValido(v) {
+      if (v === null) return false;
+      return Number.isInteger(v) && v >= -32768 && v <= 32767;
+    }
+
+    function validarEntradas(raw, rawMin, rawMax, escalaMin, escalaMax) {
+      const errores = [];
+      if (raw === null) errores.push('Valor crudo: entrada no numérica.');
+      else if (!esEnteroValido(raw)) errores.push(`Valor crudo (${raw}): debe ser entero en rango INT [-32768, 32767].`);
+      if (rawMin === null) errores.push('Raw mínimo: entrada no numérica.');
+      else if (!esEnteroValido(rawMin)) errores.push(`Raw mínimo (${rawMin}): debe ser entero en rango INT [-32768, 32767].`);
+      if (rawMax === null) errores.push('Raw máximo: entrada no numérica.');
+      else if (!esEnteroValido(rawMax)) errores.push(`Raw máximo (${rawMax}): debe ser entero en rango INT [-32768, 32767].`);
+      if (escalaMin === null) errores.push('Escala mínima: entrada no numérica.');
+      if (escalaMax === null) errores.push('Escala máxima: entrada no numérica.');
+      return errores;
+    }
+
+    function formatear(v) {
+      if (v === null || !isFinite(v)) return '—';
+      return v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+    }
+
+    function actualizar() {
+      const raw = leerNumerico('raw');
+      const rawMin = leerNumerico('rawMin');
+      const rawMax = leerNumerico('rawMax');
+      const escalaMin = leerNumerico('escalaMin');
+      const escalaMax = leerNumerico('escalaMax');
+      const unidad = leerTexto('unidad') || 'u.d.';
+
+      const resultadoValorEl = document.getElementById('resultadoValor');
+      const resultadoUnidadEl = document.getElementById('resultadoUnidad');
+      const resultadoMetaEl = document.getElementById('resultadoMeta');
+      const alertaRango = document.getElementById('alertaRango');
+      const alertaFuera = document.getElementById('alertaFueraRango');
+      const alertaError = document.getElementById('alertaError');
+      const errorMensaje = document.getElementById('errorMensaje');
+
+      // Nunca sobrescribir el span de unidad: solo actualizar su textoContent.
+      resultadoUnidadEl.textContent = unidad;
+
+      const errores = validarEntradas(raw, rawMin, rawMax, escalaMin, escalaMax);
+      if (errores.length > 0) {
+        resultadoValorEl.textContent = '—';
+        resultadoMetaEl.textContent = '';
+        alertaRango.style.display = 'none';
+        alertaFuera.style.display = 'none';
+        alertaError.style.display = 'block';
+        errorMensaje.textContent = errores.join(' ');
+        const grafica = document.getElementById('graficaEscala');
+        while (grafica.firstChild) grafica.removeChild(grafica.firstChild);
+        document.getElementById('resultadoInverso').textContent = '—';
+        document.getElementById('inversoMeta').textContent = '';
+        actualizarSCL(raw, rawMin, rawMax, escalaMin, escalaMax);
+        return;
+      }
+
+      alertaError.style.display = 'none';
+
+      const r = escalar(raw, rawMin, rawMax, escalaMin, escalaMax);
+      resultadoValorEl.textContent = formatear(r.valor);
+
+      let fuera = false;
+      if (raw !== null && rawMin !== null && rawMax !== null) {
+        fuera = raw < Math.min(rawMin, rawMax) || raw > Math.max(rawMin, rawMax);
+      }
+      alertaFuera.style.display = fuera ? 'block' : 'none';
+      alertaRango.style.display = r.estado === 'degenerado' ? 'block' : 'none';
+
+      let meta = '';
+      if (r.estado === 'degenerado') meta = 'Rango degenerado: RawMax = RawMin.';
+      else if (fuera) meta = 'Extrapolación: el valor está fuera del rango [RawMin, RawMax].';
+      else meta = 'Dentro de rango.';
+      resultadoMetaEl.textContent = meta;
+
+      actualizarGrafica(raw, rawMin, rawMax, escalaMin, escalaMax, r.estado === 'degenerado' ? null : r.valor);
+      actualizarInverso(rawMin, rawMax, escalaMin, escalaMax);
+      actualizarSCL(raw, rawMin, rawMax, escalaMin, escalaMax);
+    }
+
+    function actualizarInverso(rawMin, rawMax, escalaMin, escalaMax) {
+      const objetivo = leerNumerico('valorObjetivo');
+      const resEl = document.getElementById('resultadoInverso');
+      const metaEl = document.getElementById('inversoMeta');
+      if (objetivo === null || rawMin === null || rawMax === null || escalaMin === null || escalaMax === null) {
+        resEl.textContent = '—';
+        metaEl.textContent = '';
+        return;
+      }
+
+      const r = escalarInverso(objetivo, rawMin, rawMax, escalaMin, escalaMax);
+      if (r.estado === 'error') {
+        resEl.textContent = '—';
+        metaEl.textContent = r.metadatos.nota || 'No se puede calcular.';
+        return;
+      }
+      resEl.textContent = formatear(r.valor);
+      metaEl.textContent = `Crudo equivalente a ${objetivo} ${leerTexto('unidad') || 'u.d.'}.`;
+    }
+
+    function actualizarSCL(raw, rawMin, rawMax, escalaMin, escalaMax) {
+      const pre = document.getElementById('codigoSCL');
+      const errores = validarEntradas(raw, rawMin, rawMax, escalaMin, escalaMax);
+      if (errores.length) {
+        pre.textContent = '// No se puede generar la llamada: ' + errores.join(' ');
+        return;
+      }
+      const destino = '"ValorEscalado"';
+      const r = generarLlamadaSCL(
+        'FC_Escalado',
+        {
+          iValorCrudo: raw,
+          iRawMin: rawMin,
+          iRawMax: rawMax,
+          rEscalaMin: escalaMin,
+          rEscalaMax: escalaMax,
+        },
+        { destinosSalida: { rEscalado: destino } }
+      );
+      // Si algún valor no es válido para la interfaz, se muestra el motivo en
+      // lugar de un ejemplo que podría compilarse mal.
+      pre.textContent = r.valido
+        ? r.codigo
+        : `// No se puede generar la llamada: ${r.errores.join(' ')}`;
+    }
+
+    function actualizarGrafica(raw, rawMin, rawMax, escalaMin, escalaMax, valorActual) {
+      const svg = document.getElementById('graficaEscala');
+      const w = 560, h = 240, mx = 50, my = 40;
+      const gxW = w - mx - 30, gxH = h - my - 30;
+
+      if (raw === null || rawMin === null || rawMax === null || escalaMin === null || escalaMax === null || rawMax === rawMin) {
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        txt.setAttribute('x', '280');
+        txt.setAttribute('y', '120');
+        txt.setAttribute('font-size', '14');
+        txt.setAttribute('fill', '#9fb3c8');
+        txt.setAttribute('text-anchor', 'middle');
+        txt.textContent = 'Gráfica no disponible (rango degenerado o datos inválidos)';
+        svg.appendChild(txt);
+        return;
+      }
+
+      const puntos = generarPuntosGrafica(raw, rawMin, rawMax, escalaMin, escalaMax);
+      const { rango } = puntos;
+      const xMin = rango.xMin, xMax = rango.xMax;
+      const yMin = rango.yMin, yMax = rango.yMax;
+
+      // Mapear coordenadas de datos a coordenadas SVG
+      const mxData = Math.min(rawMin, rawMax);
+      const MxData = Math.max(rawMin, rawMax);
+      const myData = Math.min(escalaMin, escalaMax);
+      const MyData = Math.max(escalaMin, escalaMax);
+
+      const x1 = mx;
+      const x2 = w - 30;
+      const y1 = h - my;
+      const y2 = my;
+
+      const xa1 = mx;
+      const ya1 = h - my;
+      const xa2 = w - 30;
+      const ya2 = my;
+
+      // Si el rango Raw es invertido, la línea va de arriba a izquierda (pendiente negativa en datos)
+      // Pero en SVG, Y crece hacia abajo, así que invertimos visualmente.
+      // Usamos generarPuntosGrafica que da los puntos en coordenadas de datos.
+      const { linea, puntoActual } = puntos;
+
+      // Mapear puntos de datos a SVG
+      const mapearX = (x) => xa1 + ((x - xMin) / (xMax - xMin)) * (xa2 - xa1);
+      const mapearY = (y) => yMax === yMin ? (ya1 + ya2) / 2 : ya1 - ((y - yMin) / (yMax - yMin)) * (ya1 - ya2);
+
+      const p1 = { x: mapearX(linea[0].x), y: mapearY(linea[0].y) };
+      const p2 = { x: mapearX(linea[1].x), y: mapearY(linea[1].y) };
+
+      // Ejes
+      const ejex = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      ejex.setAttribute('x1', String(mx));
+      ejex.setAttribute('y1', String(h - my));
+      ejex.setAttribute('x2', String(w - 30));
+      ejex.setAttribute('y2', String(h - my));
+      ejex.setAttribute('stroke', '#569cf5');
+      ejex.setAttribute('stroke-width', '2');
+      svg.appendChild(ejex);
+      const ejey = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      ejey.setAttribute('x1', String(mx));
+      ejey.setAttribute('y1', String(my));
+      ejey.setAttribute('x2', String(mx));
+      ejey.setAttribute('y2', String(h - my));
+      ejey.setAttribute('stroke', '#569cf5');
+      ejey.setAttribute('stroke-width', '2');
+      svg.appendChild(ejey);
+      // Etiquetas ejes
+      const txtXMin = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txtXMin.setAttribute('x', String(mx - 8));
+      txtXMin.setAttribute('y', String(h - my + 20));
+      txtXMin.setAttribute('font-size', '11');
+      txtXMin.setAttribute('fill', '#9fb3c8');
+      txtXMin.setAttribute('text-anchor', 'end');
+      txtXMin.textContent = String(xMin);
+      svg.appendChild(txtXMin);
+      const txtXMax = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txtXMax.setAttribute('x', String(w - 30));
+      txtXMax.setAttribute('y', String(h - my + 20));
+      txtXMax.setAttribute('font-size', '11');
+      txtXMax.setAttribute('fill', '#9fb3c8');
+      txtXMax.setAttribute('text-anchor', 'end');
+      txtXMax.textContent = String(xMax);
+      svg.appendChild(txtXMax);
+      const txtYMax = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txtYMax.setAttribute('x', String(mx - 30));
+      txtYMax.setAttribute('y', String(my + 4));
+      txtYMax.setAttribute('font-size', '11');
+      txtYMax.setAttribute('fill', '#9fb3c8');
+      txtYMax.setAttribute('text-anchor', 'end');
+      txtYMax.textContent = String(yMax);
+      svg.appendChild(txtYMax);
+      const txtYMin = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txtYMin.setAttribute('x', String(mx - 30));
+      txtYMin.setAttribute('y', String(h - my + 4));
+      txtYMin.setAttribute('font-size', '11');
+      txtYMin.setAttribute('fill', '#9fb3c8');
+      txtYMin.setAttribute('text-anchor', 'end');
+      txtYMin.textContent = String(yMin);
+      svg.appendChild(txtYMin);
+      // Línea de escala (puede tener pendiente positiva o negativa según los datos)
+      const lineaSVG = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      lineaSVG.setAttribute('x1', String(p1.x));
+      lineaSVG.setAttribute('y1', String(p1.y));
+      lineaSVG.setAttribute('x2', String(p2.x));
+      lineaSVG.setAttribute('y2', String(p2.y));
+      lineaSVG.setAttribute('stroke', '#40d5c4');
+      lineaSVG.setAttribute('stroke-width', '2.5');
+      lineaSVG.setAttribute('opacity', '0.35');
+      svg.appendChild(lineaSVG);
+      // Punto actual
+      if (puntoActual) {
+        const px = mapearX(puntoActual.x);
+        const py = mapearY(puntoActual.y);
+        const circ = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circ.setAttribute('cx', String(px));
+        circ.setAttribute('cy', String(py));
+        circ.setAttribute('r', '6');
+        circ.setAttribute('fill', '#f59e0b');
+        circ.setAttribute('stroke', '#b45309');
+        circ.setAttribute('stroke-width', '2');
+        svg.appendChild(circ);
+        const txtP = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        txtP.setAttribute('x', String(px));
+        txtP.setAttribute('y', String(py - 10));
+        txtP.setAttribute('font-size', '11');
+        txtP.setAttribute('fill', '#f59e0b');
+        txtP.setAttribute('text-anchor', 'middle');
+        txtP.textContent = formatear(puntoActual.y);
+        svg.appendChild(txtP);
+      }
+    }
+
+    // Inicializar
+    actualizar();
+    document.getElementById('calcular').addEventListener('click', actualizar);
+    document.getElementById('restablecer').addEventListener('click', () => {
+      setVal('raw', '0');
+      setVal('rawMin', '0');
+      setVal('rawMax', '27648');
+      setVal('escalaMin', '0');
+      setVal('escalaMax', '10');
+      setVal('unidad', 'bar');
+      actualizar();
+    });
+    ['raw','rawMin','rawMax','escalaMin','escalaMax','unidad'].forEach(id => {
+      document.getElementById(id).addEventListener('input', actualizar);
+    });
+
+    // Inverso
+    document.getElementById('calcularInverso').addEventListener('click', () => {
+      actualizarInverso(
+        leerNumerico('rawMin'),
+        leerNumerico('rawMax'),
+        leerNumerico('escalaMin'),
+        leerNumerico('escalaMax')
+      );
+    });
+    document.getElementById('valorObjetivo').addEventListener('input', () => {
+      actualizarInverso(
+        leerNumerico('rawMin'),
+        leerNumerico('rawMax'),
+        leerNumerico('escalaMin'),
+        leerNumerico('escalaMax')
+      );
+    });
+
+    // Copiar (con degradación controlada y estado accesible)
+    const estadoCopia = document.getElementById('estadoCopia');
+    document.getElementById('copiarResultado').addEventListener('click', async () => {
+      const txt = document.getElementById('resultado').textContent;
+      anunciarCopia(estadoCopia, await copiarTexto(txt), 'Resultado');
+    });
+    document.getElementById('copiarSCL').addEventListener('click', async () => {
+      const txt = document.getElementById('codigoSCL').textContent;
+      anunciarCopia(estadoCopia, await copiarTexto(txt), 'Código SCL');
+    });
+
+    // Pruebas (resultados esperados calculados independientemente)
+    const pruebas = [
+      { nombre: 'Mínimo de rango', raw: 0, rawMin: 0, rawMax: 27648, escMin: 0, escMax: 10, esp: 0 },
+      { nombre: 'Máximo de rango', raw: 27648, rawMin: 0, rawMax: 27648, escMin: 0, escMax: 10, esp: 10 },
+      { nombre: 'Punto medio', raw: 13824, rawMin: 0, rawMax: 27648, escMin: 0, escMax: 10, esp: 5 },
+      { nombre: 'Valor negativo', raw: -10000, rawMin: -27648, rawMax: 27648, escMin: -10, escMax: 10, esp: -3.616898 },
+      { nombre: 'Rango INT completo', raw: -32768, rawMin: -32768, rawMax: 32767, escMin: 0, escMax: 100, esp: 0 },
+      { nombre: 'Rango invertido', raw: 1000, rawMin: 2000, rawMax: 0, escMin: 0, escMax: 100, esp: 50 },
+      { nombre: 'Fuera de escala (alto)', raw: 30000, rawMin: 0, rawMax: 27648, escMin: 0, escMax: 10, esp: 10.85 },
+      { nombre: 'Fuera de escala (bajo)', raw: -5000, rawMin: 0, rawMax: 27648, escMin: 0, escMax: 10, esp: -1.81 },
+    ];
+    const tabla = document.getElementById('tablaPruebas');
+    pruebas.forEach(p => {
+      const r = escalar(p.raw, p.rawMin, p.rawMax, p.escMin, p.escMax);
+      const espForm = p.esp.toFixed(2);
+      const resForm = r === null ? '—' : r.valor.toFixed(2);
+      const ok = r !== null && Math.abs(r.valor - p.esp) < 0.01;
+      const fila = document.createElement('tr');
+      const tdNombre = document.createElement('td');
+      tdNombre.textContent = p.nombre;
+      fila.appendChild(tdNombre);
+      const tdRaw = document.createElement('td');
+      tdRaw.textContent = String(p.raw);
+      fila.appendChild(tdRaw);
+      const tdRawMin = document.createElement('td');
+      tdRawMin.textContent = String(p.rawMin);
+      fila.appendChild(tdRawMin);
+      const tdRawMax = document.createElement('td');
+      tdRawMax.textContent = String(p.rawMax);
+      fila.appendChild(tdRawMax);
+      const tdEscMin = document.createElement('td');
+      tdEscMin.textContent = String(p.escMin);
+      fila.appendChild(tdEscMin);
+      const tdEscMax = document.createElement('td');
+      tdEscMax.textContent = String(p.escMax);
+      fila.appendChild(tdEscMax);
+      const tdEsp = document.createElement('td');
+      tdEsp.textContent = espForm;
+      fila.appendChild(tdEsp);
+      const tdEstado = document.createElement('td');
+      const spanEstado = document.createElement('span');
+      spanEstado.className = ok ? 'estado-ok' : 'estado-mal';
+      spanEstado.textContent = ok ? 'OK' : 'FALLA';
+      tdEstado.appendChild(spanEstado);
+      fila.appendChild(tdEstado);
+      tabla.appendChild(fila);
+    });
+
+    // Presets
+    const presets = [
+      { nombre: '0–10 V', xml: '0..27648', esc: '0.0..10.0 V', fuente: 'Entrada analógica estándar Siemens', nota: 'Rango típico de entrada de tensión.' },
+      { nombre: '4–20 mA', xml: '0..27648', esc: '4.0..20.0 mA', fuente: 'Señal de bucle estándar', nota: '4 mA = cero vivo, útil para detección de fallo de cable.' },
+      { nombre: '0–20 mA', xml: '0..27648', esc: '0.0..20.0 mA', fuente: 'Entrada analógica de corriente', nota: 'Rango de corriente sin cero vivo.' },
+      { nombre: 'Temperatura -40..120 °C', xml: '0..27648', esc: '-40.0..120.0 °C', fuente: 'Sensor PT100 con transmisor', nota: 'Ejemplo de escalado lineal con rango negativo.' },
+    ];
+    const presetsEl = document.getElementById('presets');
+    presets.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'category-card';
+      const h3 = document.createElement('h3');
+      h3.textContent = p.nombre;
+      card.appendChild(h3);
+      const p1 = document.createElement('p');
+      const lblRaw = document.createElement('strong');
+      lblRaw.textContent = 'Raw:';
+      p1.appendChild(lblRaw);
+      p1.appendChild(document.createTextNode(' '));
+      const valRaw = document.createElement('span');
+      valRaw.textContent = p.xml;
+      p1.appendChild(valRaw);
+      p1.appendChild(document.createTextNode('\u00A0'));
+      const lblEsc = document.createElement('strong');
+      lblEsc.textContent = 'Escala:';
+      p1.appendChild(lblEsc);
+      p1.appendChild(document.createTextNode(' '));
+      const valEsc = document.createElement('span');
+      valEsc.textContent = p.esc;
+      p1.appendChild(valEsc);
+      card.appendChild(p1);
+      const p2 = document.createElement('p');
+      p2.className = 'text-muted';
+      p2.style.fontSize = '0.8rem';
+      p2.textContent = `${p.fuente}. ${p.nota}`;
+      card.appendChild(p2);
+      presetsEl.appendChild(card);
+    });
+  </script>
+</BaseLayout>
+

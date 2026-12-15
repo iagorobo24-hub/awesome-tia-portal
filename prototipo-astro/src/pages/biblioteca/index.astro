@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Catalog from '../../components/Catalog.astro';
+
+
+---
+<BaseLayout
+  title="Biblioteca — Awesome TIA Portal"
+  description="Catálogo de piezas reutilizables para Siemens TIA Portal V20. Filtra por tipo, estado y nivel, y busca por nombre o etiqueta."
+  breadcrumbs={[{ label: 'Biblioteca', path: '/biblioteca/' }]}
+>
+  <header class="sl-page">
+    <h1>Biblioteca de recursos</h1>
+    <p>Catálogo de piezas reutilizables para Siemens TIA Portal V20. Usa los filtros para reducir resultados y elige entre vista de tarjetas o tabla.</p>
+  </header>
+
+  <Catalog />
+
+</BaseLayout>
+
+

@@ -1,0 +1,72 @@
+---
+// WEB09.4 — Página individual de snippet: Control de motor.
+// Diseño basado en FB_Motor (estado: documento).
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Snippet: Control de Motor — Snippets SCL — Awesome TIA Portal"
+  description="Snippet SCL de control de motor con marcha/paro y confirmación, basado en FB_Motor para Siemens TIA Portal V20."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Snippets SCL', path: '/herramientas/snippets/' }, { label: 'Control de motor', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Snippet: Control de Motor</h1>
+      <p>Patrón de control de motor con marcha/paro y confirmación, basado en el bloque <code>FB_Motor</code> para Siemens TIA Portal V20.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Descripción</h2>
+      <p>Este snippet implementa el patrón de control de motor: arranque, parada y confirmación de estado. El motor se arranca con el comando de marcha y se detiene con el comando de paro. Se incluye confirmación de estado mediante retroalimentación.</p>
+    </section>
+
+    <section class="tool-card">
+      <h2>Código SCL</h2>
+      <pre><code>// Control de motor basado en FB_Motor
+// Entradas: CmdStart (Bool), CmdStop (Bool), Enable (Bool)
+// Salidas: Q (Bool), Running (Bool), Fault (Bool)
+
+VAR
+  statRunning : Bool := FALSE;
+END_VAR
+
+// Lógica de arranque y parada
+IF CmdStart AND Enable AND NOT statRunning THEN
+  statRunning := TRUE;
+END_IF;
+
+IF CmdStop THEN
+  statRunning := FALSE;
+END_IF;
+
+// Inhibición
+IF NOT Enable THEN
+  statRunning := FALSE;
+END_IF;
+
+// Salidas
+Q      := statRunning;
+Running := statRunning;
+Fault  := NOT Enable AND statRunning; // Fallo si se deshabilita mientras está en marcha</code></pre>
+      <div class="alert alert--info">
+        <b>Nota:</b> este es un patrón de diseño basado en FB_Motor (estado: documento, no verificado industrialmente). Antes de usarlo en un proyecto real, revise el código completo, compile en TIA Portal V20 y valide en el entorno destino.
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Metadatos</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr><th>Campo</th><th>Valor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Snippet</td><td>Control de motor</td></tr>
+          <tr><td>Tipo de bloque</td><td>FB</td></tr>
+          <tr><td>Versión TIA</td><td>V20</td></tr>
+          <tr><td>Estado de validación</td><td><span class="validation-badge validation-badge--documented">Documentado</span></td></tr>
+          <tr><td>Recurso origen</td><td><a href="/biblioteca/ficha/fb-motor/" class="btn-outline" style="font-size:0.75rem;">FB_Motor</a></td></tr>
+          <tr><td>Patrón basado en</td><td>FB_Motor (arranque, parada, confirmación)</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</BaseLayout>
+

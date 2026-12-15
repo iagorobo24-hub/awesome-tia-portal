@@ -5,3 +5,12 @@
 *.json text eol=lf
 *.jsonc text eol=lf
 *.md text eol=lf
+
+# Byte identity: published artifacts and historical evidence use SHA-256.
+# Preserve their reviewed bytes across Windows/Linux and core.autocrlf settings.
+*.scl -text !eol
+*.xml -text !eol
+*.csv -text !eol
+**/evidencia-*.json -text !eol
+prototipo-astro/public/media/**/*.vtt -text !eol
+/LICENSE -text !eol

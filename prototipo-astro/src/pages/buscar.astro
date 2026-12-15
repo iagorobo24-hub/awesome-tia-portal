@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Buscar — Awesome TIA Portal"
+  description="Buscador de recursos del portal Awesome TIA Portal (Pagefind)."
+  breadcrumbs={[{ label: 'Buscar', path: '/buscar/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Buscador de recursos</h1>
+      <p class="text-muted" style="margin:0;">Busca por nombre, etiqueta, tipo o estado entre todos los recursos del portal.</p>
+    </header>
+
+    <label id="pagefind-query-label" for="pagefind-query" hidden>Texto de búsqueda</label>
+    <div class="search-container" id="pagefind-search">
+      <p class="text-muted">Cargando índice de búsqueda…</p>
+    </div>
+
+    <div id="pagefind-unavailable" class="alert alert--warn" style="display:none;">
+      <b>Búsqueda no disponible en este entorno.</b> El índice de búsqueda se genera al
+      publicar el sitio. Usa el <a href="/biblioteca/">catálogo</a> con filtros para localizar recursos.
+    </div>
+  </div>
+</BaseLayout>
+
+
+<link rel="stylesheet" href="/awesome-tia-portal/pagefind/pagefind-ui.css" />
+<script src="/awesome-tia-portal/pagefind/pagefind-ui.js" defer></script>
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function () {
+    'use strict';
+    const BASE_PATH = '/awesome-tia-portal/';
+    const container = document.getElementById('pagefind-search');
+    const unavailable = document.getElementById('pagefind-unavailable');
+    const label = document.getElementById('pagefind-query-label');
+    if (!container || !window.PagefindUI) {
+      if (unavailable) unavailable.style.display = '';
+      if (container) {
+        while (container.firstChild) container.removeChild(container.firstChild);
+        const p = document.createElement('p');
+        p.className = 'text-muted';
+        p.textContent = 'Índice de búsqueda no disponible en este entorno.';
+        container.appendChild(p);
+      }
+      return;
+    }
+    if (unavailable) unavailable.style.display = 'none';
+    while (container.firstChild) container.removeChild(container.firstChild);
+    try {
+      new window.PagefindUI({
+        element: '#pagefind-search',
+        baseUrl: BASE_PATH,
+        bundlePath: BASE_PATH.replace(/\/$/, '') + '/pagefind/',
+        showImages: false,
+        showSubResults: true,
+      });
+      // Pagefind creates the input dynamically; associate a visible label.
+      function labelSearchInput() {
+        const input = container.querySelector('input.pagefind-ui__search-input');
+        if (!input || !label) return false;
+        input.id = 'pagefind-query';
+        label.hidden = false;
+        return true;
+      }
+      if (!labelSearchInput()) {
+        const observer = new MutationObserver(() => {
+          if (labelSearchInput()) observer.disconnect();
+        });
+        observer.observe(container, { childList: true, subtree: true });
+      }
+    } catch (e) {
+      console.error('Pagefind init error', e);
+      if (unavailable) unavailable.style.display = '';
+      while (container.firstChild) container.removeChild(container.firstChild);
+      const p = document.createElement('p');
+      p.className = 'text-muted';
+      p.textContent = 'No se pudo inicializar el buscador.';
+      container.appendChild(p);
+    }
+  });
+</script>

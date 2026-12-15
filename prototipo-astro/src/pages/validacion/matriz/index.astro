@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Matriz de Trazabilidad — Validación"
+  description="Matriz interactiva de trazabilidad de recursos: estados de validación, artefactos, evidencias y enlaces a fichas técnicas."
+  breadcrumbs={[{ label: 'Validación', path: '/validacion/' }, { label: 'Matriz', path: '/validacion/matriz/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Matriz de Trazabilidad</h1>
+      <p>Vista consolidada de todos los recursos del portal con su estado de validación, artefactos disponibles y enlaces a fichas técnicas.</p>
+    </header>
+
+    <section>
+      <h2>Resumen de estados</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <h3>🟢 2 Verificados</h3>
+          <p>Evidencia de ejecución en simulación (PLCSIM).</p>
+        </div>
+        <div class="category-card">
+          <h3>🔵 5 Importados</h3>
+          <p>Importación y compilación comprobadas en V20.</p>
+        </div>
+        <div class="category-card">
+          <h3>🟣 19 Documentados</h3>
+          <p>Documentación técnica sin código ejecutable.</p>
+        </div>
+        <div class="category-card">
+          <h3>📊 26 Totales</h3>
+          <p>Recursos en el catálogo del portal.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Matriz completa de recursos</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th>Recurso</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+            <th>Artefactos</th>
+            <th>Compilación</th>
+            <th>Simulación</th>
+            <th>Evidencias</th>
+            <th>Ficha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FB_AlarmLatch</td>
+            <td>FB</td>
+            <td><span class="validation-badge validation-badge--verified">Verificado</span></td>
+            <td>SCL, XML</td>
+            <td>0 errores, 0 avisos</td>
+            <td>65/65 pasos, 9 casos</td>
+            <td>PLCSIM, reimportación</td>
+            <td><a href="/biblioteca/ficha/fb-alarmlatch/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>FC_Escalado</td>
+            <td>FC</td>
+            <td><span class="validation-badge validation-badge--verified">Verificado</span></td>
+            <td>SCL, XML</td>
+            <td>0 errores, 0 avisos</td>
+            <td>33/33 pasos, 9 casos</td>
+            <td>PLCSIM, reimportación</td>
+            <td><a href="/biblioteca/ficha/fc-escalado/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>UDT_Motor</td>
+            <td>UDT</td>
+            <td><span class="validation-badge validation-badge--imported">Importado</span></td>
+            <td>XML</td>
+            <td>0 errores, 0 avisos</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/udt-motor/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>UDT_AnalogInput</td>
+            <td>UDT</td>
+            <td><span class="validation-badge validation-badge--imported">Importado</span></td>
+            <td>XML</td>
+            <td>0 errores, 0 avisos</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/udt-analoginput/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>UDT_Valve</td>
+            <td>UDT</td>
+            <td><span class="validation-badge validation-badge--imported">Importado</span></td>
+            <td>XML</td>
+            <td>0 errores, 0 avisos</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/udt-valve/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>UDT_Drive</td>
+            <td>UDT</td>
+            <td><span class="validation-badge validation-badge--imported">Importado</span></td>
+            <td>XML</td>
+            <td>0 errores, 0 avisos</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/udt-drive/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>UDT_Alarm</td>
+            <td>UDT</td>
+            <td><span class="validation-badge validation-badge--imported">Importado</span></td>
+            <td>XML</td>
+            <td>0 errores, 0 avisos</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/udt-alarm/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>FB_Motor</td>
+            <td>FB</td>
+            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/fb-motor/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>FB_AnalogInput</td>
+            <td>FB</td>
+            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/fb-analoginput/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>FB_Valve</td>
+            <td>FB</td>
+            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/fb-valve/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>FB_EdgeCounter</td>
+            <td>FB</td>
+            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/fb-edgecounter/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>FB_Hourmeter</td>
+            <td>FB</td>
+            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/fb-hourmeter/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>FB_PulseGen</td>
+            <td>FB</td>
+            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/fb-pulsegen/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>FB_SecuenciadorPasos</td>
+            <td>FB</td>
+            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/fb-secuenciadorpasos/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>FB_EstadoMaquina</td>
+            <td>FB</td>
+            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/fb-estadomaquina/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+          <tr>
+            <td>FB_ControlPID</td>
+            <td>FB</td>
+            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><a href="/biblioteca/ficha/fb-controlpid/" class="btn-outline" style="font-size:0.75rem;">Ver</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="alert alert--info">
+      <b>Nota:</b> esta matriz web se sincroniza con la matriz Markdown del repositorio. Los estados de validación se basan en evidencias documentadas, no en certificaciones industriales.
+    </div>
+  </div>
+</BaseLayout>
+

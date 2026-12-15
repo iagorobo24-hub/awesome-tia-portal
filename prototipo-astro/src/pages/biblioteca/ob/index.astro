@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Catalog from '../../../components/Catalog.astro';
+
+
+---
+<BaseLayout
+  title="OB — Biblioteca — Awesome TIA Portal"
+  description="Bloques de organización (OB) para Siemens TIA Portal V20."
+  breadcrumbs={[
+    { label: 'Biblioteca', path: '/biblioteca/' },
+    { label: 'OB', path: '/biblioteca/ob/' },
+  ]}
+>
+  <header class="sl-page">
+    <h1>Bloques de organización (OB)</h1>
+    <p>Plantillas de ciclo principal, arranque y control de errores para la organización del programa en CPU.</p>
+  </header>
+
+  <Catalog scopeTypes="ob" />
+
+</BaseLayout>
+
+

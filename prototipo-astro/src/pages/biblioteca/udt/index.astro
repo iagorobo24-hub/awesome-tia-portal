@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Catalog from '../../../components/Catalog.astro';
+
+
+---
+<BaseLayout
+  title="UDTs — Biblioteca — Awesome TIA Portal"
+  description="Tipos de datos (UDT) reutilizables para Siemens TIA Portal V20."
+  breadcrumbs={[
+    { label: 'Biblioteca', path: '/biblioteca/' },
+    { label: 'UDT', path: '/biblioteca/udt/' },
+  ]}
+>
+  <header class="sl-page">
+    <h1>Tipos de datos (UDT)</h1>
+    <p>Estructuras de datos estándar para TIA Portal V20, listas para importar mediante XML.</p>
+  </header>
+
+  <Catalog scopeTypes="udt" />
+
+</BaseLayout>
+
+

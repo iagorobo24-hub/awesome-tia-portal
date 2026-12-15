@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Ruta Intermedia — Aprender TIA Portal"
+  description="Ruta formativa intermedia de TIA Portal: programación modular, estructuras de datos, alarmas, secuencias y diagnóstico."
+  breadcrumbs={[{ label: 'Aprender', path: '/aprender/' }, { label: 'Ruta intermedia', path: '/aprender/rutas/intermedio/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Ruta Intermedia</h1>
+      <p>Para quienes ya conocen los fundamentos de TIA Portal y quieren profundizar en programación modular, estructuras de datos y diagnóstico.</p>
+    </header>
+
+    <section>
+      <h2>Objetivo de la ruta</h2>
+      <p>Al completar esta ruta, el alumno será capaz de programar bloques modulares con UDTs, gestionar alarmas y enclavamientos, crear secuencias simples y diagnosticar errores comunes en TIA Portal V20.</p>
+    </section>
+
+    <section>
+      <h2>Módulos</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <h3>🧩 Programación modular</h3>
+          <p>Creación y uso de FB y FC con interfaces definidas, paso de parámetros y gestión de DB de instancia.</p>
+          <div class="cat-meta"><span>FB/FC</span><span>Interfaz</span></div>
+        </div>
+        <div class="category-card">
+          <h3>🏷 Estructuras de datos (UDT)</h3>
+          <p>Diseño de UDTs complejos con alarmas, temporizadores y señales analógicas. Vinculación con faceplates HMI.</p>
+          <div class="cat-meta"><span>UDT</span><span>Estructuras</span></div>
+        </div>
+        <div class="category-card">
+          <h3>🔔 Alarmas y enclavamientos</h3>
+          <p>Implementación de alarmas con reconocimiento, temporizadores TON/TOF y bloques de enclavamiento tipo FB_AlarmLatch.</p>
+          <div class="cat-meta"><span>Alarmas</span><span>FB_AlarmLatch</span></div>
+        </div>
+        <div class="category-card">
+          <h3>🔄 Secuencias y ciclos</h3>
+          <p>Programación de secuenciadores de pasos, temporización y control de máquinas con estados definidos.</p>
+          <div class="cat-meta"><span>Secuenciador</span><span>Estados</span></div>
+        </div>
+        <div class="category-card">
+          <h3>📊 HMI y diagnóstico</h3>
+          <p>Faceplates vinculados a UDTs, pantalla de alarmas y navegación entre pantallas para diagnóstico de errores.</p>
+          <div class="cat-meta"><span>HMI</span><span>Faceplate</span></div>
+        </div>
+        <div class="category-card">
+          <h3>🔍 Diagnóstico de errores</h3>
+          <p>Interpretación de códigos de error de CPU, bloques OB82/OB85/OB86 y herramientas de diagnóstico en tiempo de ejecución.</p>
+          <div class="cat-meta"><span>OB de error</span><span>Diagnóstico</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ejercicio recomendado</h2>
+      <div class="alert alert--info">
+        <b>Ejercicio:</b> Crea un programa que controle una bomba con enclavamiento de alarma (FB_AlarmLatch), visualiza el estado en un faceplate HMI vinculado a un UDT, y programa los bloques de organización para manejar errores de CPU.
+      </div>
+    </section>
+
+    <section>
+      <h2>Recursos relacionados</h2>
+      <div class="category-grid">
+        <a href="/biblioteca/ficha/fb-alarmlatch/" class="category-card">
+          <span class="cat-icon">🔔</span>
+          <h3>FB_AlarmLatch</h3>
+          <p>Bloque de enclavamiento de alarma verificado en simulación.</p>
+          <div class="cat-meta"><span>Verificado</span><span>FB</span></div>
+        </a>
+        <a href="/biblioteca/ficha/fc-escalado/" class="category-card">
+          <span class="cat-icon">📊</span>
+          <h3>FC_Escalado</h3>
+          <p>Bloque de escalado analógico verificado en simulación.</p>
+          <div class="cat-meta"><span>Verificado</span><span>FC</span></div>
+        </a>
+        <a href="/biblioteca/ficha/udt-motor/" class="category-card">
+          <span class="cat-icon">🏷</span>
+          <h3>UDT_Motor</h3>
+          <p>Estructura de datos para control de motor, importable en V20.</p>
+          <div class="cat-meta"><span>Importado</span><span>UDT</span></div>
+        </a>
+      </div>
+    </section>
+
+    <div class="alert alert--warn">
+      <b>Criterio de aprendizaje:</b> Este ruta contiene ejercicios propuestos. Los ejercicios comprobados requieren ejecución y validación en TIA Portal V20 con PLCSIM.
+    </div>
+  </div>
+</BaseLayout>
+

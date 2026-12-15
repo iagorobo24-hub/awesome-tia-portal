@@ -1,0 +1,290 @@
+---
+// WEB18.4 — Generador de tablas de variables.
+// Permite editar filas con nombre, tipo, dirección, comentario y grupo.
+// Valida duplicados y solapamientos usando el modelo de direccionamiento compartido.
+// Exportación CSV usando el exportador compartido.
+// El resultado es un borrador, no se declara importable sin verificación.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Tabla de Variables — Herramientas — Awesome TIA Portal"
+  description="Generador de tablas de variables PLC para TIA Portal V20. Edita filas con nombre, tipo, dirección, comentario y grupo. Valida duplicados de nombre y solapamientos de dirección a nivel de bit. Exporte a CSV para uso externo."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Tabla de variables', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Tabla de Variables</h1>
+      <p>Defina una tabla de variables para Siemens TIA Portal V20. Configure nombre, tipo, dirección, comentario y grupo por fila. Valida duplicados de nombre y solapamientos de dirección a nivel de bit. Exporte a CSV para uso externo.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Editor de tabla</h2>
+      <div class="form-grid" style="max-width:700px;">
+        <div class="field" style="flex:1;">
+          <label for="varNombre">Nombre</label>
+          <input type="text" id="varNombre" placeholder="Ej. Motor1_Actual">
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="varTipo">Tipo</label>
+          <select id="varTipo" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="BOOL">BOOL</option>
+            <option value="BYTE">BYTE</option>
+            <option value="WORD">WORD</option>
+            <option value="DWORD">DWORD</option>
+            <option value="SINT">SINT</option>
+            <option value="INT">INT</option>
+            <option value="DINT">DINT</option>
+            <option value="REAL">REAL</option>
+          </select>
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="varDireccion">Dirección</label>
+          <input type="text" id="varDireccion" placeholder="Ej. MW10">
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="varGrupo">Grupo</label>
+          <input type="text" id="varGrupo" placeholder="Ej. Motores">
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="varComentario">Comentario</label>
+          <input type="text" id="varComentario" placeholder="Comentario opcional">
+        </div>
+        <div class="field" style="align-self:end;">
+          <button class="btn-primary" id="btnAgregarFila" style="margin-top:1.3rem;width:100%;">Agregar fila</button>
+        </div>
+      </div>
+
+      <div class="alert alert--error" id="alertaVar" style="display:none;margin-top:0.5rem;">
+        <b>Error:</b> <span id="errorMensajeVar"></span>
+      </div>
+
+      <div class="tabla-scroll" tabindex="0">
+        <table class="catalog-table">
+          <thead>
+            <tr><th>Nombre</th><th>Tipo</th><th>Dirección</th><th>Grupo</th><th>Comentario</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tbodyVars"></tbody>
+        </table>
+      </div>
+
+      <div class="actions" style="max-width:700px;">
+        <button class="btn-primary" id="btnExportarCSV" style="margin-top:1rem;">Exportar CSV</button>
+        <button class="btn-ghost" id="btnLimpiarTabla" style="margin-top:1rem;">Limpiar tabla</button>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Notas</h2>
+      <ul class="learning-list">
+        <li>Los nombres de variables no pueden duplicarse dentro de la tabla.</li>
+        <li>Las direcciones que solapan bits efectivos en la misma área se señalan como advertencia.</li>
+        <li>El resultado es un borrador de documentación. No se declara importable en TIA Portal sin validación industrial.</li>
+        <li>La exportación CSV escapa correctamente campos con comas o comillas y protege frente a fórmulas de hoja de cálculo.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script is:inline type="module">
+    // Módulos compartidos publicados en /lib/ en tiempo de construcción (rutas
+    // absolutas: los imports relativos en scripts inline resuelven contra la URL
+    // de la página, no contra el archivo .astro).
+    import { parseDir, TIPOS_DIR, solapanBits, areasDistintas } from '/awesome-tia-portal/lib/math/addressing.js';
+    import { validarIdentificadorSCL } from '/awesome-tia-portal/lib/validation.js';
+    import { escapeCSV, exportarCSV, descargarArchivo } from '/awesome-tia-portal/lib/export.js';
+
+    const variables = [];
+
+    function leerTexto(id) {
+      const e = document.getElementById(id);
+      if (!e) return '';
+      return e.value.trim();
+    }
+
+    function setVal(id, v) {
+      const e = document.getElementById(id);
+      if (!e) return;
+      e.value = v;
+    }
+
+    // Anchura en bytes por tipo de dato PLC (para validación de solapamiento).
+    const TIPO_BYTES = { BOOL: 1, BYTE: 1, WORD: 2, DWORD: 4, SINT: 1, INT: 2, DINT: 4, REAL: 4 };
+
+    // parseDir, TIPOS_DIR, solapanBits y areasDistintas se importan de src/lib/math/addressing.js.
+
+    function direccionABytes(direccion, tipo) {
+      const d = parseDir(direccion);
+      if (!d) return null;
+      const bytes = TIPO_BYTES[tipo] || 1;
+      return {
+        area: d.area,
+        tipo: d.tipo,
+        numero: d.numero,
+        bytes,
+        bit: d.bit,
+      };
+    }
+
+    function haySolapamiento(d1, d2) {
+      if (areasDistintas(d1, d2)) return false;
+      return solapanBits(d1, d2);
+    }
+
+    function renderTabla() {
+      const tbody = document.getElementById('tbodyVars');
+      while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+      let haySolapamiento = false;
+
+      const dirs = variables.map((v, i) => {
+        const d = direccionABytes(v.direccion, v.tipo);
+        return { idx: i, dir: d, nombre: v.nombre };
+      });
+
+      for (let i = 0; i < variables.length; i++) {
+        const v = variables[i];
+        const d1 = dirs[i].dir;
+        let solapaCon = '';
+        if (d1) {
+          for (let j = 0; j < variables.length; j++) {
+            if (i === j) continue;
+            const d2 = dirs[j].dir;
+            if (d2 && haySolapamiento(d1, d2)) {
+              solapaCon = variables[j].nombre;
+              haySolapamiento = true;
+              break;
+            }
+          }
+        }
+
+        const tr = document.createElement('tr');
+
+        const tdNombre = document.createElement('td');
+        tdNombre.textContent = v.nombre;
+        tr.appendChild(tdNombre);
+
+        const tdTipo = document.createElement('td');
+        tdTipo.textContent = v.tipo;
+        tr.appendChild(tdTipo);
+
+        const tdDireccion = document.createElement('td');
+        tdDireccion.textContent = v.direccion;
+        if (solapaCon) {
+          const span = document.createElement('span');
+          span.style.color = '#f59e0b';
+          span.title = `Solapa con ${solapaCon}`;
+          span.textContent = ' \u26A0';
+          tdDireccion.appendChild(span);
+        }
+        tr.appendChild(tdDireccion);
+
+        const tdGrupo = document.createElement('td');
+        tdGrupo.textContent = v.grupo;
+        tr.appendChild(tdGrupo);
+
+        const tdComentario = document.createElement('td');
+        tdComentario.textContent = v.comentario;
+        tr.appendChild(tdComentario);
+
+        const tdAcciones = document.createElement('td');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-ghost eliminar-fila';
+        btn.textContent = '\u00D7';
+        btn.addEventListener('click', () => {
+          variables.splice(i, 1);
+          renderTabla();
+        });
+        tdAcciones.appendChild(btn);
+        tr.appendChild(tdAcciones);
+
+        tbody.appendChild(tr);
+      }
+
+      const alerta = document.getElementById('alertaVar');
+      const errorMsg = document.getElementById('errorMensajeVar');
+      if (haySolapamiento) {
+        alerta.style.display = 'block';
+        errorMsg.textContent = 'Existen solapamientos de dirección entre variables (marcados con \u26A0). Revise antes de exportar.';
+      } else {
+        alerta.style.display = 'none';
+      }
+    }
+
+    function agregarFila() {
+      const nombre = leerTexto('varNombre');
+      const tipo = leerTexto('varTipo');
+      const direccion = leerTexto('varDireccion');
+      const grupo = leerTexto('varGrupo');
+      const comentario = leerTexto('varComentario');
+      const alerta = document.getElementById('alertaVar');
+      const errorMsg = document.getElementById('errorMensajeVar');
+
+      if (!nombre || !direccion) {
+        alerta.style.display = 'block';
+        errorMsg.textContent = 'Nombre y dirección son obligatorios.';
+        return;
+      }
+
+      const vr = validarIdentificadorSCL(nombre);
+      if (!vr.valido) {
+        alerta.style.display = 'block';
+        errorMsg.textContent = vr.error;
+        return;
+      }
+
+      if (variables.some((v) => v.nombre === nombre)) {
+        alerta.style.display = 'block';
+        errorMsg.textContent = `El nombre "${nombre}" ya existe en la tabla.`;
+        return;
+      }
+
+      const d = parseDir(direccion);
+      if (!d) {
+        alerta.style.display = 'block';
+        errorMsg.textContent = `Dirección inválida: "${direccion}". Use formato como MW10, MB2, ID20, I0.0.`;
+        return;
+      }
+
+      if (!(tipo in TIPO_BYTES)) {
+        alerta.style.display = 'block';
+        errorMsg.textContent = `Tipo inválido: "${tipo}".`;
+        return;
+      }
+
+      variables.push({ nombre, tipo, direccion, grupo, comentario });
+      alerta.style.display = 'none';
+      setVal('varNombre', '');
+      setVal('varDireccion', '');
+      setVal('varComentario', '');
+      renderTabla();
+    }
+
+    function exportarArchivoCSV() {
+      if (variables.length === 0) {
+        alert('No hay filas para exportar.');
+        return;
+      }
+      const cabeceras = ['Nombre', 'Tipo', 'Dirección', 'Grupo', 'Comentario'];
+      const filas = variables.map((v) => [v.nombre, v.tipo, v.direccion, v.grupo, v.comentario]);
+      const csv = exportarCSV(cabeceras, filas);
+      descargarArchivo(csv, 'tabla_variables.csv', 'text/csv; charset=utf-8');
+    }
+
+    function limpiarTabla() {
+      variables.length = 0;
+      renderTabla();
+    }
+
+    document.getElementById('btnAgregarFila').addEventListener('click', agregarFila);
+    document.getElementById('btnExportarCSV').addEventListener('click', exportarArchivoCSV);
+    document.getElementById('btnLimpiarTabla').addEventListener('click', limpiarTabla);
+
+    [
+      document.getElementById('varNombre'),
+      document.getElementById('varDireccion'),
+      document.getElementById('varComentario'),
+    ].forEach((el) => {
+      el.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') agregarFila();
+      });
+    });
+  </script>
+</BaseLayout>

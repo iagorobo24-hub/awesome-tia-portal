@@ -1,0 +1,11 @@
+{
+  "descripcion": "Registro de evidencias específicas por relación de dependencia. Una relación solo se clasifica como 'confirmada' si aparece aquí con una referencia de evidencia existente en el repositorio. Las relaciones declaradas en el frontmatter (depends_on / used_by) pero ausentes de este registro quedan como 'declarada'. Que dos recursos estén verificados individualmente no confirma su relación.",
+  "formato": {
+    "clave": "<origen>-><destino> (ids de colección, p. ej. 'fc-escalado->fb-analoginput')",
+    "valor": {
+      "evidencia": "ruta relativa al repositorio de un artefacto que pruebe la relación",
+      "fuente": "origen documental de la relación (opcional)"
+    }
+  },
+  "relaciones": {}
+}

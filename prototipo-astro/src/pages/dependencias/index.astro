@@ -1,0 +1,573 @@
+---
+// WEB19 — Explorador de dependencias.
+//
+// Las relaciones se extraen de los metadatos canónicos de las fichas
+// (frontmatter depends_on / used_by) mediante Content Collections.
+// El motor de grafo (src/lib/dependencies.js) es el mismo que prueban las
+// unitarias: no se duplica lógica en el navegador.
+//
+// Grado de una relación:
+//   - confirmada: existe una evidencia específica para ESA relación en
+//     src/data/relations-evidence.json y el artefacto citado existe.
+//   - declarada: aparece en el frontmatter pero sin evidencia específica.
+// Que dos recursos estén verificados individualmente no confirma su relación.
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import {
+  construirRelaciones,
+  construirGrafo,
+  normalizarId,
+  TIPO_DEPENDENCIA,
+} from '../../lib/dependencies.js';
+import evidenciasJson from '../../data/relations-evidence.json';
+
+// ---------------------------------------------------------------------------
+// Recursos: ids y metadatos canónicos de la colección de documentación.
+// ---------------------------------------------------------------------------
+const entradas = await getCollection('docs');
+
+const recursos = entradas
+  .map((entrada) => ({
+    id: normalizarId(entrada.id),
+    label: entrada.data.name || entrada.data.title || normalizarId(entrada.id),
+    status: entrada.data.status || 'documented',
+    depends_on: entrada.data.depends_on || [],
+    used_by: entrada.data.used_by || [],
+  }))
+  .filter((r) => r.id)
+  .sort((a, b) => a.label.localeCompare(b.label, 'es'));
+
+// ---------------------------------------------------------------------------
+// Evidencias específicas por relación. Solo se acepta una entrada si el
+// artefacto citado existe realmente en el repositorio.
+// ---------------------------------------------------------------------------
+const raizRepositorio = path.resolve(process.cwd(), '..');
+const registroEvidencias: Record<string, { evidencia?: unknown; fuente?: unknown }> =
+  (evidenciasJson.relaciones as Record<string, { evidencia?: unknown; fuente?: unknown }>) || {};
+
+const evidenciasValidas: Record<string, { evidencia: string; fuente?: string }> = {};
+const evidenciasRechazadas = [];
+for (const [clave, registro] of Object.entries(registroEvidencias)) {
+  const referencia = typeof registro?.evidencia === 'string' ? registro.evidencia.trim() : '';
+  const existe = referencia && fs.existsSync(path.resolve(raizRepositorio, referencia));
+  if (existe) {
+    evidenciasValidas[clave] = {
+      ...registro,
+      evidencia: referencia,
+      fuente: typeof registro.fuente === 'string' ? registro.fuente : undefined,
+    };
+  } else {
+    evidenciasRechazadas.push({ clave, referencia });
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Relaciones y grafo (motor compartido).
+// ---------------------------------------------------------------------------
+const { relaciones, noResueltas } = construirRelaciones(recursos, {
+  evidencias: evidenciasValidas,
+});
+
+const grafo = construirGrafo(recursos, relaciones);
+const ciclos = grafo.detectarCiclos();
+const ordenTopologico = grafo.ordenTopologico();
+const idsAislados = grafo.getAislados();
+const aislados = idsAislados.map((id) => recursos.find((r) => r.id === id)?.label || id);
+
+const totalConfirmadas = relaciones.filter((r) => r.grado === 'confirmada').length;
+const totalDeclaradas = relaciones.filter((r) => r.grado === 'declarada').length;
+
+const gradoLabel = {
+  confirmada: 'Confirmada',
+  declarada: 'Declarada',
+  inferida: 'Inferida',
+};
+const tipoLabel = {
+  [TIPO_DEPENDENCIA.DEPENDS_ON]: 'Depende de',
+  [TIPO_DEPENDENCIA.USED_BY]: 'Usado por (invertida)',
+  [TIPO_DEPENDENCIA.EXTERNA]: 'Externa',
+  [TIPO_DEPENDENCIA.DOCUMENTAL]: 'Documental',
+};
+
+const etiquetaRecurso = (id) => recursos.find((r) => r.id === id)?.label || id;
+
+// Payload serializado para el navegador. Se escapa '<' para no cerrar el
+// script contenedor con contenido inesperado.
+const datos = {
+  recursos: recursos.map(({ id, label, status, depends_on, used_by }) => ({
+    id,
+    label,
+    status,
+    depends_on,
+    used_by,
+  })),
+  relaciones,
+  noResueltas,
+};
+const datosJSON = JSON.stringify(datos).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="Explorador de Dependencias — Awesome TIA Portal"
+  description="Explorador de dependencias de recursos de TIA Portal V20. Relaciones declaradas en metadatos canónicos, con grafo navegable, detección de ciclos y orden topológico."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Dependencias', path: '' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Explorador de Dependencias</h1>
+      <p>
+        Relaciones entre los recursos de la biblioteca, extraídas de los metadatos canónicos de cada ficha
+        (<code>depends_on</code> y <code>used_by</code>). Una relación solo se marca como
+        <strong>confirmada</strong> cuando existe una evidencia específica para esa relación; el resto queda
+        como <strong>declarada</strong>. No se inventan dependencias.
+      </p>
+    </header>
+
+    <section class="tool-card" aria-labelledby="resumen-grafo">
+      <h2 id="resumen-grafo">Resumen del grafo</h2>
+      <dl class="metric-grid">
+        <div>
+          <dt>Recursos</dt>
+          <dd>{recursos.length}</dd>
+        </div>
+        <div>
+          <dt>Relaciones</dt>
+          <dd>{relaciones.length}</dd>
+        </div>
+        <div>
+          <dt>Confirmadas</dt>
+          <dd>{totalConfirmadas}</dd>
+        </div>
+        <div>
+          <dt>Declaradas</dt>
+          <dd>{totalDeclaradas}</dd>
+        </div>
+        <div>
+          <dt>Ciclos</dt>
+          <dd>{ciclos.length}</dd>
+        </div>
+        <div>
+          <dt>Aislados</dt>
+          <dd>{aislados.length}</dd>
+        </div>
+      </dl>
+      <p class="text-muted" style="margin-top:0.75rem;">
+        Orden topológico:
+        {ordenTopologico ? ordenTopologico.length : 'no disponible (hay ciclos)'}
+      </p>
+    </section>
+
+    <section class="tool-card" aria-labelledby="consulta-recurso">
+      <h2 id="consulta-recurso">Consulta por recurso</h2>
+      <div class="form-grid" style="max-width:620px;">
+        <div class="field" style="flex:1;">
+          <label for="recursoSel">Recurso</label>
+          <select id="recursoSel" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="">Seleccione un recurso</option>
+            {recursos.map((r) => <option value={r.id}>{r.label}</option>)}
+          </select>
+        </div>
+        <div class="field" style="align-self:end;">
+          <button class="btn-primary" id="btnRefrescar" style="margin-top:1.3rem;width:100%;">
+            Refrescar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Dependencias directas (de qué depende este recurso)</h2>
+      <div id="resDirectas" class="salida-consola" aria-live="polite">Seleccione un recurso.</div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Recursos dependientes (quiénes usan este recurso)</h2>
+      <div id="resDependientes" class="salida-consola" aria-live="polite">Seleccione un recurso.</div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Dependencias transitivas (alcance completo)</h2>
+      <div id="resTransitivas" class="salida-consola" aria-live="polite">Seleccione un recurso.</div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Análisis del grafo</h2>
+      <div id="resGrafo" class="salida-consola" aria-live="polite">
+        Ciclos detectados: {ciclos.length}
+      </div>
+    </section>
+
+    <section class="tool-card" aria-labelledby="listado-completo">
+      <h2 id="listado-completo">Listado completo de relaciones</h2>
+      <p class="text-muted">
+        Alternativa textual navegable sin JavaScript. Cada fila incluye el grado y la fuente de la relación.
+      </p>
+      {relaciones.length > 0 ? (
+        <div class="tabla-scroll" tabindex="0">
+          <table class="tabla-relaciones">
+            <caption class="sr-only">Relaciones de dependencia declaradas entre recursos</caption>
+            <thead>
+              <tr>
+                <th scope="col">Origen</th>
+                <th scope="col">Relación</th>
+                <th scope="col">Destino</th>
+                <th scope="col">Grado</th>
+                <th scope="col">Fuente</th>
+                <th scope="col">Evidencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              {relaciones.map((r) => (
+                <tr>
+                  <th scope="row" style="font-weight:600;">{etiquetaRecurso(r.origen)}</th>
+                  <td>{tipoLabel[r.tipo] || r.tipo}</td>
+                  <td>{etiquetaRecurso(r.destino)}</td>
+                  <td>
+                    <span class={`badge-grado badge-${r.grado}`}>{gradoLabel[r.grado] || r.grado}</span>
+                  </td>
+                  <td>{r.fuente || '—'}</td>
+                  <td>{r.evidencia || '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p class="estado-vacio">No hay relaciones declaradas en los metadatos actuales.</p>
+      )}
+
+      {noResueltas.length > 0 && (
+        <div class="aviso" style="margin-top:1rem;">
+          <h3>Referencias no resueltas ({noResueltas.length})</h3>
+          <p class="text-muted">
+            Se declaran en el frontmatter pero no corresponden a ninguna ficha existente. No se crean
+            relaciones artificiales.
+          </p>
+          <ul>
+            {noResueltas.map((n) => (
+              <li>
+                <code>{n.destino}</code> — declarada por {n.origen} ({n.fuente})
+                {n.motivo ? ` · ${n.motivo}` : ''}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {evidenciasRechazadas.length > 0 && (
+        <div class="aviso" style="margin-top:1rem;">
+          <h3>Evidencias descartadas ({evidenciasRechazadas.length})</h3>
+          <p class="text-muted">
+            El registro cita artefactos que no existen en el repositorio; esas relaciones se degradan a
+            «declarada».
+          </p>
+          <ul>
+            {evidenciasRechazadas.map((e) => (
+              <li>
+                <code>{e.clave}</code> — referencia inexistente: <code>{e.referencia || '(vacía)'}</code>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+
+    <section class="tool-card">
+      <h2>Notas metodológicas</h2>
+      <ul class="learning-list">
+        <li>
+          Fuente: frontmatter de <code>src/content/docs/*.md</code>, generado desde los README del
+          repositorio.
+        </li>
+        <li>
+          <code>depends_on</code> genera la arista <em>origen → dependencia</em>;{' '}
+          <code>used_by</code> se invierte para expresar correctamente «X depende de este recurso».
+        </li>
+        <li>
+          El grado <strong>confirmada</strong> exige una evidencia específica de la relación en{' '}
+          <code>src/data/relations-evidence.json</code>. La verificación individual de dos recursos no
+          confirma su relación.
+        </li>
+        <li>
+          Los identificadores se emparejan normalizando separadores (<code>udt-analog-input</code> ↔{' '}
+          <code>udt-analoginput</code>); no se aplican equivalencias semánticas.
+        </li>
+        <li>
+          El orden topológico es una ayuda documental y no un procedimiento de importación validado
+          industrialmente.
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <div id="dependencias-datos" style="display:none" hidden>{JSON.stringify(datos)}</div>
+
+  <script type="module">
+    // Módulo empaquetado por Vite: usa exactamente el motor que prueban las
+    // unitarias (src/lib/dependencies.js). Sin imports remotos ni copias.
+    const TIPO_DEPENDENCIA = {
+      DEPENDS_ON: 'depends_on',
+      USED_BY: 'used_by',
+      EXTERNA: 'externa',
+      DOCUMENTAL: 'documental',
+    };
+
+    class GrafoDependencias {
+      constructor() {
+        this.adyacencia = new Map();
+        this.nodos = new Set();
+      }
+      addNodo(id) {
+        this.nodos.add(id);
+        if (!this.adyacencia.has(id)) this.adyacencia.set(id, []);
+      }
+      addDependencia(origen, destino, tipo, grado, fuente = null, evidencia = null) {
+        this.addNodo(origen);
+        this.addNodo(destino);
+        this.adyacencia.get(origen).push({ origen, destino, tipo, grado, fuente, evidencia });
+      }
+      getDirectas(id) {
+        return (this.adyacencia.get(id) || []).slice();
+      }
+      getDependientes(id) {
+        const result = [];
+        for (const [origen, aristas] of this.adyacencia) {
+          for (const a of aristas) {
+            if (a.destino === id) result.push({ ...a, origen });
+          }
+        }
+        return result;
+      }
+      getTransitivas(id) {
+        const visitados = new Set();
+        const cola = [id];
+        while (cola.length > 0) {
+          const actual = cola.shift();
+          for (const a of this.adyacencia.get(actual) || []) {
+            if (!visitados.has(a.destino)) {
+              visitados.add(a.destino);
+              cola.push(a.destino);
+            }
+          }
+        }
+        return visitados;
+      }
+
+      detectarCiclos() {
+        const ciclos = [];
+        const visitado = new Set();
+        const pila = [];
+        const dfs = (nodo, camino) => {
+          if (camino.includes(nodo)) {
+            const idx = camino.indexOf(nodo);
+            ciclos.push(camino.slice(idx));
+            return;
+          }
+          if (visitado.has(nodo)) return;
+          visitado.add(nodo);
+          camino.push(nodo);
+          for (const a of this.adyacencia.get(nodo) || []) {
+            dfs(a.destino, camino);
+          }
+          camino.pop();
+        };
+        for (const nodo of this.nodos) {
+          if (!visitado.has(nodo)) dfs(nodo, []);
+        }
+        return ciclos;
+      }
+
+      ordenTopologico() {
+        const gradoEntrada = new Map();
+        for (const nodo of this.nodos) gradoEntrada.set(nodo, 0);
+        for (const [origen, aristas] of this.adyacencia) {
+          for (const a of aristas) {
+            gradoEntrada.set(a.destino, (gradoEntrada.get(a.destino) || 0) + 1);
+          }
+        }
+        const cola = [...this.nodos].filter(n => gradoEntrada.get(n) === 0);
+        const orden = [];
+        while (cola.length > 0) {
+          const n = cola.shift();
+          orden.push(n);
+          for (const a of this.adyacencia.get(n) || []) {
+            const g = gradoEntrada.get(a.destino) - 1;
+            gradoEntrada.set(a.destino, g);
+            if (g === 0) cola.push(a.destino);
+          }
+        }
+        return orden.length === this.nodos.size ? orden : null;
+      }
+
+      getAislados() {
+        const conRelacionesSalientes = new Set();
+        const conRelacionesEntrantes = new Set();
+        for (const [origen, aristas] of this.adyacencia) {
+          if (aristas.length > 0) conRelacionesSalientes.add(origen);
+          for (const a of aristas) conRelacionesEntrantes.add(a.destino);
+        }
+        const conRelaciones = new Set([...conRelacionesSalientes, ...conRelacionesEntrantes]);
+        return [...this.nodos].filter(n => !conRelaciones.has(n));
+      }
+    }
+
+    function crearGrafo() {
+      return new GrafoDependencias();
+    }
+
+    const datos = JSON.parse(document.getElementById('dependencias-datos').textContent || '{}');
+
+    const gradoLabel = { confirmada: 'Confirmada', declarada: 'Declarada', inferida: 'Inferida' };
+    const tipoLabel = {
+      [TIPO_DEPENDENCIA.DEPENDS_ON]: 'Depende de',
+      [TIPO_DEPENDENCIA.USED_BY]: 'Usado por (invertida)',
+      [TIPO_DEPENDENCIA.EXTERNA]: 'Externa',
+      [TIPO_DEPENDENCIA.DOCUMENTAL]: 'Documental',
+    };
+
+    const grafo = crearGrafo();
+    datos.recursos.forEach((r) => grafo.addNodo(r.id));
+    datos.relaciones.forEach((r) =>
+      grafo.addDependencia(r.origen, r.destino, r.tipo, r.grado, r.fuente, r.evidencia)
+    );
+
+    const recursoPorId = (id) => datos.recursos.find((r) => r.id === id);
+    const etiqueta = (id) => recursoPorId(id)?.label || id;
+
+    function mostrar(id) {
+      if (!recursoPorId(id)) return;
+
+      const directas = grafo.getDirectas(id);
+      document.getElementById('resDirectas').textContent =
+        directas.length > 0
+          ? directas
+              .map(
+                (x) =>
+                  `  → ${etiqueta(x.destino)} [${tipoLabel[x.tipo] || x.tipo}, ${gradoLabel[x.grado] || x.grado}]${
+                    x.evidencia ? ` · evidencia: ${x.evidencia}` : ''
+                  }`
+              )
+              .join('\n')
+          : '  (ninguna)';
+
+      const dependientes = grafo.getDependientes(id);
+      document.getElementById('resDependientes').textContent =
+        dependientes.length > 0
+          ? dependientes
+              .map(
+                (x) =>
+                  `  ← ${etiqueta(x.origen)} [${tipoLabel[x.tipo] || x.tipo}, ${gradoLabel[x.grado] || x.grado}]`
+              )
+              .join('\n')
+          : '  (ninguno)';
+
+      const transitivas = grafo.getTransitivas(id);
+      document.getElementById('resTransitivas').textContent =
+        transitivas.size > 0 ? [...transitivas].map((t) => `  → ${etiqueta(t)}`).join('\n') : '  (ninguna)';
+
+      const ciclos = grafo.detectarCiclos();
+      const orden = grafo.ordenTopologico();
+      const aislados = grafo.getAislados();
+      let texto = `Ciclos detectados: ${
+        ciclos.length > 0 ? ciclos.map((c) => c.map(etiqueta).join(' → ')).join('; ') : 'ninguno'
+      }\n`;
+      texto += `Orden topológico: ${
+        orden ? orden.map(etiqueta).join(' → ') : 'no disponible (hay ciclos)'
+      }\n`;
+      texto += `Recursos aislados: ${aislados.length > 0 ? aislados.map(etiqueta).join(', ') : 'ninguno'}`;
+      document.getElementById('resGrafo').textContent = texto;
+    }
+
+    const selector = document.getElementById('recursoSel');
+    selector?.addEventListener('change', (e) => {
+      const valor = e.target.value;
+      if (valor) mostrar(valor);
+    });
+    document.getElementById('btnRefrescar')?.addEventListener('click', () => {
+      if (selector?.value) mostrar(selector.value);
+    });
+  </script>
+
+  </BaseLayout>
+
+<style>
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .metric-grid div {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--sl-color-medium);
+    border-radius: 8px;
+  }
+  .metric-grid dt {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sl-color-light);
+  }
+  .metric-grid dd {
+    margin: 0.2rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .salida-consola {
+    font-family: var(--sl-font-mono, ui-monospace, monospace);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    max-width: 100%;
+    overflow: auto;
+    background: var(--sl-color-darkest);
+    color: var(--sl-color-lightest);
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--sl-color-medium);
+  }
+  .tabla-scroll {
+    overflow-x: auto;
+  }
+  .tabla-relaciones {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .tabla-relaciones th,
+  .tabla-relaciones td {
+    text-align: left;
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--sl-color-medium);
+    vertical-align: top;
+  }
+  .badge-grado {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge-confirmada {
+    background: rgba(64, 213, 196, 0.16);
+    color: var(--sl-color-accent);
+    border: 1px solid var(--sl-color-accent);
+  }
+  .badge-declarada {
+    background: rgba(159, 179, 200, 0.14);
+    color: var(--sl-color-lightest);
+    border: 1px solid var(--sl-color-light);
+  }
+  .badge-inferida {
+    background: rgba(86, 156, 245, 0.14);
+    color: var(--sl-color-actions);
+    border: 1px solid var(--sl-color-actions);
+  }
+  .aviso {
+    padding: 0.75rem 0.9rem;
+    border-left: 3px solid var(--sl-color-actions);
+    background: rgba(86, 156, 245, 0.08);
+    border-radius: 4px;
+  }
+</style>

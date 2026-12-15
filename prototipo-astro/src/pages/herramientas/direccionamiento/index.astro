@@ -1,0 +1,295 @@
+---
+// WEB17.6 — Asistente de direccionamiento.
+// Herramienta informativa para interpretar y generar direcciones de entradas,
+// salidas, marcas, bits, bytes, words y double words según la sintaxis
+// documentada de Siemens TIA Portal. Detecta formatos inválidos, índices de bit
+// inválidos, solapamientos y rangos ocupados. Distingue direccionamiento
+// absoluto y acceso simbólico. No presupone direcciones absolutas para bloques
+// optimizados ni que un rango exista físicamente en una CPU concreta.
+//
+// Lógica de direccionamiento importada desde src/lib/math/addressing.js
+// (funciones puras, probadas independientemente con node --test). Basada en
+// intervalos de bits para detección precisa de solapamientos.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  parseDir, generarDir, compartenByte, solapanBits, areasDistintas,
+  interseccion, AREAS, TIPOS_DIR,
+} from '../../../lib/math/addressing.js';
+---
+<BaseLayout
+  title="Asistente de Direccionamiento — Herramientas — Awesome TIA Portal"
+  description="Interprete y genere direcciones de entradas, salidas, marcas, bits, bytes, words y double words para Siemens TIA Portal V20."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Asistente de direccionamiento', path: '' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Asistente de Direccionamiento</h1>
+      <p>Interprete y genere direcciones de Siemens TIA Portal V20 (entradas, salidas, marcas, bits, bytes, words y double words). Herramienta informativa: no acredita uso en una CPU concreta ni uso en bloques optimizados.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Analizar dirección</h2>
+      <p>Introduzca una dirección (p. ej. <code>I0.0</code>, <code>QB1</code>, <code>M2.3</code>, <code>MW10</code>, <code>ID20</code>) para interpretar sus componentes.</p>
+      <div class="form-grid" style="max-width:520px;">
+        <div class="field">
+          <label for="dirEntrada">Dirección</label>
+          <input type="text" id="dirEntrada" placeholder="I0.0" style="width:100%;">
+          <p class="help">Ejemplos: I0.0, Q4.7, MB2, MW10, ID20, M100.0. Los índices de bit solo son válidos para direcciones de bit (X).</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="btnAnalizarDir">Analizar dirección</button>
+      </div>
+      <div class="result-row" id="resultadoDir" style="display:none;">
+        <div class="result-box">
+          <div class="result-label">Área</div>
+          <div class="result-value" id="resArea">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Número</div>
+          <div class="result-value" id="resNumero">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Tipo</div>
+          <div class="result-value" id="resTipo">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Bit</div>
+          <div class="result-value" id="resBit">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Rango de bytes</div>
+          <div class="result-value" id="resRango">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Intervalo de bits</div>
+          <div class="result-value" id="resBits">—</div>
+        </div>
+      </div>
+      <div class="alert alert--info" id="alertaDir" style="display:none;"></div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Generar ejemplo de dirección</h2>
+      <p>Genere un ejemplo de dirección válida según la sintaxis documentada. Puede incluir el índice de bit para direcciones de tipo bit.</p>
+      <div class="form-grid" style="max-width:620px;">
+        <div class="field">
+          <label for="areaDir">Área</label>
+          <select id="areaDir" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="E">Entradas (E / I)</option>
+            <option value="A">Salidas (A / Q)</option>
+            <option value="M">Marcas (M)</option>
+          </select>
+          <p class="help">En documentación en español las áreas se denominan a veces E/A/M; en el código SCL de TIA Portal se usan I/Q/M.</p>
+        </div>
+        <div class="field">
+          <label for="tipoDir">Tipo</label>
+          <select id="tipoDir" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="X">Bit (.X)</option>
+            <option value="B">Byte (B)</option>
+            <option value="W">Word (W)</option>
+            <option value="D">Double word (D)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="numDir">Número</label>
+          <input type="number" id="numDir" value="0" step="1">
+        </div>
+        <div class="field">
+          <label for="bitDir">Índice de bit (solo tipo X)</label>
+          <input type="number" id="bitDir" value="0" step="1" min="0" max="7">
+          <p class="help">Índice de bit 0..7 para byte, 0..15 para word, 0..31 para double word. Solo aplica a tipo X.</p>
+        </div>
+        <div class="field" style="align-self:end;">
+          <button class="btn-primary" id="btnGenerarDir">Generar ejemplo</button>
+        </div>
+      </div>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Dirección ejemplo</div>
+          <div class="result-value" id="resDirGen">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">Descripción</div>
+          <div class="result-value" id="resDesc">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Detección de solapamientos</h2>
+      <p>Compruebe si dos direcciones ocupan rangos de memoria que se solapan. Dos direcciones solapan si están en la misma área y sus intervalos de bits se intersecan.</p>
+      <div class="form-grid" style="max-width:620px;">
+        <div class="field">
+          <label>Dirección A</label>
+          <input type="text" id="dirA" placeholder="MW0" style="width:100%;">
+        </div>
+        <div class="field">
+          <label>Dirección B</label>
+          <input type="text" id="dirB" placeholder="MB1" style="width:100%;">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="btnSolapamiento">Comprobar solapamiento</button>
+      </div>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label">Resultado</div>
+          <div class="result-value" id="resSolap">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Notas de uso</h2>
+      <ul class="learning-list">
+        <li><b>I0.0 e I0.1 no solapan:</b> son bits distintos del mismo byte. <b>I0.0 e IB0 sí solapan:</b> el bit 0 está dentro del byte 0.</li>
+        <li><b>MW10 y MB11 sí solapan:</b> la palabra MW10 ocupa los bytes 10 y 11, que incluye MB11.</li>
+        <li><b>IW10.3 se rechaza:</b> los índices de bit no son válidos para tipos Word o Double Word.</li>
+        <li>Las direcciones absolutas (p. ej. <code>M0.0</code>) hacen referencia a direcciones de memoria absolutas. En bloques <b>optimizados</b> no se deben usar direcciones absolutas; use acceso simbólico (etiquetas).</li>
+        <li>Los índices de bit van de <code>0</code> a <code>7</code> para byte, <code>0</code> a <code>15</code> para word y <code>0</code> a <code>31</code> para double word.</li>
+        <li>Una palabra (Word) ocupa 2 bytes consecutivos; un doble palabra (Double Word) ocupa 4 bytes consecutivos. Dos direcciones con rangos que se solapan comparten al menos un byte.</li>
+        <li>Este asistente no comprueba que un rango exista físicamente en una CPU concreta; eso depende del hardware configurado en el proyecto.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script is:inline type="module">
+    // ---------- Lógica de direccionamiento (importada de src/lib/math/addressing.js) ----------
+    // Las mismas funciones que prueban los tests unitarios se usan en producción.
+    import {
+      parseDir, generarDir, compartenByte, solapanBits, areasDistintas,
+      interseccion, AREAS, TIPOS_DIR,
+    } from '/awesome-tia-portal/lib/math/addressing.js';
+
+    function leerTexto(id) {
+      const e = document.getElementById(id);
+      if (e instanceof HTMLInputElement) return e.value.trim();
+      if (e instanceof HTMLSelectElement) return e.value.trim();
+      return '';
+    }
+
+    function leerNumerico(id) {
+      const s = leerTexto(id);
+      if (s === '') return null;
+      const v = parseFloat(s);
+      if (!isFinite(v)) return null;
+      return v;
+    }
+
+    function formatearBits(d) {
+      return `Bits ${d.bitInicio}..${d.bitFin} (área ${d.area}, byte ${d.byteInicio}..${d.byteFin})`;
+    }
+
+    function analizar() {
+      const s = leerTexto('dirEntrada');
+      const d = parseDir(s);
+      const resArea = document.getElementById('resArea');
+      const resNumero = document.getElementById('resNumero');
+      const resTipo = document.getElementById('resTipo');
+      const resBit = document.getElementById('resBit');
+      const resRango = document.getElementById('resRango');
+      const resBits = document.getElementById('resBits');
+      const resBox = document.getElementById('resultadoDir');
+      const alerta = document.getElementById('alertaDir');
+
+      if (!d) {
+        resBox.style.display = 'none';
+        alerta.textContent = 'Dirección inválida. Use formato: Área + Tipo + Número [.Bit], p. ej. I0.0, QB1, MW10, ID20. Los índices de bit solo son válidos para tipo X.';
+        alerta.style.display = 'block';
+        return;
+      }
+      alerta.style.display = 'none';
+      resBox.style.display = 'flex';
+      const areaInfo = AREAS[d.area];
+      const sclPrefijo = areaInfo.scl;
+      resArea.textContent = areaInfo.nombre + ' (' + sclPrefijo + ')';
+      resNumero.textContent = d.numero;
+      const tipoInfo = TIPOS_DIR[d.tipo];
+      resTipo.textContent = tipoInfo.nombre + (d.tipo === 'X' ? ' (bit)' : '');
+      resBit.textContent = d.tipo === 'X' ? (d.bit !== null ? d.bit : '0') : '—';
+      resRango.textContent = `Bytes ${d.byteInicio}..${d.byteFin} (${tipoInfo.bytes} byte${tipoInfo.bytes > 1 ? 's' : ''})`;
+      resBits.textContent = formatearBits(d);
+    }
+
+    function generarEjemplo() {
+      const area = leerTexto('areaDir');
+      const tipo = leerTexto('tipoDir');
+      const num = parseInt(leerTexto('numDir'), 10);
+      const bit = parseInt(leerTexto('bitDir'), 10);
+      const resDirGen = document.getElementById('resDirGen');
+      const resDesc = document.getElementById('resDesc');
+
+      if (!isFinite(num) || num < 0) {
+        resDirGen.textContent = '—';
+        resDesc.textContent = 'Número inválido.';
+        return;
+      }
+
+      if (tipo === 'X') {
+        if (!isFinite(bit) || bit < 0 || bit > 7) {
+          resDirGen.textContent = '—';
+          resDesc.textContent = 'Índice de bit inválido (0..7 para byte).';
+          return;
+        }
+      }
+
+      const dir = generarDir(area, tipo, num, tipo === 'X' ? bit : null);
+      if (!dir) {
+        resDirGen.textContent = '—';
+        resDesc.textContent = 'No se pudo generar la dirección.';
+        return;
+      }
+
+      const tipoInfo = TIPOS_DIR[tipo];
+      const areaInfo = AREAS[area];
+      let desc = `${tipoInfo.nombre} de ${areaInfo.nombre}`;
+      if (tipo === 'X') {
+        desc += ` en ${dir} (bit ${bit} de byte ${num})`;
+      } else {
+        desc += ` en ${dir} (byte ${num}`;
+        if (tipoInfo.bytes > 1) desc += `..${num + tipoInfo.bytes - 1}`;
+        desc += ')' ;
+      }
+      resDirGen.textContent = dir;
+      resDesc.textContent = desc;
+    }
+
+    function chequearSolapamiento() {
+      const a = parseDir(leerTexto('dirA'));
+      const b = parseDir(leerTexto('dirB'));
+      const res = document.getElementById('resSolap');
+
+      if (!a || !b) {
+        res.textContent = 'Dirección inválida.';
+        res.style.color = '#f59e0b';
+        return;
+      }
+
+      if (areasDistintas(a, b)) {
+        res.textContent = 'Áreas diferentes: no solapan (áreas de memoria distintas).';
+        res.style.color = '#22c55e';
+        return;
+      }
+
+      if (solapanBits(a, b)) {
+        const inter = interseccion(a, b);
+        res.textContent = `SOLAPAN: comparten bits ${inter.bitInicio}..${inter.bitFin} (área ${a.area}).`;
+        res.style.color = '#f59e0b';
+      } else if (compartenByte(a, b)) {
+        res.textContent = `Comparten byte pero no solapan bits efectivos (área ${a.area}).`;
+        res.style.color = '#f59e0b';
+      } else {
+        res.textContent = 'No solapan: rangos de bits distintos.';
+        res.style.color = '#22c55e';
+      }
+    }
+
+    document.getElementById('btnAnalizarDir').addEventListener('click', analizar);
+    document.getElementById('dirEntrada').addEventListener('input', (e) => { if (e.key === 'Enter') analizar(); });
+    document.getElementById('btnGenerarDir').addEventListener('click', generarEjemplo);
+    document.getElementById('btnSolapamiento').addEventListener('click', chequearSolapamiento);
+    [document.getElementById('dirA'), document.getElementById('dirB')].forEach(el => el.addEventListener('input', (e) => { if (e.key === 'Enter') chequearSolapamiento(); }));
+  </script>
+</BaseLayout>
+

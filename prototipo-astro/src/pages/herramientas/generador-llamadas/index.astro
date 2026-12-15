@@ -1,0 +1,360 @@
+---
+// WEB18.3 — Generador de llamadas FB/FC.
+// Genera llamadas SCL a partir de las interfaces documentadas de los recursos
+// (FC_Escalado, FB_AlarmLatch) extraídas de sus fuentes SCL originales.
+// Los resultados se identifican como borradores pendientes de validación industrial.
+// No utiliza asignación de retorno para funciones Void ni inventa parámetros no
+// documentados. El script se empaqueta con Vite: los módulos compartidos son
+// exactamente los que prueban las unitarias (sin copias en /lib del sitio).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  generarLlamadaSCL,
+  generarDeclaracionInstancia,
+} from '../../../lib/scl-generation.js';
+import {
+  obtenerInterfaz, listarInterfaces,
+} from '../../../lib/interfaces.js';
+
+// Datos de interfaz serializados para pintar la tabla inicial sin JavaScript.
+const interfacesIniciales = listarInterfaces().map((iface) => ({
+  nombre: iface.nombre,
+  tipo: iface.tipo,
+  estado: iface.estado,
+  entradas: iface.entradas.map((e) => e.nombre),
+  salidas: iface.salidas.map((s) => s.nombre),
+  inOut: iface.inOut.map((io) => io.nombre),
+  requiereDB: iface.requiereDB,
+  fuente: iface.fuente,
+  esVoid: iface.esVoid,
+}));
+---
+
+<BaseLayout
+  title="Generador de Llamadas FB/FC — Herramientas — Awesome TIA Portal"
+  description="Generador de llamadas SCL a bloques de función y función de TIA Portal V20 a partir de sus interfaces documentadas."
+  breadcrumbs={[
+    { label: 'Inicio', path: '/' },
+    { label: 'Herramientas', path: '/herramientas/' },
+    { label: 'Generador FB/FC', path: '' },
+  ]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Generador de Llamadas FB/FC</h1>
+      <p>
+        Genere llamadas SCL a bloques de función y función de TIA Portal V20 a partir de sus interfaces
+        documentadas en la biblioteca. Los resultados son borradores pendientes de validación industrial.
+      </p>
+    </header>
+
+    <section class="tool-card" aria-labelledby="cfg-llamada">
+      <h2 id="cfg-llamada">Configuración</h2>
+      <div class="form-grid" style="max-width:700px;">
+        <div class="field">
+          <label for="bloque">Bloque</label>
+          <select id="bloque" style="width:100%;padding:0.5rem;margin-top:0.25rem;"></select>
+          <p class="help" id="interfazInfo"></p>
+        </div>
+        <div class="field">
+          <label for="instName">Nombre de instancia / DB de instancia</label>
+          <input type="text" id="instName" value="Escalado1" placeholder="ej. Escalado1" autocomplete="off" />
+          <p class="help" id="ayudaInstancia">Solo aplica a FB.</p>
+        </div>
+        <div class="field">
+          <label for="modoInstancia">Modo de instancia (FB)</label>
+          <select id="modoInstancia" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="simple">Instancia simple (DB propio)</option>
+            <option value="multiinstancia">Multiinstancia (Static del FB contenedor)</option>
+          </select>
+        </div>
+        <div class="field" id="parametrosContainer" style="display:none;">
+          <fieldset style="border:1px solid var(--sl-color-medium);border-radius:6px;padding:0.75rem;">
+            <legend style="padding:0 0.35rem;">Parámetros de la interfaz</legend>
+            <div id="parametrosList"></div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="btnGenerarLlamada" type="button">Generar llamada SCL</button>
+        <button class="btn-ghost" id="btnCopiarLlamada" type="button">Copiar código</button>
+        <button class="btn-ghost" id="btnCopiarDeclaracion" type="button">Copiar declaración</button>
+      </div>
+      <p class="estado-copia" id="estadoCopia" role="status" aria-live="polite"></p>
+
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-label" id="labelLlamada">Código SCL generado</div>
+          <pre class="result-value" id="resLlamada" aria-labelledby="labelLlamada" tabindex="0"><code id="resLlamadaCodigo">—</code></pre>
+        </div>
+      </div>
+      <div class="result-row" id="resultadoDeclaracion" style="display:none;">
+        <div class="result-box">
+          <div class="result-label" id="labelDeclaracion">Declaración de instancia</div>
+          <pre class="result-value" id="resDeclaracion" aria-labelledby="labelDeclaracion" tabindex="0"><code id="resDeclaracionCodigo">—</code></pre>
+        </div>
+      </div>
+
+      <div class="alert alert--info" id="alertaTipo" style="display:none;">
+        <b>Tipo de interfaz:</b> el resultado se genera a partir de la interfaz <b>implementada</b> del
+        recurso documentado.
+      </div>
+      <div class="alert alert--error" id="alertaErrorGen" style="display:none;" role="alert">
+        <b>Error:</b> <span id="errorMensajeGen"></span>
+      </div>
+      <div class="alert alert--info" style="display:block;margin-top:1rem;">
+        <b>Borrador:</b> el código generado es un borrador pendiente de validación industrial. No se
+        importa ni compila automáticamente en TIA Portal.
+      </div>
+    </section>
+
+    <section class="tool-card" aria-labelledby="tabla-if">
+      <h2 id="tabla-if">Interfaces disponibles</h2>
+      <div class="tabla-scroll" tabindex="0">
+        <table class="catalog-table">
+          <caption class="sr-only">Interfaces canónicas extraídas de los archivos SCL originales</caption>
+          <thead>
+            <tr>
+              <th scope="col">Recurso</th><th scope="col">Tipo</th><th scope="col">Estado</th>
+              <th scope="col">Entradas</th><th scope="col">Salidas</th><th scope="col">IN_OUT</th>
+              <th scope="col">Instancia</th><th scope="col">Fuente</th>
+            </tr>
+          </thead>
+          <tbody id="tablaInterfaces">
+            {interfacesIniciales.map((i) => (
+              <tr>
+                <th scope="row">{i.nombre}</th>
+                <td>{i.tipo}</td>
+                <td>{i.estado}</td>
+                <td>{i.entradas.join(', ') || '—'}</td>
+                <td>{i.salidas.join(', ') || '—'}</td>
+                <td>{i.inOut.join(', ') || '—'}</td>
+                <td>{i.requiereDB ? 'Requiere DB' : 'No requiere DB'}</td>
+                <td>{i.fuente}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import {
+      generarLlamadaSCL,
+      generarDeclaracionInstancia,
+    } from '../../../lib/scl-generation.js';
+    import { obtenerInterfaz, listarInterfaces } from '../../../lib/interfaces.js';
+    import { copiarTexto, anunciarCopia } from '../../../lib/clipboard.js';
+
+    function getEl(id: string): HTMLElement {
+      const el = document.getElementById(id);
+      if (!el) throw new Error(`Elemento #${id} no encontrado en la página.`);
+      return el;
+    }
+    const $ = getEl;
+
+    const bloqueSelect = $('bloque') as HTMLSelectElement;
+    const parametrosContainer = $('parametrosContainer');
+    const parametrosList = $('parametrosList');
+    const interfazInfo = $('interfazInfo');
+    const instNameInput = $('instName') as HTMLInputElement;
+    const modoSelect = $('modoInstancia') as HTMLSelectElement;
+    const resLlamadaCodigo = $('resLlamadaCodigo');
+    const resDeclaracionCodigo = $('resDeclaracionCodigo');
+    const resultadoDeclaracion = $('resultadoDeclaracion');
+    const alertaError = $('alertaErrorGen');
+    const errorMsg = $('errorMensajeGen');
+    const estadoCopia = $('estadoCopia');
+    const ayudaInstancia = $('ayudaInstancia');
+
+    let interfazActual: any = null;
+    let parametrosInputs: Record<string, HTMLInputElement> = {};
+
+    const REFERENCIA_SCL = /^[A-Za-z0-9_"#.]{1,120}$/;
+
+    function normalizarDestino(valor: string, defecto: string): string | { error: string } {
+      const v = (valor || '').trim();
+      if (!v) return `"${defecto}"`;
+      if (!REFERENCIA_SCL.test(v)) return { error: `Destino inválido: "${v}"` };
+      if (/^["#]/.test(v) || v.includes('.')) return v;
+      return `"${v}"`;
+    }
+
+    function renderParametros(): void {
+      parametrosList.textContent = '';
+      parametrosInputs = {};
+
+      if (!interfazActual) return;
+      const campos = [
+        ...interfazActual.entradas.map((e) => ({ ...e, clase: 'ENTRADA' })),
+        ...interfazActual.salidas.map((s) => ({ ...s, clase: 'SALIDA → destino' })),
+        ...interfazActual.inOut.map((io) => ({ ...io, clase: 'IN_OUT' })),
+      ];
+
+      if (campos.length === 0) {
+        parametrosContainer.style.display = 'none';
+        return;
+      }
+      parametrosContainer.style.display = 'block';
+
+      for (const campo of campos) {
+        const id = `param_${campo.nombre}`;
+        const envoltorio = document.createElement('div');
+        envoltorio.style.marginBottom = '0.6rem';
+
+        const etiqueta = document.createElement('label');
+        etiqueta.htmlFor = id;
+        etiqueta.style.display = 'block';
+        etiqueta.style.fontSize = '0.85rem';
+        etiqueta.style.marginBottom = '0.25rem';
+        etiqueta.textContent = `${campo.nombre} (${campo.tipo}) · ${campo.clase}`;
+
+        if (campo.valorDefecto !== undefined) {
+          const defecto = document.createElement('span');
+          defecto.style.cssText = 'color:var(--sl-color-light);font-size:0.75rem;';
+          defecto.textContent = ` [defecto: ${campo.valorDefecto}]`;
+          etiqueta.appendChild(defecto);
+        }
+
+        const esSalida = interfazActual.salidas.some((s) => s.nombre === campo.nombre);
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.id = id;
+        input.autocomplete = 'off';
+        if (esSalida) {
+          input.value = campo.nombre;
+          input.placeholder = `variable PLC que recibe ${campo.nombre}`;
+        } else {
+          input.value = campo.valorDefecto !== undefined ? String(campo.valorDefecto) : '';
+        }
+
+        envoltorio.append(etiqueta, input);
+        parametrosList.appendChild(envoltorio);
+        parametrosInputs[campo.nombre] = input;
+      }
+    }
+
+    function cargarInterfaz(nombreBloque) {
+      const iface = obtenerInterfaz(nombreBloque);
+      if (!iface) return;
+      interfazActual = iface;
+
+      interfazInfo.textContent = `${iface.tipo} · ${iface.estado} · Fuente: ${iface.fuente} · ${
+        iface.esVoid ? 'Función Void (sin asignación de retorno)' : 'Función bloque'
+      }`;
+
+      const esFC = iface.tipo === 'FC';
+      instNameInput.disabled = esFC;
+      modoSelect.disabled = esFC;
+      ayudaInstancia.textContent = esFC
+        ? 'No aplica: los FC se invocan directamente por su nombre.'
+        : 'Nombre del DB de instancia (simple) o de la variable Static (multiinstancia).';
+
+      renderParametros();
+      generar();
+    }
+
+    function generar() {
+      if (!interfazActual) return;
+
+      estadoCopia.textContent = '';
+      alertaError.style.display = 'none';
+      resultadoDeclaracion.style.display = 'none';
+
+      const valores: Record<string, string> = {};
+      const destinosSalida: Record<string, string> = {};
+      const erroresPrevios: string[] = [];
+
+      for (const [nombre, input] of Object.entries(parametrosInputs)) {
+        const esSalida = interfazActual.salidas.some((s) => s.nombre === nombre);
+        if (esSalida) {
+          const destino = normalizarDestino(input.value, nombre);
+          if (typeof destino === 'string') {
+            destinosSalida[nombre] = destino;
+          } else {
+            erroresPrevios.push(destino.error);
+          }
+        } else {
+          valores[nombre] = input.value;
+        }
+      }
+
+      const multiinstancia = interfazActual.tipo === 'FB' && modoSelect.value === 'multiinstancia';
+      const r = generarLlamadaSCL(interfazActual.nombre, valores, {
+        nombreInstancia: instNameInput.value.trim(),
+        multiinstancia,
+        destinosSalida,
+      });
+
+      if (erroresPrevios.length > 0 || !r.valido) {
+        resLlamadaCodigo.textContent = '—';
+        alertaError.style.display = 'block';
+        errorMsg.textContent = [...erroresPrevios, ...(r.errores || [])].join(' ');
+        return;
+      }
+
+      resLlamadaCodigo.textContent = r.codigo;
+
+      if (r.tipoInterfaz.requiereDB && r.tipoInterfaz.tipo === 'FB') {
+        const decl = generarDeclaracionInstancia(interfazActual.nombre, instNameInput.value.trim(), {
+          multiinstancia,
+        });
+        if (decl.valido) {
+          resDeclaracionCodigo.textContent = decl.declaracion || `// ${decl.nota}`;
+          resultadoDeclaracion.style.display = 'block';
+        }
+      }
+    }
+
+    // Inicialización del selector.
+    const interfaces = listarInterfaces();
+    for (const iface of interfaces) {
+      const option = document.createElement('option');
+      option.value = iface.nombre;
+      option.textContent = `${iface.nombre} — ${iface.tipo} (${iface.estado})`;
+      bloqueSelect.appendChild(option);
+    }
+    if (interfaces.length > 0) cargarInterfaz(interfaces[0].nombre);
+
+    bloqueSelect.addEventListener('change', () => cargarInterfaz(bloqueSelect.value));
+    modoSelect.addEventListener('change', generar);
+    instNameInput.addEventListener('input', generar);
+    $('btnGenerarLlamada').addEventListener('click', generar);
+
+    $('btnCopiarLlamada').addEventListener('click', async () => {
+      anunciarCopia(estadoCopia, await copiarTexto(resLlamadaCodigo.textContent), 'Código SCL');
+    });
+    $('btnCopiarDeclaracion').addEventListener('click', async () => {
+      anunciarCopia(
+        estadoCopia,
+        await copiarTexto(resDeclaracionCodigo.textContent),
+        'Declaración de instancia'
+      );
+    });
+  </script>
+
+  </BaseLayout>
+
+<style>
+  .estado-copia {
+    min-height: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--sl-color-accent);
+  }
+  .result-value {
+    font-family: var(--sl-font-mono, ui-monospace, monospace);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    max-width: 100%;
+    overflow: auto;
+    margin: 0;
+    padding: 0.75rem;
+    background: var(--sl-color-darkest);
+    color: var(--sl-color-lightest);
+    border-radius: 6px;
+    border: 1px solid var(--sl-color-medium);
+  }
+  .tabla-scroll {
+    overflow-x: auto;
+  }
+</style>

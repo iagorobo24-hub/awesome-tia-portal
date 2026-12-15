@@ -1,0 +1,177 @@
+---
+// Plantilla universal de ficha técnica (WEB08).
+// Recibe `data` (frontmatter del recurso) y `Content` (markdown renderizado).
+interface Props {
+  data: Record<string, any>;
+  Content: any;
+  slug: string;
+}
+
+const { data, Content, slug } = Astro.props;
+
+// Manifiesto de descargas con nombres reales de archivo y hashes SHA-256
+// (generado deterministicamente desde las carpetas originales por el script de build).
+import downloadsManifest from '../assets/downloads-manifest.json';
+import { getCollection } from 'astro:content';
+import { claveRecurso } from '../lib/dependencies.js';
+import { toUrl } from '../lib/paths';
+
+// Las relaciones de los metadatos son rutas ('bloques-de-funcion/fb-motor').
+// Se resuelven a la ficha y nombre del recurso cuando existen en la colección;
+// si no, se muestra la referencia literal sin inventar un enlace.
+const docs = await getCollection('docs');
+const porClave = new Map(
+  docs.map((d) => [claveRecurso(d.slug), { slug: d.slug, nombre: String(d.data.name ?? d.slug) }])
+);
+function resolverRelacion(ref: string) {
+  const destino = porClave.get(claveRecurso(ref));
+  return destino
+    ? { href: toUrl(`/biblioteca/ficha/${destino.slug}/`), label: destino.nombre }
+    : { label: ref };
+}
+
+const sourceLinks: { label: string; href: string; hash?: string; size?: number }[] =
+  (downloadsManifest as Record<string, Array<{ label: string; href: string; hash: string; size: number }>>)[slug] ?? [];
+
+const typeLabels: Record<string, string> = {
+  udt: 'Tipos de datos (UDT)',
+  fb: 'Bloques de función (FB)',
+  fc: 'Funciones (FC)',
+  ob: 'Bloques de organización (OB)',
+  'hmi-faceplate': 'Faceplates HMI',
+  'hmi-pantalla': 'Pantallas HMI',
+  plantilla: 'Plantillas de proyecto',
+};
+
+const statusLabels: Record<string, string> = {
+  verified: 'Verificado',
+  imported: 'Importable',
+  documented: 'Documentado',
+  planned: 'Planificado',
+  wip: 'En curso',
+};
+
+const badgeClass = {
+  verified: 'validation-badge--verified',
+  imported: 'validation-badge--imported',
+  documented: 'validation-badge--documented',
+  planned: 'validation-badge--planned',
+  wip: 'validation-badge--wip',
+}[data.status ?? 'documented'] ?? 'validation-badge--documented';
+
+const badgeLabel = statusLabels[data.status ?? 'documented'] ?? (data.status ?? 'Documentado');
+const typeLabel = typeLabels[data.type ?? ''] ?? (data.type ?? '');
+const tags: string[] = data.tags ?? [];
+const source: string[] = data.source ?? [];
+const evidence: string[] = data.evidence ?? [];
+const dependsOn: string[] = data.depends_on ?? [];
+const usedBy: string[] = data.used_by ?? [];
+---
+
+<article class="ficha">
+  <div class="ficha-layout">
+      <header class="ficha-heading" style="margin-bottom:var(--sl-space-4);">
+        <h1 style="margin:0 0 var(--sl-space-2) 0;font-size:1.5rem;color:var(--sl-color-white);">{data.name ?? slug}</h1>
+        <p class="text-muted" style="margin:0.4rem 0 0 0;">
+          {typeLabel} · {badgeLabel} · {data.tia_version ?? ''}
+          {data.plc_family?.length ? ' · ' + data.plc_family.join(' / ') : ''}
+        </p>
+      </header>
+    <!-- Barra lateral de metadatos -->
+    <details class="ficha-evidence" open>
+      <summary>Archivos, metadatos y evidencias</summary>
+    <aside class="ficha-sidebar">
+      <div class="ficha-meta-row">
+        <span class={`validation-badge ${badgeClass}`}>{badgeLabel}</span>
+        <span class="chip">{typeLabel}</span>
+        {data.tia_version && <span class="chip">TIA {data.tia_version}</span>}
+        {data.plc_family?.length && <span class="chip">{data.plc_family.join(' / ')}</span>}
+      </div>
+
+      <h2>Identificador</h2>
+      <p style="font-family:var(--sl-font-mono);font-size:0.85rem;word-break:break-all;margin:0 0 var(--sl-space-3) 0;">
+        {data.name ?? slug}
+      </p>
+
+      {tags.length > 0 && (
+        <>
+          <h2>Etiquetas</h2>
+          <div class="ficha-meta-row" style="margin-bottom:var(--sl-space-3);">
+            {tags.map((tag) => (
+              <span class="chip tag-chip">#{tag}</span>
+            ))}
+          </div>
+        </>
+      )}
+
+      {sourceLinks.length > 0 && (
+        <>
+          <h2>Archivos fuente</h2>
+          <div class="ficha-actions" style="flex-direction:column;gap:0.4rem;">
+            {sourceLinks.map((link) => (
+              <a href={link.href} class="btn-outline" style="width:100%;justify-content:flex-start;">{link.label}</a>
+            ))}
+          </div>
+        </>
+      )}
+
+      {evidence.length > 0 && (
+        <>
+          <h2 id="evidencias">Evidencias</h2>
+          <ul style="margin:0 0 var(--sl-space-3) 0;padding-left:1.1rem;font-size:0.85rem;color:var(--sl-color-light);">
+            {evidence.map((ev) => (
+              <li style="margin-bottom:0.25rem;">{ev}</li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      <div class="ficha-notice ficha-notice--info">
+        <b>Ámbito:</b> este recurso es un ejemplo técnico para TIA Portal V20.
+        Ninguna evidencia acredita uso en instalación real ni certificación industrial.
+      </div>
+    </aside>
+    </details>
+
+    <!-- Cuerpo: contenido del markdown -->
+    <div class="ficha-body">
+
+
+      {dependsOn.length > 0 && (
+        <section style="margin-bottom:var(--sl-space-4);">
+          <h2>Depende de</h2>
+          <ul style="margin:0.5rem 0 0 0;padding-left:1.2rem;color:var(--sl-color-light);">
+            {dependsOn.map((d) => {
+              const r = resolverRelacion(d);
+              return <li>{r.href ? <a href={r.href}>{r.label}</a> : r.label}</li>;
+            })}
+          </ul>
+        </section>
+      )}
+
+      {usedBy.length > 0 && (
+        <section style="margin-bottom:var(--sl-space-4);">
+          <h2>Usado por</h2>
+          <ul style="margin:0.5rem 0 0 0;padding-left:1.2rem;color:var(--sl-color-light);">
+            {usedBy.map((u) => {
+              const r = resolverRelacion(u);
+              return <li>{r.href ? <a href={r.href}>{r.label}</a> : r.label}</li>;
+            })}
+          </ul>
+        </section>
+      )}
+
+      <Content />
+    </div>
+  </div>
+</article>
+
+<script is:inline>
+  (function(){
+    const details=document.querySelector('.ficha-evidence');
+    if(!details)return;
+    const desktop=matchMedia('(min-width:1024px)');
+    function adjust(){details.open=desktop.matches;details.querySelector('summary').hidden=desktop.matches;}
+    adjust();desktop.addEventListener('change',adjust);
+  })();
+</script>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Centro de IA y Automatización — Awesome TIA Portal"
+  description="Centro de referencia sobre herramientas de IA para usar con Siemens TIA Portal V20: Openness, MCP, integración y seguridad."
+  breadcrumbs={[{ label: 'IA y automatización', path: '/ia/' }]}
+>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Centro de IA y Automatización</h1>
+      <p class="text-muted" style="margin:0.4rem 0 0 0;">Integración de inteligencia artificial con Siemens TIA Portal V20 mediante Openness y MCP. Guías de conexión, catálogo de herramientas y modelo de validación.</p>
+    </header>
+
+    <section>
+      <h2>Guías de Conexión</h2>
+      <div class="category-grid">
+        <a href="/ia/conexion-v20/" class="category-card">
+          <span class="cat-icon">🔌</span>
+          <h3>Guía de conexión V20</h3>
+          <p>Procedimiento para conectar herramientas externas a TIA Portal V20 mediante la API de Openness.</p>
+          <div class="cat-meta"><span>TIA V20</span><span>Openness</span></div>
+        </a>
+        <a href="#" class="category-card" style="pointer-events:none;">
+          <span class="cat-icon">📖</span>
+          <h3>Tutoriales</h3>
+          <p>Tutoriales paso a paso para escenarios de automatización con TIA Portal.</p>
+          <div class="cat-meta"><span>Próximamente</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Arquitectura de Integración</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <h3>🤖 Usuario → IA → TIA Portal</h3>
+          <p>El usuario interactúa con un asistente de IA que, a través de Openness/MCP, lee y escribe en el proyecto TIA Portal. El humano valida antes de aplicar cambios.</p>
+        </div>
+        <div class="category-card">
+          <h3>🔐 Modelo de Validación</h3>
+          <p>Ningún cambio se aplica automáticamente a una instalación real. Siempre hay un paso de revisión humana y pruebas en CPU virtual (PLCSIM) antes de aplicar.</p>
+        </div>
+        <div class="category-card">
+          <h3>⚠️ Riesgos</h3>
+          <p>No ejecutar operaciones industriales automáticamente. Usar entornos de laboratorio, copias de seguridad y trazabilidad completa de artefactos.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="alert alert--warn">
+      <b>Nota:</b> este centro documenta herramientas e integraciones conceptuales. No se publica código de terceros sin verificar licencias. No se prometen capacidades no demostradas.
+    </div>
+  </div>
+</BaseLayout>
+

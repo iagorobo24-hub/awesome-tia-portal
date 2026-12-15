@@ -1,0 +1,215 @@
+---
+// WEB18.6 — Asistente de alarmas.
+// Asistente de definición documental de alarmas. Incluye identificador, nombre,
+// condición, descripción, prioridad, reconocimiento y comentarios.
+// Relaciona la herramienta con FB_AlarmLatch y HMI. Genera resultados
+// estructurados y exportables.
+// No genera afirmaciones de seguridad funcional ni certificación.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Asistente de Alarmas — Herramientas — Awesome TIA Portal"
+  description="Asistente de definición documental de alarmas para TIA Portal V20. Incluye identificador, nombre, condición, descripción, prioridad, reconocimiento y comentarios. Relacionado con FB_AlarmLatch y HMI."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }, { label: 'Asistente de alarmas', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Asistente de Alarmas</h1>
+      <p>Defina alarmas documentalmente para Siemens TIA Portal V20. Configure identificador, nombre, condición, descripción, prioridad, reconocimiento y comentarios. Relacionado con FB_AlarmLatch y HMI. Genera resultados estructurados y exportables.</p>
+    </header>
+
+    <section class="tool-card">
+      <h2>Definición de alarma</h2>
+      <div class="form-grid" style="max-width:620px;">
+        <div class="field" style="flex:1;">
+          <label for="almId">Identificador</label>
+          <input type="text" id="almId" placeholder="Ej. ALM_MOTOR1_OVERLOAD">
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="almNombre">Nombre</label>
+          <input type="text" id="almNombre" placeholder="Ej. Sobrecarga Motor 1">
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="almCondicion">Condición</label>
+          <input type="text" id="almCondicion" placeholder="Ej. Motor_Corriente > Limite">
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="almPrioridad">Prioridad</label>
+          <select id="almPrioridad" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="Baja">Baja</option>
+            <option value="Media">Media</option>
+            <option value="Alta">Alta</option>
+            <option value="Crítica">Crítica</option>
+          </select>
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="almReconocimiento">Reconocimiento</label>
+          <select id="almReconocimiento" style="width:100%;padding:0.5rem;margin-top:0.25rem;">
+            <option value="Requerido">Requerido</option>
+            <option value="No requerido">No requerido</option>
+          </select>
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="almComentario">Comentario</label>
+          <input type="text" id="almComentario" placeholder="Comentario opcional">
+        </div>
+        <div class="field" style="align-self:end;">
+          <button class="btn-primary" id="btnAgregarAlarma" style="margin-top:1.3rem;width:100%;">Agregar alarma</button>
+        </div>
+      </div>
+
+      <div class="alert alert--error" id="alertaAlarma" style="display:none;margin-top:0.5rem;">
+        <b>Error:</b> <span id="errorMensajeAlarma"></span>
+      </div>
+
+      <table class="catalog-table" style="max-width:700px;">
+        <thead>
+          <tr><th>ID</th><th>Nombre</th><th>Condición</th><th>Prioridad</th><th>Reconocimiento</th><th>Comentario</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="tbodyAlarmas"></tbody>
+      </table>
+
+      <div class="actions" style="max-width:700px;">
+        <button class="btn-primary" id="btnExportarAlarmas" style="margin-top:1rem;">Exportar JSON</button>
+        <button class="btn-ghost" id="btnLimpiarAlarmas" style="margin-top:1rem;">Limpiar todo</button>
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <h2>Relación con FB_AlarmLatch y HMI</h2>
+      <p>Esta herramienta genera definiciones documentales de alarmas que pueden usarse como entrada para configurar el bloque <code>FB_AlarmLatch</code> y las pantallas de alarma en HMI. El bloque <code>FB_AlarmLatch</code> gestiona los estados: Active, Latched, Unacked, GoneUnacked y Horn.</p>
+      <table class="catalog-table" style="max-width:700px;">
+        <thead>
+          <tr><th>Campo de alarma</th><th>Uso en FB_AlarmLatch</th><th>Uso en HMI</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Identificador</td><td>Nombre de la instancia / etiqueta</td><td>Referencia de la alarma en pantalla</td></tr>
+          <tr><td>Condición</td><td>Parámetro <code>Condition</code></td><td>Expresión de visibilidad de la alarma</td></tr>
+          <tr><td>Reconocimiento</td><td>Parámetro <code>CmdAck</code></td><td>Botón de reconocimiento del operador</td></tr>
+          <tr><td>Prioridad</td><td>—</td><td>Color e icono de la alarma en HMI</td></tr>
+          <tr><td>Comentario</td><td>—</td><td>Descripción mostrada al operador</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert--info">
+        <b>Nota:</b> este asistente genera definiciones documentales. No genera afirmaciones de seguridad funcional ni certificación. El resultado es un borrador pendiente de revisión.
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    const alarmas = [];
+
+    function leerTexto(id) {
+      const e = document.getElementById(id);
+      if (!e) return '';
+      return e.value.trim();
+    }
+
+    function setVal(id, v) {
+      const e = document.getElementById(id);
+      if (!e) return;
+      e.value = v;
+    }
+
+    function crearCelda(texto) {
+      const td = document.createElement('td');
+      td.textContent = texto;
+      return td;
+    }
+
+    function renderAlarmas() {
+      const tbody = document.getElementById('tbodyAlarmas');
+      while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+      alarmas.forEach((a, idx) => {
+        const tr = document.createElement('tr');
+        tr.appendChild(crearCelda(a.id));
+        tr.appendChild(crearCelda(a.nombre));
+        tr.appendChild(crearCelda(a.condicion));
+        tr.appendChild(crearCelda(a.prioridad));
+        tr.appendChild(crearCelda(a.reconocimiento));
+        tr.appendChild(crearCelda(a.comentario));
+        const tdBtn = document.createElement('td');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-ghost eliminar-alarma';
+        btn.dataset.idx = String(idx);
+        btn.textContent = '\u00D7';
+        tdBtn.appendChild(btn);
+        tr.appendChild(tdBtn);
+        btn.addEventListener('click', () => {
+          alarmas.splice(idx, 1);
+          renderAlarmas();
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function agregarAlarma() {
+      const id = leerTexto('almId');
+      const nombre = leerTexto('almNombre');
+      const condicion = leerTexto('almCondicion');
+      const prioridad = leerTexto('almPrioridad');
+      const reconocimiento = leerTexto('almReconocimiento');
+      const comentario = leerTexto('almComentario');
+      const alerta = document.getElementById('alertaAlarma');
+      const errorMsg = document.getElementById('errorMensajeAlarma');
+
+      if (!id || !nombre || !condicion) {
+        alerta.style.display = 'block';
+        errorMsg.textContent = 'Identificador, nombre y condición son obligatorios.';
+        return;
+      }
+
+      if (alarmas.some(a => a.id === id)) {
+        alerta.style.display = 'block';
+        errorMsg.textContent = `El identificador "${id}" ya existe.`;
+        return;
+      }
+
+      alarmas.push({ id, nombre, condicion, prioridad, reconocimiento, comentario });
+      alerta.style.display = 'none';
+      setVal('almId', '');
+      setVal('almNombre', '');
+      setVal('almCondicion', '');
+      setVal('almComentario', '');
+      renderAlarmas();
+    }
+
+    function exportarJSON() {
+      if (alarmas.length === 0) {
+        alert('No hay alarmas para exportar.');
+        return;
+      }
+      const exportData = {
+        generado: new Date().toISOString(),
+        portal: 'Awesome TIA Portal',
+        herramienta: 'Asistente de Alarmas',
+        version: '0.1',
+        estado: 'borrador',
+        alarmas,
+      };
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json; charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'alarmas.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function limpiarAlarmas() {
+      alarmas.length = 0;
+      renderAlarmas();
+    }
+
+    document.getElementById('btnAgregarAlarma').addEventListener('click', agregarAlarma);
+    document.getElementById('btnExportarAlarmas').addEventListener('click', exportarJSON);
+    document.getElementById('btnLimpiarAlarmas').addEventListener('click', limpiarAlarmas);
+
+    [document.getElementById('almId'), document.getElementById('almNombre'), document.getElementById('almCondicion'), document.getElementById('almComentario')].forEach(el => {
+      el.addEventListener('keypress', (e) => { if (e.key === 'Enter') agregarAlarma(); });
+    });
+  </script>
+</BaseLayout>
+

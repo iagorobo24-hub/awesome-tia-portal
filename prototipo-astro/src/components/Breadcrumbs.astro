@@ -1,0 +1,27 @@
+---
+// Migas de pan (WEB06).
+// Recibe un array de crumbs: [{ label, path }] y renderiza la jerarquía.
+import { toUrl } from '../lib/paths';
+
+interface Props {
+  crumbs: { label: string; path: string }[];
+}
+
+const { crumbs = [] } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Migas de pan">
+  {crumbs.map((crumb, i) => {
+    const isLast = i === crumbs.length - 1;
+    return (
+      <span>
+        {isLast ? (
+          <span class="current" aria-current="page">{crumb.label}</span>
+        ) : (
+          <a href={toUrl(crumb.path)}>{crumb.label}</a>
+        )}
+        {!isLast && <span class="separator" aria-hidden="true">&rsaquo;</span>}
+      </span>
+    );
+  })}
+</nav>

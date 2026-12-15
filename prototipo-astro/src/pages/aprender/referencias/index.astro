@@ -1,0 +1,95 @@
+---
+// WEB10.5 — Referencias formativas.
+// Referencias externas clasificadas por nivel y tema para aprendizaje de TIA Portal.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Referencias Formativas — Aprender — Awesome TIA Portal"
+  description="Referencias externas clasificadas por nivel y tema para el aprendizaje de Siemens TIA Portal V20: documentación oficial, tutoriales y recursos de formación."
+  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Aprender', path: '/aprender/' }, { label: 'Referencias formativas', path: '' }]}>
+  <div class="sl-page">
+    <header class="section-header">
+      <h1>Referencias Formativas</h1>
+      <p>Referencias externas clasificadas por nivel y tema para el aprendizaje de Siemens TIA Portal V20. Incluye documentación oficial, tutoriales y recursos de formación.</p>
+    </header>
+
+    <section>
+      <h2>Por nivel de aprendizaje</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <h3>🟢 Principiante</h3>
+          <p>Referencias para iniciarse en TIA Portal: conceptos básicos, entorno de trabajo, primeros bloques.</p>
+          <ul class="learning-list">
+            <li>Documentación oficial Siemens: TIA Portal Getting Started</li>
+            <li>Tutoriales básicos de programación SCL</li>
+            <li>Introducción a bloques de organización (OB)</li>
+          </ul>
+        </div>
+        <div class="category-card">
+          <h3>🟡 Intermedio</h3>
+          <p>Referencias para desarrollo intermedio: bloques de función, tipos de datos, HMI básica.</p>
+          <ul class="learning-list">
+            <li>Programación de FB y FC en SCL</li>
+            <li>Definición de UDT (Tipos de datos de usuario)</li>
+            <li>Configuración de pantallas HMI</li>
+          </ul>
+        </div>
+        <div class="category-card">
+          <h3>🔴 Avanzado</h3>
+          <p>Referencias para desarrollo avanzado: diagnóstico, alarmas, optimización, red.</p>
+          <ul class="learning-list">
+            <li>Gestión de alarmas y diagnóstico</li>
+            <li>Redes industriales PROFINET</li>
+            <li>Optimización de bloques (S7-Optimized Access)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Por tema</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr><th>Tema</th><th>Tipo de referencia</th><th>Nivel</th><th>Fuente</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Programación SCL</td><td>Documentación técnica</td><td>Todos</td><td>Siemens Industry Online Support</td>
+          </tr>
+          <tr>
+            <td>Tipos de datos (UDT)</td><td>Guía de usuario</td><td>Intermedio</td><td>Siemens TIA Portal documentation</td>
+          </tr>
+          <tr>
+            <td>Bloques de organización (OB)</td><td>Referencia técnica</td><td>Principiante</td><td>Siemens Industry Online Support</td>
+          </tr>
+          <tr>
+            <td>Bloques de función (FB/FC)</td><td>Referencia técnica</td><td>Intermedio</td><td>Siemens TIA Portal documentation</td>
+          </tr>
+          <tr>
+            <td>Diagnóstico y alarmas</td><td>Guía práctica</td><td>Avanzado</td><td>Siemens Industry Online Support</td>
+          </tr>
+          <tr>
+            <td>HMI y pantallas</td><td>Tutorial</td><td>Intermedio</td><td>Siemens TIA Portal documentation</td>
+          </tr>
+          <tr>
+            <td>Redes PROFINET</td><td>Documentación técnica</td><td>Avanzado</td><td>Siemens Industry Online Support</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="tool-card">
+      <h2>Documentación oficial de Siemens</h2>
+      <ul class="learning-list">
+        <li>TIA Portal V20 — System Manual</li>
+        <li>TIA Portal V20 — Programming Manual (SCL)</li>
+        <li>TIA Portal V20 — HMI Configuration Manual</li>
+        <li>Siemens Industry Online Support (SIOS): https://support.industry.siemens.com</li>
+      </ul>
+      <div class="alert alert--info">
+        <b>Nota:</b> las referencias externas apuntan a documentación de terceros (Siemens). Awesome TIA Portal no es responsable del contenido de sitios externos. Verifique siempre la versión y vigencia de la documentación consultada.
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
