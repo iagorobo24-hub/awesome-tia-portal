@@ -14,12 +14,13 @@
     "check": "astro check",
     "test:unit": "node --test src/lib/test/*.test.js",
     "test:media": "python scripts/test_interface_diagrams.py && python scripts/test_documentary_media.py && python scripts/test_markdown_presentation.py && node scripts/test-public-captures.mjs",
+    "test:licenses": "node scripts/test-third-party-notices.mjs",
     "test:html": "node check-html.cjs",
     "test:downloads": "node verify-downloads.cjs",
     "test:browser": "node playwright_test.cjs",
     "test:legacy": "node scripts/test-legacy-routes.mjs",
     "test:a11y": "node audit-a11y.cjs",
-    "validate": "npm run build && npm run check && npm run test:unit && npm run test:media && npm run test:html && npm run test:downloads && npm run test:browser && npm run test:legacy && npm run test:a11y"
+    "validate": "npm run build && npm run check && npm run test:unit && npm run test:media && npm run test:licenses && npm run test:html && npm run test:downloads && npm run test:browser && npm run test:legacy && npm run test:a11y"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.3",

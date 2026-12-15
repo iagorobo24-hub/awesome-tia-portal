@@ -12,8 +12,12 @@ Formato compacto inspirado en Keep a Changelog. Cada versión enlaza su release 
 - Copias públicas saneadas de dos evidencias, con trazabilidad al original.
 - CI de Linux con pruebas de navegador y accesibilidad, Lighthouse,
   auditoría de dependencias y comparación de builds por SHA-256.
-- Pendiente resolver dependencias vulnerables y aprobar todos los gates;
-  el portal público y los estados de validación industrial no cambian.
+- Migración a Astro 7.5.1 y Starlight 0.43.3: sin avisos altos ni críticos;
+  seis moderados de la cadena SVG/CSS quedan documentados.
+- Contraste Pagefind en ambos temas, presentación de SCL sin alterar el
+  código, capturas saneadas y avisos de licencia de terceros.
+- Candidato en revisión, sin despliegue. Los estados de validación
+  industrial no cambian.
 
 ### Añadido
 

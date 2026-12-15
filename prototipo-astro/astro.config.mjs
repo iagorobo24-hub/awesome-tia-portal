@@ -7,6 +7,8 @@ export default defineConfig({
   // Ruta base para GitHub Pages bajo /awesome-tia-portal/
   site: 'https://iagorobo24-hub.github.io/awesome-tia-portal/',
   base: BASE_PATH,
+  // Vite records license text for dependencies actually bundled by the client build.
+  vite: { build: { license: { fileName: 'THIRD-PARTY-BUNDLED.txt' } } },
   integrations: [
     starlight({
       title: 'Awesome TIA Portal',

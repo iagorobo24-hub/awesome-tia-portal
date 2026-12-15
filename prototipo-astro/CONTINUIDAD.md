@@ -137,3 +137,46 @@ de build es contenido de Git revisado, no un servicio remoto de SVG/CSS;
 el portal es estático y no acepta archivos SVG subidos por visitantes.
 Se conserva el gate de npm audit alto/crítico; los avisos moderados siguen
 visibles y no se usan overrides fuera del contrato semver ni audit fix force.
+
+## Campaña integrada y revisión del artefacto
+
+Run 49619046232, commit be0996c7: todos los gates web superados. Los
+flujos 49619046421 (recursos y secretos) y 49619046492 (Markdown) también
+están verdes. Se descargaron los artefactos 16917743730 y 16916348629:
+231 archivos comprobados byte a byte contra el manifiesto SHA-256,
+iguales en las dos compilaciones. SHA-256 del ZIP del candidato:
+7e6011c7e228395ed7b46f06115d2ed959df6989b63ae39e32576ccb2f81d051.
+242 unitarias, 519 HTML, 27 descargas, 75 Playwright, 368 comprobaciones
+históricas, 96 variantes axe sin infracciones, 484 enlaces sin roturas.
+Lighthouse 100/100 en las cuatro categorías de las ocho rutas.
+Revisión visual de 28 capturas (siete rutas, dos temas, dos tamaños):
+el buscador ya utiliza las superficies correctas. El contraste medido
+es 13.35:1 y 18.50:1, placeholder 5.88:1 y 7.05:1 respectivamente.
+En los 73 HTML no se encontraron cargas externas de imágenes, scripts,
+CSS ni iframes; el escaneo de texto del ZIP no encontró las rutas locales
+buscadas. Esto no es una auditoría de todos los posibles datos sensibles.
+
+La revisión detectó que faltaban avisos de terceros para JS/CSS y
+WebAssembly. Se añade inventario de paquetes preempaquetados de Pagefind
+basado en locks de su fuente v1.6.0, avisos de los paquetes instalados y
+licencias generadas por Vite. El run 49622667236 recopiló textos desde 42
+archivos de registro verificados: 40 tenían licencia separada; los otros
+se documentan en el suplemento. No equivale a un SBOM binario exhaustivo
+ni sustituye una revisión legal. La nueva salida requiere nueva CI.
+
+Riesgo residual: los avisos GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 y
+GHSA-9j36-46c5-8qff son de severidad moderada en css-what; la cadena de
+seis paquetes se mantiene visible en npm audit. SVGO 4.1.0 exige css-select
+6 y css-what 7, mientras el arreglo está en css-what 8.1.0. No se fuerza
+un override incompatible. El control de alto/crítico sigue siendo gate,
+la entrada de build es Git revisado y el sitio no recibe subidas SVG.
+Revisar el lock cuando exista una actualización compatible; la aceptación
+del riesgo residual corresponde al mantenedor, no a una CI verde.
+
+Ramas a conciliar: main 94d581d (base sin modificar), desarrollo be0996c7
+(9 commits por delante, ninguno por detrás en esta revisión), fix de
+links 6577117 (un cambio ya cubierto funcionalmente por el validador del
+candidato) y experimento Astro7 cad2545 más auditorías posteriores.
+Los siete blobs de migración se incorporaron al desarrollo; la workflow
+experimental nunca se incorpora como flujo productivo. No borrar refs
+hasta integrar y confirmar la aprobación. La PR externa #10 se conserva.
