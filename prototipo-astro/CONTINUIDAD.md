@@ -244,3 +244,19 @@ capturas de portada a 320, 768 y 1366 px, en ambos temas. Se ajusta el flujo
 visual de 320 px a pasos verticales para evitar texto comprimido, y se
 obtienen las descripciones del bloque introductorio posterior al H1 de los
 README canónicos, sin inventar estados ni editar los recursos originales.
+
+## WEB-FIN-04/05 — Biblioteca y fichas técnicas
+
+Base preservada: e6e1b88 (WEB-FIN-01/03, CI verde). Rama nueva
+web/fin-04-05-library. El índice estático library-index.json deriva de
+la colección, el manifiesto autorizado y los diagramas generados; no añade
+fuentes industriales ni cambia sus estados. Catálogo con búsqueda tolerante
+a acentos, filtros combinados, formatos, favoritos y tres vistas; selección
+entre filtros, comparador de 2–4 recursos, manifiesto JSON documental.
+Matriz completa derivada del mismo frontmatter que MATRIZ-TRAZABILIDAD.md.
+Fichas con alcance, interfaz extraída cuando existe, código SCL de bytes
+verificados, archivos/hashes/procedencia, evidencias y dependencias; se
+conserva íntegro el README renderizado. Las fechas en archivos de evidencia
+no se presentan como historial de versiones. Se corrigen listas manuales
+del centro de descargas. No se publican proyectos TIA ni se realizan nuevas
+pruebas industriales. Pendientes resultados de CI y revisión visual.

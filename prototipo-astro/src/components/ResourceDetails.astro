@@ -1,0 +1,52 @@
+---
+import {readFileSync} from 'node:fs';
+import {join,basename} from 'node:path';
+import {createHash} from 'node:crypto';
+import {getLibrary} from '../lib/library';
+import {formatLabels,sourceLabels} from '../lib/library-model.js';
+import ResourceInterface from './ResourceInterface.astro';
+import Icon from './Icon.astro';
+import {toUrl} from '../lib/paths.js';
+interface Props {slug:string}
+const {slug}=Astro.props;
+const resource=(await getLibrary()).find(r=>r.id===slug);
+if(!resource)throw Error('Recurso ausente: '+slug);
+const files=resource.artifacts;
+const scl=files.filter(f=>f.type==='scl').map(f=>{
+ if(basename(f.file)!==f.file)throw Error('Nombre de fuente inválido');
+ const bytes=readFileSync(join(process.cwd(),'public','downloads',slug,f.file));
+ if(createHash('sha256').update(bytes).digest('hex')!==f.hash)throw Error('Hash de fuente distinto: '+slug+'/'+f.file);
+ return {...f,text:bytes.toString('utf8')};
+});
+const references=resource.evidence;
+const histories=files.filter(f=>f.type==='evidence').flatMap(f=>{
+ const date=f.file.match(/\d{4}-\d{2}-\d{2}/)?.[0];return date?[{date,file:f.file,href:f.href}]:[];
+}).sort((a,b)=>b.date.localeCompare(a.date)||a.file.localeCompare(b.file));
+---
+<div class="technical-dossier">
+ <section id="recurso-resumen" class="dossier-panel"><header><Icon name="check"/><h2>Estado y alcance</h2></header>
+ {resource.description&&<p>{resource.description}</p>}
+ <dl class="dossier-facts"><div><dt>Fuente de biblioteca</dt><dd>{resource.sources.map(s=>sourceLabels[s]??s).join(', ')||'Sin fuente declarada'}</dd></div><div><dt>Versión TIA declarada</dt><dd>{resource.tia||'No consta'}</dd></div><div><dt>Compatibilidad declarada</dt><dd>{resource.compat.join(', ')||'No consta'}</dd></div><div><dt>Familia PLC / HMI</dt><dd>{[...resource.plc,...resource.hmi].join(' / ')||'No consta'}</dd></div><div><dt>Compilación</dt><dd>{resource.build??'No acreditada'}</dd></div><div><dt>Ejecución virtual</dt><dd>{resource.run??'No acreditada'}</dd></div></dl>
+ <p class="dossier-note">{resource.status==='verified'?'Verificación individual documentada en el entorno indicado; no certificación industrial.':resource.status==='imported'?'Importación y compilación declaradas; no se acredita comportamiento en ejecución.':'El estado del README no acredita importación ni ejecución. Los ejemplos son documentación de diseño.'}</p>
+ </section>
+ <section id="recurso-interfaz" class="dossier-panel"><header><Icon name="network"/><h2>Interfaz técnica</h2></header>{resource.interface?<ResourceInterface resource={resource.interface}/>:<p>No hay interfaz extraída de una fuente publicada para este recurso. Consulta las estructuras, parámetros y ejemplos de diseño de la documentación original.</p>}</section>
+ <section id="recurso-codigo" class="dossier-panel"><header><Icon name="code"/><h2>Fuente SCL publicada</h2></header>
+ {scl.length?scl.map((f,i)=><details class="source-preview"><summary>{f.file} · {f.size} bytes</summary><div class="source-toolbar"><button type="button" class="btn-outline" data-copy-source={'scl-text-'+i}>Copiar fuente</button><a class="btn-ghost" href={f.href} download={f.file}>Descargar SCL</a></div><pre class="source-code" role="region" aria-label={'Código SCL de '+f.file} tabindex="0"><code id={'scl-text-'+i}>{f.text}</code></pre><p class="resource-provenance">SHA-256: <code>{f.hash}</code></p></details>):<p>No hay fuente SCL de biblioteca publicada. Los fragmentos del README, si existen, no equivalen a un bloque importable.</p>}
+ <p id="source-copy-status" role="status"></p></section>
+ <section id="recurso-archivos" class="dossier-panel"><header><Icon name="download"/><h2>Archivos y evidencias</h2></header>
+ <p>{files.length} archivos publicados. El hash corresponde a los bytes descargables. Las copias saneadas identifican además el hash del original.</p>
+ {files.length?<div class="dossier-files">{files.map(f=><article class="dossier-file" data-artifact-file={f.file}><div class="dossier-file-head"><div><strong>{f.file}</strong><p>{formatLabels[f.type]??f.type} · {f.size.toLocaleString('es-ES')} bytes</p></div><a class="btn-outline" href={f.href} download={f.file} aria-label={'Descargar '+f.file}>Descargar</a></div><details><summary>Integridad y procedencia</summary><p class="resource-provenance">SHA-256 publicado: <code>{f.hash}</code></p><button class="btn-ghost" type="button" data-copy-hash={f.hash} aria-label={'Copiar SHA-256 de '+f.file}>Copiar SHA-256</button>{f.source&&<p class="resource-provenance">Origen: <code>{f.source}</code></p>}{f.sourceHash&&<p class="resource-provenance">Copia pública saneada · SHA-256 original: <code>{f.sourceHash}</code></p>}{f.redactedFields?.length&&<p>Campos omitidos: {f.redactedFields.join(', ')}</p>}</details></article>)}</div>:<p>No existen archivos publicados en el manifiesto de este recurso.</p>}
+ <h3>Evidencias declaradas</h3>{references.length?<ul>{references.map(e=><li>{e.href?<a href={e.href}>{e.file}</a>:e.file+' (sin descarga publicada)'}</li>)}</ul>:<p>El frontmatter no declara archivos de evidencia específicos. Consulta el README para el alcance documentado.</p>}
+ {histories.length>0&&<><h3>Fechas de evidencias publicadas</h3><p>Fechas extraídas de los nombres de archivo, no un historial de versiones ni nuevas ejecuciones.</p><ul>{histories.map(h=><li><time datetime={h.date}>{h.date}</time> · <a href={h.href}>{h.file}</a></li>)}</ul></>}
+ <p id="hash-copy-status" role="status"></p><a href={toUrl('/descargas/?recurso='+slug)} class="btn-ghost">Ver en centro de descargas</a></section>
+ <section id="recurso-relaciones" class="dossier-panel"><header><Icon name="link"/><h2>Dependencias y reutilización</h2></header><p>Relaciones declaradas en los README. No se presupone que una combinación de recursos esté validada.</p>
+ <div class="dossier-facts"><div><h3>Depende de</h3>{resource.depends.length?<ul>{resource.depends.map(d=><li>{d.href?<a href={d.href}>{d.name}</a>:d.ref+' (sin ficha resuelta)'}</li>)}</ul>:<p>Ninguna declarada.</p>}</div><div><h3>Usado por</h3>{resource.usedBy.length?<ul>{resource.usedBy.map(d=><li>{d.href?<a href={d.href}>{d.name}</a>:d.ref+' (sin ficha resuelta)'}</li>)}</ul>:<p>Ninguno declarado.</p>}</div></div>
+ <a href={toUrl('/dependencias/')} class="btn-ghost">Explorar dependencias</a></section>
+</div>
+<script>
+ document.querySelectorAll<HTMLButtonElement>('[data-copy-source],[data-copy-hash]').forEach(button=>button.addEventListener('click',async()=>{
+  const hash=button.dataset.copyHash;const value=hash??document.getElementById(button.dataset.copySource??'')?.textContent;
+  const status=document.getElementById(hash?'hash-copy-status':'source-copy-status');if(!status||value==null)return;
+  try{await navigator.clipboard.writeText(value);status.textContent=hash?'SHA-256 copiado.':'Fuente copiada.'}catch{status.textContent='No se pudo acceder al portapapeles. Selecciona el texto manualmente.'}
+ }));
+</script>
