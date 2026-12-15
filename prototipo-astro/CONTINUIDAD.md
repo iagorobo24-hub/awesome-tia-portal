@@ -219,3 +219,14 @@ por URL; favoritos locales, índices y anterior/siguiente de fichas.
 Corregidos destinos vacíos de aprendizaje e IA y afirmaciones no acreditadas
 de plantillas. CI incorpora pruebas de experiencia y capturas en cinco
 anchuras y ambos temas. Pendiente comprobar resultados del candidato.
+
+Se unifica el sidebar de Starlight con el mismo registro de navegación,
+se enlazan los tres snippets existentes, se extiende la iconografía a
+rutas y centros secundarios, y la búsqueda ignora navegación repetida
+mediante el ámbito de contenido Pagefind. La consulta se limpia también
+en la URL. Los favoritos tienen aviso temporal y no se indexan.
+
+Hallazgo separado para WEB-FIN-04/05: la matriz web de trazabilidad se
+presenta como completa, pero su tabla está escrita a mano y no enumera
+los 26 recursos. Reconciliarla con la colección y la matriz canónica en
+la siguiente fase, sin cambiar estados industriales ni añadir evidencias.

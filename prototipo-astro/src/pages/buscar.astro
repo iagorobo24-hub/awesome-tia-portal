@@ -66,11 +66,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         const initial = params.get('q')?.slice(0,200) ?? '';
         if (initial) ui.triggerSearch(initial);
         if (params.get('focus') === '1') input.focus();
-        input.addEventListener('input', () => {
+        function updateQuery(value) {
           const url = new URL(location.href);
-          if(input.value.trim()) url.searchParams.set('q',input.value.slice(0,200)); else url.searchParams.delete('q');
+          if(value.trim()) url.searchParams.set('q',value.slice(0,200)); else url.searchParams.delete('q');
           url.searchParams.delete('focus');
           history.replaceState(null,'',url);
+        }
+        input.addEventListener('input',()=>updateQuery(input.value));
+        // Pagefind clears the Svelte model without emitting a native input event.
+        container.addEventListener('click',event=>{
+          if(event.target instanceof Element && event.target.closest('.pagefind-ui__search-clear'))updateQuery('');
         });
         return true;
       }

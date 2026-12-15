@@ -67,7 +67,7 @@ const socialImage = `https://iagorobo24-hub.github.io${toUrl('/docs/img/social-p
         <Breadcrumbs crumbs={breadcrumbs} />
       </div>
     )}
-    <main id="main-content">
+    <main id="main-content" data-pagefind-body={robots !== "noindex" ? true : undefined} data-pagefind-ignore={robots === "noindex" ? "all" : undefined}>
       <slot />
     </main>
     <Footer />

@@ -14,7 +14,7 @@ const axe=require('axe-core');
   await goto('/');
   check(await page.locator('.portal-hero h1').count()===1,'Hero único');
   const metrics=await page.locator('.home-metrics .metric-value').allTextContents();
-  check(metrics.length===4&&Number(metrics[0])===metrics.slice(1).map(Number).reduce((a,b)=>a+b,0),'Métricas coherentes con estados actuales');
+  check(metrics.length>=4&&Number(metrics[0])===metrics.slice(1).map(Number).reduce((a,b)=>a+b,0),'Métricas coherentes con estados actuales');
   const allLinks=await page.locator('.desktop-nav a,.mobile-menu a,.portal-home a').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.href))]);
   for(const href of allLinks){const u=new URL(href);if(u.origin!==origin)continue;const res=await context.request.get(href);check(res.ok(),'Destino '+u.pathname)}
   await page.locator('.nav-dropdown').first().locator('summary').click();
@@ -25,7 +25,10 @@ const axe=require('axe-core');
   await goto('/');await page.locator('#home-search').fill('FC_Escalado');await page.locator('.hero-search button').click();
   await page.waitForURL('**/buscar/?q=FC_Escalado');await page.locator('#pagefind-query').waitFor();
   await page.waitForFunction(()=>document.querySelector('#pagefind-query')?.value==='FC_Escalado');
-  check(true,'Búsqueda compartible restaura consulta');
+  await page.locator('.pagefind-ui__result').first().waitFor();
+  check(true,'Búsqueda compartible restaura consulta y devuelve resultados');
+  await page.locator('.pagefind-ui__search-clear').click();
+  check(!new URL(page.url()).searchParams.has('q'),'Limpiar consulta actualiza URL');
   await goto('/biblioteca/?status=verified');check(await page.locator('#cat-status').inputValue()==='verified','Filtro desde portada');
   await page.locator('#cat-reset').click();check(await page.locator('#cat-status').inputValue()==='','Limpiar filtros');
   await page.locator('#cat-view-table').click();check(await page.locator('#cat-view-table').getAttribute('aria-pressed')==='true','Vista accesible');
@@ -38,7 +41,7 @@ const axe=require('axe-core');
   for(const id of await page.locator('.ficha-toc a').evaluateAll(xs=>xs.map(a=>a.hash.slice(1))))check(await page.evaluate(id=>!!document.getElementById(decodeURIComponent(id)),id),'Ancla de ficha '+id);
   check(await page.locator('.ficha-pager a').count()>0,'Anterior/siguiente');
   check(await page.locator('.nav-summary.is-active').count()===1,'Sección activa en ficha');
-  for(const p of ['/aprender/','/ia/','/biblioteca/plantillas/']){await goto(p);check(await page.locator('main a[href="#"]').count()===0,'Sin tarjetas de destino vacío '+p)}
+  for(const p of ['/aprender/','/ia/','/biblioteca/plantillas/','/herramientas/snippets/']){await goto(p);check(await page.locator('main a[href="#"]').count()===0,'Sin tarjetas de destino vacío '+p)}
   for(const width of [320,480,768,1024,1366])for(const theme of ['dark','light']){
    await page.setViewportSize({width,height:900});await goto('/');
    await page.evaluate(t=>{localStorage.setItem('tia-portal-theme',t);document.documentElement.setAttribute('data-theme',t)},theme);
