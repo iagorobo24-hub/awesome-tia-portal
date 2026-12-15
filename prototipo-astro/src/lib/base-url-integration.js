@@ -218,6 +218,9 @@ function copiarLibARDist(outputDir) {
   if (!existsSync(manifestSrc)) throw new Error('Manifiesto de descargas ausente');
   copyFileSync(manifestSrc, manifestDist);
   console.log(`[base-url-integration] Manifiesto de descargas publicado en ${manifestDist}`);
+  const license = join(process.cwd(), '..', 'LICENSE');
+  if (!existsSync(license)) throw new Error('Licencia del proyecto ausente');
+  copyFileSync(license, join(outputDir, 'LICENSE.txt'));
 }
 
 function copyDirRecursive(src, dest) {

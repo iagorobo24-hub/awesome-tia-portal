@@ -520,6 +520,35 @@ async function expectElementCount(page, selector, expectedCount, testName) {
       const query = page.getByLabel('Texto de búsqueda', { exact: true });
       await query.waitFor({ state: 'visible', timeout: 10000 });
       log('PASS', 'Buscador etiqueta visible asociada', await query.getAttribute('id'));
+      const originalTheme = await page.locator('html').getAttribute('data-theme');
+      for (const theme of ['dark', 'light']) {
+        await page.locator('html').evaluate((html, value) => html.setAttribute('data-theme', value), theme);
+        const styles = await query.evaluate(input => {
+          const s = getComputedStyle(input);
+          const placeholder = getComputedStyle(input, '::placeholder');
+          const luminance = value => {
+            const channels = value.match(/[\d.]+/g).slice(0, 3).map(Number);
+            return channels.map(n => n / 255).map(n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)
+              .reduce((acc, n, i) => acc + n * [0.2126, 0.7152, 0.0722][i], 0);
+          };
+          const contrast = (a, b) => {
+            const l = [luminance(a), luminance(b)].sort((x, y) => y - x);
+            return (l[0] + 0.05) / (l[1] + 0.05);
+          };
+          const expected = getComputedStyle(document.documentElement).getPropertyValue('--sl-color-dark').trim();
+          const probe = document.createElement('span');
+          probe.style.backgroundColor = expected;
+          input.parentElement.append(probe);
+          const surface = getComputedStyle(probe).backgroundColor;
+          probe.remove();
+          return { surfaceMatches: s.backgroundColor === surface, text: contrast(s.color, s.backgroundColor),
+            placeholder: contrast(placeholder.color, s.backgroundColor), opacity: Number(placeholder.opacity) };
+        });
+        log(styles.surfaceMatches && styles.text >= 4.5 && styles.placeholder >= 4.5 && styles.opacity === 1 ? 'PASS' : 'FAIL',
+          'Pagefind contraste ' + theme, JSON.stringify(styles));
+        await page.screenshot({path: path.join(OUT, 'buscar-' + theme + '.png'), fullPage: true});
+      }
+      await page.locator('html').evaluate((html, value) => value === null ? html.removeAttribute('data-theme') : html.setAttribute('data-theme', value), originalTheme);
       await query.fill('FC_Escalado');
       const result = page.locator('#pagefind-search a[href*="/biblioteca/ficha/fc-escalado/"]').first();
       await result.waitFor({ state: 'visible', timeout: 15000 });
