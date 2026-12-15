@@ -2,11 +2,13 @@ name: Estilo Markdown
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, web/redesign-foundations ]
     paths:
       - '**/*.md'
       - '.markdownlint-cli2.jsonc'
       - '.github/workflows/estilo.yml'
+      - 'prototipo-astro/**'
+      - '.github/workflows/validate-web.yml'
   pull_request:
     branches: [ main ]
     paths:
@@ -26,7 +28,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-      # Fijado por SHA (v24.2.0). Reglas en .markdownlint-cli2.jsonc
+        with:
+          persist-credentials: false
+      - name: Inventory tracked Markdown
+        id: inventory
+        shell: bash
+        run: |
+          git -c core.quotepath=false ls-files -- '*.md' |
+            grep -vE '^(_plantillas|_interno)/' > "$RUNNER_TEMP/markdown-inventory.txt"
+          test -s "$RUNNER_TEMP/markdown-inventory.txt"
+          wc -l "$RUNNER_TEMP/markdown-inventory.txt"
+          {
+            echo 'files<<MARKDOWN_FILES'
+            cat "$RUNNER_TEMP/markdown-inventory.txt"
+            echo 'MARKDOWN_FILES'
+          } >> "$GITHUB_OUTPUT"
+      # Reglas en .markdownlint-cli2.jsonc; globs separados por saltos de linea.
       - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7  # v25.1.0
         with:
-          globs: '**/*.md,!node_modules,!_plantillas'
+          globs: ${{ steps.inventory.outputs.files }}

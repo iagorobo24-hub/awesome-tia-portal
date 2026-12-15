@@ -27,6 +27,8 @@ jobs:
         working-directory: prototipo-astro
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
@@ -99,28 +101,9 @@ jobs:
         if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: validated-static-candidate
+          name: web-validated-candidate-no-deploy
           path: |
             prototipo-astro/dist/
             prototipo-astro/reports/dist-sha256.txt
           if-no-files-found: error
           retention-days: 14
-  markdown:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Inventory tracked Markdown
-        id: inventory
-        shell: bash
-        run: |
-          git ls-files '*.md' ':!_plantillas/**' ':!_interno/**' > /tmp/markdown-inventory.txt
-          test -s /tmp/markdown-inventory.txt
-          wc -l /tmp/markdown-inventory.txt
-          {
-            echo 'files<<MARKDOWN_FILES'
-            cat /tmp/markdown-inventory.txt
-            echo 'MARKDOWN_FILES'
-          } >> "$GITHUB_OUTPUT"
-      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7
-        with:
-          globs: ${{ steps.inventory.outputs.files }}

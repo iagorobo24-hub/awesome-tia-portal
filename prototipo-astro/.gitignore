@@ -24,6 +24,8 @@ yarn-error.log*
 
 # Local validation output; generated again by the test suites.
 /accessibility/
+/reports/
+/screenshots_rec/
 /scripts/lighthouse/
 /server.err
 
