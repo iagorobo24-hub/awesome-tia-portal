@@ -194,3 +194,16 @@ La prueba de descargas coteja el PNG original, dist y HTTP. No se publica
 el sitio en esta fase. El PNG se regenera mediante
 `node scripts/render-social-preview.mjs` desde prototipo-astro;
 una revisión de la imagen nueva debe actualizar el hash de aceptación.
+
+## Corrección de CI de secretos en PR
+
+El run 49624333228 falló en el wrapper gitleaks-action por rate limit
+anónimo de la API y posterior exigencia de licencia, no por un hallazgo.
+El escaneo de la rama anterior y el historial habían pasado. Se sustituye
+el wrapper por el CLI oficial Gitleaks 8.30.1, fijando SHA-256 del activo
+Linux x64 según la release oficial. Se mantiene fetch-depth: 0,
+redacción completa, las exclusiones existentes y exit 2 para hallazgos.
+Se comprueban casos limpio y positivo sintético en un Git temporal;
+se reduce el permiso del workflow a contents: read. Sin tokens extra,
+licencias de la acción, bypass ni continue-on-error. Pendiente comprobar
+los nuevos runs push/PR antes de integrar.

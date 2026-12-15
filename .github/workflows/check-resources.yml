@@ -41,10 +41,6 @@ concurrency:
 
 permissions:
   contents: read
-  # gitleaks-action lee los metadatos del PR para resumir los hallazgos en PRs
-  # que llegan desde forks. Sin este permiso el job falla con "Resource not
-  # accessible by integration" en esos PRs.
-  pull-requests: read
 
 jobs:
   validate:
@@ -91,9 +87,43 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      # Fijado por SHA (v2): detector de secretos en el historial y el arbol
-      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e  # v3.0.0
-      - name: Escanear todo el historial disponible
+      # CLI MIT oficial: no consulta licencia, propietario ni API de PR.
+      # Versión y SHA-256 fijados al activo publicado por Gitleaks.
+      - name: Instalar Gitleaks verificado
+        shell: bash
         run: |
-          test -x /tmp/gitleaks-8.24.3/gitleaks
-          /tmp/gitleaks-8.24.3/gitleaks git --redact --log-opts=--all --exit-code=2
+          set -euo pipefail
+          work=$(mktemp -d "$RUNNER_TEMP/gitleaks.XXXXXX")
+          archive="$work/gitleaks.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 --connect-timeout 15 --max-time 120 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            --output "$archive"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$work" gitleaks
+          test -x "$work/gitleaks"
+          "$work/gitleaks" version
+          test "$("$work/gitleaks" version)" = "8.30.1"
+          echo "$work" >> "$GITHUB_PATH"
+      - name: Comprobar detección y código de salida
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture=$(mktemp -d "$RUNNER_TEMP/gitleaks-fixture.XXXXXX")
+          trap 'rm -rf -- "$fixture"' EXIT
+          git -C "$fixture" init -q
+          git -C "$fixture" -c user.name=CI -c user.email=ci@example.invalid commit --allow-empty -qm clean
+          gitleaks git --redact=100 --log-opts=--all --exit-code=2 "$fixture"
+          # Token sintético no válido, construido fuera del repositorio.
+          printf '%s%s%s\n' 'gh' 'p_' 'aZ7bY6cX5dW4eV3fU2gT1hS0iR9jQ8kP7lO6' > "$fixture/fixture.txt"
+          git -C "$fixture" add fixture.txt
+          git -C "$fixture" -c user.name=CI -c user.email=ci@example.invalid commit -qm fixture
+          status=0
+          gitleaks git --redact=100 --log-opts=--all --exit-code=2 "$fixture" || status=$?
+          test "$status" -eq 2
+          echo "Control negativo: secreto sintético detectado; exit 2 confirmado"
+      - name: Escanear todo el historial disponible
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse --is-shallow-repository)" = false
+          gitleaks git --redact=100 --log-opts=--all --exit-code=2 .
