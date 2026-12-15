@@ -223,6 +223,11 @@ function copiarLibARDist(outputDir) {
   const license = join(process.cwd(), '..', 'LICENSE');
   if (!existsSync(license)) throw new Error('Licencia del proyecto ausente');
   copyFileSync(license, join(outputDir, 'LICENSE.txt'));
+  // Preserve the public social image URL across the future Docsify migration.
+  const socialSource = join(process.cwd(), '..', 'docs', 'img', 'social-preview.png');
+  const socialDir = join(outputDir, 'docs', 'img');
+  mkdirSync(socialDir, { recursive: true });
+  copyFileSync(socialSource, join(socialDir, 'social-preview.png'));
 }
 
 function copyDirRecursive(src, dest) {

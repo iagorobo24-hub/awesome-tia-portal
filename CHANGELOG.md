@@ -16,6 +16,8 @@ Formato compacto inspirado en Keep a Changelog. Cada versión enlaza su release 
   seis moderados de la cadena SVG/CSS quedan documentados.
 - Contraste Pagefind en ambos temas, presentación de SCL sin alterar el
   código, capturas saneadas y avisos de licencia de terceros.
+- Cabecera y miniatura social actualizadas, sin recuentos obsoletos;
+  se conserva la URL histórica en la salida Astro.
 - Candidato en revisión, sin despliegue. Los estados de validación
   industrial no cambian.
 

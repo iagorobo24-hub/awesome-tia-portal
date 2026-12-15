@@ -28,6 +28,8 @@ de Siemens. La revisión de procedencia no es un dictamen jurídico.
 Actualizar los avisos cuando cambie la versión de Pagefind o las
 dependencias empaquetadas. El generador normal no consulta la red para
 licencias: utiliza el lock instalado y los avisos revisados. La
-recopilación original se conserva en la rama experimental y el inventario
-de integridades en esta carpeta. No reutilizar estos avisos para otra
+recopilación original se conserva en el historial experimental y el
+script de revisión reproducible en `scripts/license-review/collect.py`,
+con el inventario de integridades en esta carpeta. Ejecutarlo solo al
+revisar fuentes, no durante el build normal. No reutilizar estos avisos para otra
 versión sin revisar sus fuentes.

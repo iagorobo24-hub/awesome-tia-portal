@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d">
+  <title id="t">Awesome TIA Portal</title>
+  <desc id="d">Biblioteca de recursos reutilizables, herramientas y evidencias para automatización industrial con TIA Portal V20.</desc>
+  <rect width="1280" height="640" fill="#0b1420"/>
+  <path d="M900 0H1280V640H690Z" fill="#152535"/>
+  <rect width="1280" height="8" fill="#40d5c4"/>
+  <g stroke="#36556c" stroke-width="1" opacity=".5"><path d="M960 0V640 M1080 0V640 M1200 0V640 M880 160H1280 M840 320H1280 M780 480H1280"/></g>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="62" y="57" width="54" height="54" rx="12" fill="#152535" stroke="#40d5c4" stroke-width="3"/>
+    <g stroke="#40d5c4" stroke-width="4" stroke-linecap="round"><path d="M77 72H103 M77 84H99 M77 96H91"/></g>
+    <text x="133" y="91" fill="#40d5c4" font-size="20" font-weight="700" letter-spacing="2">AUTOMATIZACIÓN INDUSTRIAL</text>
+    <text x="58" y="192" fill="#e8eef6" font-size="67" font-weight="700">awesome-tia-portal</text>
+    <text x="62" y="246" fill="#9fb3c8" font-size="27">Biblioteca comunitaria · Siemens TIA Portal V20</text>
+    <rect x="62" y="276" width="155" height="5" rx="2.5" fill="#40d5c4"/>
+    <text x="62" y="337" fill="#e8eef6" font-size="25">Fuentes SCL, XML y documentación técnica</text>
+    <text x="62" y="379" fill="#b9c9d9" font-size="22">Recursos con estados de validación y evidencias trazables.</text>
+    <g font-size="18" font-weight="700" fill="#e8eef6">
+      <g fill="#152535" stroke="#36556c"><rect x="62" y="420" width="145" height="58" rx="10"/><rect x="220" y="420" width="145" height="58" rx="10"/><rect x="378" y="420" width="145" height="58" rx="10"/><rect x="536" y="420" width="145" height="58" rx="10"/><rect x="694" y="420" width="183" height="58" rx="10"/><rect x="890" y="420" width="216" height="58" rx="10"/></g>
+      <text x="87" y="455">UDT</text><text x="245" y="455">FB / FC</text><text x="403" y="455">OB</text><text x="561" y="455">HMI</text><text x="719" y="455">Plantillas</text><text x="915" y="455">IA y TIA</text>
+    </g>
+    <path d="M62 517H1218" stroke="#36556c"/>
+    <text x="62" y="558" fill="#40d5c4" font-size="21" font-weight="700">github.com/iagorobo24-hub/awesome-tia-portal</text>
+    <text x="62" y="599" fill="#9fb3c8" font-size="17">MIT · S7-1200 / S7-1500 · Validación de laboratorio, no certificación industrial</text>
+  </g>
+</svg>

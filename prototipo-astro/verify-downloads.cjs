@@ -154,6 +154,14 @@ async function main() {
       log('FAIL', 'Aviso servido: ' + file, 'dist o HTTP incorrectos');
     } else log('PASS', 'Aviso servido: ' + file, 'bytes idénticos');
   }
+  const socialSource = fs.readFileSync(path.join(REPO_ROOT, 'docs/img/social-preview.png'));
+  const socialPublic = await fetchPublic(BASE.replace(/\/$/, '') + '/docs/img/social-preview.png');
+  const socialDist = path.join(PROTO, 'dist', 'docs/img/social-preview.png');
+  const expectedSocialHash = 'a54e35af6b41b1cd28b90154e1ee07c3980978f78ce98ed2f055e5d8d7fed561';
+  if (sha256Buffer(socialSource) !== expectedSocialHash || !fs.existsSync(socialDist) ||
+      !fs.readFileSync(socialDist).equals(socialSource) || socialPublic.status !== 200 || !socialPublic.body.equals(socialSource)) {
+    log('FAIL', 'Miniatura social', 'origen, dist o HTTP difieren de la revisión');
+  } else log('PASS', 'Miniatura social', 'bytes revisados e idénticos');
   for (const e of todasEntradas) {
     const nombre = e.file;
     const slug = e.slug;
