@@ -180,3 +180,17 @@ candidato) y experimento Astro7 cad2545 más auditorías posteriores.
 Los siete blobs de migración se incorporaron al desarrollo; la workflow
 experimental nunca se incorpora como flujo productivo. No borrar refs
 hasta integrar y confirmar la aprobación. La PR externa #10 se conserva.
+
+## Miniatura y cabecera social
+
+Run 49623218790: se renderizó y revisó la nueva miniatura PNG 1280 × 640
+(artefacto generado a partir del SVG versionado). Elimina las cifras
+obsoletas de la biblioteca y la afirmación de que no había XML.
+Se conserva la URL histórica de la miniatura en el futuro sitio Astro,
+con metadatos Open Graph/Twitter en las páginas propias. El banner SVG
+mantiene la identidad del portal y categorías sin contadores volátiles.
+SHA-256 del PNG: a54e35af6b41b1cd28b90154e1ee07c3980978f78ce98ed2f055e5d8d7fed561.
+La prueba de descargas coteja el PNG original, dist y HTTP. No se publica
+el sitio en esta fase. El PNG se regenera mediante
+`node scripts/render-social-preview.mjs` desde prototipo-astro;
+una revisión de la imagen nueva debe actualizar el hash de aceptación.
