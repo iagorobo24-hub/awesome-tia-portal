@@ -36,7 +36,7 @@ const groupActive=(g:typeof NAV_GROUPS[number])=>isActive(g.path)||g.children.so
       <button class="icon-button mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
-      <a href={toUrl("/buscar/")} class="icon-button" aria-label="Buscar en el portal" title="Buscar">
+      <a href={toUrl("/buscar/")} class="icon-button" aria-label="Buscar en el portal" aria-keyshortcuts="Control+K Meta+K" title="Buscar (Ctrl/⌘ + K)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </a>
       <ThemeToggle />
@@ -51,7 +51,7 @@ const groupActive=(g:typeof NAV_GROUPS[number])=>isActive(g.path)||g.children.so
 <div id="mobile-menu-overlay" class="mobile-menu-overlay" aria-hidden="true"></div>
 <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu completo" aria-hidden="true" inert>
   <div class="mobile-menu-header">
-    <span class="brand" style="font-size:1rem;">TIA<span class="brand-mark">Portal</span></span>
+    <span class="brand mobile-brand">TIA<span class="brand-mark">Portal</span></span>
     <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Cerrar menú">✕</button>
   </div>
   <nav aria-label="Menú móvil">
@@ -78,9 +78,11 @@ const groupActive=(g:typeof NAV_GROUPS[number])=>isActive(g.path)||g.children.so
   if(!menu.classList.contains('is-open'))return;
   menu.classList.remove('is-open');menu.inert=true;overlay.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true');
   inerted.forEach(e=>e.inert=false);inerted=[];document.body.style.overflow=oldOverflow;
-  (previous?.isConnected?previous:toggle).focus();
+  const target=previous?.isConnected&&previous.getClientRects().length?previous:toggle.getClientRects().length?toggle:document.querySelector(".site-header .brand");
+  target?.focus();
  }
  toggle.addEventListener('click',open);closeBtn.addEventListener('click',close);overlay.addEventListener('click',close);
+ matchMedia('(min-width:1050px)').addEventListener('change',e=>{if(e.matches)close()});
  document.addEventListener('keydown',e=>{
   if(!menu.classList.contains('is-open'))return;
   if(e.key==='Escape'){e.preventDefault();close();return}

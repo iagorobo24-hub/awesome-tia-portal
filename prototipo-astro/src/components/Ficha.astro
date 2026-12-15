@@ -75,9 +75,9 @@ const usedBy: string[] = data.used_by ?? [];
 
 <article class="ficha">
   <div class="ficha-layout">
-      <header class="ficha-heading" style="margin-bottom:var(--sl-space-4);">
-        <h1 style="margin:0 0 var(--sl-space-2) 0;font-size:1.5rem;color:var(--sl-color-white);">{data.name ?? slug}</h1>
-        <p class="text-muted" style="margin:0.4rem 0 0 0;">
+      <header class="ficha-heading">
+        <h1>{data.name ?? slug}</h1>
+        <p class="text-muted ficha-subtitle">
           {typeLabel} · {badgeLabel} · {data.tia_version ?? ''}
           {data.plc_family?.length ? ' · ' + data.plc_family.join(' / ') : ''}
         </p>
@@ -95,14 +95,14 @@ const usedBy: string[] = data.used_by ?? [];
       </div>
 
       <h2>Identificador</h2>
-      <p style="font-family:var(--sl-font-mono);font-size:0.85rem;word-break:break-all;margin:0 0 var(--sl-space-3) 0;">
+      <p class="ficha-identifier">
         {data.name ?? slug}
       </p>
 
       {tags.length > 0 && (
         <>
           <h2>Etiquetas</h2>
-          <div class="ficha-meta-row" style="margin-bottom:var(--sl-space-3);">
+          <div class="ficha-meta-row ficha-tags">
             {tags.map((tag) => (
               <span class="chip tag-chip">#{tag}</span>
             ))}
@@ -113,9 +113,9 @@ const usedBy: string[] = data.used_by ?? [];
       {sourceLinks.length > 0 && (
         <>
           <h2>Archivos fuente</h2>
-          <div class="ficha-actions" style="flex-direction:column;gap:0.4rem;">
+          <div class="ficha-actions ficha-downloads">
             {sourceLinks.map((link) => (
-              <a href={link.href} class="btn-outline" style="width:100%;justify-content:flex-start;">{link.label}</a>
+              <a href={link.href} class="btn-outline">{link.label}</a>
             ))}
           </div>
         </>
@@ -124,9 +124,9 @@ const usedBy: string[] = data.used_by ?? [];
       {evidence.length > 0 && (
         <>
           <h2 id="evidencias">Evidencias</h2>
-          <ul style="margin:0 0 var(--sl-space-3) 0;padding-left:1.1rem;font-size:0.85rem;color:var(--sl-color-light);">
+          <ul class="ficha-evidence-list">
             {evidence.map((ev) => (
-              <li style="margin-bottom:0.25rem;">{ev}</li>
+              <li>{ev}</li>
             ))}
           </ul>
         </>
@@ -144,9 +144,9 @@ const usedBy: string[] = data.used_by ?? [];
 
 
       {dependsOn.length > 0 && (
-        <section style="margin-bottom:var(--sl-space-4);">
+        <section class="ficha-relations">
           <h2>Depende de</h2>
-          <ul style="margin:0.5rem 0 0 0;padding-left:1.2rem;color:var(--sl-color-light);">
+          <ul>
             {dependsOn.map((d) => {
               const r = resolverRelacion(d);
               return <li>{r.href ? <a href={r.href}>{r.label}</a> : r.label}</li>;
@@ -156,9 +156,9 @@ const usedBy: string[] = data.used_by ?? [];
       )}
 
       {usedBy.length > 0 && (
-        <section style="margin-bottom:var(--sl-space-4);">
+        <section class="ficha-relations">
           <h2>Usado por</h2>
-          <ul style="margin:0.5rem 0 0 0;padding-left:1.2rem;color:var(--sl-color-light);">
+          <ul>
             {usedBy.map((u) => {
               const r = resolverRelacion(u);
               return <li>{r.href ? <a href={r.href}>{r.label}</a> : r.label}</li>;

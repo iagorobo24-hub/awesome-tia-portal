@@ -20,6 +20,9 @@ const axe=require('axe-core');
   await page.locator('.nav-dropdown').first().locator('summary').click();
   check(await page.locator('.nav-dropdown[open]').count()===1,'Menú escritorio abierto');
   await page.keyboard.press('Escape');check(await page.locator('.nav-dropdown[open]').count()===0,'Escape cierra menú');
+  await page.locator('.nav-dropdown').first().locator('summary').click();
+  await page.locator('.nav-dropdown[open] .nav-panel a[href$="/biblioteca/udt/"]').click();
+  await page.waitForURL('**/biblioteca/udt/');check(await page.locator('.nav-summary.is-active').count()===1,'Navegación por menú y grupo activo');
   await page.keyboard.press('Control+k');await page.waitForURL('**/buscar/?focus=1');await page.locator('#pagefind-query').waitFor();
   check(await page.locator('#pagefind-query').evaluate(e=>e===document.activeElement),'Ctrl+K enfoca buscador');
   await goto('/');await page.locator('#home-search').fill('FC_Escalado');await page.locator('.hero-search button').click();
@@ -52,6 +55,10 @@ const axe=require('axe-core');
     if(width===320){await page.locator('#mobile-menu-toggle').click();check(await page.locator('#mobile-menu').getAttribute('aria-hidden')==='false','Menú móvil abierto');result=await page.evaluate(()=>axe.run());check(result.violations.length===0,'Axe menú móvil '+theme+' '+JSON.stringify(result.violations.map(v=>v.id)));await page.keyboard.press('Escape');check(await page.locator('#mobile-menu').getAttribute('aria-hidden')==='true','Menú móvil cierra')}
    }
   }
+  await page.setViewportSize({width:768,height:900});await goto('/');
+  await page.locator('#mobile-menu-toggle').click();await page.setViewportSize({width:1366,height:900});
+  await page.waitForFunction(()=>document.querySelector('#mobile-menu')?.getAttribute('aria-hidden')==='true');
+  check(await page.locator('main').evaluate(e=>!e.inert),'Cambio móvil a escritorio libera contenido');
   check(errors.length===0,'Sin excepciones de navegador: '+errors.join('; '));console.log('Experiencia WEB-FIN 01–03: '+checks+' comprobaciones');
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
