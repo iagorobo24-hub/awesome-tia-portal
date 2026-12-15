@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 import shutil
+import subprocess
 import hashlib
 import json
 import sys
@@ -189,6 +190,8 @@ def clean_body(
             return m.group(0)
         copied = _copy_image(src, readme_dir, assets_dir)
         if copied:
+            if (readme_dir / src).resolve().relative_to(REPO).as_posix() in CAPTURE_CROPS:
+                alt += " (copia pública con barra superior recortada)"
             return f"![{alt}]({copied})"
         return m.group(0)
 
@@ -307,7 +310,13 @@ def clean_body(
     return "\n".join(lines).strip() + "\n"
 
 
-_image_cache: dict[str, str | None] = {}
+_image_cache: dict[Path, str | None] = {}
+
+CAPTURE_CROPS = {
+    "bloques-de-funcion/fb-alarm-latch/assets/tia-v20-fb-alarm-latch-2026-09-24.jpg": "e6fa08c72306a2e1a71ee64f528acfd9328f073d",
+    "bloques-de-funcion/fb-alarm-latch/assets/tia-v20-ob1-sin-llamada-2026-09-24.jpg": "9785046815d8e68d5bb6950cca5b2422f7753889"
+}
+
 
 
 def _copy_image(src: str, readme_dir: Path, assets_dir: Path) -> str | None:
@@ -315,17 +324,24 @@ def _copy_image(src: str, readme_dir: Path, assets_dir: Path) -> str | None:
 
     Devuelve la ruta relativa para usar en Markdown (/assets/...) o None.
     """
-    if src in _image_cache:
-        return _image_cache[src]
     src_path = (readme_dir / src).resolve()
+    if not src_path.is_relative_to(REPO):
+        raise ValueError("Imagen fuera del repositorio")
+    if src_path in _image_cache:
+        return _image_cache[src_path]
     if not src_path.is_file():
-        _image_cache[src] = None
+        _image_cache[src_path] = None
         return None
     assets_dir.mkdir(parents=True, exist_ok=True)
     dst = assets_dir / src_path.name
-    shutil.copy2(src_path, dst)
+    relative = src_path.relative_to(REPO).as_posix()
+    if relative in CAPTURE_CROPS:
+        subprocess.run(["node", str(PROTO / "scripts" / "crop-public-capture.mjs"),
+                        str(src_path), str(dst), CAPTURE_CROPS[relative]], check=True)
+    else:
+        shutil.copy2(src_path, dst)
     result = f"/assets/{dst.name}"
-    _image_cache[src] = result
+    _image_cache[src_path] = result
     return result
 
 
@@ -474,6 +490,8 @@ def generate() -> int:
                         label, ftype = "CSV de ejemplo", "csv"
                     else:
                         label, ftype = "Artefacto auxiliar referenciado", "auxiliary"
+                if f.resolve().relative_to(REPO).as_posix() in CAPTURE_CROPS:
+                    raise ValueError("Captura privada no autorizada como descarga directa: " + name)
                 source_bytes = f.read_bytes()
                 published_bytes = source_bytes
                 provenance = {}

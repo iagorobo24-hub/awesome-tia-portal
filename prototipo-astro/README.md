@@ -35,6 +35,12 @@ de compilación, informes locales o dependencias instaladas. Los vídeos
 documentales revisados y sus subtítulos sí son fuentes de publicación;
 consulta [su mantenimiento](scripts/README-media.md).
 
+El generador recorta la barra de título de dos capturas históricas con
+rutas locales cuando se usan en la web. Usa Sharp 0.35.6 del lock de Astro
+(instalación npm ci con dependencias opcionales), fija el blob original
+y elimina metadatos de la copia. No se distribuye el JPEG original desde
+el portal ni se altera la evidencia histórica de Git.
+
 El manifiesto inventaría cada archivo publicado con tipo, origen relativo,
 tamaño y SHA-256. Los arneses de prueba, las capturas y los CSV de ejemplo
 no son bloques industriales de biblioteca. Los tres ZIP contienen sólo
