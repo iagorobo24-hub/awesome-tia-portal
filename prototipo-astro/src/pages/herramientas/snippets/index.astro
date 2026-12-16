@@ -21,13 +21,13 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
           <span class="cat-icon"><Icon name="alert"/></span>
           <h3>Enclavamiento de alarma</h3>
           <p>Patrón de enclavamiento de alarma con reconocimiento y petición de sirena, basado en FB_AlarmLatch.</p>
-          <div class="cat-meta"><span>FB</span><span>V20</span><span>Verificado</span></div>
+          <div class="cat-meta"><span>FB</span><span>V20</span><span>Recurso origen verificado</span></div>
         </a>
         <a class="category-card" href="/herramientas/snippets/escalado-lineal/">
           <span class="cat-icon"><Icon name="chart"/></span>
           <h3>Escalado lineal</h3>
           <p>Escalado de valor analógico crudo a unidades de ingeniería, basado en FC_Escalado.</p>
-          <div class="cat-meta"><span>FC</span><span>V20</span><span>Verificado</span></div>
+          <div class="cat-meta"><span>FC</span><span>V20</span><span>Recurso origen verificado</span></div>
         </a>
         <a class="category-card" href="/herramientas/snippets/control-motor/">
           <span class="cat-icon"><Icon name="tools"/></span>
@@ -39,14 +39,14 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     </section>
 
     <section>
-      <h2>Clasificación</h2>
-      <table class="catalog-table">
+      <h2>Clasificación por familia y procedencia</h2><p>Los enlaces a las fichas permiten acceder al código original, sus interfaces y la evidencia publicada. La clasificación no acredita compilación aislada de cada fragmento.</p>
+      <div class="library-scroll" tabindex="0" role="region" aria-label="Clasificación de snippets"><table class="catalog-table">
         <thead>
           <tr>
             <td>Snippet</td>
             <td>Tipo de bloque</td>
             <td>Versión TIA</td>
-            <td>Estado de validación</td>
+            <td>Alcance del ejemplo</td>
             <td>Recurso origen</td>
           </tr>
         </thead>
@@ -55,14 +55,14 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
             <td>Enclavamiento de alarma</td>
             <td>FB</td>
             <td>V20</td>
-            <td><span class="validation-badge validation-badge--verified">Verificado</span></td>
+            <td><span class="validation-badge validation-badge--documented">Ejemplo vinculado a bloque verificado</span></td>
             <td><a href="/biblioteca/ficha/fb-alarmlatch/" class="btn-outline" style="font-size:0.75rem;">FB_AlarmLatch</a></td>
           </tr>
           <tr>
             <td>Escalado lineal</td>
             <td>FC</td>
             <td>V20</td>
-            <td><span class="validation-badge validation-badge--verified">Verificado</span></td>
+            <td><span class="validation-badge validation-badge--documented">Ejemplo vinculado a bloque verificado</span></td>
             <td><a href="/biblioteca/ficha/fc-escalado/" class="btn-outline" style="font-size:0.75rem;">FC_Escalado</a></td>
           </tr>
           <tr>
@@ -73,7 +73,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
             <td><a href="/biblioteca/ficha/fb-motor/" class="btn-outline" style="font-size:0.75rem;">FB_Motor</a></td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </section>
 
     <div class="alert alert--warn">

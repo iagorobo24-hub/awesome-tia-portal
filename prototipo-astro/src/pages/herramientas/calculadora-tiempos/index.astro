@@ -66,7 +66,7 @@ import {
           <div class="result-value" id="resTiempo">—</div>
         </div>
       </div>
-      <div class="alert alert--info" id="alertaLimiteTiempo" style="display:none;">
+      <div class="lab-fields"><div><label for="timeUsage">Ocupación del rango TIME (magnitud absoluta)</label><meter id="timeUsage" min="0" max="100" value="0"></meter><p id="timeUsageText" role="status">—</p></div></div><p id="timeCopyStatus" role="status"></p><div class="alert alert--info" id="alertaLimiteTiempo" style="display:none;">
         <b>Límite TIME:</b> el resultado excede el rango TIME de Siemens TIA Portal (máximo T#24d20h31m23s647ms).
       </div>
       <div class="alert alert--error" id="alertaErrorTiempo" style="display:none;">
@@ -169,7 +169,7 @@ import {
     </section>
   </div>
 
-  <script is:inline type="module">
+  <script>
     // ---------- Lógica de tiempo (importada de src/lib/math/time.js) ----------
     // Las mismas funciones que prueban los tests unitarios se usan en producción.
     import {
@@ -180,7 +180,8 @@ import {
       analizarLiteralTIME,
       convertirUnidades,
       obtenerLimiteMaximo,
-    } from '/awesome-tia-portal/lib/math/time.js';
+    } from '../../../lib/math/time.js';
+    import {copiarTexto as copyText,anunciarCopia} from '../../../lib/clipboard.js';
 
     function leerTexto(id) {
       const e = document.getElementById(id);
@@ -192,7 +193,7 @@ import {
     function leerNumerico(id) {
       const s = leerTexto(id);
       if (s === '') return null;
-      const v = parseFloat(s);
+      const v = /^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(s)?Number(s.replace(',','.')):NaN;
       if (!isFinite(v)) return null;
       return v;
     }
@@ -204,7 +205,7 @@ import {
 
     function actualizarConversion() {
       const vStr = leerTexto('valTiempo');
-      const v = parseFloat(vStr);
+      const v = leerNumerico('valTiempo');
       const de = leerTexto('unidadOrigen');
       const a = leerTexto('unidadDestino');
       const resEl = document.getElementById('resTiempo');
@@ -212,18 +213,19 @@ import {
       const alertaErr = document.getElementById('alertaErrorTiempo');
       const errorMsg = document.getElementById('errorMensajeTiempo');
 
-      if (!isFinite(v) || vStr === '') {
-        resEl.textContent = '—';
-        alertaLim.style.display = 'none';
-        alertaErr.style.display = 'block';
-        errorMsg.textContent = 'Valor no numérico.';
-        return;
+      const meter=document.querySelector<HTMLMeterElement>('#timeUsage');
+      const detail=document.getElementById('timeUsageText');
+      const r=v===null?null:convertirUnidades(v,de,a);
+      if(!r?.valido){
+        resEl.textContent='—';alertaLim.style.display='none';alertaErr.style.display='block';errorMsg.textContent=r?.error??'Valor no numérico.';
+        meter.value=0;detail.textContent='Sin cálculo válido.';return;
       }
-
-      alertaErr.style.display = 'none';
-      const r = convertirUnidades(v, de, a);
-      resEl.textContent = formatearResultado(r.resultado, a === 'ms' ? 'ms' : a === 's' ? 's' : a === 'min' ? 'min' : a === 'h' ? 'h' : 'd');
-      alertaLim.style.display = !r.dentroDeLimite;
+      alertaErr.style.display='none';
+      resEl.textContent=formatearResultado(r.resultado,a);
+      alertaLim.style.display=r.dentroDeLimite?'none':'block';
+      const ratio=Math.abs(Number(r.ms))/Number(r.ms<0n?2147483648n:2147483647n)*100;
+      meter.value=Math.min(100,ratio);
+      detail.textContent=String(r.ms)+' ms · '+(r.dentroDeLimite?ratio.toFixed(5)+' % del límite de magnitud':'Fuera del rango TIME');
     }
 
     function analizarLiteral() {
@@ -247,29 +249,20 @@ import {
       }
       alertaErr.style.display = 'none';
       resMs.textContent = r.ms.toString() + ' ms';
-      resNorm.textContent = r.literal;
+      resNorm.textContent = generarLiteralTIME(r.ms);
       resValido.textContent = 'Sí';
-      resDesglose.textContent = r.desglose.map(d => `${d.valor}${d.unidad}`).join(' + ');
+      resDesglose.textContent = (r.ms<0n?'−(':'')+r.desglose.map(d => `${d.valor}${d.unidad}`).join(' + ')+(r.ms<0n?')':'');
     }
 
     function generarLiteralDesdeValor() {
-      const vStr = leerTexto('valTiempo');
-      const v = parseFloat(vStr);
-      const de = leerTexto('unidadOrigen');
-      if (!isFinite(v)) return;
-      const ms = aMilisegundos(v, de);
-      const dentro = estaDentroDeLimiteTIME(ms);
-      const resNorm = document.getElementById('resLiteralNormalizado');
-      if (dentro) {
-        try { resNorm.textContent = generarLiteralTIME(ms); } catch (e) { resNorm.textContent = '—'; }
-      } else {
-        resNorm.textContent = 'Fuera de rango TIME';
-      }
+      const v=leerNumerico('valTiempo'),de=leerTexto('unidadOrigen');
+      const result=v===null?null:convertirUnidades(v,de,'ms');
+      const input=document.querySelector<HTMLInputElement>('#literalTime');
+      if(!result?.valido||!result.literal){input.value='';analizarLiteral();document.getElementById('errorMensajeLiteral').textContent=result?.error??'Valor no numérico.';return;}
+      input.value=result.literal;analizarLiteral();
     }
-
-    function copiarTexto(id) {
-      const el = document.getElementById(id);
-      navigator.clipboard.writeText(el.textContent);
+    async function copiarTexto(id) {
+      anunciarCopia(document.getElementById('timeCopyStatus'),await copyText(document.getElementById(id).textContent),'Resultado');
     }
 
     document.getElementById('btnConvertirTiempo').addEventListener('click', actualizarConversion);
