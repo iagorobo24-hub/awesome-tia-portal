@@ -399,3 +399,9 @@ y persistencia. Axe detectó contraste insuficiente en los cinco enlaces de
 cabecera de fila del comparador, tema claro a 320 px. Se aplica el mismo
 patrón de color heredado y subrayado que en la biblioteca, sin excluir reglas
 ni cambiar las pruebas. Pendiente repetición completa.
+
+La revisión de cascada detectó que accessibility.css define el color de
+los enlaces con !important. El primer ajuste no podía prevalecer sobre
+esa regla. Se acota la prioridad al enlace de cabecera de fila, igual que
+el patrón ya validado de library.css. Se mantienen los criterios axe y
+el recorrido completo, sin modificar pruebas ni otras superficies.
