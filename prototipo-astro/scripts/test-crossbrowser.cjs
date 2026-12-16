@@ -41,7 +41,7 @@ async function checkAxe(page){
           const style=getComputedStyle(document.documentElement);
           return Object.fromEntries(['--sl-color-danger-text','--sl-color-darkest','--sl-color-dark','--sl-color-medium','--sl-color-accent','--sl-color-light','--sl-color-lightest'].map(k=>[k,style.getPropertyValue(k).trim()]));
          });
-         const rgb=h=>{assert.match(h,/^#[0-9a-f]{6}$/i);return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)};
+         const rgb=h=>{assert.match(h,/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i);if(h.length===4)h='#'+[...h.slice(1)].map(c=>c+c).join('');return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)};
          const lum=v=>v.reduce((n,x,i)=>n+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4),0);
          const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
          const danger=rgb(palette['--sl-color-danger-text']);
