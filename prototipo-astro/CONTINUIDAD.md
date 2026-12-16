@@ -422,3 +422,73 @@ los enlaces con !important. El primer ajuste no podía prevalecer sobre
 esa regla. Se acota la prioridad al enlace de cabecera de fila, igual que
 el patrón ya validado de library.css. Se mantienen los criterios axe y
 el recorrido completo, sin modificar pruebas ni otras superficies.
+
+### Cierre verificado WEB-FIN-09 (2026-12-16)
+
+- Candidato funcional inmutable: `11df9956aa457f0eaedf54f0caaf0faa396830f2`.
+- CI: 49739142896 (web), 49739142926 (recursos) y 49739142837
+  (Markdown), las tres exitosas. 155 comprobaciones específicas de IA,
+  incluidas 30 variantes de página/tamaño/tema sin infracciones axe.
+  También pasaron compilación, tipado, unitarias, multimedia, licencias,
+  HTML, descargas, navegador, experiencia (144), biblioteca (336),
+  laboratorio (161), academia (263) y compatibilidad histórica (368).
+- Contraste: la cascada global tenía prioridad !important. Se verificó
+  en Chromium con la hoja de estilos compilada y una celda de prueba:
+  claro 3,27:1 antes y 11,60:1 después, oscuro 9,79:1 después; resultado
+  estable a 320/768/1366 px. La CI completa confirma el comparador real.
+- Artefactos 16971568707 y 16971808151: CRC correcto, 311/311 archivos
+  dist comprobados SHA-256, manifiestos de compilación y recompilación
+  idénticos. SHA-256 ZIP candidato:
+  `b89f1936a9beffc3d258bea4e29bfd9b666b1457b13c566934a1945ffa2fc6d0`.
+- Revisión panorámica de las 30 capturas (5 rutas, 3 anchos, 2 temas)
+  del candidato integrado SEO, verificadas idénticas byte a byte a las
+  30 del candidato IA: sin defecto de disposición que bloquee el cierre.
+  El comparador se desplaza dentro de su región en móvil. Lighthouse
+  100/100 en las cuatro categorías de las tres rutas IA, CLS 0.
+  Global: 98–100 rendimiento, 100 accesibilidad y buenas prácticas.
+- Las cinco fichas se cotejaron con las fuentes documentales fijadas;
+  son datos históricos, no una nueva validación de los proveedores.
+  No hay conexión, ejecución industrial, servicios externos ni nuevas
+  dependencias. Se conservan seis avisos moderados de dependencias,
+  sin altos/críticos. La reproducción local del portal mediante servidor
+  HTTP estuvo bloqueada por la política del entorno; se usa la evidencia
+  Playwright de CI y la inspección directa del artefacto.
+- WEB-FIN-09 cerrado respecto al alcance web. Sin fusionar ni desplegar.
+  El defecto de sitemap se trata exclusivamente en WEB-FIN-10.
+
+### Cierre verificado WEB-FIN-10 (2026-12-16)
+
+- Candidato integrado inmutable: `276925c72ac7ec52eb84a11555ffcf842a3dee20`.
+  Contiene exactamente los mismos blobs de IA corregidos del candidato
+  WEB-FIN-09, sin fusión de ramas.
+- CI: 49739157244 (web), 49739157403 (recursos) y 49739157320
+  (Markdown), las tres exitosas. 155 comprobaciones IA, tres pruebas
+  específicas SEO (incluidos subcasos negativos) y validación de todos
+  los metadatos. Campaña completa previa y auditoría axe sin infracciones
+  detectadas. Lighthouse 98–100 rendimiento, 100 accesibilidad y buenas
+  prácticas en 17 rutas, SEO 100 indexables; 60 comparador de biblioteca
+  deliberadamente noindex. CLS 0 en las tres vistas IA.
+- Auditoría independiente del ZIP mediante parser HTML/XML: 99 HTML,
+  96 indexables con una canónica propia, 96 URLs únicas en sitemap,
+  3 noindex excluidos (404, favoritos, comparador de biblioteca),
+  cero URLs ausentes o adicionales, cero títulos/descripciones duplicados.
+  96 grafos JSON-LD, 86 BreadcrumbList; coherencia con título, descripción,
+  canonical y metadatos sociales. Ninguna carga externa de imagen,
+  script o iframe detectada en los HTML. El postbuild elimina solo las
+  dos entradas indebidas, y la validación posterior no requiere modificar
+  el sitemap. La recompilación reproduce el resultado byte a byte.
+- Artefactos 16972036523 y 16971069534: CRC correcto, 312/312 archivos
+  dist cotejados con SHA-256, manifiestos de build y rebuild idénticos.
+  SHA-256 ZIP candidato:
+  `68f8fc43f25f0e4cbc46878a39fefb8ef03fdb47aafb269f7f2a40900d122981`.
+- Revisión de 30 capturas IA, idénticas a WEB-FIN-09; no se detectó una
+  regresión visual atribuible a los metadatos. Sin cambios en recursos
+  industriales originales frente al cierre de academia. No se modificaron
+  gates, no se fusionó main ni se desplegó. Seis avisos moderados de
+  dependencias, sin altos/críticos; mantienen la revisión de riesgo del
+  mantenedor antes de publicar.
+- WEB-FIN-10 cerrado en alcance SEO técnico estático. No se afirma
+  indexación ni posicionamiento real: publicación, Search Console y
+  revisión de URLs públicas corresponden a WEB-FIN-12. Siguiente:
+  WEB-FIN-11, auditoría ampliada del candidato integrado; nuevas
+  grabaciones nativas siguen aplazadas a la oficina.
