@@ -316,3 +316,23 @@ prueba por sí solo el fragmento. Se exige repetir las pruebas completas.
 - Revisión de 42 capturas (7 vistas × 3 anchos × 2 temas): sin bloqueo visual de cierre; tablas y cronogramas se desplazan dentro de su región en móvil. Las capturas largas pueden mostrar cabecera fija en posición intermedia por desplazamiento previo de la prueba; no constituyen una prueba de navegación manual completa.
 - 66 archivos industriales originales intactos. Se mantienen los seis avisos moderados de dependencias, sin altos/críticos. Sin nuevas pruebas PLC, fusión ni publicación.
 - WEB-FIN-06 cerrado respecto al alcance web. Siguiente: WEB-FIN-07/08 academia y multimedia; la nueva grabación nativa requiere entorno de laboratorio autorizado y queda fuera de esta sesión exclusivamente GitHub.
+
+## WEB-FIN-07/08 — Academia y multimedia
+
+Base funcional de WEB-FIN-06 sellada en 386b4e8, documentación e295367.
+Rama web/fin-07-08-academy. Cuatro itinerarios con 16 lecciones, objetivos,
+requisitos, prácticas que reutilizan el laboratorio, ejercicios con explicación,
+progreso local voluntario y navegación anterior/siguiente. Se conservan las
+URLs históricas de las rutas y se sustituyen tarjetas inertes de tutoriales por
+procedimientos documentales de preparación (no pruebas nativas).
+Multimedia: dos MP4 históricos sin modificar, capítulos navegables, VTT,
+transcripciones descargables verificadas en build contra sus hashes,
+procedencia y acceso a evidencia publicada. Captura histórica anotada con SVG
+superpuesto, sin modificar imagen original. Integración de interfaz UDT
+extraída desde XML en tutorial, vínculos a ejercicios reproducibles.
+Se corrigen afirmaciones contradictorias de la guía de conexión: Openness
+local no requiere por defecto abrir puertos; el importador compila mediante
+la API. Las nuevas grabaciones nativas, GIF de procedimiento y ejecución
+real de tutoriales de lectura/escritura quedan pendientes de laboratorio.
+Sin nuevas dependencias, sin cambios industriales ni publicación. Pruebas
+unitarias, navegador, integridad, accesibilidad y capturas incorporadas; CI pendiente.

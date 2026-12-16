@@ -12,6 +12,7 @@ const routes = {
   herramienta: 'herramientas/calculadora-analogica/', busqueda: 'buscar/',
   descargas: 'descargas/', diagramas: 'biblioteca/diagramas/',
   multimedia: 'demostraciones/',
+  academia: 'aprender/', leccion: 'aprender/lecciones/tipos-datos/',
   laboratorio: 'herramientas/', temporizadores: 'herramientas/simulador-temporizadores/',
   comparador: 'biblioteca/comparar/?ids=fc-escalado,fb-alarmlatch', matriz: 'validacion/matriz/',
 };
