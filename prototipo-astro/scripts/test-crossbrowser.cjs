@@ -36,6 +36,22 @@ async function checkAxe(page){
          await page.locator('.pagefind-ui__result a[href*="fc-escalado"]').first().waitFor({timeout:15000});
          assert.equal(await page.locator('#pagefind-query').inputValue(),'FC_Escalado');
         }
+        if(route===''){
+         const palette=await page.evaluate(()=>{
+          const style=getComputedStyle(document.documentElement);
+          return Object.fromEntries(['--sl-color-danger-text','--sl-color-darkest','--sl-color-dark','--sl-color-medium','--sl-color-accent','--sl-color-light','--sl-color-lightest'].map(k=>[k,style.getPropertyValue(k).trim()]));
+         });
+         const rgb=h=>{assert.match(h,/^#[0-9a-f]{6}$/i);return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)};
+         const lum=v=>v.reduce((n,x,i)=>n+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4),0);
+         const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+         const danger=rgb(palette['--sl-color-danger-text']);
+         result.dangerContrast=['--sl-color-darkest','--sl-color-dark','--sl-color-medium'].map(k=>contrast(danger,rgb(palette[k])));
+         assert.ok(result.dangerContrast.every(x=>x>=4.5),'danger text contrast');
+         const surface=rgb(palette['--sl-color-dark']),accent=rgb(palette['--sl-color-accent']);
+         const gradient=surface.map((x,i)=>.91*x+.09*accent[i]);
+         result.heroContrast=['--sl-color-accent','--sl-color-light','--sl-color-lightest'].map(k=>Math.min(contrast(rgb(palette[k]),surface),contrast(rgb(palette[k]),gradient)));
+         assert.ok(result.heroContrast.every(x=>x>=4.5),'hero text palette contrast');
+        }
         if(route===''&&width===320){
          const toggle=page.locator('#mobile-menu-toggle');await toggle.focus();await page.keyboard.press('Enter');
          assert.equal(await toggle.getAttribute('aria-expanded'),'true');

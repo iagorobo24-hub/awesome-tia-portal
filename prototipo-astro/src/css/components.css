@@ -975,8 +975,8 @@ table.catalog-table tr:last-child td {
 .eliminar-campo:hover,
 .eliminar-alarma:hover,
 .eliminar-estado:hover {
-  border-color: #ef4444;
-  color: #ef4444;
+  border-color: var(--sl-color-danger-text);
+  color: var(--sl-color-danger-text);
 }
 
 /* ---------------------------------------------------------------- Utilidades */
@@ -1082,7 +1082,7 @@ table.catalog-table tr:last-child td {
 }
 
 .estado-mal {
-  color: #ef4444 !important;
+  color: var(--sl-color-danger-text) !important;
   font-weight: 600;
 }
 
