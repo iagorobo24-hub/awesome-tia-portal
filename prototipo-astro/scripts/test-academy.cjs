@@ -21,7 +21,22 @@ const {chromium}=require('playwright');const {startServer,server,BASE}=require('
  await go('/demostraciones/');check(await page.locator('[data-documentary]').count()===2,'Two historical documentaries');check(await page.locator('video[autoplay]').count()===0,'No autoplay');
  for(const clip of docs){const card=page.locator('[data-documentary="'+clip.slug+'"]');check(await card.locator('[data-seek]').count()===5,'Five chapters '+clip.slug);check(await card.locator('track[kind=captions]').count()===1,'VTT track '+clip.slug);
  const response=await context.request.get(base+'/media/transcripciones/'+clip.slug+'.txt');const bytes=await response.body();const meta=clip.files.find(f=>f.file==='transcript.txt');check(response.ok()&&bytes.length===meta.size&&crypto.createHash('sha256').update(bytes).digest('hex')===meta.sha256,'Transcript identity '+clip.slug);
- const v=card.locator('video');await card.locator('[data-seek]').nth(1).click();await v.evaluate(e=>new Promise((resolve,reject)=>{if(e.readyState>=1&&Math.abs(e.currentTime-6)<.2)return resolve();const timer=setTimeout(()=>reject(Error('Seek timeout')),15000);e.addEventListener('seeked',()=>{clearTimeout(timer);resolve()},{once:true})}));check(Math.abs(await v.evaluate(e=>e.currentTime)-6)<.2&&await v.evaluate(e=>e.paused),'Chapter seek without autoplay '+clip.slug)}
+ const mediaURL=base+'/media/documentales/'+clip.slug+'/video.mp4';
+ const mediaMeta=clip.files.find(f=>f.file==='video.mp4');
+ const whole=await context.request.get(mediaURL);const wholeBytes=await whole.body();
+ check(whole.ok()&&whole.headers()['content-type']==='video/mp4'&&wholeBytes.length===mediaMeta.size&&crypto.createHash('sha256').update(wholeBytes).digest('hex')===mediaMeta.sha256,'MP4 HTTP identity '+clip.slug);
+ const partial=await context.request.get(mediaURL,{headers:{Range:'bytes=100-199'}});check(partial.status()===206&&partial.headers()['content-range']==='bytes 100-199/'+mediaMeta.size&&(await partial.body()).equals(wholeBytes.subarray(100,200)),'HTTP byte range '+clip.slug);
+ const suffix=await context.request.get(mediaURL,{headers:{Range:'bytes=-32'}});check(suffix.status()===206&&(await suffix.body()).equals(wholeBytes.subarray(-32)),'Suffix range '+clip.slug);
+ const invalid=await context.request.get(mediaURL,{headers:{Range:'bytes='+mediaMeta.size+'-'}});check(invalid.status()===416,'Unsatisfiable range '+clip.slug);
+ const v=card.locator('video');await card.locator('[data-seek]').nth(1).click();
+ await page.waitForFunction(slug=>{const el=document.querySelector('[data-documentary="'+slug+'"] video');return el.readyState>=1&&!el.seeking&&Math.abs(el.currentTime-6)<.2},clip.slug,{timeout:15000});
+ check(Math.abs(await v.evaluate(e=>e.currentTime)-6)<.2&&await v.evaluate(e=>e.paused),'Chapter seek without autoplay '+clip.slug);
+ await v.evaluate(e=>{e.textTracks[0].mode='hidden'});
+ await page.waitForFunction(slug=>document.querySelector('[data-documentary="'+slug+'"] video').textTracks[0]?.cues?.length===5,clip.slug);
+ check(await v.evaluate(e=>e.textTracks[0].cues.length===5&&Math.abs(e.duration-Number(e.textTracks[0].cues[4].endTime))<.2),'Loaded timed captions '+clip.slug);
+ await v.evaluate(e=>e.play());await page.waitForFunction(slug=>document.querySelector('[data-documentary="'+slug+'"] video').currentTime>6.3,clip.slug);await v.evaluate(e=>e.pause());check(await v.evaluate(e=>e.paused&&e.currentTime>6.3),'Actual video playback '+clip.slug);
+ await card.locator('[data-seek]').last().click();const last=clip.slug==='fc-escalado'?27:29;await page.waitForFunction(({slug,last})=>{const v=document.querySelector('[data-documentary="'+slug+'"] video');return !v.seeking&&Math.abs(v.currentTime-last)<.2&&v.paused},{slug:clip.slug,last});check(true,'Seek final chapter '+clip.slug);
+ }
  check(await page.locator('#captura-plcsim svg image').count()===1,'Historical annotated capture');check(await page.locator('#udt-demostracion a[data-kind]').count()===5,'Five UDT source links');
  const pages=[['academy','/aprender/'],['route',tracks[0].href],['lesson',lessons[1].href],['tutorials','/tutoriales/'],['procedure','/tutoriales/lectura-proyecto/'],['media','/demostraciones/']];
  for(const width of [320,768,1366])for(const theme of ['dark','light']){

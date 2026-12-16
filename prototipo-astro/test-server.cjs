@@ -45,6 +45,8 @@ const CONTENT_TYPES = {
   '.jpeg': 'image/jpeg',
   '.gif': 'image/gif',
   '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt; charset=utf-8',
   '.ico': 'image/x-icon',
   '.csv': 'text/csv; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
@@ -137,7 +139,29 @@ const server = http.createServer((req, res) => {
       return;
     }
     const tipo = CONTENT_TYPES[path.extname(archivo).toLowerCase()] || 'application/octet-stream';
-    send(res, 200, data, { 'Content-Type': tipo, 'Content-Length': data.length }, method);
+    // The static MP4 server must expose seekable byte ranges, not simply return 200.
+    const headers = { 'Content-Type': tipo, 'Content-Length': data.length };
+    if (tipo === 'video/mp4') {
+      headers['Accept-Ranges'] = 'bytes';
+      if (method === 'GET' && req.headers.range !== undefined) {
+        const match = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+        let start = 0, end = data.length - 1;
+        if (match && (match[1] || match[2])) {
+          if (!match[1]) start = Math.max(0, data.length - Number(match[2]));
+          else {
+            start = Number(match[1]);
+            if (match[2]) end = Math.min(end, Number(match[2]));
+          }
+        }
+        if (!match || (!match[1] && !match[2]) || !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || start > end || start >= data.length) {
+          send(res, 416, '', { ...headers, 'Content-Range': 'bytes */' + data.length, 'Content-Length': 0 }, method);
+          return;
+        }
+        send(res, 206, data.subarray(start, end + 1), { ...headers, 'Content-Range': 'bytes ' + start + '-' + end + '/' + data.length, 'Content-Length': end - start + 1 }, method);
+        return;
+      }
+    }
+    send(res, 200, data, headers, method);
   });
 });
 
