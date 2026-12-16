@@ -411,3 +411,8 @@ validación integral de metadatos incorporadas a CI. No se añade robots.txt
 engañosa a una subruta de GitHub Pages: el robots válido vive en raíz del origen,
 fuera del control de este proyecto. Indexación real y Search Console requieren
 publicación autorizada. Pendiente CI, artefactos y revisión del candidato.
+
+Primera CI SEO (49737639923): test:seo completado correctamente, incluida
+la validación integral de metadatos. Reproduce el fallo de contraste de la
+fase 09; se traslada exactamente el CSS corregido de 3847e29 sin fusionar
+ramas ni modificar pruebas. Se requiere una campaña completa nueva.
