@@ -61,9 +61,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <b>Error:</b> <span id="errorMensajeAlarma"></span>
       </div>
 
-      <table class="catalog-table" style="max-width:700px;">
+      <table id="alarmTable" hidden class="catalog-table" style="max-width:700px;">
         <thead>
-          <tr><th>ID</th><th>Nombre</th><th>Condición</th><th>Prioridad</th><th>Reconocimiento</th><th>Comentario</th><th>Acciones</th></tr>
+          <tr><th scope="col">ID</th><th>Nombre</th><th>Condición</th><th>Prioridad</th><th>Reconocimiento</th><th>Comentario</th><th>Acciones</th></tr>
         </thead>
         <tbody id="tbodyAlarmas"></tbody>
       </table>
@@ -145,7 +145,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
           renderAlarmas();
         });
         tbody.appendChild(tr);
-      });document.getElementById('alarmSummary').textContent=visible+' de '+alarmas.length+' alarmas · '+[...new Set(alarmas.map(a=>a.prioridad))].map(p=>p+': '+alarmas.filter(a=>a.prioridad===p).length).join(' · ');
+      });document.getElementById('alarmTable').hidden=visible===0;document.getElementById('alarmSummary').textContent=visible+' de '+alarmas.length+' alarmas · '+[...new Set(alarmas.map(a=>a.prioridad))].map(p=>p+': '+alarmas.filter(a=>a.prioridad===p).length).join(' · ');
     }
 
     function agregarAlarma() {

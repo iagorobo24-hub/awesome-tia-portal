@@ -16,6 +16,7 @@ function render(){
   const td=document.createElement('td');for(const [label,action] of [['Editar',()=>{editing=i;for(const [key,id] of Object.entries(fields))$(id).value=v[key];$('btnAgregarFila').textContent='Guardar cambios';$('varCancel').hidden=false;$('varNombre').focus()}],['Eliminar',()=>{variables.splice(i,1);cancel();render();$('varNombre').focus()}]]){const b=document.createElement('button');b.type='button';b.className='btn-ghost';b.textContent=label;b.setAttribute('aria-label',label+' '+v.nombre);b.addEventListener('click',action);td.append(b)}tr.append(td);body.append(tr)
  });
  const n=conflicts.filter(c=>c.length).length;msg(n?'Existen solapamientos de bits en '+n+' señales. Revisa antes de usar la lista.':'');
+ $('signalsTable').hidden=visible===0;
  $('varSummary').textContent=visible+' de '+variables.length+' señales · '+variables.filter(v=>parseDir(v.direccion).area==='E').length+' entradas · '+variables.filter(v=>parseDir(v.direccion).area==='A').length+' salidas · '+variables.filter(v=>parseDir(v.direccion).area==='M').length+' marcas';
  $('btnExportarCSV').disabled=!variables.length;$('varExportJSON').disabled=!variables.length;
 }

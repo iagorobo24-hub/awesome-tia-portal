@@ -28,7 +28,8 @@
     "test:industrial-ai": "node scripts/test-industrial-ai.cjs",
     "postbuild": "node scripts/seo-check.mjs --fix && node scripts/build-search-index.mjs",
     "test:seo": "python scripts/test_seo.py && node scripts/seo-check.mjs --metadata",
-    "test:expanded": "node scripts/test-expanded-audit.cjs"
+    "test:expanded": "node scripts/test-expanded-audit.cjs",
+    "test:crossbrowser": "node scripts/test-crossbrowser.cjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.3",

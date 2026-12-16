@@ -38,7 +38,7 @@ const results=[];
       await page.addScriptTag({content:axe.source});
       const a=await page.evaluate(()=>axe.run(document));
       result.violations=a.violations.map(r=>({id:r.id,impact:r.impact,targets:r.nodes.map(n=>n.target)}));
-      result.incomplete=a.incomplete.map(r=>({id:r.id,targets:r.nodes.map(n=>n.target)}));
+      result.incomplete=a.incomplete.map(r=>({id:r.id,help:r.help,targets:r.nodes.map(n=>n.target),nodes:r.nodes.map(n=>({target:n.target,summary:n.failureSummary,checks:[...n.any,...n.all,...n.none].map(c=>({id:c.id,data:c.data,message:c.message}))}))}));
       result.errors=errors;result.external=external;result.badResponses=bad;
       assert.equal(result.violations.length,0,'axe violations');
       assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(bad,[]);

@@ -140,14 +140,14 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       const btnElim = document.createElement('button');
       btnElim.type = 'button';
       btnElim.className = 'btn-ghost eliminar-campo';
-      btnElim.title = 'Eliminar campo';btnElim.setAttribute('aria-label','Eliminar campo');
-      btnElim.textContent = '\u00D7';
+      btnElim.textContent = 'Eliminar campo';
       div.appendChild(btnElim);
 
       div.querySelector('.eliminar-campo').addEventListener('click', () => {
         div.remove();invalidate();
         const idx = campos.findIndex(c => c.id === id);
         if (idx !== -1) campos.splice(idx, 1);
+        document.getElementById('btnAgregarCampo').focus();
       });
 
       document.getElementById('camposContainer').appendChild(div);
