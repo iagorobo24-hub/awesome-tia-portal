@@ -8,7 +8,7 @@ export function validateSignals(rows){
  const names=new Set();
  return rows.map((row,i)=>{
   if(!row||typeof row!=='object')throw Error('Fila inválida '+(i+1));
-  const result={};for(const k of ['nombre','tipo','direccion','grupo','comentario']){const v=row[k]??'';if(typeof v!=='string'||v.length>(k==='comentario'?500:100))throw Error('Campo inválido en fila '+(i+1));result[k]=v.trim()}
+  const result={};for(const k of ['nombre','tipo','direccion','grupo','comentario']){const v=row[k]??'';if(typeof v!=='string'||v.length>(k==='comentario'?500:100))throw Error('Campo inválido en fila '+(i+1));result[k]=['nombre','tipo','direccion'].includes(k)?v.trim():v}
   result.tipo=result.tipo.toUpperCase();
   const id=result.nombre.toLowerCase(),dir=parseDir(result.direccion);
   if(!validarIdentificadorSCL(result.nombre).valido||names.has(id))throw Error('Nombre inválido o duplicado: '+result.nombre);

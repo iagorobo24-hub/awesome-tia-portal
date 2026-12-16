@@ -12,6 +12,7 @@ const routes = {
   herramienta: 'herramientas/calculadora-analogica/', busqueda: 'buscar/',
   descargas: 'descargas/', diagramas: 'biblioteca/diagramas/',
   multimedia: 'demostraciones/',
+  laboratorio: 'herramientas/', temporizadores: 'herramientas/simulador-temporizadores/',
   comparador: 'biblioteca/comparar/?ids=fc-escalado,fb-alarmlatch', matriz: 'validacion/matriz/',
 };
 const output = path.join(__dirname, '..', 'reports', 'lighthouse');
