@@ -1,0 +1,52 @@
+name: Pages preflight (read only)
+on:
+  push:
+    branches: [web/fin-11-audit]
+    paths: [.github/workflows/pages-preflight.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+  deployments: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect effective Pages configuration and last build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pages-preflight"
+          cd "$RUNNER_TEMP/pages-preflight"
+          gh api "repos/$GH_REPO/pages" --jq '{status,build_type,source,cname,https_enforced,html_url,public}' > pages.json
+          cat pages.json
+          if gh api "repos/$GH_REPO/pages/builds/latest" --jq '{status,commit,created_at,updated_at}' > latest-build.json; then
+            cat latest-build.json
+          else
+            rm -f latest-build.json
+            echo "Legacy build metadata unavailable"
+          fi
+          gh api "repos/$GH_REPO/deployments?environment=github-pages&per_page=5" --jq '[.[] | {id,sha,ref,environment,created_at}]' > deployments.json || rm -f deployments.json
+          if test -f deployments.json; then cat deployments.json; fi
+          url=$(jq -er '.html_url' pages.json)
+          test "$url" = "https://iagorobo24-hub.github.io/awesome-tia-portal/"
+          curl --fail --silent --show-error --location --max-time 30 "$url" -o current-index.html
+          sha256sum current-index.html
+          python - <<'PY'
+          import json, pathlib
+          html=pathlib.Path('current-index.html').read_text(encoding='utf-8')
+          print(json.dumps({'docsify': 'window.$docsify' in html, 'astro': 'astro' in html.lower(), 'length': len(html)}))
+          PY
+      - name: Archive read-only evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pages-preflight
+          path: ${{ runner.temp }}/pages-preflight/
+          if-no-files-found: warn
+          retention-days: 14
