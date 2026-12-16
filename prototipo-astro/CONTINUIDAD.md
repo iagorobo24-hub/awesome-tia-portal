@@ -306,3 +306,13 @@ Se ajustan ancho intrínseco de selección de archivos y tablas desplazables.
 Se refuerza TIME (entrada completa y resolución de 1 ms, sin parseFloat parcial)
 y se corrige la clasificación de snippets: el bloque origen verificado no
 prueba por sí solo el fragmento. Se exige repetir las pruebas completas.
+
+### Cierre verificado WEB-FIN-06 (2026-12-16)
+
+- Candidato funcional inmutable: `386b4e80c7152a28b73f991da0c0e143bc666674`.
+- CI: 49688413569 (web), 49688413537 (recursos), 49688413544 (Markdown): las tres exitosas.
+- 79 páginas; 161 comprobaciones específicas de laboratorio, 143 de experiencia, 336 de biblioteca y 368 de compatibilidad histórica; 0 violaciones axe en auditoría general. Lighthouse: 98–100 rendimiento, 100 accesibilidad/buenas prácticas; SEO 100 indexables, 60 comparador noindex. Ficha CLS 0.
+- Artefactos 16950540136 y 16948854693 descargados e inspeccionados: CRC correcto, 264/264 archivos dist comprobados SHA-256, manifiestos de compilación y recompilación idénticos. SHA-256 del ZIP candidato: `14282a339e99b3ea5fe8f637fe2cc499d152068002c74dd4f9bef48f2d174486`.
+- Revisión de 42 capturas (7 vistas × 3 anchos × 2 temas): sin bloqueo visual de cierre; tablas y cronogramas se desplazan dentro de su región en móvil. Las capturas largas pueden mostrar cabecera fija en posición intermedia por desplazamiento previo de la prueba; no constituyen una prueba de navegación manual completa.
+- 66 archivos industriales originales intactos. Se mantienen los seis avisos moderados de dependencias, sin altos/críticos. Sin nuevas pruebas PLC, fusión ni publicación.
+- WEB-FIN-06 cerrado respecto al alcance web. Siguiente: WEB-FIN-07/08 academia y multimedia; la nueva grabación nativa requiere entorno de laboratorio autorizado y queda fuera de esta sesión exclusivamente GitHub.
