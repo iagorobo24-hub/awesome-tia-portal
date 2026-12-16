@@ -175,8 +175,7 @@ import {
         div.type = 'button';
         div.className = 'bit';
         div.textContent = String(bitVal);
-        div.setAttribute('aria-label',`Bit ${bitIndex}`);
-        const index=document.createElement('small');index.className='bit-index';index.textContent=String(bitIndex);div.prepend(index);
+        const index=document.createElement('small');index.className='bit-index';index.textContent=`Bit ${bitIndex}`;div.prepend(index,document.createTextNode(' '));
         div.dataset.index = bitIndex;
         div.dataset.bitValue=String(bitVal);
         div.title = `Bit ${bitIndex}`;
