@@ -1,0 +1,12 @@
+---
+import LabLayout from '../../../components/LabLayout.astro';
+import {toUrl} from '../../../lib/paths.js';
+---
+<LabLayout title="Simulador de histéresis" description="Visualiza una alarma alta con dos umbrales, memoria de estado y una serie de muestras analógicas." icon="chart">
+ <section class="tool-card lab-workbench" data-lab="hysteresis"><h2>Umbrales y señal</h2><div class="lab-fields"><label>Umbral inferior (desactiva)<input id="lab-low" type="number" value="40" step="any"/></label><label>Umbral superior (activa)<input id="lab-high" type="number" value="60" step="any"/></label><label>Estado inicial<select id="lab-initial"><option value="0">0 · Inactivo</option><option value="1">1 · Activo</option></select></label></div>
+ <label for="lab-input">Muestras (espacios o punto y coma; coma decimal admitida)</label><textarea id="lab-input" rows="3" maxlength="1800">35 42 59 61 55 48 41 39 45 63 58 38</textarea>
+ <div class="lab-actions"><button type="button" class="btn-primary" id="lab-run">Simular</button><button type="button" class="btn-ghost" id="lab-reset">Ejemplo inicial</button><button type="button" class="btn-outline" id="lab-export" disabled>Exportar CSV</button></div><p id="lab-status" role="status"></p>
+ <div class="lab-results" id="lab-results" hidden><div class="lab-metrics" id="lab-metrics"></div><div class="library-scroll" tabindex="0" role="region" aria-label="Gráfica desplazable"><svg id="lab-chart" viewBox="0 0 760 250" role="img" aria-label="Gráfica de señal, umbrales y estado de salida"></svg></div><label for="lab-cursor">Inspeccionar muestra</label><input id="lab-cursor" type="range" min="0" max="0" value="0"/><p id="lab-inspect" aria-live="polite"></p><details><summary>Tabla completa de muestras</summary><div class="library-scroll" role="region" tabindex="0" aria-label="Muestras de histéresis"><table class="catalog-table"><thead><tr><th scope="col">Muestra</th><th scope="col">Valor</th><th scope="col">Q</th><th scope="col">Cambio</th></tr></thead><tbody id="lab-rows"></tbody></table></div></details></div>
+ </section><section class="tool-card"><h2>Regla aplicada</h2><p>Si valor ≥ superior, Q = 1; si valor ≤ inferior, Q = 0; entre ambos umbrales conserva Q anterior. No incluye temporización, enclavamiento, reconocimiento ni diagnóstico de señal. <a href={toUrl('/herramientas/calculadora-analogica/')}>Escalado analógico</a> · <a href={toUrl('/biblioteca/ficha/fb-alarmlatch/')}>Bloque de alarma documentado</a>.</p></section>
+</LabLayout>
+<script>import '../../../lib/lab-client.js';</script>

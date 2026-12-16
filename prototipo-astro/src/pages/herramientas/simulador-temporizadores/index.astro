@@ -1,0 +1,15 @@
+---
+import LabLayout from '../../../components/LabLayout.astro';
+import {toUrl} from '../../../lib/paths.js';
+---
+<LabLayout title="Simulador de temporizadores IEC" description="Explora el comportamiento de TON, TOF y TP mediante una secuencia de entradas y un cronograma de IN, Q y ET." icon="clock">
+ <section class="tool-card lab-workbench" data-lab="timer">
+ <h2>Configurar secuencia</h2><div class="lab-fields"><label>Temporizador<select id="lab-mode"><option>TON</option><option>TOF</option><option>TP</option></select></label><label>PT (ms)<input id="lab-pt" type="number" value="300" min="1" max="3600000" step="1"/></label><label>Intervalo de muestreo (ms)<input id="lab-dt" type="number" value="100" min="1" max="60000" step="1"/></label></div>
+ <label for="lab-input">Muestras IN (0 o 1, separadas por espacios)</label><textarea id="lab-input" rows="3" maxlength="600">0 1 1 1 1 0 0 1 1 0 0 0</textarea>
+ <div class="lab-actions"><button type="button" class="btn-primary" id="lab-run">Simular</button><button type="button" class="btn-ghost" id="lab-reset">Ejemplo inicial</button><button type="button" class="btn-outline" id="lab-export" disabled>Exportar CSV</button></div><p id="lab-status" role="status"></p>
+ <div class="lab-results" id="lab-results" hidden><div class="lab-metrics" id="lab-metrics"></div><div class="library-scroll" tabindex="0" role="region" aria-label="Cronograma desplazable"><svg id="lab-chart" viewBox="0 0 760 250" role="img" aria-label="Cronograma de entrada, salida y tiempo transcurrido"></svg></div>
+ <label for="lab-cursor">Inspeccionar muestra</label><input id="lab-cursor" type="range" min="0" max="0" value="0"/><p id="lab-inspect" aria-live="polite"></p>
+ <details><summary>Tabla completa de muestras</summary><div class="library-scroll" tabindex="0" role="region" aria-label="Muestras del temporizador"><table class="catalog-table"><thead><tr><th scope="col">t (ms)</th><th scope="col">IN</th><th scope="col">Q</th><th scope="col">ET (ms)</th></tr></thead><tbody id="lab-rows"></tbody></table></div></details></div>
+ </section><section class="tool-card"><h2>Modelo y límites</h2><p>TON activa Q tras mantener IN durante PT; TOF retrasa la desactivación tras un flanco descendente; TP produce un pulso no retriggerable durante PT. El modelo comienza en reposo, con PT constante y entradas observadas en los instantes t = n × intervalo. La salida se actualiza en esos instantes; los pulsos entre muestras no se observan. No modela el reloj, las instancias DB, la reconfiguración de PT ni la ejecución real de Siemens.</p><p><a href="https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/basic-instructions/timer-operations/timer-operation-iec-timers">Referencia Siemens S7-1200 V20</a> · <a href={toUrl('/herramientas/calculadora-tiempos/')}>Calculadora TIME</a> · <a href={toUrl('/biblioteca/ficha/fb-alarmlatch/')}>FB_AlarmLatch</a></p></section>
+</LabLayout>
+<script>import '../../../lib/lab-client.js';</script>

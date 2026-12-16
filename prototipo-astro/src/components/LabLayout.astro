@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+import {toUrl} from '../lib/paths.js';
+interface Props {title:string;description:string;icon:string}
+const {title,description,icon}=Astro.props;
+---
+<BaseLayout title={title+' — Awesome TIA Portal'} description={description} breadcrumbs={[{label:'Herramientas',path:'/herramientas/'},{label:title,path:''}]}>
+ <div class="sl-page lab-page"><header class="lab-heading"><span class="eyebrow"><Icon name={icon} size={20}/> LABORATORIO · TIA PORTAL</span><h1>{title}</h1><p>{description}</p><a class="btn-ghost" href={toUrl('/herramientas/')}>Volver al laboratorio</a></header>
+ <slot/>
+ <aside class="alert alert--info"><strong>Alcance:</strong> modelo documental o didáctico ejecutado localmente en el navegador. No hay conexión a PLC, simulación nativa, certificación ni transferencia de entradas a un servidor.</aside></div>
+</BaseLayout>
