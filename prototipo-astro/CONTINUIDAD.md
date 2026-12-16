@@ -392,3 +392,10 @@ preparación y persistencia de contexto, enlaces a procedimientos, capturas y ax
 para cinco vistas en tres anchos y ambos temas. Lighthouse incorpora tres rutas IA.
 El formulario evita campos con nombre y queda inactivo hasta iniciar el script,
 para que un fallo de JavaScript no envíe el texto por GET. Pendiente CI completa.
+
+Primera CI WEB-FIN-09 (49736962801): todas las interacciones del catálogo,
+comparador, generador y portapapeles pasaron, incluyendo ausencia de solicitudes
+y persistencia. Axe detectó contraste insuficiente en los cinco enlaces de
+cabecera de fila del comparador, tema claro a 320 px. Se aplica el mismo
+patrón de color heredado y subrayado que en la biblioteca, sin excluir reglas
+ni cambiar las pruebas. Pendiente repetición completa.
