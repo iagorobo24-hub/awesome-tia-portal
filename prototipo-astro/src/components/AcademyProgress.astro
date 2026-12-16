@@ -1,0 +1,5 @@
+---
+interface Props {id?:string;total:number;label:string}
+const {id='all',total,label}=Astro.props;
+---
+<div class="academy-progress" data-progress-track={id}><label>{label}<progress max={total} value="0" aria-label={label}></progress></label><span data-progress-text>0 / {total} lecciones</span></div>

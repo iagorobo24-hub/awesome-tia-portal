@@ -75,6 +75,10 @@ export const NAV_GROUPS = [
         "path": "/aprender/rutas/avanzado/"
       },
       {
+        "label": "Especialización",
+        "path": "/aprender/rutas/especializacion/"
+      },
+      {
         "label": "Guías prácticas",
         "path": "/aprender/guias/"
       },

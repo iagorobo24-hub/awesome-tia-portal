@@ -1,81 +1,14 @@
 ---
-import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PortalCard from '../components/PortalCard.astro';
+import AcademyProgress from '../components/AcademyProgress.astro';
+import {tracks,lessons} from '../lib/academy-data.js';
+import {toUrl} from '../lib/paths.js';
 ---
-
-<BaseLayout
-  title="Centro de Aprendizaje — Awesome TIA Portal"
-  description="Centro de formación progresiva para aprender TIA Portal: rutas por nivel, guías prácticas y glosario."
-  breadcrumbs={[{ label: 'Aprender', path: '/aprender/' }]}
->
-  <div class="sl-page">
-    <header class="section-header">
-      <h1>Centro de Aprendizaje</h1>
-      <p>Guias estructuradas para aprender TIA Portal desde cero hasta nivel avanzado.</p>
-    </header>
-
-    <section>
-      <h2>Rutas de Aprendizaje por Nivel</h2>
-      <div class="category-grid">
-        <a href="/rutas-principiante/" class="category-card">
-          <span class="cat-icon"><Icon name="book"/></span>
-          <h3>Ruta Principiante</h3>
-          <p>Comenzar desde cero con TIA Portal</p>
-          <div class="cat-meta"><span>Guía</span><span>Práctica</span></div>
-        </a>
-        <a href="/aprender/rutas/intermedio/" class="category-card">
-          <span class="cat-icon"><Icon name="book"/></span>
-          <h3>Ruta intermedia</h3>
-          <p>Conceptos básicos y avanzados</p>
-          <div class="cat-meta"><span>Guía</span><span>Práctica</span></div>
-        </a>
-        <a href="/aprender/rutas/avanzado/" class="category-card"><span class="cat-icon"><Icon name="tools"/></span><h3>Ruta avanzada</h3><p>Arquitecturas, integración y automatización.</p><div class="cat-meta"><span>Guía</span></div></a>
-        <a href="/aprender/guias/" class="category-card">
-          <span class="cat-icon"><Icon name="list"/></span>
-          <h3>Guías Prácticas</h3>
-          <p>Cómo hacer cosas específicas</p>
-          <div class="cat-meta"><span>Guía</span><span>Práctica</span></div>
-        </a>
-        <a href="/aprender/glosario/" class="category-card">
-          <span class="cat-icon"><Icon name="book"/></span>
-          <h3>Glosario Técnico</h3>
-          <p>Términos y definiciones</p>
-          <div class="cat-meta"><span>Referencia</span></div>
-        </a>
-        <a href="/aprender/referencias/" class="category-card">
-          <span class="cat-icon"><Icon name="network"/></span>
-          <h3>Referencias Externas</h3>
-          <p>Documentación oficial de Siemens</p>
-          <div class="cat-meta"><span>Externo</span></div>
-        </a>
-      </div>
-    </section>
-
-    <section>
-      <h2>Módulos Principiante</h2>
-      <p>Para quienes empiezan con TIA Portal.</p>
-      <ul class="learning-list">
-        <li><strong>1. Qué es TIA Portal:</strong> Visión general del ecosistema Siemens.</li>
-        <li><strong>2. Estructura de proyecto:</strong> Hardware, bloques, OB, FB, FC.</li>
-        <li><strong>3. Variables y UDT:</strong> Tipos de datos y estructuras reutilizables.</li>
-        <li><strong>4. Primer programa:</strong> Crear, compilar y simular un bloque OB1.</li>
-        <li><strong>5. Simulación con PLCSIM:</strong> Probar lógica en CPU virtual.</li>
-        <li><strong>6. HMI básico:</strong> Pantallas y faceplates vinculados a UDTs.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Guías Prácticas</h2>
-      <ul class="learning-list">
-        <li><strong>Importar un UDT:</strong> Usar tools/import-udt/ para cargar estructuras XML en tu proyecto.</li>
-        <li><strong>Compilar sin errores:</strong> Verifica 0 errores y 0 avisos antes de descargar.</li>
-        <li><strong>Ejecutar en PLCSIM:</strong> Descarga a CPU virtual y observa el comportamiento.</li>
-      </ul>
-    </section>
-
-    <div class="alert alert--info">
-      <b>Estado:</b> Las rutas principiante, intermedia y avanzada están disponibles como documentación formativa.
-    </div>
-  </div>
+<BaseLayout title="Academia TIA Portal — Awesome TIA Portal" description="Itinerarios progresivos, prácticas de navegador, ejercicios con explicación y progreso local." breadcrumbs={[{label:'Aprender',path:'/aprender/'}]}>
+<div class="sl-page academy"><header class="portal-hero"><div><span class="eyebrow">ACADEMIA · SIEMENS TIA PORTAL</span><h1>Aprende ingeniería paso a paso</h1><p class="lead">De los fundamentos PLC a un dossier de máquina. Cada lección conecta conceptos, prácticas, recursos y límites de validación.</p><a class="btn-primary" href={toUrl(tracks[0].lessons[0].href)}>Empezar primera lección</a></div><div class="tool-card"><h2>Tu aprendizaje</h2><p>{tracks.length} rutas · {lessons.length} lecciones · {lessons.reduce((n,l)=>n+l.minutes,0)} min orientativos</p><AcademyProgress total={lessons.length} label="Progreso total"/><button class="btn-ghost" data-reset-progress type="button">Restablecer progreso</button><p id="academy-status" role="status"></p><small>Sin cuenta ni servidor. Solo se guarda el progreso en este navegador.</small></div></header>
+<section class="home-section"><h2>Itinerarios formativos</h2><div class="academy-track-grid">{tracks.map(t=><article class="tool-card"><span class="eyebrow">{t.level}</span><h3>{t.title}</h3><p>{t.description}</p><p>{t.lessons.length} lecciones · {t.lessons.reduce((n,l)=>n+l.minutes,0)} min</p><AcademyProgress id={t.id} total={t.lessons.length} label={'Progreso '+t.title}/><a class="btn-outline" href={toUrl(t.href)}>Explorar ruta</a></article>)}</div></section>
+<section class="home-section"><h2>Recursos de aprendizaje</h2><div class="category-grid">{[['Guías prácticas','Prácticas y procedimientos organizados por tema.','/aprender/guias/','list'],['Tutoriales','Procedimientos y límites de validación.','/tutoriales/','book'],['Glosario técnico','Términos de automatización.','/aprender/glosario/','book'],['Demostraciones','Vídeos documentales, capturas y evidencias.','/demostraciones/','play'],['Laboratorio','Modelos y calculadoras interactivas.','/herramientas/','tools'],['Referencias','Documentación de referencia.','/aprender/referencias/','link']].map(([title,description,href,icon])=><PortalCard {title} {description} {href} {icon}/>)}</div></section>
+<div class="alert alert--info">Completar una lección no acredita competencias industriales ni ejecución en TIA Portal. Las pruebas nativas se realizan por separado en un entorno autorizado.</div></div>
 </BaseLayout>
-
+<script>import '../lib/academy-client.js';</script>
