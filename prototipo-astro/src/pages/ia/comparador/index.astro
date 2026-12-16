@@ -1,86 +1,30 @@
 ---
-// WEB11.5 — Comparador de herramientas IA.
-// Tabla comparativa de capacidades de herramientas de IA para TIA Portal.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { tools, kinds, snapshotDate } from '../../../lib/industrial-ai.js';
 ---
-<BaseLayout
-  title="Comparador de Herramientas IA — IA y Automatización — Awesome TIA Portal"
-  description="Tabla comparativa de capacidades de herramientas de inteligencia artificial para Siemens TIA Portal V20."
-  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'IA y automatización', path: '/ia/' }, { label: 'Comparador', path: '' }]}>
-  <div class="sl-page">
-    <header class="section-header">
-      <h1>Comparador de Herramientas IA</h1>
-      <p>Tabla comparativa de capacidades de herramientas de inteligencia artificial aplicables al desarrollo con Siemens TIA Portal V20.</p>
-    </header>
-
-    <section class="tool-card">
-      <h2>Comparativa de capacidades</h2>
-      <table class="catalog-table">
-        <thead>
-          <tr><th>Capacidad</th><th>Asistente de código SCL</th><th>Generador de documentación</th><th>Herramienta de análisis</th><th>Integración Openness</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Generación de código SCL</td>
-            <td><span class="validation-badge validation-badge--verified">Soportado</span></td>
-            <td>—</td>
-            <td>—</td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>Generación de documentación técnica</td>
-            <td>Parcial</td>
-            <td><span class="validation-badge validation-badge--verified">Soportado</span></td>
-            <td>—</td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>Análisis de dependencias</td>
-            <td>—</td>
-            <td>—</td>
-            <td><span class="validation-badge validation-badge--verified">Soportado</span></td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>Integración con TIA Portal</td>
-            <td>—</td>
-            <td>—</td>
-            <td>—</td>
-            <td><span class="validation-badge validation-badge--documented">Documentado</span></td>
-          </tr>
-          <tr>
-            <td>Revisión de código</td>
-            <td>Parcial</td>
-            <td>—</td>
-            <td><span class="validation-badge validation-badge--verified">Soportado</span></td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>Validación industrial</td>
-            <td>No</td>
-            <td>No</td>
-            <td>No</td>
-            <td>No</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="tool-card">
-      <h2>Criterios de evaluación</h2>
-      <ul class="learning-list">
-        <li><b>Generación de código SCL:</b> capacidad de generar bloques FB, FC y OB en lenguaje SCL.</li>
-        <li><b>Generación de documentación técnica:</b> capacidad de crear fichas, matrices y documentación de recursos.</li>
-        <li><b>Análisis de dependencias:</b> capacidad de detectar relaciones entre bloques y recursos.</li>
-        <li><b>Integración con TIA Portal:</b> capacidad de conectarse mediante API de Openness u otras interfaces.</li>
-        <li><b>Revisión de código:</b> capacidad de detectar errores o mejorar código SCL existente.</li>
-        <li><b>Validación industrial:</b> ninguna herramienta ha sido validada para uso en entornos productivos de automatización.</li>
-      </ul>
-    </section>
-
-    <div class="alert alert--info">
-      <b>Nota de rigor:</b> esta tabla comparativa es una referencia orientativa basada en información pública. Las capacidades de cada herramienta pueden variar según la versión y el proveedor. Ninguna herramienta de IA ha sido validada para uso productivo en automatización industrial sin revisión humana independiente.
-    </div>
-  </div>
+<BaseLayout title="Comparador de integraciones IA — Awesome TIA Portal" description="Comparativa documental de integraciones de IA con TIA Portal sin rankings ni certificaciones no acreditadas." breadcrumbs={[{label:'IA',path:'/ia/'},{label:'Comparador',path:'/ia/comparador/'}]}>
+ <div class="sl-page">
+  <header class="section-header"><h1>Comparador de integraciones IA</h1><p>Compara proyectos concretos, no categorías genéricas. Datos de las fichas del {snapshotDate}; no se han vuelto a ejecutar las herramientas en esta fase.</p></header>
+  <section class="tool-card"><h2>Selecciona las fichas</h2>
+   <fieldset class="ai-choices"><legend>Integraciones visibles</legend>{tools.map(t=><label><input type="checkbox" data-ai-select={t.id} checked/> {t.name}</label>)}</fieldset>
+   <p role="status" id="ai-compare-count">{tools.length} integraciones visibles</p>
+   <div class="ai-table-scroll" tabindex="0" role="region" aria-label="Comparativa desplazable">
+    <table class="catalog-table"><caption>Capacidades documentadas y límites de evidencia</caption><thead><tr><th scope="col">Proyecto</th><th scope="col">Tipo y versión</th><th scope="col">Licencia</th><th scope="col">Evidencia</th><th scope="col">Alcance y límite</th></tr></thead><tbody>
+    {tools.map(t=><tr data-ai-row={t.id}><th scope="row"><a href={t.sourceUrl}>{t.name}</a></th><td>{kinds[t.kind]} · {t.version}</td><td>{t.license}</td><td>{t.evidence}</td><td>{t.scope} {t.limit}</td></tr>)}
+    </tbody></table>
+   </div>
+  </section>
+  <section class="tool-card"><h2>Evaluación antes de adoptar</h2><ol class="learning-list"><li>Identificar versión exacta, licencia y dependencias.</li><li>Verificar identidad del proyecto y permisos con un inventario de solo lectura.</li><li>Revisar cada operación de escritura y su reversión en una copia autorizada.</li><li>Compilar y probar comportamiento por separado en un entorno virtual identificado.</li><li>Registrar evidencias, incertidumbres y revisión humana; no extrapolar a una CPU real.</li></ol></section>
+  <p><a href="/ia/catalogo/">Volver al catálogo</a> · <a href="/ia/#preparar-encargo">Preparar un encargo técnico</a></p>
+ </div>
 </BaseLayout>
-
+<script>
+ const controls=[...document.querySelectorAll<HTMLInputElement>('[data-ai-select]')];
+ const rows=[...document.querySelectorAll<HTMLElement>('[data-ai-row]')];
+ const count=document.querySelector<HTMLElement>('#ai-compare-count');
+ for(const control of controls) control.addEventListener('change',()=>{
+   const selected=new Set(controls.filter(c=>c.checked).map(c=>c.dataset.aiSelect));
+   for(const row of rows) row.hidden=!selected.has(row.dataset.aiRow);
+   if(count) count.textContent=selected.size?selected.size+' integraciones visibles':'No hay integraciones seleccionadas.';
+ });
+</script>

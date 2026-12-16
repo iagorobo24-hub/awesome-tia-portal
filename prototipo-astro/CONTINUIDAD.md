@@ -372,3 +372,16 @@ reutiliza el registro de los cuatro itinerarios. Validación posterior pendiente
   simuladas ni declarar validación industrial nueva. Sin fusión ni publicación.
 - Próxima fase: WEB-FIN-09, IA industrial; conservar la arquitectura estática,
   no conectar PLC ni introducir ejecución remota, secretos o servicios nuevos.
+
+## WEB-FIN-09 — IA industrial
+
+Primera implementación desde e0bdac0, rama web/fin-09-industrial-ai.
+Catálogo de cinco integraciones basado en fichas del repositorio de 2026-12-10,
+con procedencia fijada al commit y diferenciación explícita de documentación,
+uso histórico reportado y ausencia de prueba. Comparador seleccionable sin
+rankings ni etiquetas de verificación industrial falsas. Centro de IA con
+capas y controles, enlaces a procedimientos de academia y preparador de
+encargos en navegador, sin API, almacenamiento, ejecución ni nuevas dependencias.
+Pruebas unitarias de datos y límites del generador incorporadas. Pendientes:
+pruebas específicas de navegador, accesibilidad y capturas, revisión de fuentes
+y campaña final de CI. Sin cambios en recursos originales, sin publicación.
