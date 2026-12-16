@@ -416,3 +416,9 @@ Primera CI SEO (49737639923): test:seo completado correctamente, incluida
 la validación integral de metadatos. Reproduce el fallo de contraste de la
 fase 09; se traslada exactamente el CSS corregido de 3847e29 sin fusionar
 ramas ni modificar pruebas. Se requiere una campaña completa nueva.
+
+La revisión de cascada detectó que accessibility.css define el color de
+los enlaces con !important. El primer ajuste no podía prevalecer sobre
+esa regla. Se acota la prioridad al enlace de cabecera de fila, igual que
+el patrón ya validado de library.css. Se mantienen los criterios axe y
+el recorrido completo, sin modificar pruebas ni otras superficies.
