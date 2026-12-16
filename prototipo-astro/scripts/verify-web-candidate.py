@@ -19,22 +19,33 @@ REQUIRED = {'dist/index.html','dist/404.html','dist/sitemap-index.xml',
 
 
 def verify(path, expected_digest):
+    if not re.fullmatch(r'[a-fA-F0-9]{64}', expected_digest):
+        raise ValueError('Expected SHA-256 must contain exactly 64 hex digits')
     with path.open('rb') as f:
         digest = hashlib.file_digest(f, 'sha256').hexdigest()
     if digest != expected_digest.lower():
         raise ValueError('ZIP SHA-256 does not match approved artifact')
     with zipfile.ZipFile(path) as archive:
         names = set()
+        portable_names = set()
         for info in archive.infolist():
             name = info.filename
             if info.is_dir():
                 raise ValueError(f'Unexpected directory record: {name}')
             parts = name.split('/')
-            if ('\\' in name or ':' in name or any(x in ('', '.', '..') for x in parts)
-                    or name in names or stat.S_ISLNK(info.external_attr >> 16)
+            mode = stat.S_IFMT(info.external_attr >> 16)
+            if (info.orig_filename != name or '\\' in name or ':' in name
+                    or any(x in ('', '.', '..') or x.rstrip(' .') != x for x in parts)
+                    or any(ord(c) < 32 for c in name)
+                    or name.casefold() in portable_names or mode not in (0, stat.S_IFREG)
                     or (not name.startswith('dist/') and name != MANIFEST)):
                 raise ValueError(f'Unsafe or unexpected ZIP member: {name}')
             names.add(name)
+            portable_names.add(name.casefold())
+        for name in names:
+            parts = name.split('/')
+            if any('/'.join(parts[:i]).casefold() in portable_names for i in range(1,len(parts))):
+                raise ValueError(f'File/directory collision: {name}')
         if MANIFEST not in names or not REQUIRED <= names:
             raise ValueError('Required public files or manifest missing')
         hashes = {}

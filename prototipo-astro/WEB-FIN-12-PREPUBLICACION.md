@@ -94,3 +94,8 @@ hay workflow de publicación Astro. La API Pages no está accesible desde
 el conector utilizado y la URL pública no pudo consultarse desde el
 navegador de investigación. No inferir el estado real de Pages a partir
 de estos archivos. Confirmar configuración efectiva antes de promover.
+
+La revisión de dependencias se documenta en `WEB-FIN-11-RIESGO-DEPENDENCIAS.md`.
+La aceptación del riesgo por el mantenedor sigue pendiente. El verificador
+ZIP tiene pruebas positivas y negativas en CI; el runner independiente
+verifica también los bytes del artefacto extraído antes de comparar builds.
