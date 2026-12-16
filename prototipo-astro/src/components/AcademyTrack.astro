@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AcademyProgress from './AcademyProgress.astro';
 import {tracks} from '../lib/academy-data.js';
 import {toUrl} from '../lib/paths.js';
+interface Props {id:string}
 const track=tracks.find(t=>t.id===Astro.props.id);
 if(!track)throw Error('Ruta desconocida');
 ---

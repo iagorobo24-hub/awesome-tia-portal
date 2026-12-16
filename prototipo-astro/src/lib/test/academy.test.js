@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {tracks,lessons,guides} from '../academy-data.js';
+import {PROGRESS_KEY,normalizeProgress,readProgress,saveProgress} from '../academy-progress.js';
+import {procedures} from '../procedure-data.js';
+const known=lessons.map(l=>l.id);
+test('four complete learning paths and sixteen stable unique lesson IDs',()=>{assert.equal(tracks.length,4);assert.equal(lessons.length,16);assert.equal(new Set(known).size,known.length);for(const t of tracks){assert.ok(t.requirements&&t.lessons.length===4);for(const l of t.lessons){assert.match(l.id,/^[a-z][a-z0-9-]+$/);assert.equal(l.href,'/aprender/lecciones/'+l.id+'/');assert.ok(l.minutes>0&&l.steps.length>=3&&l.objective&&l.explanation&&l.exercise);assert.ok(l.correct>=0&&l.correct<l.choices.length);assert.equal(new Set(l.choices).size,l.choices.length);assert.ok(l.links.length>=2)}}});
+test('progress sanitizes duplicates and unknown values',()=>assert.deepEqual(normalizeProgress([known[0],known[0],'unknown',null,7],known),[known[0]]));
+test('progress handles invalid JSON and unavailable storage',()=>{assert.deepEqual(readProgress({getItem:()=>'{x'},known),[]);assert.deepEqual(readProgress({getItem(){throw Error('disabled')}},known),[]);assert.equal(saveProgress({setItem(){throw Error('disabled')}},known,known),false)});
+test('progress persistence normalizes values',()=>{const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};assert.equal(saveProgress(storage,[known[0],known[0],'x'],known),true);assert.deepEqual(JSON.parse(store.get(PROGRESS_KEY)),[known[0]]);assert.deepEqual(readProgress(storage,known),[known[0]])});
+test('guide links are structured; documentary procedures include checks',()=>{assert.equal(guides.length,6);assert.equal(procedures.length,3);for(const p of procedures){assert.ok(p.requirements&&p.objective&&p.steps.length===4);for(const step of p.steps)assert.ok(step.length===3&&step.every(Boolean))}});
