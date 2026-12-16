@@ -1,0 +1,133 @@
+name: Publish verified Astro candidate
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: awesome-tia-pages-publication
+  cancel-in-progress: false
+
+env:
+  APPROVED_SHA: 63a108a50c6623b3e82f78b3e9330d41995fa59c
+  APPROVED_RUN: '49773829291'
+  APPROVED_ARTIFACT: '16987122619'
+  APPROVED_ZIP_SHA: c15ee2bf2bb885de81db0f2a60da7b9ec4a99812d7c6e05f844996a4a05501a4
+  EXPECTED_REPO: iagorobo24-hub/awesome-tia-portal
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'iagorobo24-hub/awesome-tia-portal'
+    permissions:
+      contents: read
+      actions: read
+      pages: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate approved CI, ancestry and artifact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$APPROVED_SHA" HEAD
+          # Freeze all public build inputs; allow only the named release/audit docs and tooling.
+          git diff --name-only "$APPROVED_SHA" HEAD > "$RUNNER_TEMP/changed-since-candidate.txt"
+          python - "$RUNNER_TEMP/changed-since-candidate.txt" <<'PY'
+          import sys
+          allowed = {
+              '.github/workflows/pages-preflight.yml',
+              '.github/workflows/review-pages-residual.yml',
+              '.github/workflows/publish-validated-pages.yml',
+              'prototipo-astro/CONTINUIDAD.md',
+              'prototipo-astro/WEB-FIN-12-PREPUBLICACION.md',
+              'prototipo-astro/WEB-FIN-11-RIESGO-DEPENDENCIAS.md',
+              'prototipo-astro/scripts/review-residual-contrast.cjs',
+              'prototipo-astro/scripts/smoke-published-pages.py',
+          }
+          changed=set(open(sys.argv[1]).read().splitlines())
+          if changed-allowed: raise SystemExit('Unapproved build input change: '+str(sorted(changed-allowed)))
+          PY
+          for run in "$APPROVED_RUN" 49773829209 49773829107; do
+            gh api "repos/$EXPECTED_REPO/actions/runs/$run" > "$RUNNER_TEMP/run-$run.json"
+            jq -e --arg sha "$APPROVED_SHA" --arg repo "$EXPECTED_REPO" '.head_sha==$sha and .conclusion=="success" and .head_repository.full_name==$repo' "$RUNNER_TEMP/run-$run.json"
+          done
+          gh api "repos/$EXPECTED_REPO/actions/artifacts/$APPROVED_ARTIFACT" > "$RUNNER_TEMP/approved-artifact.json"
+          jq -e --arg digest "sha256:$APPROVED_ZIP_SHA" --arg sha "$APPROVED_SHA" --arg run "$APPROVED_RUN" '.name=="web-validated-candidate-no-deploy" and .expired==false and .digest==$digest and .workflow_run.head_sha==$sha and (.workflow_run.id|tostring)==$run' "$RUNNER_TEMP/approved-artifact.json"
+          gh api "repos/$EXPECTED_REPO/pages" | jq -e '.build_type=="workflow" and .https_enforced==true and .cname==null and .html_url=="https://iagorobo24-hub.github.io/awesome-tia-portal/"'
+          gh api "repos/$EXPECTED_REPO/actions/artifacts/$APPROVED_ARTIFACT/zip" > "$RUNNER_TEMP/candidate.zip"
+          python prototipo-astro/scripts/verify-web-candidate.py "$RUNNER_TEMP/candidate.zip" --sha256 "$APPROVED_ZIP_SHA"
+          python -m zipfile -e "$RUNNER_TEMP/candidate.zip" "$RUNNER_TEMP/verified"
+      - name: Package exact static payload for Pages
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: ${{ runner.temp }}/verified/dist
+      - name: Preserve exact manifest for public smoke
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: approved-public-manifest
+          path: ${{ runner.temp }}/verified/reports/dist-sha256.txt
+          retention-days: 90
+  deploy:
+    needs: verify
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Deploy exact verified artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+  smoke:
+    needs: deploy
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: prototipo-astro
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: approved-public-manifest
+          path: ${{ runner.temp }}/approved
+      - run: python scripts/smoke-published-pages.py "$RUNNER_TEMP/approved/dist-sha256.txt"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: prototipo-astro/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise public search and shared URL
+        run: |
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch();
+          try {
+            const page=await browser.newPage({viewport:{width:320,height:900}});
+            const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+            await page.goto('https://iagorobo24-hub.github.io/awesome-tia-portal/buscar/?q=FC_Escalado');
+            const result=page.locator('.pagefind-ui__result a[href*="fc-escalado"]').first();
+            await result.waitFor({timeout:30000});
+            assert.equal(await page.locator('#pagefind-query').inputValue(),'FC_Escalado');
+            await result.click();
+            await page.waitForURL('**/biblioteca/ficha/fc-escalado/**');
+            assert.ok(await page.locator('h1').isVisible());
+            assert.deepEqual(errors,[]);
+            console.log('Public Pagefind query and linked resource passed');
+          } finally {await browser.close()}
+          JS
