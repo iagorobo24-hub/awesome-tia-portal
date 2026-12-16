@@ -15,10 +15,10 @@ import { tools, tasks } from '../../lib/industrial-ai.js';
   <section class="tool-card"><h2>Capas y puntos de control</h2><ol class="learning-list"><li>Agente: interpreta objetivos y propone acciones; puede equivocarse.</li><li>MCP o aplicación local: expone operaciones con permisos delimitados.</li><li>Openness: accede a objetos de ingeniería según versión y entorno.</li><li>Fixture: copia identificada para validar cambios, con restauración y revisión.</li><li>Validación independiente: compilación, comportamiento y aprobación son evidencias distintas.</li></ol><p>El portal no incorpora ninguna de estas conexiones: solo documentación y utilidades web.</p></section>
   <section class="tool-card" id="preparar-encargo"><h2>Preparador de encargos para agentes</h2><p>Genera una plantilla de texto para un asistente externo. No introduzcas secretos, código de cliente ni información identificativa. El formulario no guarda ni envía datos.</p>
    <form id="ai-brief-form" class="ai-brief">
-    <label for="ai-task">Tipo de tarea</label><select id="ai-task" name="task">{Object.entries(tasks).map(([id,t])=><option value={id}>{t.label}</option>)}</select>
-    <label for="ai-context">Contexto técnico sin datos sensibles</label><textarea id="ai-context" name="context" rows="4" required minlength="10" maxlength="1500" placeholder="Versión, copia de laboratorio, alcance y fuente pública"></textarea>
-    <label for="ai-acceptance">Criterios adicionales (opcional)</label><textarea id="ai-acceptance" name="acceptance" rows="3" maxlength="1000"></textarea>
-    <button type="submit" class="btn btn-primary">Preparar encargo</button>
+    <label for="ai-task">Tipo de tarea</label><select id="ai-task" >{Object.entries(tasks).map(([id,t])=><option value={id}>{t.label}</option>)}</select>
+    <label for="ai-context">Contexto técnico sin datos sensibles</label><textarea id="ai-context"  rows="4" required minlength="10" maxlength="1500" placeholder="Versión, copia de laboratorio, alcance y fuente pública"></textarea>
+    <label for="ai-acceptance">Criterios adicionales (opcional)</label><textarea id="ai-acceptance"  rows="3" maxlength="1000"></textarea>
+    <button type="submit" class="btn btn-primary" id="ai-build" disabled>Preparar encargo</button>
     <label for="ai-output">Plantilla resultante (solo lectura)</label><textarea id="ai-output" rows="12" readonly></textarea>
     <div class="ai-actions"><button type="button" class="btn" id="ai-copy" disabled>Copiar texto</button><button type="button" class="btn" id="ai-clear">Limpiar</button></div>
     <p role="status" id="ai-status"></p>
@@ -36,10 +36,15 @@ import { tools, tasks } from '../../lib/industrial-ai.js';
  const copy=document.querySelector<HTMLButtonElement>('#ai-copy');
  const status=document.querySelector<HTMLElement>('#ai-status');
  const clear=document.querySelector<HTMLButtonElement>('#ai-clear');
- if(form&&output&&copy&&status&&clear){
+ const build=document.querySelector<HTMLButtonElement>('#ai-build');
+ const task=document.querySelector<HTMLSelectElement>('#ai-task');
+ const context=document.querySelector<HTMLTextAreaElement>('#ai-context');
+ const acceptance=document.querySelector<HTMLTextAreaElement>('#ai-acceptance');
+ if(form&&output&&copy&&status&&clear&&build&&task&&context&&acceptance){
+  build.disabled=false;
   const invalidate=()=>{output.value='';copy.disabled=true;status.textContent='';};
   form.addEventListener('input',invalidate);
-  form.addEventListener('submit',e=>{e.preventDefault();invalidate();const data=new FormData(form);try{output.value=buildEngineeringBrief(String(data.get('task')),String(data.get('context')),String(data.get('acceptance')));copy.disabled=false;status.textContent='Plantilla preparada localmente.';}catch(error){status.textContent=error instanceof Error?error.message:'No se pudo preparar la plantilla.';}});
+  form.addEventListener('submit',e=>{e.preventDefault();invalidate();try{output.value=buildEngineeringBrief(task.value,context.value,acceptance.value);copy.disabled=false;status.textContent='Plantilla preparada localmente.';}catch(error){status.textContent=error instanceof Error?error.message:'No se pudo preparar la plantilla.';}});
   copy.addEventListener('click',async()=>anunciarCopia(status,await copiarTexto(output.value),'Plantilla'));
   clear.addEventListener('click',()=>{form.reset();invalidate();});
  }
