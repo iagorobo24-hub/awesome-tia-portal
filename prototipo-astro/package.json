@@ -20,12 +20,14 @@
     "test:browser": "node playwright_test.cjs",
     "test:legacy": "node scripts/test-legacy-routes.mjs",
     "test:a11y": "node audit-a11y.cjs",
-    "validate": "npm run build && npm run check && npm run test:unit && npm run test:media && npm run test:licenses && npm run test:html && npm run test:downloads && npm run test:browser && npm run test:legacy && npm run test:a11y && npm run test:experience && npm run test:library && npm run test:laboratory && npm run test:academy && npm run test:industrial-ai",
+    "validate": "npm run build && npm run check && npm run test:unit && npm run test:media && npm run test:licenses && npm run test:html && npm run test:downloads && npm run test:browser && npm run test:legacy && npm run test:a11y && npm run test:experience && npm run test:library && npm run test:laboratory && npm run test:academy && npm run test:industrial-ai && npm run test:seo",
     "test:experience": "node scripts/test-experience.cjs",
     "test:library": "node scripts/test-library.cjs",
     "test:laboratory": "node scripts/test-laboratory.cjs",
     "test:academy": "node scripts/test-academy.cjs",
-    "test:industrial-ai": "node scripts/test-industrial-ai.cjs"
+    "test:industrial-ai": "node scripts/test-industrial-ai.cjs",
+    "postbuild": "node scripts/seo-check.mjs --fix",
+    "test:seo": "python scripts/test_seo.py && node scripts/seo-check.mjs --metadata"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.3",

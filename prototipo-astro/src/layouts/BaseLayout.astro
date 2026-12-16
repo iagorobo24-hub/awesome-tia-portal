@@ -2,7 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { toUrl } from '../lib/paths';
+import { toUrl, SITE_ORIGIN, SITE_URL } from '../lib/paths';
 import '../css/custom.css';
 
 interface Props {
@@ -19,7 +19,19 @@ const {
   breadcrumbs,
   robots,
 } = Astro.props;
-const socialImage = `https://iagorobo24-hub.github.io${toUrl('/docs/img/social-preview.png')}`;
+const socialImage = new URL(toUrl('/docs/img/social-preview.png'), SITE_ORIGIN).href;
+const canonical = new URL(Astro.url.pathname, SITE_ORIGIN).href;
+const noindex = (robots ?? '').toLowerCase().split(/[\s,]+/).some(value => value === 'noindex' || value === 'none');
+const website = {'@type':'WebSite','@id':SITE_URL+'#website',url:SITE_URL,name:'Awesome TIA Portal',inLanguage:'es'};
+const webpage = {'@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:title,description,inLanguage:'es',isPartOf:{'@id':website['@id']}};
+const crumbList = breadcrumbs && breadcrumbs.length > 1 ? {
+  '@type':'BreadcrumbList','@id':canonical+'#breadcrumbs',
+  itemListElement:breadcrumbs.map((crumb,i)=>({
+    '@type':'ListItem',position:i+1,name:crumb.label,
+    item:i===breadcrumbs.length-1?canonical:new URL(toUrl(crumb.path),SITE_ORIGIN).href,
+  })),
+} : null;
+const jsonLd = JSON.stringify({'@context':'https://schema.org','@graph':crumbList?[website,webpage,crumbList]:[website,webpage]}).replace(/</g,'\\u003c');
 ---
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
@@ -30,8 +42,11 @@ const socialImage = `https://iagorobo24-hub.github.io${toUrl('/docs/img/social-p
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {robots && <meta name="robots" content={robots} />}
-    {robots !== 'noindex' && <link rel="canonical" href={`https://iagorobo24-hub.github.io${Astro.url.pathname}`} />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && <meta property="og:url" content={canonical} />}
+    {!noindex && <script type="application/ld+json" is:inline set:html={jsonLd}></script>}
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:image" content={socialImage} />
@@ -39,6 +54,8 @@ const socialImage = `https://iagorobo24-hub.github.io${toUrl('/docs/img/social-p
     <meta property="og:image:height" content="640" />
     <meta property="og:image:alt" content="Awesome TIA Portal — biblioteca comunitaria de automatización industrial" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
     <meta name="twitter:image" content={socialImage} />
     <link rel="icon" type="image/svg+xml" href={toUrl("/logo.svg")} />
     <script is:inline>
@@ -67,7 +84,7 @@ const socialImage = `https://iagorobo24-hub.github.io${toUrl('/docs/img/social-p
         <Breadcrumbs crumbs={breadcrumbs} />
       </div>
     )}
-    <main id="main-content" data-pagefind-body={robots !== "noindex" ? true : undefined} data-pagefind-ignore={robots === "noindex" ? "all" : undefined}>
+    <main id="main-content" data-pagefind-body={!noindex ? true : undefined} data-pagefind-ignore={noindex ? "all" : undefined}>
       <slot />
     </main>
     <Footer />

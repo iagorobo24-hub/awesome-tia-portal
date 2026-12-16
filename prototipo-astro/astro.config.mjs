@@ -1,12 +1,12 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import { BASE_PATH } from './src/lib/paths.js';
+import { BASE_PATH, SITE_URL } from './src/lib/paths.js';
 import baseUrlIntegration from './src/lib/base-url-integration.js';
 import { NAV_GROUPS } from './src/lib/routes.ts';
 
 export default defineConfig({
   // Ruta base para GitHub Pages bajo /awesome-tia-portal/
-  site: 'https://iagorobo24-hub.github.io/awesome-tia-portal/',
+  site: SITE_URL,
   base: BASE_PATH,
   // Vite records license text for dependencies actually bundled by the client build.
   vite: { build: { license: { fileName: 'THIRD-PARTY-BUNDLED.txt' } } },

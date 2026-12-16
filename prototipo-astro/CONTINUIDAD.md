@@ -392,3 +392,22 @@ preparación y persistencia de contexto, enlaces a procedimientos, capturas y ax
 para cinco vistas en tres anchos y ambos temas. Lighthouse incorpora tres rutas IA.
 El formulario evita campos con nombre y queda inactivo hasta iniciar el script,
 para que un fallo de JavaScript no envíe el texto por GET. Pendiente CI completa.
+
+## WEB-FIN-10 — SEO técnico
+
+Rama web/fin-10-seo, derivada del candidato WEB-FIN-09 7d8d498
+antes de finalizar su CI; no constituye aceptación de la fase anterior.
+Preauditoría independiente del artefacto 16951413639: 99 HTML, 96 indexables,
+3 noindex; 98 URLs en sitemap, con comparador y favoritos indebidamente
+incluidos. Sin títulos/descripciones duplicados ni canónicas ausentes en
+indexables. Corrección del sitemap probada sobre copia local: elimina solo
+las dos URLs excluidas, 96 restantes, idempotencia confirmada por SHA-256.
+Se integra reconciliación determinista postbuild con inventario de HTML,
+canonicals y robots; rechaza duplicados, URLs ausentes o desconocidas.
+Se centraliza URL del sitio, se amplía Open Graph/Twitter, se añade JSON-LD
+WebSite/WebPage/BreadcrumbList de jerarquía real sin ratings ni certificaciones,
+y descripciones de lecciones con contexto de práctica. Pruebas negativas y
+validación integral de metadatos incorporadas a CI. No se añade robots.txt
+engañosa a una subruta de GitHub Pages: el robots válido vive en raíz del origen,
+fuera del control de este proyecto. Indexación real y Search Console requieren
+publicación autorizada. Pendiente CI, artefactos y revisión del candidato.

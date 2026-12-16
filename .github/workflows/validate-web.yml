@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, web/redesign-foundations, web/fin-01-03-experience, web/fin-04-05-library, web/fin-06-laboratory, web/fin-07-08-academy, web/fin-09-industrial-ai]
+    branches: [main, web/redesign-foundations, web/fin-01-03-experience, web/fin-04-05-library, web/fin-06-laboratory, web/fin-07-08-academy, web/fin-09-industrial-ai, web/fin-10-seo]
   workflow_dispatch:
 
 permissions:
@@ -65,6 +65,8 @@ jobs:
       - run: npm run test:academy
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: npm run test:industrial-ai
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      - run: npm run test:seo
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: npm run test:legacy
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
