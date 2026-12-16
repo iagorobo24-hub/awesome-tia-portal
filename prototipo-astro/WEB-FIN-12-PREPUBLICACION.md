@@ -129,3 +129,71 @@ de la API de ramas. No se han consultado todas las reglas de repositorio
 ni se han cambiado protecciones. La integración, limpieza histórica,
 protecciones y activación de Pages se mantienen fuera del alcance
 autorizado.
+
+## Registro final de candidato congelado — 16/12/2026
+
+Candidato funcional autorizado para **evaluación de promoción**, no
+para publicar automáticamente. SHA exacto:
+`63a108a50c6623b3e82f78b3e9330d41995fa59c`, rama web/fin-11-audit.
+Base main observada: `94d581d6c89ef726286b4878623de35a576e6012`,
+60 commits por delante, cero por detrás, 239 archivos modificados.
+Reconciliar nuevamente al integrar; no sustituir el SHA por el HEAD
+documental posterior.
+
+| Evidencia | Run / artefacto | Resultado |
+| --- | --- | --- |
+| Validación web | 49773829291 | success, dos jobs |
+| Recursos y secretos | 49773829209 | success |
+| Markdown | 49773829107 | success |
+| Candidato estático | 16987122619 | 312 archivos, 99 HTML |
+| Build independiente | 16987496598 | manifiesto idéntico, 96 variantes Firefox/WebKit |
+| Diagnósticos | 16986913163 | 396 variantes Chromium, informes y capturas |
+
+SHA-256 del candidato ZIP:
+
+```text
+c15ee2bf2bb885de81db0f2a60da7b9ec4a99812d7c6e05f844996a4a05501a4
+```
+
+SHA-256 del ZIP de evidencia independiente:
+
+```text
+50b6a97d59d81d26ae84a8910f8fdf243b58088640200522c0fae42fba5277a7
+```
+
+SHA-256 del ZIP de diagnósticos:
+
+```text
+6b31510cb9bdaf25aac027f3de86cd312f9e7029eeab7ccfd19869b033b7a8b6
+```
+
+Los tres ZIP se descargaron y comprobaron contra sus digests de Actions
+y CRC. Se verificó el conjunto exacto del payload y todos sus hashes,
+y se compararon manifiestos de ambos runners. Se conserva copia
+descargable fuera de Actions en la sesión de cierre; la retención de
+Actions sigue siendo 14 días. El mantenedor debe archivar el ZIP de
+publicación y evidencias en almacenamiento persistente antes de que
+expiren; no asumir que la sesión sustituye ese archivo.
+
+### Evaluación final de gates
+
+| Gate | Resultado |
+| --- | --- |
+| Candidato, base y reconciliación | Superado para el SHA fijado; repetir antes de integrar |
+| Regresiones AUD11-01 a 05 | Superado |
+| Tres workflows y reproducibilidad | Superado |
+| Chromium, Firefox, WebKit | Superado, 492 variantes de la matriz y smoke |
+| Accesibilidad manual completa | Pendiente; 88 variantes con contraste incompleto, revisión visual parcial |
+| Dependencias | 6 moderadas, 0 altas/críticas; decisión del mantenedor pendiente |
+| Integridad, licencias, fuentes y descargas | Superado en el alcance comprobado; revisar privacidad de originales históricos |
+| ZIP y manifiestos | Superado; conservar archivo persistente |
+| Configuración efectiva Pages | No accesible desde conector; URL pública tampoco accesible desde herramienta |
+| Rollback operativo del sitio publicado | Procedimiento definido; recuperar origen/artefacto anterior cuando se confirme Pages |
+
+**Preparación técnica no destructiva completada. Promoción bloqueada.**
+La validación de CI no autoriza aceptar vulnerabilidades, sustituir el
+sitio, modificar ajustes Pages ni fusionar ramas. Para el paso operativo,
+confirmar configuración y backup del origen real, decidir riesgo de
+dependencias y política de publicación de evidencias, completar revisión
+manual de accesibilidad y aprobar explícitamente la integración y el
+despliegue del artefacto exacto. No recompilar durante la promoción.
