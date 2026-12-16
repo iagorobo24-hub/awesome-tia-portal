@@ -6,7 +6,7 @@ export function getStaticPaths(){return lessons.map(lesson=>({params:{id:lesson.
 const {lesson}=Astro.props;const track=tracks.find(t=>t.id===lesson.track);
 const index=track.lessons.findIndex(l=>l.id===lesson.id),prev=track.lessons[index-1],next=track.lessons[index+1];
 ---
-<BaseLayout title={lesson.title+' — Academia TIA Portal'} description={lesson.objective} breadcrumbs={[{label:'Aprender',path:'/aprender/'},{label:track.title,path:track.href},{label:lesson.title,path:lesson.href}]}>
+<BaseLayout title={lesson.title+' — Academia TIA Portal'} description={lesson.objective+" Lección de la academia TIA Portal con práctica guiada, ejercicio y explicación."} breadcrumbs={[{label:'Aprender',path:'/aprender/'},{label:track.title,path:track.href},{label:lesson.title,path:lesson.href}]}>
 <div class="sl-page academy academy-lesson"><header class="section-header"><span class="eyebrow">{track.level} · Lección {index+1}/{track.lessons.length} · {lesson.minutes} min</span><h1>{lesson.title}</h1><p>{lesson.objective}</p><span class="academy-completion" data-lesson-complete={lesson.id}>Pendiente</span></header>
 <section class="tool-card"><h2>Objetivo y requisitos</h2><p>{lesson.objective}</p><p>{track.requirements}</p><p>Entorno: navegador. TIA Portal no es necesario para la práctica propuesta.</p></section>
 <section class="tool-card"><h2>Práctica guiada</h2><ol class="academy-steps">{lesson.steps.map(step=><li>{step}</li>)}</ol><h3>Recursos para la práctica</h3><div class="academy-links">{lesson.links.map(l=><a class="btn-outline" href={toUrl(l.href)}>{l.label}</a>)}</div></section>

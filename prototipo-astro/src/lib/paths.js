@@ -2,6 +2,8 @@
 // Única fuente de verdad para la resolución de URLs internas del portal.
 // Debe coincidir con `base` en astro.config.mjs.
 export const BASE_PATH = '/awesome-tia-portal/';
+export const SITE_ORIGIN = 'https://iagorobo24-hub.github.io';
+export const SITE_URL = new URL(BASE_PATH, SITE_ORIGIN).href;
 
 // Normaliza una ruta interna eliminando la base si ya está presente,
 // de modo que el resultado nunca duplique el prefijo.
