@@ -32,3 +32,7 @@
 #timeUsage{width:100%;height:1.1rem;accent-color:var(--sl-color-accent)}
 
 .signal-editor,.signal-editor .tool-card,.signal-editor .lab-fields,.signal-editor .lab-fields>label{min-width:0;max-width:100%}.signal-editor input[type=file]{width:100%;max-width:100%;min-width:0;box-sizing:border-box;font-size:.85rem;overflow:hidden}.signal-editor .tabla-scroll{width:100%;max-width:100%;overflow-x:auto}.signal-editor .catalog-table{min-width:650px}.signal-editor .actions{display:flex;flex-wrap:wrap;gap:.5rem}.signal-editor .actions button{white-space:normal;max-width:100%;min-width:0;overflow-wrap:anywhere}.signal-editor .lab-fields>label{overflow-wrap:anywhere}
+
+/* Keep the literal CSV header and arbitrary imported comments inside their containers. */
+.signal-editor :is(p,li,label,td,th){overflow-wrap:anywhere}.signal-editor .form-grid,.signal-editor .field{min-width:0}.signal-editor .field :is(input,select){min-width:0;max-width:100%}.signal-editor .tabla-scroll{contain:inline-size}
+.bit-index{white-space:nowrap}
