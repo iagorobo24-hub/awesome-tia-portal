@@ -93,6 +93,7 @@ jobs:
           python scripts/tests/test_validators.py
           python scripts/check-local-links.py
           python scripts/test-astro-frontmatter-regression.py
+          python prototipo-astro/scripts/test_release_verifier.py
 
       - name: Audit locked dependencies
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
@@ -156,6 +157,12 @@ jobs:
         with:
           name: web-validated-candidate-no-deploy
           path: ${{ runner.temp }}/reference-candidate
+      - name: Verify downloaded reference payload
+        run: |
+          cd "$RUNNER_TEMP/reference-candidate"
+          sha256sum --strict -c reports/dist-sha256.txt
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/reference-actual.txt"
+          diff -u reports/dist-sha256.txt "$RUNNER_TEMP/reference-actual.txt"
       - run: npm ci
       - run: npm run build
         id: independent-build
