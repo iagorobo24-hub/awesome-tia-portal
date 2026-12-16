@@ -20,7 +20,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <h2>Definición</h2>
       <div class="form-grid" style="max-width:620px;">
         <div class="field" style="flex:1;">
-          <label for="estadoInicial">Estado inicial</label>
+          <label for="estadoInicial">Nombre de estado / inicial para el análisis</label>
           <input type="text" id="estadoInicial" placeholder="Ej. INICIO">
         </div>
         <div class="field" style="align-self:end;">
@@ -28,12 +28,12 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         </div>
       </div>
 
-      <table class="catalog-table" style="max-width:700px;margin-top:1rem;">
+      <div class="library-scroll" tabindex="0" role="region" aria-label="Estados definidos"><table class="catalog-table" style="margin-top:1rem;">
         <thead>
           <tr><th>Estado</th><th>Inicial</th><th>Transiciones (evento → destino)</th><th>Acciones</th></tr>
         </thead>
         <tbody id="tbodyEstados"></tbody>
-      </table>
+      </table></div>
 
       <div class="form-grid" style="max-width:700px;margin-top:1rem;">
         <div class="field" style="flex:1;">
@@ -68,6 +68,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <div id="resAnalisisTexto"></div>
     </section>
 
+    <section class="tool-card"><h2>Simulación de secuencia por eventos</h2><p>Un evento activa como máximo una transición desde el estado actual. No ejecuta acciones, temporizadores, enclavamientos ni un PLC.</p><div class="lab-actions"><button type="button" id="stateExample" class="btn-ghost">Cargar ejemplo de secuencia</button><button type="button" id="stateStart" class="btn-primary">Iniciar desde estado inicial</button><button type="button" id="stateExport" class="btn-outline">Exportar diseño JSON</button></div><div id="stateGraph" class="lab-step-list" aria-label="Estados de la secuencia"></div><div class="lab-fields"><label>Evento disponible<select id="stateEvent" disabled></select></label></div><button type="button" id="stateStep" class="btn-primary" disabled>Ejecutar evento</button><p id="stateCurrent" role="status">Simulación no iniciada.</p><h3>Transiciones definidas</h3><div class="library-scroll" tabindex="0" role="region" aria-label="Transiciones"><table class="catalog-table"><thead><tr><th scope="col">Origen</th><th scope="col">Evento</th><th scope="col">Destino</th><th scope="col">Acción</th></tr></thead><tbody id="stateTransitions"></tbody></table></div><h3>Recorrido simulado</h3><ol id="stateLog"></ol></section>
     <section class="tool-card">
       <h2>Notas</h2>
       <ul class="learning-list">
@@ -80,207 +81,5 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     </section>
   </div>
 
-  <script is:inline>
-    const estados = [];
-    const transiciones = [];
-
-    function leerTexto(id) {
-      const e = document.getElementById(id);
-      if (!e) return '';
-      return e.value.trim();
-    }
-
-    function setVal(id, v) {
-      const e = document.getElementById(id);
-      if (!e) return;
-      e.value = v;
-    }
-
-    function crearCelda(texto) {
-      const td = document.createElement('td');
-      td.textContent = texto;
-      return td;
-    }
-
-    function renderEstados() {
-      const tbody = document.getElementById('tbodyEstados');
-      const selEstado = document.getElementById('transEstado');
-      const selDestino = document.getElementById('transDestino');
-      while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
-      while (selEstado.firstChild) selEstado.removeChild(selEstado.firstChild);
-      while (selDestino.firstChild) selDestino.removeChild(selDestino.firstChild);
-
-      estados.forEach((est, idx) => {
-        const esInicial = est.id === leerTexto('estadoInicial');
-        const transDe = transiciones.filter(t => t.origen === est.id);
-        const transStr = transDe.length > 0
-          ? transDe.map(t => `${t.evento} → ${t.destino}`).join(', ')
-          : '—';
-
-        const tr = document.createElement('tr');
-        tr.appendChild(crearCelda(est.id));
-        tr.appendChild(crearCelda(esInicial ? 'Sí' : ''));
-        tr.appendChild(crearCelda(transStr));
-        const tdBtn = document.createElement('td');
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn-ghost eliminar-estado';
-        btn.dataset.idx = String(idx);
-        btn.textContent = '\u00D7';
-        tdBtn.appendChild(btn);
-        tr.appendChild(tdBtn);
-        btn.addEventListener('click', () => {
-          estados.splice(idx, 1);
-          // Eliminar transiciones que toquen este estado
-          for (let i = transiciones.length - 1; i >= 0; i--) {
-            if (transiciones[i].origen === est.id || transiciones[i].destino === est.id) {
-              transiciones.splice(i, 1);
-            }
-          }
-          renderEstados();
-        });
-        tbody.appendChild(tr);
-
-        const o1 = document.createElement('option');
-        o1.value = est.id;
-        o1.textContent = est.id;
-        selEstado.appendChild(o1);
-
-        const o2 = document.createElement('option');
-        o2.value = est.id;
-        o2.textContent = est.id;
-        selDestino.appendChild(o2);
-      });
-    }
-
-    function agregarEstado() {
-      const id = leerTexto('estadoInicial');
-      if (!id) {
-        const alerta = document.getElementById('alertaEstados');
-        const errorMsg = document.getElementById('errorMensajeEstados');
-        alerta.style.display = 'block';
-        errorMsg.textContent = 'Escriba un nombre de estado.';
-        return;
-      }
-      if (estados.some((e) => e.id === id)) {
-        document.getElementById('alertaEstados').style.display = 'block';
-        document.getElementById('errorMensajeEstados').textContent = `El estado "${id}" ya existe.`;
-        return;
-      }
-      estados.push({ id: id, inicial: estados.length === 0 });
-      document.getElementById('alertaEstados').style.display = 'none';
-      renderEstados();
-    }
-
-    function agregarTransicion() {
-      const origen = leerTexto('transEstado');
-      const evento = leerTexto('transEvento');
-      const destino = leerTexto('transDestino');
-      if (!origen || !evento || !destino) {
-        document.getElementById('alertaEstados').style.display = 'block';
-        document.getElementById('errorMensajeEstados').textContent = 'Complete origen, evento y destino.';
-        return;
-      }
-      if (!estados.some(e => e.id === origen)) {
-        document.getElementById('alertaEstados').style.display = 'block';
-        document.getElementById('errorMensajeEstados').textContent = `Estado origen "${origen}" no existe.`;
-        return;
-      }
-      if (!estados.some(e => e.id === destino)) {
-        document.getElementById('alertaEstados').style.display = 'block';
-        document.getElementById('errorMensajeEstados').textContent = `Estado destino "${destino}" no existe.`;
-        return;
-      }
-      transiciones.push({ origen, evento, destino });
-      document.getElementById('alertaEstados').style.display = 'none';
-      setVal('transEvento', '');
-      renderEstados();
-    }
-
-    function analizar() {
-      const inicial = leerTexto('estadoInicial');
-      const resTexto = document.getElementById('resAnalisisTexto');
-      const resBox = document.getElementById('resultadoAnalisis');
-      const alerta = document.getElementById('alertaEstados');
-      const errorMsg = document.getElementById('errorMensajeEstados');
-
-      let lineas = [];
-      let hayErrores = false;
-
-      if (!inicial) {
-        alerta.style.display = 'block';
-        errorMsg.textContent = 'Defina un estado inicial.';
-        return;
-      }
-      if (!estados.some(e => e.id === inicial)) {
-        alerta.style.display = 'block';
-        errorMsg.textContent = `El estado inicial "${inicial}" no está definido.`;
-        return;
-      }
-      alerta.style.display = 'none';
-
-      // Identificadores duplicados
-      const ids = estados.map(e => e.id);
-      const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
-      if (dupes.length > 0) {
-        hayErrores = true;
-        lineas.push(`❌ Identificadores duplicados: ${dupes.join(', ')}`);
-      } else {
-        lineas.push('✅ No hay identificadores duplicados.');
-      }
-
-      // Destinos ausentes
-      const destinosAusentes = [];
-      transiciones.forEach(t => {
-        if (!estados.some(e => e.id === t.destino)) destinosAusentes.push(`${t.evento} → ${t.destino}`);
-      });
-      if (destinosAusentes.length > 0) {
-        hayErrores = true;
-        lineas.push(`❌ Destinos ausentes: ${destinosAusentes.join(', ')}`);
-      } else {
-        lineas.push('✅ Todos los destinos de transiciones existen.');
-      }
-
-      // Estados alcanzables desde inicial (BFS)
-      const alcanzables = new Set();
-      const cola = [inicial];
-      alcanzables.add(inicial);
-      while (cola.length > 0) {
-        const actual = cola.shift();
-        transiciones.filter(t => t.origen === actual).forEach(t => {
-          if (!alcanzables.has(t.destino)) {
-            alcanzables.add(t.destino);
-            cola.push(t.destino);
-          }
-        });
-      }
-      const noAlcanzables = estados.filter(e => !alcanzables.has(e.id));
-      if (noAlcanzables.length > 0) {
-        lineas.push(`⚠ Estados no alcanzables desde "${inicial}": ${noAlcanzables.map(e => e.id).join(', ')}`);
-      } else {
-        lineas.push('✅ Todos los estados son alcanzables desde el inicial.');
-      }
-
-      lineas.push(`\nResumen: ${estados.length} estado(s), ${transiciones.length} transición(es).`);
-      lineas.push('\nEste es un borrador de documentación. No es un control de máquina validado.');
-
-      resTexto.textContent = lineas.join('\n');
-      resBox.style.display = 'block';
-    }
-
-    function limpiarTodo() {
-      estados.length = 0;
-      transiciones.length = 0;
-      setVal('estadoInicial', '');
-      setVal('transEvento', '');
-      document.getElementById('resultadoAnalisis').style.display = 'none';
-      renderEstados();
-    }
-
-    document.getElementById('btnAgregarEstado').addEventListener('click', agregarEstado);
-    document.getElementById('btnAgregarTransicion').addEventListener('click', agregarTransicion);
-    document.getElementById('btnAnalizar').addEventListener('click', analizar);
-    document.getElementById('btnLimpiar').addEventListener('click', limpiarTodo);
-  </script>
+  <script>import '../../../lib/sequence-client.js';</script>
 </BaseLayout>
-
