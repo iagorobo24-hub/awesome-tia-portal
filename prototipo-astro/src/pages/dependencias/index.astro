@@ -356,7 +356,7 @@ const datosJSON = JSON.stringify(datos).replace(/</g, '\\u003c');
           : '  (ninguno)';
 
       const panel=document.getElementById('dependencyVisual');panel.replaceChildren();
-      const column=(label,edges,key)=>{const div=document.createElement('div'),h=document.createElement('h3');h.textContent=label;div.append(h);for(const edge of edges){const b=document.createElement('button');b.type='button';b.className='btn-ghost';b.textContent=etiqueta(edge[key])+' · '+gradoLabel[edge.grado];b.addEventListener('click',()=>{selector.value=edge[key];mostrar(edge[key])});div.append(b)}if(!edges.length){const p=document.createElement('p');p.textContent='Ninguno';div.append(p)}return div};
+      const column=(label,edges,key)=>{const div=document.createElement('div'),h=document.createElement('h3');h.textContent=label;div.append(h);for(const edge of edges){const b=document.createElement('button');b.type='button';b.className='btn-ghost';b.textContent=etiqueta(edge[key])+' · '+gradoLabel[edge.grado];if(recursoPorId(edge[key]))b.addEventListener('click',()=>{selector.value=edge[key];mostrar(edge[key])});else b.disabled=true;div.append(b)}if(!edges.length){const p=document.createElement('p');p.textContent='Ninguno';div.append(p)}return div};
       const focus=document.createElement('div');focus.className='lab-graph-focus';focus.textContent=etiqueta(id);
       panel.append(column('Usado por →',dependientes,'origen'),focus,column('→ Depende de',directas,'destino'));
       const transitivas = grafo.getTransitivas(id);
@@ -376,9 +376,9 @@ const datosJSON = JSON.stringify(datos).replace(/</g, '\\u003c');
       document.getElementById('resGrafo').textContent = texto;
     }
 
-    const selector = document.getElementById('recursoSel');
+    const selector = document.querySelector<HTMLSelectElement>('#recursoSel');
     selector?.addEventListener('change', (e) => {
-      const valor = e.target.value;
+      const valor = selector.value;
       if (valor) mostrar(valor);else document.getElementById('dependencyVisual').replaceChildren();
     });
     document.getElementById('btnRefrescar')?.addEventListener('click', () => {
