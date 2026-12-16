@@ -197,3 +197,77 @@ confirmar configuración y backup del origen real, decidir riesgo de
 dependencias y política de publicación de evidencias, completar revisión
 manual de accesibilidad y aprobar explícitamente la integración y el
 despliegue del artefacto exacto. No recompilar durante la promoción.
+
+## Autorización y preflight operativo — 16/12/2026
+
+El mantenedor autorizó completar los controles pendientes, integrar
+main, publicar y limpiar ramas históricas después de verificar el sitio.
+Se mantiene la congelación del candidato funcional 63a108a.
+
+### Origen y recuperación confirmados
+
+La preinspección de solo lectura 49783168538 (job 153371376145) consultó
+Pages y el sitio público real: build_type legacy, main /, status built,
+HTTPS obligatorio, sin dominio personalizado. Último build y despliegue
+8438022158 apuntan al SHA 94d581d6c89ef726286b4878623de35a576e6012.
+El HTML servido es Docsify. Se corroboró con GitHub CLI autenticado
+como el propietario del repositorio, sin extraer credenciales.
+Se creó y verificó la referencia de recuperación
+`archive/pages-docsify-20261216` en ese SHA exacto. No debe borrarse.
+La recuperación consiste en restaurar Pages a legacy con esa rama /,
+comprobar build y contenido público, sin force-push ni reset de main.
+Se conservará el candidato ZIP exacto y el manifiesto.
+
+### Revisión residual de accesibilidad y privacidad
+
+Campaña específica 49783967316 sobre el ZIP congelado, sin recompilar.
+Artefacto 16991173667, SHA-256
+`1e8a6fe2bfc0d5dff1729bce97c5443d55b1a904ee9428ef8f3612d00c50f048`.
+CRC y digest comprobados. 88 variantes, 936 nodos de las 30 rutas
+con incompletos; cero selectores ausentes. Todos visibles y alcanzables
+por hit-test al desplazarlos a la vista. Cero textos sobre fondo sólido
+por debajo del umbral calculado; 592 parcialmente ocultos mínimo 6,59:1
+y 160 caracteres nonBmp mínimo 9,16:1. En gradientes (68), se verifica
+el fondo real de portada de 9 % y los límites conservadores ya medidos.
+En gráficos (52) y solapamientos (4), relación con fondo base mínima
+7,24:1 y 5,73:1; revisión visual de gráficos y captura anotada.
+Los 6 resultados aparentes de ratio 1 en SVG blanco sobre fondo de
+página claro se deben a que el cálculo no incluye el círculo SVG:
+se comprobó el círculo #075e55 bajo cada número blanco (7,66:1),
+con captura de ambas temáticas y texto equivalente en lista.
+La revisión de las 30 rutas incluyó hojas de contacto de cabecera y pie
+móviles en ambos temas y comprobaciones puntuales a tamaño original.
+Se observaron recortes de scroll después de forzar scrollIntoView en
+algunas fichas; capturas de entrada y gate de desbordamiento de Chromium
+y motores adicionales superados. No se acredita certificación WCAG
+completa, revisión exhaustiva con lector de pantalla ni zoom físico.
+No se identificó un nuevo incumplimiento de contraste confirmado que
+justifique bloquear el candidato. Los límites de la revisión se conservan.
+
+Se inspeccionaron los ocho JSON de evidencia descargables, los medios
+publicados, metadatos de imágenes y MP4, y patrones de secretos/rutas.
+Cero coincidencias de claves privadas, tokens o rutas personales en el
+payload. Los correos detectados son créditos de terceros o cadenas
+de bundles, no información personal de evidencias. Se conservan IP
+privadas ya publicadas de fixtures PLCSIM desechables: están
+contextualizadas como configuración virtual histórica, no equipos
+reales ni instrucciones de conexión. Las dos evidencias de reimportación
+publican log y ruta de proyecto omitidos, con trazabilidad de origen.
+Las capturas visibles corresponden a laboratorio (panel PLCSIM y
+proyecto demo); los MP4 son documentales generados, sin audio ni
+metadatos personales detectados. No se reescribe historial público.
+Se aprueba el alcance publicable exacto del ZIP, sin nuevos datos
+privados, y se mantiene el criterio de revisión ante nuevas evidencias.
+
+### Promoción
+
+Aceptación temporal de dependencias registrada en
+WEB-FIN-11-RIESGO-DEPENDENCIAS.md. El flujo manual
+publish-validated-pages.yml solo se ejecuta en main, comprueba los
+tres runs exactos, SHA y digest del artefacto, ancestry, lista cerrada
+de cambios no funcionales y verificador ZIP. Publica únicamente dist;
+sin recompilar. Permisos pages: write e id-token: write solo en el
+job de despliegue. El smoke público comprueba todos los hashes,
+HTTP 404 real, Range de los MP4 y una búsqueda Pagefind real.
+La limpieza se realizará solo después del éxito del smoke y
+preservando commits exclusivos mediante referencias de archivo.
