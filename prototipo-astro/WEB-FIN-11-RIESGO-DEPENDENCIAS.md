@@ -60,3 +60,25 @@ autorice, reutilizará el artefacto validado sin recompilar.
 - Reabrir al cambiar dependencias, modelo de compilación o entradas SVG.
 
 Estado de la decisión: **pendiente; no aceptada por este informe**.
+
+## Decisión de aceptación temporal — 16/12/2026
+
+El mantenedor ha autorizado expresamente completar los pasos de
+prepublicación, incluida la resolución o aceptación de estos avisos.
+Tras confirmar nuevamente los contratos y versiones publicados,
+se adopta por delegación una aceptación temporal **limitada a los
+tres avisos raíz identificados**, no una exención general del gate.
+
+SVGO v4.1.0, css-select v7.0.0, css-what v8.1.0 y Starlight 0.43.3
+continúan siendo las últimas releases verificadas en sus repositorios.
+No hay una combinación compatible acreditada para el lock vigente.
+El candidato es estático, sin procesamiento de SVG arbitrario en
+servidor, y la promoción no recompila. CI de contenido conserva
+permisos de solo lectura y no persiste credenciales.
+
+Responsable: mantenedor del repositorio. Revisión: **15/01/2027**
+o inmediatamente si cambian las dependencias, entradas SVG, contexto
+de ejecución o severidad. Cualquier aviso alto/crítico bloquea futuras
+promociones; cualquier aviso raíz nuevo exige una decisión específica.
+No usar overrides mayores ni forzar una degradación. Los seis avisos
+moderados permanecen abiertos; no se declara que estén corregidos.

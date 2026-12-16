@@ -703,3 +703,17 @@ corresponde al mantenedor. Las pruebas nativas industriales aplazadas
 no se han ejecutado. El candidato queda fijado al SHA anterior, no al
 commit documental posterior. No hay merge, despliegue ni limpieza
 de ramas. Ver registro de promoción en WEB-FIN-12-PREPUBLICACION.md.
+
+### WEB-FIN-12 — Preflight y aceptación del candidato
+
+Autorización del mantenedor recibida el 16/12/2026 para integrar,
+publicar y limpiar ramas después de validar. Configuración efectiva
+de Pages y recuperación verificadas; copia de referencia
+archive/pages-docsify-20261216 en el SHA publicado anterior.
+Revisión de los 936 nodos residuales de contraste, 88 variantes,
+30 rutas y privacidad del ZIP congelado completada en el alcance
+descrito en WEB-FIN-12-PREPUBLICACION.md. Sin nuevo incumplimiento
+confirmado; no se declara conformidad WCAG completa. Aceptación
+temporal específica de tres avisos raíz de css-what hasta 15/01/2027.
+Flujo manual de promoción del artefacto 16987122619 preparado.
+No declarar publicación realizada hasta confirmar despliegue y smoke.
