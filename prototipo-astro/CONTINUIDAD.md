@@ -590,3 +590,26 @@ AUD11-04 resuelto en ese SHA, sin normalización ni exclusión de archivos.
 Este candidato se conserva como punto de recuperación validado, no como
 aprobación del siguiente HEAD. Los cambios de accesibilidad y motores
 adicionales posteriores requieren nueva CI completa.
+
+### Revisión de preparación y paridad del buscador
+
+El análisis directo de los fragmentos Pagefind comprimidos de los
+artefactos 16971499249 (SEO) y 16986060824 (auditoría) confirma el mismo
+conjunto de 96 URLs únicas; 95 registros completos son idénticos
+(incluidos contenido, anchors, metadatos y filtros). El único registro
+modificado es /herramientas/calculadora-analogica/, coherente con la
+corrección funcional. Ninguna URL desaparece o se añade al índice.
+No sustituye una prueba de ranking para cada consulta.
+
+La nueva campaña 49770973927 ha superado nuevamente la matriz completa
+de 396 variantes Chromium; resto de campaña pendiente en esta revisión.
+Se prepara un verificador ZIP reforzado, con pruebas sintéticas para
+digest no autorizado, hashes internos, CRC, conjunto exacto, rutas
+no portables, duplicados, colisiones y enlaces simbólicos. Comprobación
+local de una implementación equivalente: candidato 2202f47, caso
+positivo sintético y 17 escenarios negativos correctos. La ejecución
+del script exacto versionado queda incluida en CI.
+
+La revisión de dependencias y la reconciliación de ramas constan en
+WEB-FIN-11-RIESGO-DEPENDENCIAS.md y WEB-FIN-12-PREPUBLICACION.md.
+No se modifica main ni se acepta riesgo ni despliega desde esta fase.
