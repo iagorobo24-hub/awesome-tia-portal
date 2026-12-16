@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, web/redesign-foundations, web/fin-01-03-experience, web/fin-04-05-library, web/fin-06-laboratory, web/fin-07-08-academy, web/fin-09-industrial-ai, web/fin-10-seo]
+    branches: [main, web/redesign-foundations, web/fin-01-03-experience, web/fin-04-05-library, web/fin-06-laboratory, web/fin-07-08-academy, web/fin-09-industrial-ai, web/fin-10-seo, web/fin-11-audit]
   workflow_dispatch:
 
 permissions:
@@ -71,6 +71,8 @@ jobs:
       - run: npm run test:legacy
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: npm run test:a11y
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      - run: npm run test:expanded
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - name: Lighthouse representative routes
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}

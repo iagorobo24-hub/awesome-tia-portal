@@ -23,6 +23,8 @@ export default defineConfig({
       // La página 404 propia (src/pages/404.astro) sustituye a la de Starlight
       // para evitar la colisión de rutas "/404" reportada por el router.
       disable404Route: true,
+      // El postbuild indexa HTML en orden estable mediante la API fijada de Pagefind.
+      pagefind: false,
       // Configuración de Starlight para multilingüe (español por defecto)
       defaultLocale: 'es',
       locales: {
