@@ -28,6 +28,7 @@ const {chromium}=require('playwright');const {startServer,server,BASE}=require('
  const partial=await context.request.get(mediaURL,{headers:{Range:'bytes=100-199'}});check(partial.status()===206&&partial.headers()['content-range']==='bytes 100-199/'+mediaMeta.size&&(await partial.body()).equals(wholeBytes.subarray(100,200)),'HTTP byte range '+clip.slug);
  const suffix=await context.request.get(mediaURL,{headers:{Range:'bytes=-32'}});check(suffix.status()===206&&(await suffix.body()).equals(wholeBytes.subarray(-32)),'Suffix range '+clip.slug);
  const invalid=await context.request.get(mediaURL,{headers:{Range:'bytes='+mediaMeta.size+'-'}});check(invalid.status()===416,'Unsatisfiable range '+clip.slug);
+ const videoDownload=card.locator('.video-download');check(await videoDownload.isVisible()&&await videoDownload.getAttribute('download')!==null&&(await videoDownload.getAttribute('href')).endsWith('/'+clip.slug+'/video.mp4'),'Visible video download '+clip.slug);
  const v=card.locator('video');await card.locator('[data-seek]').nth(1).click();
  await page.waitForFunction(slug=>{const el=document.querySelector('[data-documentary="'+slug+'"] video');return el.readyState>=1&&!el.seeking&&Math.abs(el.currentTime-6)<.2},clip.slug,{timeout:15000});
  check(Math.abs(await v.evaluate(e=>e.currentTime)-6)<.2&&await v.evaluate(e=>e.paused),'Chapter seek without autoplay '+clip.slug);

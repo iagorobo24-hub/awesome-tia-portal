@@ -613,3 +613,29 @@ del script exacto versionado queda incluida en CI.
 La revisión de dependencias y la reconciliación de ramas constan en
 WEB-FIN-11-RIESGO-DEPENDENCIAS.md y WEB-FIN-12-PREPUBLICACION.md.
 No se modifica main ni se acepta riesgo ni despliega desde esta fase.
+
+### Resultados del candidato bd97ae5
+
+Job web 153329354808 exitoso: 276 unitarias, cero fallos; descarga
+negativa de histéresis y tipo firmado verificadas, 396/396 variantes
+Chromium, cero violaciones. Artefacto 16987135763: digest
+`5078a611ba0f8f78be3676aaed620f76c7fdce7a4cdd187f0afb88c1c038e17a`;
+312 hashes verificados, 99 HTML, 8.468.501 bytes. Diagnóstico
+16986213982, digest
+`8edbe2790a66eaf9445b351fa6c34094464c51a83762b980fd1005383d9454b3`.
+Comparación exacta en runner independiente superada. Firefox/WebKit
+aún pendientes de resultado al registrar esta evidencia.
+
+88 variantes de 30 rutas tienen incompletos, frente a 108 anteriores.
+No quedan th-has-data-cells, aria-prohibited-attr ni
+label-content-name-mismatch incompletos. El detalle de 936 nodos
+de contraste: 592 parcialmente ocultos, 160 nonBmp, 68 gradiente,
+60 texto breve, 52 fondo gráfico, cuatro solapamiento. No son
+violaciones confirmadas. Se conserva la comprobación manual para
+colores compuestos, texto recortado y gráficos; los tokens de peligro
+y gradiente se comprueban por separado. El otro incompleto
+(link-in-text-block, cuatro variantes) es un error interno de axe
+al calcular el color de un enlace en el fallback oculto de video.
+Se mueve a un enlace MP4 visible y accesible siempre, también en
+navegadores sin reproducción, y se añade regresión de presencia.
+No se deshabilita ninguna regla.
