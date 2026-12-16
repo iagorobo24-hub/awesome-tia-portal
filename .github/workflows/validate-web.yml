@@ -158,6 +158,7 @@ jobs:
           path: ${{ runner.temp }}/reference-candidate
       - run: npm ci
       - run: npm run build
+        id: independent-build
       - name: Compare exact outputs from independent runners
         run: |
           mkdir -p reports
@@ -165,10 +166,11 @@ jobs:
           test -s "$RUNNER_TEMP/reference-candidate/reports/dist-sha256.txt"
           diff -u "$RUNNER_TEMP/reference-candidate/reports/dist-sha256.txt" reports/independent-sha256.txt
       - name: Install independent browser engines
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.independent-build.outcome == 'success' }}
         run: npx playwright install --with-deps firefox webkit
+        id: install-crossbrowser
       - name: Crossbrowser smoke and keyboard
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.install-crossbrowser.outcome == 'success' }}
         run: npm run test:crossbrowser
       - name: Upload independent build evidence
         if: ${{ !cancelled() }}

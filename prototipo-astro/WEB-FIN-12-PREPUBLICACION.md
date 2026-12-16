@@ -74,3 +74,23 @@ No se autoriza desde este documento una publicación, modificación de
 permisos, cambio de DNS, merge, limpieza destructiva de ramas ni ejecución
 PLC. Grabaciones nativas y ejecución de procedimientos se mantienen
 aplazadas a la oficina.
+
+## Verificación local del ZIP de CI
+
+Desde `prototipo-astro`, con Python 3.12:
+
+```bash
+python scripts/verify-web-candidate.py candidato.zip --sha256 HASH_AUTORIZADO
+```
+
+El hash esperado procede de un registro confiable de la descarga de Actions,
+no de calcularlo sobre un ZIP desconocido y aceptarlo como auténtico.
+La herramienta valida CRC, SHA-256, conjunto de archivos y rutas seguras
+sin extraer ni desplegar. La autenticación del repositorio, run, commit y
+éxito de todos los jobs es una condición previa independiente.
+
+Estado del origen: main contiene el index.html Docsify y .nojekyll, y no
+hay workflow de publicación Astro. La API Pages no está accesible desde
+el conector utilizado y la URL pública no pudo consultarse desde el
+navegador de investigación. No inferir el estado real de Pages a partir
+de estos archivos. Confirmar configuración efectiva antes de promover.

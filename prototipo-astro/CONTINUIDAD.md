@@ -553,3 +553,9 @@ checks incompletos, incluidos datos y mensajes, para revisar contraste.
 Se añade smoke Firefox/WebKit de 96 combinaciones representativas,
 con foco, búsqueda, calculadora y estados dinámicos. No sustituye
 pruebas manuales ni lectores de pantalla. Validación pendiente.
+
+La segunda campaña 49768396058 supera las 396 variantes Chromium,
+incluidas las 12 previamente fallidas; comprobación independiente
+todavía no confirmada al preparar este cambio. Se añaden regresiones
+de descarga CSV real para tipo firmado y muestra negativa, e
+incorporación del verificador ZIP de WEB-FIN-12 al repositorio.
