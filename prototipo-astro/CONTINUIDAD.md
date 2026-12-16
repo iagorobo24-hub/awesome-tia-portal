@@ -652,3 +652,54 @@ reduce el umbral 4,5:1. Se admite sintaxis CSS hexadecimal de
 tres o seis dígitos, expandida exactamente; se repite la campaña,
 incluidas las interacciones de teclado en claro que quedaron
 sin ejecutar tras el error del harness.
+
+### Cierre técnico WEB-FIN-11 — 16/12/2026
+
+**Candidato funcional congelado:** `63a108a50c6623b3e82f78b3e9330d41995fa59c`.
+Los tres workflows del SHA son success: web 49773829291 (jobs
+153339121672 y 153345984775), recursos 49773829209, Markdown
+49773829107. Evidencia directa de logs y artefactos descargados:
+
+- 276 unitarias, cero fallos; 12 pruebas del verificador ZIP, cero fallos.
+- 99 rutas, 396/396 variantes Chromium; Firefox 48/48, WebKit 48/48.
+  Los recorridos previos, controles de foco/teclado, descargas CSV
+  negativas, descarga y reproducción de vídeo, licencias, SEO,
+  recursos, enlaces y detección de secretos también superados.
+- 17 auditorías Lighthouse: rendimiento 98–100, accesibilidad y buenas
+  prácticas 100; SEO 60–100 (incluye comparador noindex).
+- 96 registros Pagefind. Rebuild local e independiente idénticos.
+  El segundo runner valida además todos los hashes del artefacto
+  recibido. AUD11-01 a AUD11-05 superados en el alcance web.
+- 312/312 hashes del ZIP y manifiesto independiente iguales byte a byte;
+  99 HTML, 8.468.905 bytes de payload. CRC y SHA-256 de los tres ZIP
+  descargados comprobados independientemente. 24/24 descargas públicas
+  coinciden con tamaño y hash declarados. Escaneo heurístico final de
+  claves privadas, tokens GitHub y rutas de usuario sin coincidencias;
+  no constituye una certificación exhaustiva de privacidad.
+- Integridad industrial: 63 blobs en las cinco familias definidas
+  (bloques de función, organización, tipos de datos, HMI y plantillas).
+  Frente a SEO: 62 idénticos y un README con el enlace master a main.
+  Frente a main: 15 blobs diferentes (13 cambios de fin de línea
+  previamente comprobados, dos README documentales), ninguna baja ni
+  cambio de lógica industrial atribuido a WEB-FIN-11.
+- 88 de 396 variantes conservan comprobaciones incompletas de contraste,
+  en 30 rutas, 936 nodos: 592 parcialmente ocultos, 160 nonBmp,
+  68 gradiente, 60 texto breve, 52 fondo gráfico, cuatro solapamiento.
+  Ninguna otra regla incompleta en la matriz; cero violaciones
+  detectadas. Contraste de peligro mínimo 5,21:1 en claro y 5,63:1
+  en oscuro; contraste del gradiente de portada mínimo 4,61:1 y 6,00:1.
+  Resultados medidos en los dos motores adicionales y ambos temas.
+  Se revisaron capturas móviles de portada, academia, calculadora y
+  demostraciones; el título de esta última parte una palabra a 320 px,
+  sin desbordamiento detectado. No se acredita revisión manual exhaustiva,
+  zoom de usuario real ni lector de pantalla. No declarar WCAG completa.
+
+WEB-FIN-11.4 y 11.5 cerrados. WEB-FIN-11.6 y 11.7 cerrados en el
+alcance técnico automatizado. Los pendientes manuales y de aceptación
+se trasladan al gate de promoción de WEB-FIN-12, no se marcan realizados.
+Los seis avisos npm moderados (tres raíz) siguen sin solución compatible
+acreditada; cero altas/críticas. La decisión de aceptación de riesgo
+corresponde al mantenedor. Las pruebas nativas industriales aplazadas
+no se han ejecutado. El candidato queda fijado al SHA anterior, no al
+commit documental posterior. No hay merge, despliegue ni limpieza
+de ramas. Ver registro de promoción en WEB-FIN-12-PREPUBLICACION.md.
