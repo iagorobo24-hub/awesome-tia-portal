@@ -13,6 +13,6 @@
 [data-ai-kind][hidden],[data-ai-row][hidden]{display:none!important}
 
 /* Reuse the contrasting header surface text; underline preserves link identity. */
-.ai-table-scroll table.catalog-table th a{color:inherit;text-decoration:underline;text-underline-offset:.16em}
+.ai-table-scroll table.catalog-table th a{color:inherit!important;text-decoration:underline;text-underline-offset:.16em}
 .ai-table-scroll table.catalog-table th a:hover{text-decoration-thickness:2px}
 .ai-table-scroll table.catalog-table th[scope=row]{text-transform:none;letter-spacing:0;font-size:.85rem}
