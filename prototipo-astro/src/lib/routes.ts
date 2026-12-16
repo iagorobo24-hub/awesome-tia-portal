@@ -107,6 +107,12 @@ export const NAV_GROUPS = [
     "icon": "tools",
     "children": [
       {
+        "label": "Simulador TON / TOF / TP", "path": "/herramientas/simulador-temporizadores/"
+      },
+      {"label":"Simulador de histéresis","path":"/herramientas/simulador-histeresis/"},
+      {"label":"Mapa de memoria","path":"/herramientas/mapa-memoria/"},
+      {"label":"Comparador de tipos","path":"/herramientas/comparar-tipos/"},
+      {
         "label": "Escalado analógico",
         "path": "/herramientas/calculadora-analogica/"
       },

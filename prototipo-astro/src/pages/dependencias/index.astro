@@ -177,6 +177,7 @@ const datosJSON = JSON.stringify(datos).replace(/</g, '\\u003c');
       </div>
     </section>
 
+    <section class="tool-card"><h2>Vista de relaciones del recurso</h2><p>Selecciona un nodo relacionado para cambiar el foco del grafo. Las relaciones declaradas no se elevan a confirmadas.</p><div class="lab-dependency" id="dependencyVisual" aria-label="Grafo centrado en el recurso"></div></section>
     <section class="tool-card">
       <h2>Dependencias directas (de qué depende este recurso)</h2>
       <div id="resDirectas" class="salida-consola" aria-live="polite">Seleccione un recurso.</div>
@@ -304,119 +305,10 @@ const datosJSON = JSON.stringify(datos).replace(/</g, '\\u003c');
 
   <div id="dependencias-datos" style="display:none" hidden>{JSON.stringify(datos)}</div>
 
-  <script type="module">
+  <script>
     // Módulo empaquetado por Vite: usa exactamente el motor que prueban las
     // unitarias (src/lib/dependencies.js). Sin imports remotos ni copias.
-    const TIPO_DEPENDENCIA = {
-      DEPENDS_ON: 'depends_on',
-      USED_BY: 'used_by',
-      EXTERNA: 'externa',
-      DOCUMENTAL: 'documental',
-    };
-
-    class GrafoDependencias {
-      constructor() {
-        this.adyacencia = new Map();
-        this.nodos = new Set();
-      }
-      addNodo(id) {
-        this.nodos.add(id);
-        if (!this.adyacencia.has(id)) this.adyacencia.set(id, []);
-      }
-      addDependencia(origen, destino, tipo, grado, fuente = null, evidencia = null) {
-        this.addNodo(origen);
-        this.addNodo(destino);
-        this.adyacencia.get(origen).push({ origen, destino, tipo, grado, fuente, evidencia });
-      }
-      getDirectas(id) {
-        return (this.adyacencia.get(id) || []).slice();
-      }
-      getDependientes(id) {
-        const result = [];
-        for (const [origen, aristas] of this.adyacencia) {
-          for (const a of aristas) {
-            if (a.destino === id) result.push({ ...a, origen });
-          }
-        }
-        return result;
-      }
-      getTransitivas(id) {
-        const visitados = new Set();
-        const cola = [id];
-        while (cola.length > 0) {
-          const actual = cola.shift();
-          for (const a of this.adyacencia.get(actual) || []) {
-            if (!visitados.has(a.destino)) {
-              visitados.add(a.destino);
-              cola.push(a.destino);
-            }
-          }
-        }
-        return visitados;
-      }
-
-      detectarCiclos() {
-        const ciclos = [];
-        const visitado = new Set();
-        const pila = [];
-        const dfs = (nodo, camino) => {
-          if (camino.includes(nodo)) {
-            const idx = camino.indexOf(nodo);
-            ciclos.push(camino.slice(idx));
-            return;
-          }
-          if (visitado.has(nodo)) return;
-          visitado.add(nodo);
-          camino.push(nodo);
-          for (const a of this.adyacencia.get(nodo) || []) {
-            dfs(a.destino, camino);
-          }
-          camino.pop();
-        };
-        for (const nodo of this.nodos) {
-          if (!visitado.has(nodo)) dfs(nodo, []);
-        }
-        return ciclos;
-      }
-
-      ordenTopologico() {
-        const gradoEntrada = new Map();
-        for (const nodo of this.nodos) gradoEntrada.set(nodo, 0);
-        for (const [origen, aristas] of this.adyacencia) {
-          for (const a of aristas) {
-            gradoEntrada.set(a.destino, (gradoEntrada.get(a.destino) || 0) + 1);
-          }
-        }
-        const cola = [...this.nodos].filter(n => gradoEntrada.get(n) === 0);
-        const orden = [];
-        while (cola.length > 0) {
-          const n = cola.shift();
-          orden.push(n);
-          for (const a of this.adyacencia.get(n) || []) {
-            const g = gradoEntrada.get(a.destino) - 1;
-            gradoEntrada.set(a.destino, g);
-            if (g === 0) cola.push(a.destino);
-          }
-        }
-        return orden.length === this.nodos.size ? orden : null;
-      }
-
-      getAislados() {
-        const conRelacionesSalientes = new Set();
-        const conRelacionesEntrantes = new Set();
-        for (const [origen, aristas] of this.adyacencia) {
-          if (aristas.length > 0) conRelacionesSalientes.add(origen);
-          for (const a of aristas) conRelacionesEntrantes.add(a.destino);
-        }
-        const conRelaciones = new Set([...conRelacionesSalientes, ...conRelacionesEntrantes]);
-        return [...this.nodos].filter(n => !conRelaciones.has(n));
-      }
-    }
-
-    function crearGrafo() {
-      return new GrafoDependencias();
-    }
-
+    import {TIPO_DEPENDENCIA,crearGrafo} from '../../lib/dependencies.js';
     const datos = JSON.parse(document.getElementById('dependencias-datos').textContent || '{}');
 
     const gradoLabel = { confirmada: 'Confirmada', declarada: 'Declarada', inferida: 'Inferida' };
@@ -463,6 +355,10 @@ const datosJSON = JSON.stringify(datos).replace(/</g, '\\u003c');
               .join('\n')
           : '  (ninguno)';
 
+      const panel=document.getElementById('dependencyVisual');panel.replaceChildren();
+      const column=(label,edges,key)=>{const div=document.createElement('div'),h=document.createElement('h3');h.textContent=label;div.append(h);for(const edge of edges){const b=document.createElement('button');b.type='button';b.className='btn-ghost';b.textContent=etiqueta(edge[key])+' · '+gradoLabel[edge.grado];b.addEventListener('click',()=>{selector.value=edge[key];mostrar(edge[key])});div.append(b)}if(!edges.length){const p=document.createElement('p');p.textContent='Ninguno';div.append(p)}return div};
+      const focus=document.createElement('div');focus.className='lab-graph-focus';focus.textContent=etiqueta(id);
+      panel.append(column('Usado por →',dependientes,'origen'),focus,column('→ Depende de',directas,'destino'));
       const transitivas = grafo.getTransitivas(id);
       document.getElementById('resTransitivas').textContent =
         transitivas.size > 0 ? [...transitivas].map((t) => `  → ${etiqueta(t)}`).join('\n') : '  (ninguna)';
@@ -483,7 +379,7 @@ const datosJSON = JSON.stringify(datos).replace(/</g, '\\u003c');
     const selector = document.getElementById('recursoSel');
     selector?.addEventListener('change', (e) => {
       const valor = e.target.value;
-      if (valor) mostrar(valor);
+      if (valor) mostrar(valor);else document.getElementById('dependencyVisual').replaceChildren();
     });
     document.getElementById('btnRefrescar')?.addEventListener('click', () => {
       if (selector?.value) mostrar(selector.value);

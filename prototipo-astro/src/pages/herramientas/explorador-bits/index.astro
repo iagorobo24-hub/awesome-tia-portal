@@ -135,7 +135,7 @@ import {
 
     function leerNumerico(id) {
       const s = leerTexto(id);
-      if (s === '') return null;
+      if (s === '' || s.length>100) return null;
       const v = parseFloat(s);
       if (!isFinite(v)) return null;
       return v;
@@ -151,8 +151,7 @@ import {
       if (/^0x[0-9A-Fa-f]+$/i.test(s)) return BigInt('0x' + s.slice(2));
       if (/^0b[01]+$/i.test(s)) return BigInt('0b' + s.slice(2));
       if (/^[01]+2$/i.test(s)) return BigInt('0b' + s.slice(0, -1));
-      const d = Number(s);
-      if (isFinite(d)) return BigInt(Math.trunc(d));
+      if (/^[+-]?\d+$/.test(s) && s.length<=100) return BigInt(s);
       return null;
     }
 
@@ -174,27 +173,20 @@ import {
         const div = document.createElement('button');
         div.type = 'button';
         div.className = 'bit';
-        div.textContent = bitVal;
+        div.textContent = String(bitVal);
+        div.setAttribute('aria-label',`Bit ${bitIndex}`);
+        const index=document.createElement('small');index.className='bit-index';index.textContent=String(bitIndex);div.prepend(index);
         div.dataset.index = bitIndex;
-        div.style.background = bitVal === 1 ? '#40d5c4' : '#2a3b4f';
-        div.style.color = bitVal === 1 ? '#0b1420' : '#9fb3c8';
+        div.dataset.bitValue=String(bitVal);
         div.title = `Bit ${bitIndex}`;
         div.setAttribute('aria-pressed', bitVal === 1 ? 'true' : 'false');
         div.addEventListener('click', () => {
           const r = toggleBit(valor, bitIndex, bits);
           if (r.valido) {
             valorActual = r.valor;
+            document.getElementById('valorPalabra').value=formatearHex(valorActual);
             actualizarDesdeValor();
-          }
-        });
-        div.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            const r = toggleBit(valor, bitIndex, bits);
-            if (r.valido) {
-              valorActual = r.valor;
-              actualizarDesdeValor();
-            }
+            cont.querySelector(`[data-index="${bitIndex}"]`)?.focus();
           }
         });
         cont.appendChild(div);
@@ -225,6 +217,7 @@ import {
       }
       const mascara = mascaraPara(bits);
       valorActual = v & mascara;
+      const alert=document.getElementById('alertaBits');alert.style.display=v!==valorActual?'block':'none';if(v!==valorActual)alert.textContent='Patrón fuera del ancho elegido: se muestran los bits inferiores, no el valor original.';
       actualizarDesdeValor();
     }
 
@@ -252,7 +245,7 @@ import {
         errorMsg.textContent = 'Operando A no válido.';
         return;
       }
-      if (tipo !== 'NOT' && b === null) {
+      if (['AND','OR','XOR'].includes(tipo) && b === null) {
         resEl.textContent = '—';
         binEl.textContent = '—';
         estEl.textContent = '—';
@@ -270,11 +263,11 @@ import {
           case 'XOR': r = opXor(a, b, bits); break;
           case 'NOT': r = opNot(a, bits); break;
           case 'SHL': {
-            const desp = parseInt(leerTexto('opDesplazamiento'), 10);
+            const desp = leerTexto('opDesplazamiento')===''?NaN:Number(leerTexto('opDesplazamiento'));
             r = opShl(a, desp, bits); break;
           }
           case 'SHR': {
-            const desp = parseInt(leerTexto('opDesplazamiento'), 10);
+            const desp = leerTexto('opDesplazamiento')===''?NaN:Number(leerTexto('opDesplazamiento'));
             r = opShr(a, desp, bits); break;
           }
         }

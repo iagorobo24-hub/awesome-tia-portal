@@ -1,115 +1,35 @@
 ---
-import Icon from '../../components/Icon.astro';
-// WEB17.1 — Centro de herramientas, organizado por familias.
-// Cada herramienta indica finalidad, entradas, resultados, fórmula/algoritmo,
-// ejemplo, restricciones, relación con recursos existentes y estado de validación.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortalCard from '../../components/PortalCard.astro';
+import Icon from '../../components/Icon.astro';
+const groups=[
+ {title:'Simulación didáctica',subtitle:'Explora el comportamiento paso a paso, sin conectarte a un PLC.',tools:[
+ ['Temporizadores IEC','Cronogramas de TON, TOF y TP con PT configurable.','/herramientas/simulador-temporizadores/','clock'],
+ ['Histéresis','Umbrales, estado retenido y series analógicas.','/herramientas/simulador-histeresis/','chart'],
+ ['Máquina de estados','Diseño, diagnóstico de transiciones y ejecución por eventos.','/herramientas/maquina-estados/','cycle']]},
+ {title:'Cálculos y representación',subtitle:'Modelos numéricos reutilizados del portal.',tools:[
+ ['Escalado analógico','Cálculo directo e inverso con curva y cuantización.','/herramientas/calculadora-analogica/','chart'],
+ ['Conversor numérico','Binario, hexadecimal, decimal y complemento a dos.','/herramientas/conversor-numerico/','bits'],
+ ['Comparador de tipos','Límites y representaciones de nueve tipos enteros.','/herramientas/comparar-tipos/','list'],
+ ['Explorador de bits','Edición de bits y operaciones lógicas.','/herramientas/explorador-bits/','bits'],
+ ['Calculadora TIME','Unidades y literales temporales.','/herramientas/calculadora-tiempos/','clock'],
+ ['Direccionamiento','Análisis de direcciones e intersecciones.','/herramientas/direccionamiento/','network'],
+ ['Mapa de memoria','Ocupación única, solapamientos y ventanas de bits.','/herramientas/mapa-memoria/','grid']]},
+ {title:'Diseño y documentación',subtitle:'Prepara borradores y exporta datos para revisión.',tools:[
+ ['Tabla de variables y señales','Editor E/S, grupos, filtros, importación local y exportación.','/herramientas/tabla-variables/','list'],
+ ['Generador UDT','Estructuras, vista previa y borradores JSON/SCL.','/herramientas/generador-udt/','tools'],
+ ['Asistente de alarmas','Organiza condiciones, prioridad y reconocimiento.','/herramientas/asistente-alarmas/','alert'],
+ ['Generador de llamadas','Parámetros y llamadas de interfaces documentadas.','/herramientas/generador-llamadas/','code'],
+ ['Explorador de dependencias','Relaciones y navegación por el grafo.','/dependencias/','network'],
+ ['Snippets SCL','Patrones y ejemplos con alcance explícito.','/herramientas/snippets/','code']]},
+ {title:'Recursos de soporte',subtitle:'Referencias del repositorio, no simuladores.',tools:[
+ ['Importar un UDT','Tutorial de importación mediante Openness.','/tutoriales/importar-udt/','book'],
+ ['Centro de validación','Evidencias históricas y límites acreditados.','/validacion/','check'],
+ ['Centro de descargas','Artefactos publicados y hashes.','/descargas/','download']]}
+];
 ---
-<BaseLayout
-  title="Centro de Herramientas — Awesome TIA Portal"
-  description="Utilidades de ingeniería para TIA Portal V20: calculadoras, conversores, explorador de bits, asistente de direccionamiento y generadores de ingeniería."
-  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Herramientas', path: '/herramientas/' }]}
->
-  <div class="sl-page">
-    <header class="section-header">
-      <h1>Centro de Herramientas</h1>
-      <p>Utilidades de ingeniería para trabajar con Siemens TIA Portal V20, organizadas por familia de uso. Cada herramienta indica finalidad, entradas, resultados, algoritmo y restricciones.</p>
-    </header>
-
-    <section>
-      <h2>Herramientas por familia</h2>
-      <div class="category-grid">
-        <div class="category-card">
-          <h3><Icon name="chart" size={20}/> Cálculos analógicos</h3>
-          <p>Escalado de valor analógico crudo a unidades de ingeniería, basado en el algoritmo real de FC_Escalado.</p>
-          <div class="cat-meta"><span>Cálculo</span><span>UDT</span></div>
-          <a href="/herramientas/calculadora-analogica/" class="category-card-link">Abrir calculadora ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="bits" size={20}/> Conversiones numéricas</h3>
-          <p>Conversión entre decimal, binario y hexadecimal para BYTE, WORD, DWORD, SINT, INT, DINT, con complemento a dos y límites.</p>
-          <div class="cat-meta"><span>Conversión</span><span>PLC</span></div>
-          <a href="/herramientas/conversor-numerico/" class="category-card-link">Abrir conversor ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="bits" size={20}/> Explorador de bits</h3>
-          <p>Visualice y edite bits, bytes, words y double words con máscaras binarias y operaciones AND/OR/XOR/NOT y desplazamientos.</p>
-          <div class="cat-meta"><span>Bits</span><span>PLC</span></div>
-          <a href="/herramientas/explorador-bits/" class="category-card-link">Abrir explorador ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="clock" size={20}/> Calculadora de tiempos</h3>
-          <p>Conversión entre ms, s, min, h, días y generación de literales TIME de TIA Portal (TON, TOF, TP).</p>
-          <div class="cat-meta"><span>Tiempo</span><span>Temporizadores</span></div>
-          <a href="/herramientas/calculadora-tiempos/" class="category-card-link">Abrir calculadora ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="network" size={20}/> Asistente de direccionamiento</h3>
-          <p>Interprete y genere direcciones de entradas, salidas, marcas, bits, bytes, words y double words; detecte solapamientos.</p>
-          <div class="cat-meta"><span>Dirección</span><span>TIA</span></div>
-          <a href="/herramientas/direccionamiento/" class="category-card-link">Abrir asistente ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="download" size={20}/> Importador UDT</h3>
-          <p>Importa un .xml de tipo de datos PLC (SimaticML) en un proyecto TIA Portal V20 mediante la API de Openness.</p>
-          <div class="cat-meta"><span>UDT</span><span>Openness</span></div>
-          <a href="/tutoriales/importar-udt/" class="category-card-link">Ver tutorial de importación ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="tools" size={20}/> Generador UDT</h3>
-          <p>Define estructuras de tipo de datos de usuario (UDT) con campos, tipos, comentarios y valores iniciales. Genera especificación estructurada y fuente textual.</p>
-          <div class="cat-meta"><span>UDT</span><span>Generador</span></div>
-          <a href="/herramientas/generador-udt/" class="category-card-link">Abrir generador UDT ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="list" size={20}/> Tabla de variables</h3>
-          <p>Edita filas con nombre, tipo, dirección, comentario y grupo. Valida duplicados y solapamientos. Exporta a CSV.</p>
-          <div class="cat-meta"><span>Variables</span><span>CSV</span></div>
-          <a href="/herramientas/tabla-variables/" class="category-card-link">Abrir tabla de variables ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="cycle" size={20}/> Máquina de estados</h3>
-          <p>Define estados, transiciones y estado inicial. Detecta destinos ausentes, estados no alcanzables e identificadores duplicados.</p>
-          <div class="cat-meta"><span>Estados</span><span>Transiciones</span></div>
-          <a href="/herramientas/maquina-estados/" class="category-card-link">Abrir generador ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="alert" size={20}/> Asistente de alarmas</h3>
-          <p>Definición documental de alarmas: identificador, nombre, condición, descripción, prioridad, reconocimiento y comentarios. Relacionado con FB_AlarmLatch y HMI.</p>
-          <div class="cat-meta"><span>Alarmas</span><span>HMI</span></div>
-          <a href="/herramientas/asistente-alarmas/" class="category-card-link">Abrir asistente ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="code" size={20}/> Snippets SCL</h3>
-          <p>Fragmentos de código SCL reutilizables para bloques de función y organización en TIA Portal.</p>
-          <div class="cat-meta"><span>SCL</span><span>V20</span></div>
-          <a href="/herramientas/snippets/" class="category-card-link">Ver snippets ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="check" size={20}/> Centro de validación</h3>
-          <p>Evidencias de compilación, importación y ejecución en PLCSIM para cada recurso verificado del portal.</p>
-          <div class="cat-meta"><span>Validación</span><span>Evidencias</span></div>
-          <a href="/validacion/" class="category-card-link">Abrir validación ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="download" size={20}/> Centro de descargas</h3>
-          <p>Catálogo de todos los archivos descargables autorizados (XML, SCL, evidencias, capturas) con hash SHA-256. Buscador, filtros, copia de hash y selección de recursos.</p>
-          <div class="cat-meta"><span>Descargas</span><span>Artefactos</span></div>
-          <a href="/descargas/" class="category-card-link">Abrir centro ↗</a>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="network" size={20}/> Explorador de dependencias</h3>
-          <p>Relaciones documentadas entre recursos. Grafo navegable, dependencias directas y transitivas, detección de ciclos y orden topológico.</p>
-          <div class="cat-meta"><span>Dependencias</span><span>Grafo</span></div>
-          <a href="/dependencias/" class="category-card-link">Abrir explorador ↗</a>
-        </div>
-        <div class="category-card"><h3><Icon name="code" size={20}/> Generador de llamadas</h3><p>Prepara llamadas a interfaces SCL documentadas, con sus parámetros y avisos.</p><div class="cat-meta"><span>SCL</span><span>Generador</span></div><a href="/herramientas/generador-llamadas/" class="category-card-link">Abrir generador ↗</a></div>
-      </div>
-    </section>
-
-    <div class="alert alert--info">
-      <b>Nota:</b> las herramientas aquí listadas son utilidades de soporte para el desarrollo con TIA Portal. Ninguna herramienta está certificada para uso productivo sin validación independiente en el entorno destino. Ningún resultado se presenta como validación industrial.
-    </div>
-  </div>
+<BaseLayout title="Laboratorio interactivo — Awesome TIA Portal" description="Simulaciones didácticas, calculadoras y editores de ingeniería para Siemens TIA Portal." breadcrumbs={[{label:'Herramientas',path:''}]}>
+ <div class="sl-page lab-page"><header class="portal-hero"><div><span class="eyebrow"><Icon name="tools"/> LABORATORIO DE INGENIERÍA</span><h1>Herramientas interactivas</h1><p class="lead">Experimenta con señales, tiempos, lógica y modelos de datos. El trabajo se realiza en el navegador; ninguna utilidad modifica un proyecto TIA.</p></div><div class="lab-metrics"><div><span>Accesos</span><strong>{groups.reduce((n,g)=>n+g.tools.length,0)}</strong></div><div><span>Familias</span><strong>{groups.length}</strong></div><div><span>Simulaciones</span><strong>3</strong></div></div></header>
+ {groups.map(g=><section class="home-section"><header class="home-section-head"><div><h2>{g.title}</h2><p>{g.subtitle}</p></div></header><div class="category-grid">{g.tools.map(([title,description,href,icon])=><PortalCard {title} {description} {href} {icon} kind="tool" meta="Abrir"/>)}</div></section>)}
+ <div class="alert alert--info">Resultados de soporte al diseño y aprendizaje. No equivalen a compilación, ejecución PLC ni validación industrial.</div></div>
 </BaseLayout>
-
