@@ -39,7 +39,7 @@ const {chromium}=require('playwright');const {startServer,server,BASE}=require('
    await page.setViewportSize({width,height:900});await page.evaluate(t=>localStorage.setItem('tia-portal-theme',t),theme);
    for(const slug of ['', 'simulador-temporizadores/','simulador-histeresis/','mapa-memoria/','comparar-tipos/','tabla-variables/','maquina-estados/']){
     await go(lab+slug);if(slug==='tabla-variables/')await page.locator('#varExample').click();if(slug==='maquina-estados/'){await page.locator('#stateExample').click();await page.locator('#stateStart').click()}
-    check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'No overflow '+slug+' '+width+' '+theme);
+    const overflow=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>document.documentElement.clientWidth+1&&!e.closest('.library-scroll,.tabla-scroll')).slice(0,12).map(e=>[e.tagName,e.id,e.className?.baseVal??e.className])}));check(overflow.scroll<=overflow.width+1,'No overflow '+slug+' '+width+' '+theme+' '+JSON.stringify(overflow));
     await page.screenshot({path:path.join(out,(slug.replace('/','')||'hub')+'-'+width+'-'+theme+'.png'),fullPage:true});
     if(width!==768){await page.addScriptTag({content:axe.source});const a=await page.evaluate(()=>axe.run());check(a.violations.length===0,'Axe '+slug+' '+width+' '+theme+' '+JSON.stringify(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))))}
    }
