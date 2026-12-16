@@ -405,3 +405,36 @@ los enlaces con !important. El primer ajuste no podía prevalecer sobre
 esa regla. Se acota la prioridad al enlace de cabecera de fila, igual que
 el patrón ya validado de library.css. Se mantienen los criterios axe y
 el recorrido completo, sin modificar pruebas ni otras superficies.
+
+### Cierre verificado WEB-FIN-09 (2026-12-16)
+
+- Candidato funcional inmutable: `11df9956aa457f0eaedf54f0caaf0faa396830f2`.
+- CI: 49739142896 (web), 49739142926 (recursos) y 49739142837
+  (Markdown), las tres exitosas. 155 comprobaciones específicas de IA,
+  incluidas 30 variantes de página/tamaño/tema sin infracciones axe.
+  También pasaron compilación, tipado, unitarias, multimedia, licencias,
+  HTML, descargas, navegador, experiencia (144), biblioteca (336),
+  laboratorio (161), academia (263) y compatibilidad histórica (368).
+- Contraste: la cascada global tenía prioridad !important. Se verificó
+  en Chromium con la hoja de estilos compilada y una celda de prueba:
+  claro 3,27:1 antes y 11,60:1 después, oscuro 9,79:1 después; resultado
+  estable a 320/768/1366 px. La CI completa confirma el comparador real.
+- Artefactos 16971568707 y 16971808151: CRC correcto, 311/311 archivos
+  dist comprobados SHA-256, manifiestos de compilación y recompilación
+  idénticos. SHA-256 ZIP candidato:
+  `b89f1936a9beffc3d258bea4e29bfd9b666b1457b13c566934a1945ffa2fc6d0`.
+- Revisión panorámica de las 30 capturas (5 rutas, 3 anchos, 2 temas)
+  del candidato integrado SEO, verificadas idénticas byte a byte a las
+  30 del candidato IA: sin defecto de disposición que bloquee el cierre.
+  El comparador se desplaza dentro de su región en móvil. Lighthouse
+  100/100 en las cuatro categorías de las tres rutas IA, CLS 0.
+  Global: 98–100 rendimiento, 100 accesibilidad y buenas prácticas.
+- Las cinco fichas se cotejaron con las fuentes documentales fijadas;
+  son datos históricos, no una nueva validación de los proveedores.
+  No hay conexión, ejecución industrial, servicios externos ni nuevas
+  dependencias. Se conservan seis avisos moderados de dependencias,
+  sin altos/críticos. La reproducción local del portal mediante servidor
+  HTTP estuvo bloqueada por la política del entorno; se usa la evidencia
+  Playwright de CI y la inspección directa del artefacto.
+- WEB-FIN-09 cerrado respecto al alcance web. Sin fusionar ni desplegar.
+  El defecto de sitemap se trata exclusivamente en WEB-FIN-10.
