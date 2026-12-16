@@ -36,7 +36,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <button class="btn-primary" id="btnGenerarUDT" style="margin-top:1rem;">Generar especificación UDT</button>
       </div>
 
-      <div id="camposContainer"></div>
+      <div id="camposContainer"></div><p id="udtStatus" role="status"></p><section id="udtPreview" hidden><h3>Estructura de campos</h3><div class="library-scroll" tabindex="0" role="region" aria-label="Previsualización UDT"><table class="catalog-table"><thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Inicialización propuesta</th><th scope="col">Comentario</th></tr></thead><tbody id="udtPreviewRows"></tbody></table></div></section>
 
       <div class="result-row" id="resultadoUDT" style="display:none;margin-top:1rem;">
         <div class="result-box">
@@ -52,7 +52,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       </div>
       <div class="actions" style="max-width:620px;">
         <button class="btn-ghost" id="btnCopiarUDTJson" style="display:none;">Copiar JSON</button>
-        <button class="btn-ghost" id="btnCopiarUDTText" style="display:none;">Copiar fuente textual</button>
+        <button class="btn-ghost" id="btnCopiarUDTText" style="display:none;">Copiar fuente textual</button><button type="button" class="btn-outline" id="udtDownload" disabled>Descargar borrador JSON</button>
       </div>
 
       <div class="alert alert--info" id="alertaUDT" style="display:none;margin-top:1rem;">
@@ -84,7 +84,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     </section>
   </div>
 
-  <script is:inline>
+  <script>
+    import {copiarTexto,anunciarCopia} from "../../../lib/clipboard.js";
+    import {descargarArchivo} from "../../../lib/export.js";
     let contadorCampos = 0;
     const campos = [];
 
@@ -94,7 +96,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       return e.value.trim();
     }
 
+    function invalidate(){document.getElementById('udtPreview').hidden=true;for(const id of ['resultadoUDT','resultadoUDTText','btnCopiarUDTJson','btnCopiarUDTText','alertaUDT'])document.getElementById(id).style.display='none';document.getElementById('udtDownload').disabled=true;}
     function agregarCampo() {
+      if(document.querySelectorAll('.campo-fila').length>=128){document.getElementById('udtStatus').textContent='Máximo 128 campos.';return;}invalidate();
       const id = 'campo_' + contadorCampos++;
       const div = document.createElement('div');
       div.className = 'campo-fila';
@@ -107,7 +111,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       const inputNombre = document.createElement('input');
       inputNombre.type = 'text';
       inputNombre.className = 'campo-nombre';
-      inputNombre.placeholder = 'Nombre';
+      inputNombre.placeholder = 'Nombre';inputNombre.setAttribute('aria-label','Nombre de campo');inputNombre.maxLength=100;
       inputNombre.style = 'flex:1;padding:0.5rem;';
       div.appendChild(inputNombre);
       const selectTipo = document.createElement('select');
@@ -124,24 +128,24 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       const inputValor = document.createElement('input');
       inputValor.type = 'text';
       inputValor.className = 'campo-valor';
-      inputValor.placeholder = 'Valor inicial';
+      inputValor.placeholder = 'Valor inicial';inputValor.setAttribute('aria-label','Valor inicial de campo');inputValor.maxLength=200;
       inputValor.style = 'flex:1;padding:0.5rem;';
       div.appendChild(inputValor);
       const inputComentario = document.createElement('input');
       inputComentario.type = 'text';
       inputComentario.className = 'campo-comentario';
-      inputComentario.placeholder = 'Comentario';
+      inputComentario.placeholder = 'Comentario';inputComentario.setAttribute('aria-label','Comentario de campo');inputComentario.maxLength=500;
       inputComentario.style = 'flex:1;padding:0.5rem;';
       div.appendChild(inputComentario);
       const btnElim = document.createElement('button');
       btnElim.type = 'button';
       btnElim.className = 'btn-ghost eliminar-campo';
-      btnElim.title = 'Eliminar campo';
+      btnElim.title = 'Eliminar campo';btnElim.setAttribute('aria-label','Eliminar campo');
       btnElim.textContent = '\u00D7';
       div.appendChild(btnElim);
 
       div.querySelector('.eliminar-campo').addEventListener('click', () => {
-        div.remove();
+        div.remove();invalidate();
         const idx = campos.findIndex(c => c.id === id);
         if (idx !== -1) campos.splice(idx, 1);
       });
@@ -150,6 +154,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     }
 
     function generarUDT() {
+      invalidate();
       const nombre = leerTexto('udtNombre');
       const comentario = leerTexto('udtComentario');
       const resJson = document.getElementById('resUDTJson');
@@ -182,6 +187,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       }
 
       if(listaCampos.some(c=>!/^[A-Za-z_][A-Za-z0-9_]*$/.test(c.nombre)) || new Set(listaCampos.map(c=>c.nombre.toLowerCase())).size!==listaCampos.length){alert('Nombres de campos invalidos o duplicados.');return;}
+      if(listaCampos.some(c=>/[\r\n]/.test(c.valor)||/[;]|\/\/|\/\*/.test(c.valor)||/[\r\n]/.test(c.comentario))){document.getElementById('udtStatus').textContent='La inicialización debe ser un literal de una sola línea, sin delimitadores de instrucciones ni comentarios.';return;}
+      const preview=document.getElementById('udtPreviewRows');preview.replaceChildren();for(const c of listaCampos){const tr=document.createElement('tr');for(const v of [c.nombre,c.tipo,c.valor||'No declarada',c.comentario||'—']){const td=document.createElement('td');td.textContent=v;tr.append(td)}preview.append(tr)}document.getElementById('udtPreview').hidden=false;document.getElementById('udtDownload').disabled=false;document.getElementById('udtStatus').textContent='Borrador generado: los literales y la compatibilidad TIA requieren revisión.';
       const udt = {
         nombre,
         comentario,
@@ -216,18 +223,16 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       const cc = document.getElementById('camposContainer');
       while (cc.firstChild) cc.removeChild(cc.firstChild);
       campos.length = 0;
-      contadorCampos = 0;
+      contadorCampos = 0;invalidate();
     }
 
     document.getElementById('btnAgregarCampo').addEventListener('click', agregarCampo);
     document.getElementById('btnLimpiarCampos').addEventListener('click', limpiarCampos);
     document.getElementById('btnGenerarUDT').addEventListener('click', generarUDT);
-    document.getElementById('btnCopiarUDTJson').addEventListener('click', () => {
-      navigator.clipboard.writeText(document.getElementById('resUDTJson').textContent);
-    });
-    document.getElementById('btnCopiarUDTText').addEventListener('click', () => {
-      navigator.clipboard.writeText(document.getElementById('resUDTText').textContent);
-    });
+    document.getElementById('btnCopiarUDTJson').addEventListener('click', async () => {anunciarCopia(document.getElementById('udtStatus'),await copiarTexto(document.getElementById('resUDTJson').textContent),'JSON')});
+    document.getElementById('btnCopiarUDTText').addEventListener('click', async () => {anunciarCopia(document.getElementById('udtStatus'),await copiarTexto(document.getElementById('resUDTText').textContent),'Fuente textual')});
+    document.getElementById('udtDownload').addEventListener('click',()=>descargarArchivo(document.getElementById('resUDTJson').textContent,'udt-borrador.json','application/json'));
+    document.getElementById('camposContainer').addEventListener('input',invalidate);document.getElementById('udtNombre').addEventListener('input',invalidate);document.getElementById('udtComentario').addEventListener('input',invalidate);
 
     // Agregar un campo inicial
     agregarCampo();

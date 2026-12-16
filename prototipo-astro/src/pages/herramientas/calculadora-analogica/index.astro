@@ -27,7 +27,7 @@ import {
     <header class="section-header">
       <h1>Calculadora de Escalado Analógico</h1>
       <p>Convierte un valor analógico crudo a unidades de ingeniería utilizando el algoritmo real de <code>FC_Escalado</code> para Siemens TIA Portal V20.</p>
-    </header>
+    <p class="lab-related"><a class="btn-outline" href="/herramientas/simulador-histeresis/">Simular histéresis</a></p></header>
 
     <section class="tool-card">
       <h2>Calculadora</h2>
@@ -111,7 +111,7 @@ import {
     </section>
 
     <section class="tool-card">
-      <h2>Gráfica de la escala</h2>
+      <h2>Gráfica de la escala</h2><div class="lab-fields"><label>Explorar valor crudo dentro del rango<input type="range" id="rawSlider" min="0" max="27648" value="0" step="1"/></label></div><p id="rawSliderInfo" aria-live="polite"></p>
       <p>Representación de la función de escalado. El punto rojo indica la posición del valor crudo actual.</p>
       <svg id="graficaEscala" class="escala-svg" viewBox="0 0 560 240" role="img" aria-label="Gráfica de escalado"></svg>
     </section>
@@ -286,7 +286,8 @@ import {
         return;
       }
       resEl.textContent = formatear(r.valor);
-      metaEl.textContent = `Crudo equivalente a ${objetivo} ${leerTexto('unidad') || 'u.d.'}.`;
+      const alcanzado=escalar(r.valor,rawMin,rawMax,escalaMin,escalaMax).valor;
+      metaEl.textContent = `Crudo exacto: ${r.metadatos.valorExacto.toPrecision(10)} · INT redondeado: ${r.valor} · Valor alcanzable: ${alcanzado?.toPrecision(8)} · Error respecto al objetivo: ${(alcanzado-objetivo).toPrecision(6)} ${leerTexto('unidad') || 'u.d.'}.`+(r.metadatos.esEntero?'':' Cuantización necesaria.')+(r.valor<Math.min(rawMin,rawMax)||r.valor>Math.max(rawMin,rawMax)?' Fuera del rango configurado.':'');
     }
 
     function actualizarSCL(raw, rawMin, rawMax, escalaMin, escalaMax) {
@@ -317,7 +318,12 @@ import {
 
     function actualizarGrafica(raw, rawMin, rawMax, escalaMin, escalaMax, valorActual) {
       const svg = document.getElementById('graficaEscala');
-      const w = 560, h = 240, mx = 50, my = 40;
+      svg.replaceChildren();
+      const slider=document.getElementById('rawSlider'),info=document.getElementById('rawSliderInfo');
+      const valid=[rawMin,rawMax].every(v=>Number.isInteger(v)&&v>=-32768&&v<=32767)&&rawMin!==rawMax;
+      slider.disabled=!valid;if(valid){slider.min=String(Math.min(rawMin,rawMax));slider.max=String(Math.max(rawMin,rawMax));slider.value=String(Math.max(Number(slider.min),Math.min(Number(slider.max),raw??0)))}
+      info.textContent=valid?'Rango del deslizador: '+slider.min+' … '+slider.max+(raw<Number(slider.min)||raw>Number(slider.max)?' · El crudo actual está fuera del rango.':''):'Define un rango INT no degenerado.';
+      const w = 560, h = 240, mx = 85, my = 40;
       const gxW = w - mx - 30, gxH = h - my - 30;
 
       if (raw === null || rawMin === null || rawMax === null || escalaMin === null || escalaMax === null || rawMax === rawMin) {
@@ -326,7 +332,7 @@ import {
         txt.setAttribute('x', '280');
         txt.setAttribute('y', '120');
         txt.setAttribute('font-size', '14');
-        txt.setAttribute('fill', '#9fb3c8');
+        txt.setAttribute('fill', 'var(--sl-color-light)');
         txt.setAttribute('text-anchor', 'middle');
         txt.textContent = 'Gráfica no disponible (rango degenerado o datos inválidos)';
         svg.appendChild(txt);
@@ -335,8 +341,8 @@ import {
 
       const puntos = generarPuntosGrafica(raw, rawMin, rawMax, escalaMin, escalaMax);
       const { rango } = puntos;
-      const xMin = rango.xMin, xMax = rango.xMax;
-      const yMin = rango.yMin, yMax = rango.yMax;
+      const xMin = Math.min(rango.xMin,raw), xMax = Math.max(rango.xMax,raw);
+      const yMin = Math.min(rango.yMin,valorActual), yMax = Math.max(rango.yMax,valorActual);
 
       // Mapear coordenadas de datos a coordenadas SVG
       const mxData = Math.min(rawMin, rawMax);
@@ -358,6 +364,7 @@ import {
       // Pero en SVG, Y crece hacia abajo, así que invertimos visualmente.
       // Usamos generarPuntosGrafica que da los puntos en coordenadas de datos.
       const { linea, puntoActual } = puntos;
+      if(![xMin,xMax,yMin,yMax].every(Number.isFinite))return;
 
       // Mapear puntos de datos a SVG
       const mapearX = (x) => xa1 + ((x - xMin) / (xMax - xMin)) * (xa2 - xa1);
@@ -372,7 +379,7 @@ import {
       ejex.setAttribute('y1', String(h - my));
       ejex.setAttribute('x2', String(w - 30));
       ejex.setAttribute('y2', String(h - my));
-      ejex.setAttribute('stroke', '#569cf5');
+      ejex.setAttribute('stroke', 'var(--sl-color-actions)');
       ejex.setAttribute('stroke-width', '2');
       svg.appendChild(ejex);
       const ejey = document.createElementNS('http://www.w3.org/2000/svg', 'line');
@@ -380,7 +387,7 @@ import {
       ejey.setAttribute('y1', String(my));
       ejey.setAttribute('x2', String(mx));
       ejey.setAttribute('y2', String(h - my));
-      ejey.setAttribute('stroke', '#569cf5');
+      ejey.setAttribute('stroke', 'var(--sl-color-actions)');
       ejey.setAttribute('stroke-width', '2');
       svg.appendChild(ejey);
       // Etiquetas ejes
@@ -388,7 +395,7 @@ import {
       txtXMin.setAttribute('x', String(mx - 8));
       txtXMin.setAttribute('y', String(h - my + 20));
       txtXMin.setAttribute('font-size', '11');
-      txtXMin.setAttribute('fill', '#9fb3c8');
+      txtXMin.setAttribute('fill', 'var(--sl-color-light)');
       txtXMin.setAttribute('text-anchor', 'end');
       txtXMin.textContent = String(xMin);
       svg.appendChild(txtXMin);
@@ -396,7 +403,7 @@ import {
       txtXMax.setAttribute('x', String(w - 30));
       txtXMax.setAttribute('y', String(h - my + 20));
       txtXMax.setAttribute('font-size', '11');
-      txtXMax.setAttribute('fill', '#9fb3c8');
+      txtXMax.setAttribute('fill', 'var(--sl-color-light)');
       txtXMax.setAttribute('text-anchor', 'end');
       txtXMax.textContent = String(xMax);
       svg.appendChild(txtXMax);
@@ -404,7 +411,7 @@ import {
       txtYMax.setAttribute('x', String(mx - 30));
       txtYMax.setAttribute('y', String(my + 4));
       txtYMax.setAttribute('font-size', '11');
-      txtYMax.setAttribute('fill', '#9fb3c8');
+      txtYMax.setAttribute('fill', 'var(--sl-color-light)');
       txtYMax.setAttribute('text-anchor', 'end');
       txtYMax.textContent = String(yMax);
       svg.appendChild(txtYMax);
@@ -412,7 +419,7 @@ import {
       txtYMin.setAttribute('x', String(mx - 30));
       txtYMin.setAttribute('y', String(h - my + 4));
       txtYMin.setAttribute('font-size', '11');
-      txtYMin.setAttribute('fill', '#9fb3c8');
+      txtYMin.setAttribute('fill', 'var(--sl-color-light)');
       txtYMin.setAttribute('text-anchor', 'end');
       txtYMin.textContent = String(yMin);
       svg.appendChild(txtYMin);
@@ -422,9 +429,9 @@ import {
       lineaSVG.setAttribute('y1', String(p1.y));
       lineaSVG.setAttribute('x2', String(p2.x));
       lineaSVG.setAttribute('y2', String(p2.y));
-      lineaSVG.setAttribute('stroke', '#40d5c4');
+      lineaSVG.setAttribute('stroke', 'var(--sl-color-accent)');
       lineaSVG.setAttribute('stroke-width', '2.5');
-      lineaSVG.setAttribute('opacity', '0.35');
+      lineaSVG.setAttribute('opacity', '1');
       svg.appendChild(lineaSVG);
       // Punto actual
       if (puntoActual) {
@@ -434,7 +441,7 @@ import {
         circ.setAttribute('cx', String(px));
         circ.setAttribute('cy', String(py));
         circ.setAttribute('r', '6');
-        circ.setAttribute('fill', '#f59e0b');
+        circ.setAttribute('fill', 'var(--sl-color-state-documented)');
         circ.setAttribute('stroke', '#b45309');
         circ.setAttribute('stroke-width', '2');
         svg.appendChild(circ);
@@ -442,7 +449,7 @@ import {
         txtP.setAttribute('x', String(px));
         txtP.setAttribute('y', String(py - 10));
         txtP.setAttribute('font-size', '11');
-        txtP.setAttribute('fill', '#f59e0b');
+        txtP.setAttribute('fill', 'var(--sl-color-state-documented)');
         txtP.setAttribute('text-anchor', 'middle');
         txtP.textContent = formatear(puntoActual.y);
         svg.appendChild(txtP);
@@ -451,6 +458,7 @@ import {
 
     // Inicializar
     actualizar();
+    document.getElementById('rawSlider').addEventListener('input',e=>{setVal('raw',e.currentTarget.value);actualizar()});
     document.getElementById('calcular').addEventListener('click', actualizar);
     document.getElementById('restablecer').addEventListener('click', () => {
       setVal('raw', '0');

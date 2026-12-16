@@ -18,7 +18,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     </header>
 
     <section class="tool-card">
-      <h2>Definición de alarma</h2>
+      <h2>Definición de alarma</h2><p id="alarmSummary" role="status">0 alarmas</p><div class="lab-fields"><label>Filtrar por nombre, prioridad o condición<input type="search" id="alarmFilter"/></label></div><button id="alarmCancel" class="btn-ghost" type="button" hidden>Cancelar edición</button>
       <div class="form-grid" style="max-width:620px;">
         <div class="field" style="flex:1;">
           <label for="almId">Identificador</label>
@@ -97,6 +97,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
   <script is:inline>
     const alarmas = [];
+    let editing=-1;
+    function cancelEdit(){editing=-1;document.getElementById('alarmCancel').hidden=true;document.getElementById('btnAgregarAlarma').textContent='Agregar alarma';}
+    document.getElementById('alarmCancel').addEventListener('click',cancelEdit);
+    document.getElementById('alarmFilter').addEventListener('input',renderAlarmas);
 
     function leerTexto(id) {
       const e = document.getElementById(id);
@@ -119,7 +123,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     function renderAlarmas() {
       const tbody = document.getElementById('tbodyAlarmas');
       while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
-      alarmas.forEach((a, idx) => {
+      let visible=0;const filter=leerTexto('alarmFilter').toLowerCase();
+      alarmas.forEach((a, idx) => {if(filter&&!Object.values(a).join(' ').toLowerCase().includes(filter))return;visible++;
         const tr = document.createElement('tr');
         tr.appendChild(crearCelda(a.id));
         tr.appendChild(crearCelda(a.nombre));
@@ -132,15 +137,15 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         btn.type = 'button';
         btn.className = 'btn-ghost eliminar-alarma';
         btn.dataset.idx = String(idx);
-        btn.textContent = '\u00D7';
-        tdBtn.appendChild(btn);
+        btn.textContent = 'Eliminar';btn.setAttribute('aria-label','Eliminar '+a.id);
+        const edit=document.createElement('button');edit.type='button';edit.className='btn-ghost';edit.textContent='Editar';edit.setAttribute('aria-label','Editar '+a.id);edit.addEventListener('click',()=>{editing=idx;for(const [id,key] of [['almId','id'],['almNombre','nombre'],['almCondicion','condicion'],['almPrioridad','prioridad'],['almReconocimiento','reconocimiento'],['almComentario','comentario']])setVal(id,a[key]);document.getElementById('alarmCancel').hidden=false;document.getElementById('btnAgregarAlarma').textContent='Guardar cambios';document.getElementById('almId').focus()});tdBtn.append(edit,btn);
         tr.appendChild(tdBtn);
         btn.addEventListener('click', () => {
-          alarmas.splice(idx, 1);
+          alarmas.splice(idx, 1);cancelEdit();
           renderAlarmas();
         });
         tbody.appendChild(tr);
-      });
+      });document.getElementById('alarmSummary').textContent=visible+' de '+alarmas.length+' alarmas · '+[...new Set(alarmas.map(a=>a.prioridad))].map(p=>p+': '+alarmas.filter(a=>a.prioridad===p).length).join(' · ');
     }
 
     function agregarAlarma() {
@@ -159,13 +164,13 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         return;
       }
 
-      if (alarmas.some(a => a.id === id)) {
+      if (alarmas.some((a,i) => i!==editing&&a.id.toLowerCase()===id.toLowerCase())) {
         alerta.style.display = 'block';
         errorMsg.textContent = `El identificador "${id}" ya existe.`;
         return;
       }
 
-      alarmas.push({ id, nombre, condicion, prioridad, reconocimiento, comentario });
+      if(alarmas.length>=128&&editing<0){alerta.style.display='block';errorMsg.textContent='Máximo 128 alarmas.';return;}const item={id,nombre,condicion,prioridad,reconocimiento,comentario};if(editing<0)alarmas.push(item);else alarmas[editing]=item;cancelEdit();
       alerta.style.display = 'none';
       setVal('almId', '');
       setVal('almNombre', '');
@@ -199,7 +204,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     }
 
     function limpiarAlarmas() {
-      alarmas.length = 0;
+      alarmas.length = 0;cancelEdit();
       renderAlarmas();
     }
 
