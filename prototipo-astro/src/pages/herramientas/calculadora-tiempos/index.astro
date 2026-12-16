@@ -173,9 +173,6 @@ import {
     // ---------- Lógica de tiempo (importada de src/lib/math/time.js) ----------
     // Las mismas funciones que prueban los tests unitarios se usan en producción.
     import {
-      aMilisegundos,
-      desdeMilisegundos,
-      estaDentroDeLimiteTIME,
       generarLiteralTIME,
       analizarLiteralTIME,
       convertirUnidades,
@@ -204,7 +201,6 @@ import {
     }
 
     function actualizarConversion() {
-      const vStr = leerTexto('valTiempo');
       const v = leerNumerico('valTiempo');
       const de = leerTexto('unidadOrigen');
       const a = leerTexto('unidadDestino');
@@ -273,7 +269,7 @@ import {
     document.getElementById('btnCopiarTiempo').addEventListener('click', () => copiarTexto('resTiempo'));
 
     document.getElementById('btnAnalizarLiteral').addEventListener('click', analizarLiteral);
-    document.getElementById('literalTime').addEventListener('keypress', (e) => { if (e.key === 'Enter') analizarLiteral(); });
+    document.querySelector<HTMLInputElement>('#literalTime').addEventListener('keydown', (e) => { if (e.key === 'Enter') analizarLiteral(); });
     document.getElementById('btnCopiarLiteral').addEventListener('click', () => copiarTexto('resLiteralNormalizado'));
 
     document.getElementById('btnCopiarLimite').addEventListener('click', () => copiarTexto('resLimiteMaxLiteral'));
@@ -317,7 +313,7 @@ import {
         const aUnidad = aStr.replace(/[\d.\s]/g, '');
         const r = convertirUnidades(vNum, deUnidad, aUnidad);
         resultado = r.resultado.toFixed(2) + ' ' + aStr;
-        estado = Math.abs(r.resultado - p.esp.replace(/[^\d.]/g, '')) < 0.01 ? 'OK' : 'FALLA';
+        estado = Math.abs(r.resultado - Number(p.esp.replace(/[^\d.]/g, ''))) < 0.01 ? 'OK' : 'FALLA';
       } else if (p.entrada.startsWith('T#')) {
         const r = analizarLiteralTIME(p.entrada);
         resultado = r.ms ? r.ms.toString() + ' ms' : 'Inválido';

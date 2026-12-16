@@ -38,7 +38,9 @@ export const TIME_MIN_MS = BigInt(-2147483648);
  * @property {string|null} error
  * @property {bigint|null} ms - Valor en milisegundos.
  * @property {string|null} literal - Literal TIME de Siemens (p. ej. T#5s).
- * @property {object|null} desglose - { valor, unidad } para literales simples.
+ * @property {{valor:number,unidad:string}[]|null} desglose - Componentes del literal.
+ * @property {number} [resultado] - Conversión numérica, cuando se solicita.
+ * @property {boolean} [dentroDeLimite] - Rango TIME, cuando se solicita.
  */
 
 /**
