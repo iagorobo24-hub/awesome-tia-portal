@@ -483,6 +483,7 @@ a.btn-outline {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 
+.category-card h2,
 .category-card h3 {
   margin: 0.15rem 0 0.35rem;
   font-size: 1.02rem;
