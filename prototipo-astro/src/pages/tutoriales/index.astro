@@ -1,104 +1,13 @@
 ---
-import Icon from '../../components/Icon.astro';
-// Centro de tutoriales (WEB15).
-// Catálogo explorable de tutoriales con plantilla universal, integración con
-// biblioteca, herramientas, centro de IA y centro de validación.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortalCard from '../../components/PortalCard.astro';
+const procedures=[
+ {title:'Importar un UDT',description:'Procedimiento documentado de importación y compilación V20 con entorno desechable.',href:'/tutoriales/importar-udt/',icon:'download',meta:'Evidencia histórica'},
+ {title:'Conexión a Openness V20',description:'Requisitos, permisos y comprobaciones previas; sin abrir conexiones desde la web.',href:'/tutoriales/conectar-openness/',icon:'link',meta:'Guía documental'},
+ {title:'Lectura de proyecto',description:'Plan de inventario de bloques, tipos e interfaces, sin operaciones de escritura.',href:'/tutoriales/lectura-proyecto/',icon:'book',meta:'Guía documental'},
+ {title:'Escritura con revisión',description:'Preparación de cambios, autorización de destino y criterios de aceptación.',href:'/tutoriales/escritura-controlada/',icon:'check',meta:'Guía documental'}
+];
 ---
-
-<BaseLayout
-  title="Centro de Tutoriales — Awesome TIA Portal"
-  description="Tutoriales paso a paso para TIA Portal V20: importación de UDT, conexión por Openness, compilación y simulación en PLCSIM."
-  breadcrumbs={[{ label: 'Inicio', path: '/' }, { label: 'Tutoriales', path: '/tutoriales/' }]}
->
-  <div class="sl-page">
-    <header class="section-header">
-      <h1>Centro de Tutoriales</h1>
-      <p>Guías paso a paso, con resultado acreditado y limitaciones explícitas. Cada tutorial diferencia un <b>procedimiento probado</b> de una <b>propuesta formativa pendiente de ejecución real</b>.</p>
-    </header>
-
-    <section class="tutorial-catalog">
-      <h2>Tutoriales disponibles</h2>
-      <div class="category-grid">
-        <a href="/tutoriales/importar-udt/" class="category-card" aria-label="Tutorial: Importar un UDT">
-          <span class="cat-icon"><Icon name="download"/></span>
-          <h3>Importar un UDT en TIA Portal V20</h3>
-          <p>Cómo importar un archivo .xml de tipo de datos (SimaticML) en un proyecto TIA Portal mediante la herramienta <code>tools/import-udt/</code> (API de Openness), compilar y verificar el resultado.</p>
-          <div class="cat-meta"><span>UDT</span><span>Openness</span><span>Verificado</span></div>
-        </a>
-
-        <div class="category-card" style="opacity:0.75;pointer-events:none;">
-          <span class="cat-icon"><Icon name="link"/></span>
-          <h3>Conexión a TIA Portal V20 por Openness</h3>
-          <p>Requisitos, permisos y procedimiento para conectar una herramienta externa a TIA Portal V20 mediante la API de Openness.</p>
-          <div class="cat-meta"><span>Openness</span><span>Nivel básico</span><span>Planificado</span></div>
-          <p class="text-muted" style="margin-top:var(--sl-space-1);font-size:0.8rem;">Pendiente de grabación real autorizada.</p>
-        </div>
-
-        <div class="category-card" style="opacity:0.75;pointer-events:none;">
-          <span class="cat-icon"><Icon name="book"/></span>
-          <h3>Lectura de datos del proyecto</h3>
-          <p>Cómo leer bloques, etiquetas y valores de un proyecto TIA Portal mediante Openness sin modificar nada.</p>
-          <div class="cat-meta"><span>Lectura</span><span>Openness</span><span>Planificado</span></div>
-          <p class="text-muted" style="margin-top:var(--sl-space-1);font-size:0.8rem;">Pendiente de grabación real autorizada.</p>
-        </div>
-
-        <div class="category-card" style="opacity:0.75;pointer-events:none;">
-          <span class="cat-icon"><Icon name="alert"/></span>
-          <h3>Escritura con validación humana</h3>
-          <p>Cómo escribir cambios en el proyecto TIA Portal con paso de revisión humana antes de aplicar.</p>
-          <div class="cat-meta"><span>Escritura</span><span>Validación</span><span>Planificado</span></div>
-          <p class="text-muted" style="margin-top:var(--sl-space-1);font-size:0.8rem;">Pendiente de grabación real autorizada.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="tutorial-template">
-      <h2>Estructura de cada tutorial</h2>
-      <p>Cada tutorial publicado sigue la plantilla universal de WEB15.3:</p>
-      <ul class="learning-list">
-        <li><strong>Título, objetivo y descripción.</strong></li>
-        <li><strong>Requisitos y entorno</strong> (versión de TIA Portal, CPU, permisos).</li>
-        <li><strong>Material audiovisual</strong> (vídeo, capturas, transcripción).</li>
-        <li><strong>Pasos numerados</strong> con comandos y comprobaciones.</li>
-        <li><strong>Resultado esperado y comprobaciones.</strong></li>
-        <li><strong>Problemas frecuentes y limitaciones.</strong></li>
-        <li><strong>Recursos relacionados y evidencias disponibles.</strong></li>
-      </ul>
-      <div class="alert alert--info">
-        <b>Nota de rigor:</b> ningún tutorial presenta resultados industriales simulados como reales. Hasta disponer de una grabación autorizada, se utiliza el material original correctamente identificado como provisional.
-      </div>
-    </section>
-
-    <section>
-      <h2>Integración con el portal</h2>
-      <div class="category-grid">
-        <a href="/biblioteca/" class="category-card">
-          <span class="cat-icon"><Icon name="book"/></span>
-          <h3>Biblioteca técnica</h3>
-          <p>Fichas de recursos (UDT, FB, FC, OB, HMI, plantillas) con código y evidencias.</p>
-          <div class="cat-meta"><span>Recursos</span></div>
-        </a>
-        <a href="/herramientas/" class="category-card">
-          <span class="cat-icon"><Icon name="tools"/></span>
-          <h3>Centro de herramientas</h3>
-          <p>Importador UDT y snippets SCL utilizados en los tutoriales.</p>
-          <div class="cat-meta"><span>Herramientas</span></div>
-        </a>
-        <a href="/validacion/" class="category-card">
-          <span class="cat-icon"><Icon name="check"/></span>
-          <h3>Centro de validación</h3>
-          <p>Evidencias, matriz de trazabilidad y metodología de validación.</p>
-          <div class="cat-meta"><span>Validación</span></div>
-        </a>
-        <a href="/ia/" class="category-card">
-          <span class="cat-icon"><Icon name="spark"/></span>
-          <h3>IA y automatización</h3>
-          <p>Arquitectura de integración, guía de conexión V20 y tutoriales de IA.</p>
-          <div class="cat-meta"><span>IA</span></div>
-        </a>
-      </div>
-    </section>
-  </div>
+<BaseLayout title="Centro de tutoriales — Awesome TIA Portal" description="Procedimientos de TIA Portal V20 con objetivos, requisitos, verificaciones y límites." breadcrumbs={[{label:'Tutoriales',path:''}]}>
+<div class="sl-page academy"><header class="section-header"><h1>Centro de tutoriales</h1><p>Procedimientos documentados y guías de preparación. Cada uno distingue los resultados acreditados de los pasos pendientes de ejecución nativa.</p></header><section id="procedimientos"><h2>Procedimientos disponibles</h2><div class="category-grid">{procedures.map(p=><PortalCard {...p}/>)}</div></section><section class="tool-card"><h2>Preparación y prácticas</h2><p>Si no dispones de TIA Portal, realiza las prácticas didácticas de la academia y consulta las demostraciones documentales.</p><div class="category-grid"><PortalCard title="Academia" description="Rutas, ejercicios y seguimiento local." href="/aprender/" icon="book"/><PortalCard title="Demostraciones" description="Vídeos, capturas y evidencia histórica." href="/demostraciones/" icon="play"/><PortalCard title="Laboratorio web" description="Cálculos y modelos sin conexión PLC." href="/herramientas/" icon="tools"/></div></section><p class="alert alert--info">Las nuevas grabaciones nativas y las pruebas de lectura/escritura específicas siguen pendientes de una sesión autorizada. No se requiere desactivar protecciones.</p></div>
 </BaseLayout>
-

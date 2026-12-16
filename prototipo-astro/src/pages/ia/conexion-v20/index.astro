@@ -18,8 +18,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <h2>Requisitos Previos</h2>
       <ul class="learning-list">
         <li><strong>TIA Portal V20</strong> instalado con la opción Openness habilitada.</li>
-        <li><strong>Cuenta de usuario</strong> con permisos de administración en el equipo donde corre TIA Portal.</li>
-        <li><strong>Conectividad de red</strong> entre la herramienta externa y el PC con TIA Portal.</li>
+        <li><strong>Cuenta de usuario autorizada</strong> con los permisos requeridos por Openness, incluido el grupo Siemens TIA Openness según el entorno documentado.</li>
+        <li><strong>API local</strong> en el equipo con TIA Portal; la comunicación de una integración remota sería una capa separada.</li>
         <li><strong>Proyecto TIA Portal</strong> abierto o accesible para la conexión Openness.</li>
       </ul>
     </section>
@@ -33,11 +33,11 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         </div>
         <div class="category-card">
           <h3><Icon name="check" size={20}/> Modelo de Seguridad</h3>
-          <p>Todas las conexiones requieren autenticación. No se aplican cambios automáticamente sin revisión humana.</p>
+          <p>Los permisos de Openness y la autorización del destino deben comprobarse. La revisión humana es una regla del flujo propuesto, no una garantía automática de la API.</p>
         </div>
         <div class="category-card">
           <h3><Icon name="alert" size={20}/> Limitaciones</h3>
-          <p>Openness no permite compilación ni descarga directa a PLC. Estas operaciones requieren pasos adicionales o integración con otras herramientas.</p>
+          <p>El importador del repositorio utiliza Openness para importar y compilar. No se presupone que cualquier herramienta pueda descargar a una CPU ni que esa operación esté autorizada.</p>
         </div>
       </div>
     </section>
@@ -46,11 +46,11 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <h2>Pasos de Conexión</h2>
       <ol class="learning-list">
         <li>Abrir el proyecto en TIA Portal V20.</li>
-        <li>Habilitar la opción Openness en la configuración del proyecto.</li>
-        <li>Configurar los permisos de red y firewall para permitir conexiones entrantes.</li>
-        <li>Conectar la herramienta externa mediante la API de Openness utilizando las credenciales configuradas.</li>
+        <li>Comprobar la instalación de Openness y su API V20.</li>
+        <li>Comprobar permisos de usuario y acceso a la instancia autorizada, sin abrir puertos ni cambiar protecciones por defecto.</li>
+        <li>Conectar la aplicación local a la instancia autorizada mediante la API.</li>
         <li>Verificar la conexión leyendo objetos del proyecto antes de escribir cambios.</li>
-      </ol>
+      </ol><p><a href="/tutoriales/conectar-openness/">Procedimiento de preparación y comprobaciones</a> · <a href="/tutoriales/lectura-proyecto/">Inventario de solo lectura</a> · <a href="/tutoriales/escritura-controlada/">Cambios con revisión</a>.</p>
     </section>
 
     <div class="alert alert--warn">

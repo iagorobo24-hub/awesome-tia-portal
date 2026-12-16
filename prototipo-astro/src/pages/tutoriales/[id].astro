@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {procedures} from '../../lib/procedure-data.js';
+import {toUrl} from '../../lib/paths.js';
+export function getStaticPaths(){return procedures.map(procedure=>({params:{id:procedure.id},props:{procedure}}))}
+const {procedure:p}=Astro.props;
+---
+<BaseLayout title={p.title+' — Tutoriales TIA Portal'} description={p.objective} breadcrumbs={[{label:'Tutoriales',path:'/tutoriales/'},{label:p.title,path:''}]}>
+<div class="sl-page academy academy-lesson"><header class="section-header"><span class="eyebrow">PROCEDIMIENTO DOCUMENTAL · PENDIENTE DE EJECUCIÓN NATIVA</span><h1>{p.title}</h1><p>{p.objective}</p></header><section class="tool-card"><h2>Requisitos y entorno</h2><p>{p.requirements}</p></section><section><h2>Pasos y comprobaciones previstas</h2><ol class="academy-lessons">{p.steps.map(([title,desc,check])=><li><article class="tool-card"><h3>{title}</h3><p>{desc}</p><p><strong>Criterio esperado:</strong> {check}</p></article></li>)}</ol></section><section class="tool-card"><h2>Limitaciones y evidencias</h2><p>Guía de preparación, no registro de una sesión ejecutada. No se han comprobado estos pasos en un nuevo proyecto durante la elaboración de esta página. El importador documentado tiene su propia evidencia histórica.</p><div class="academy-links">{p.links.map(([label,href])=><a href={toUrl(href)} class="btn-outline">{label}</a>)}</div></section><a class="btn-ghost" href={toUrl('/tutoriales/')}>Volver a tutoriales</a></div>
+</BaseLayout>

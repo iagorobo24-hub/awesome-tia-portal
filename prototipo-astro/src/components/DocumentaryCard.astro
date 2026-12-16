@@ -1,0 +1,19 @@
+---
+import VideoPlayer from './VideoPlayer.astro';
+import {toUrl} from '../lib/paths.js';
+const {clip,resource}=Astro.props;
+const chapters=clip.transcript.split('\n\n').map(line=>{const [time,...rest]=line.split(' — ');const [minutes,seconds]=time.split(':').map(Number);return {time,seconds:minutes*60+seconds,text:rest.join(' — ')}});
+const transcriptHref=toUrl('/media/transcripciones/'+clip.slug+'.txt');
+const evidence=resource.artifacts.find(a=>a.file==='evidencia-plcsim-2026-10-21.json');
+if(!evidence)throw Error('Missing documentary evidence: '+clip.slug);
+---
+<article class="tool-card documentary-card" id={'documental-'+clip.slug} data-documentary={clip.slug}>
+ <header><span class="eyebrow">Registro histórico · {clip.historical_date}</span><h2>{clip.title}</h2><p>{clip.duration} segundos · Explicación documental sin audio, no grabación nativa.</p></header>
+ <VideoPlayer id={clip.slug} title={clip.title+' — explicación documental sin audio'} src={toUrl('/media/documentales/'+clip.slug+'/video.mp4')} poster={toUrl('/media/documentales/'+clip.slug+'/poster.webp')} captionTracks={[{label:'Español',lang:'es',src:toUrl('/media/documentales/'+clip.slug+'/captions.es.vtt')}]}/>
+ <h3>Capítulos y lectura sincronizada</h3><div class="media-chapters" role="group" aria-label={'Capítulos '+clip.title}>{chapters.map(c=><button type="button" class="btn-ghost" data-seek={c.seconds} aria-controls={'video-'+clip.slug}>{c.time} · {c.text.split('.')[0]}</button>)}</div><p role="status" data-media-status></p>
+ <details class="documentary-transcript"><summary>Transcripción y descripción completa</summary>{chapters.map(c=><p><strong>{c.time}</strong> — {c.text}</p>)}</details>
+ <div class="academy-links"><a class="btn-outline" href={transcriptHref} download={clip.slug+'.txt'}>Descargar transcripción</a><a class="btn-ghost" href={toUrl('/media/documentales/'+clip.slug+'/captions.es.vtt')} download>Subtítulos VTT</a><a class="btn-ghost" href={resource.href}>Ficha, interfaz y código</a><a class="btn-ghost" href={evidence.href}>Evidencia histórica JSON</a></div>
+ <details><summary>Integridad y procedencia</summary><p class="media-provenance">Fuente original: <code>{clip.source}</code><br/>SHA-256 original: <code>{clip.source_sha256}</code><br/>SHA-256 evidencia publicada: <code>{evidence.hash}</code></p><div class="library-scroll" tabindex="0" role="region" aria-label={'Hashes multimedia '+clip.title}><table class="catalog-table"><thead><tr><th scope="col">Archivo</th><th scope="col">Bytes</th><th scope="col">SHA-256</th></tr></thead><tbody>{clip.files.map(f=><tr><th scope="row">{f.file}</th><td>{f.size}</td><td class="media-provenance"><code>{f.sha256}</code></td></tr>)}</tbody></table></div></details>
+ <p class="dossier-note">Los resultados corresponden al registro del 21/10/2026. La reimportación posterior no repitió todos los casos de ejecución. No acredita una instalación real.</p>
+</article>
+<script>import '../lib/documentary-client.js';</script>

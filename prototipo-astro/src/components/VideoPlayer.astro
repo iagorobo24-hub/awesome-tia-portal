@@ -43,25 +43,12 @@ const videoId = 'video-' + id;
         Tu navegador no soporta la reproducción de vídeo. Descarga el archivo: <a href={src}>{src}</a>
       </p>
     </video>
-    {poster && (
-      <div class="video-player__poster-label" style="position:absolute;bottom:0.5rem;left:0.5rem;right:0.5rem;background:rgba(2,6,12,0.6);color:var(--sl-color-lightest);font-size:0.8rem;padding:0.2rem 0.4rem;border-radius:var(--sl-radius-sm);pointer-events:none;">
-        {title}
-      </div>
-    )}
   </div>
   <figcaption id={`${videoId}-title`} style="margin-top:var(--sl-space-1);font-size:0.9rem;color:var(--sl-color-lightest);">{title}</figcaption>
 </figure>
 
 {transcript && (
-  <section class="video-transcription" style="margin-top:var(--sl-space-3);border:1px solid var(--sl-color-medium);border-radius:var(--sl-radius);background:var(--sl-color-dark);overflow:hidden;">
-    <button class="video-transcription__toggle" aria-expanded="false" aria-controls={`${videoId}-transcript`} style="width:100%;display:flex;align-items:center;gap:var(--sl-space-2);background:transparent;border:none;padding:var(--sl-space-2) var(--sl-space-3);font-weight:700;color:var(--sl-color-accent);cursor:pointer;text-align:left;">
-      <span>📄 Transcripción</span>
-      <span aria-hidden="true">▾</span>
-    </button>
-    <div id={`${videoId}-transcript`} hidden style="padding:var(--sl-space-3);font-size:0.9rem;color:var(--sl-color-light);line-height:1.7;white-space:pre-wrap;">
-      {transcript}
-    </div>
-  </section>
+  <details class="video-transcription"><summary>Transcripción</summary><p style="white-space:pre-wrap">{transcript}</p></details>
 )}
 
 <style>
