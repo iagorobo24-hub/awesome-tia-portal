@@ -1,0 +1,18 @@
+---
+import LabLayout from '../../../components/LabLayout.astro';
+import {toUrl} from '../../../lib/paths.js';
+---
+<LabLayout title="Mapa de memoria y ocupación" description="Calcula intervalos de bits y bytes realmente ocupados, identifica solapamientos y explora ventanas de direcciones E/I, A/Q y M." icon="network">
+ <section class="tool-card lab-workbench" data-lab="memory"><h2>Direcciones a estudiar</h2><label for="lab-input">Una dirección por línea (máximo 128)</label><textarea id="lab-input" rows="6" maxlength="4096">I0.0
+I0.1
+IW2
+Q0.0
+MW10
+MB11
+M12.0</textarea>
+ <div class="lab-actions"><button type="button" class="btn-primary" id="lab-run">Analizar memoria</button><button type="button" class="btn-ghost" id="lab-reset">Ejemplo inicial</button><button type="button" class="btn-outline" id="lab-export" disabled>Exportar CSV</button></div><p id="lab-status" role="status"></p>
+ <div class="lab-results" id="lab-results" hidden><div class="lab-metrics" id="lab-metrics"></div><h3>Ventana de 8 bytes</h3><div class="lab-fields"><label>Área<select id="lab-area"><option value="E">Entrada (I/E)</option><option value="A">Salida (Q/A)</option><option value="M">Marca (M)</option></select></label><label>Byte inicial<input id="lab-start" type="number" min="0" value="0" step="1"/></label></div><p>0 = libre; 1 = ocupado; 2 o más = solapamiento. Cada celda incluye sus direcciones.</p><div class="library-scroll" role="region" tabindex="0" aria-label="Mapa de bits"><table class="catalog-table lab-memory"><thead><tr><th scope="col">Byte</th>{[7,6,5,4,3,2,1,0].map(b=><th scope="col">b{b}</th>)}</tr></thead><tbody id="lab-window"></tbody></table></div><p id="lab-window-status" role="status"></p>
+ <h3>Solapamientos</h3><ul id="lab-conflicts"></ul><details open><summary>Intervalos de direcciones</summary><div class="library-scroll" role="region" tabindex="0" aria-label="Intervalos de memoria"><table class="catalog-table"><thead><tr>{['Dirección','Área','Bit inicial','Bit final','Bytes tocados'].map(h=><th scope="col">{h}</th>)}</tr></thead><tbody id="lab-rows"></tbody></table></div></details></div>
+ </section><section class="tool-card"><h2>Interpretación</h2><p>La ocupación es la unión de intervalos, no la suma de direcciones ni el tamaño de un DB. Los huecos no consumen bits del conjunto. Compartir byte no implica compartir bit. No se calcula alineación de DB optimizados, límites de hardware ni memoria total de CPU. <a href={toUrl('/herramientas/direccionamiento/')}>Asistente de direccionamiento</a> · <a href={toUrl('/herramientas/tabla-variables/')}>Lista de señales</a>.</p></section>
+</LabLayout>
+<script>import '../../../lib/lab-client.js';</script>

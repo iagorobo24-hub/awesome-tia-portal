@@ -1,0 +1,10 @@
+---
+import LabLayout from '../../../components/LabLayout.astro';
+import {toUrl} from '../../../lib/paths.js';
+---
+<LabLayout title="Comparador de tipos numéricos PLC" description="Contrasta límites, anchura, representación y desbordamiento de los tipos enteros y palabras del conversor existente." icon="bits">
+ <section class="tool-card lab-workbench" data-lab="types"><h2>Valor o patrón de bits</h2><div class="lab-fields"><label>Entrada (decimal, 16#hex o 2#bin)<input id="lab-input" type="text" value="16#FF" maxlength="100"/></label><label>Interpretación<select id="lab-mode"><option value="pattern">Patrón de bits sin extensión de signo</option><option value="value">Valor numérico</option></select></label></div>
+ <div class="lab-actions"><button type="button" class="btn-primary" id="lab-run">Comparar</button><button type="button" class="btn-ghost" id="lab-reset">Ejemplo inicial</button><button type="button" class="btn-outline" id="lab-export" disabled>Exportar CSV</button></div><p id="lab-status" role="status"></p><div class="lab-results" id="lab-results" hidden><div class="lab-metrics" id="lab-metrics"></div><div class="library-scroll" role="region" tabindex="0" aria-label="Comparativa de tipos"><table class="catalog-table"><thead><tr>{['Tipo','Bits','Signo','Mínimo','Máximo','Decimal','Hexadecimal','Binario','Estado'].map(h=><th scope="col">{h}</th>)}</tr></thead><tbody id="lab-rows"></tbody></table></div></div></section>
+ <section class="tool-card"><h2>Interpretación</h2><p>Se reutiliza el motor del conversor numérico. Un patrón se interpreta con el ancho del tipo, sin extender el signo desde un tipo anterior. Si el dato no cabe, no se presenta un valor truncado como válido. REAL, LREAL, tipos temporales y estructuras no forman parte de esta comparación de enteros. <a href={toUrl('/herramientas/conversor-numerico/')}>Conversor numérico</a> · <a href={toUrl('/herramientas/explorador-bits/')}>Explorador de bits</a>.</p></section>
+</LabLayout>
+<script>import '../../../lib/lab-client.js';</script>
