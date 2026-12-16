@@ -5,7 +5,9 @@ import Icon from '../../../components/Icon.astro';
 // guía documentada de tools/import-udt/README.md y en evidencias del centro de
 // validación. No se presentan resultados industriales simulados como reales.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import VideoPlayer from '../../../components/VideoPlayer.astro';
+import {getLibrary} from '../../../lib/library';
+import ResourceInterface from '../../../components/ResourceInterface.astro';
+const resource=(await getLibrary()).find(r=>r.id==='udt-motor');
 import TutorialSteps from '../../../components/TutorialSteps.astro';
 import EvidenceReference from '../../../components/EvidenceReference.astro';
 ---
@@ -66,7 +68,7 @@ import EvidenceReference from '../../../components/EvidenceReference.astro';
 
     <section>
       <h2>Material audiovisual</h2>
-      <p>Hasta disponer de una grabación real autorizada (WEB14), no hay vídeo de demostración del procedimiento. El material audiovisual original del repositorio se conserva identificados como provisional:</p>
+      <p>La grabación nativa del procedimiento continúa pendiente. La siguiente estructura se extrae de la fuente XML publicada; no representa una importación nueva.</p>{resource?.interface&&<ResourceInterface resource={resource.interface}/>}
       <ul class="learning-list">
         <li><b>GIF original (provisional):</b> <code>docs/img/empieza-aqui.gif</code> — 1000 × 700, 129 frames, ≈10,75 s, ≈236 KiB. Conservado sin modificar como material de referencia. <b>No se declara sustituido.</b></li>
         <li><b>Vídeo del importador UDT:</b> pendiente de autorización para grabación nativa (WEB14.4). No se han grabado ni se han inventado capturas ni resultados para sustituir esa autorización.</li>
@@ -142,7 +144,7 @@ import EvidenceReference from '../../../components/EvidenceReference.astro';
         <a href="/herramientas/" class="category-card">
           <span class="cat-icon"><Icon name="tools"/></span>
           <h3>Centro de herramientas</h3>
-          <p>Importador UDT y snippets SCL.</p>
+          <p>Generador de borradores UDT y snippets SCL.</p>
           <div class="cat-meta"><span>Herramientas</span></div>
         </a>
         <a href="/validacion/evidencias/" class="category-card">
