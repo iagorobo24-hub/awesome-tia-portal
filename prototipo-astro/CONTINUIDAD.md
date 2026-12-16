@@ -277,3 +277,20 @@ El panel empieza cerrado y se ajusta al viewport antes de parsear el dossier.
 Se exige CLS <= 0,1 y rendimiento >= 90 en la ficha representativa; Lighthouse
 incluye también comparador y matriz. Se afinan rejilla de filtros, etiquetas
 de métricas móviles y títulos de filas sin mayúsculas forzadas.
+
+## WEB-FIN-06 — Laboratorio interactivo
+
+Base a11ee5b, rama web/fin-06-laboratory. Cuatro nuevos talleres estáticos:
+TON/TOF/TP con cronograma y CSV, histéresis, mapa de ocupación de bits
+(unión por área) y comparador de tipos. Modelos puros acotados, sin conexión
+PLC ni equivalencia afirmada con ejecución nativa; referencia Siemens V20
+para temporizadores. Se integra simulación por eventos en máquina de estados
+y lista de señales en el editor existente, evitando duplicación de herramientas.
+Corrección de raíz: el anterior editor perdía bitInicio/bitFin al convertir
+una dirección a bytes, provocando falsos solapamientos en una misma área.
+Se valida ahora anchura de tipo/dirección, nombres sin duplicados sin distinguir
+mayúsculas, intersecciones exactas y carga CSV/JSON transaccional.
+Mejoras de escalado inverso y gráfico, bits, UDT, alarmas, enlaces de contexto
+y grafo de dependencias con el motor compartido. Los borradores no se declaran
+compilados ni importables. Pruebas unitarias, navegador, capturas, axe y
+Lighthouse incorporados a CI. Resultados finales pendientes.

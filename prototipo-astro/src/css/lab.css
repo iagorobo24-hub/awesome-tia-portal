@@ -25,3 +25,6 @@
 #tbodyVars [data-conflict] small{display:block;color:var(--sl-color-state-documented);font-weight:650}
 #udtPreview[hidden],#varCancel[hidden],#alarmCancel[hidden]{display:none!important}
 @media(max-width:600px){.lab-dependency{grid-template-columns:1fr}}
+
+.lab-state-diagram:not(:empty){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem;align-items:center;margin-block:1rem}.lab-state-edges{display:grid;gap:.45rem;border-left:2px solid var(--portal-border);padding-left:1rem}.lab-state-edges button{text-align:left;overflow-wrap:anywhere;white-space:normal;border:1px solid var(--portal-border)}.lab-page>section{margin-block:1.6rem}
+@media(max-width:480px){.lab-state-diagram:not(:empty){grid-template-columns:1fr}.lab-state-edges{border-left:0;border-top:2px solid var(--portal-border);padding:.75rem 0 0}}

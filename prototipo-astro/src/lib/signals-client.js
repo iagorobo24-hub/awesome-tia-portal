@@ -20,7 +20,7 @@ function render(){
  $('btnExportarCSV').disabled=!variables.length;$('varExportJSON').disabled=!variables.length;
 }
 function add(){
- const row=Object.fromEntries(Object.entries(fields).map(([k,id])=>[k,value(id)]));const next=[...variables];if(editing===null)next.push(row);else next[editing]=row;
+ const row=Object.fromEntries(Object.entries(fields).map(([k,id])=>[k,$(id).value]));const next=[...variables];if(editing===null)next.push(row);else next[editing]=row;
  try{variables=validateSignals(next);cancel();render()}catch(e){msg(e.message)}
 }
 function replace(next){if(variables.length&&!window.confirm('¿Sustituir la lista actual por la nueva?'))return false;variables=next;cancel();render();return true}

@@ -30,6 +30,7 @@ if(root){
    for(const [v,l] of [[low,'Inf.'],[high,'Sup.']]){shape('line',{x1:65,x2:730,y1:y(v),y2:y(v),class:'lab-threshold','stroke-dasharray':'5 4'});label(9,y(v)+4,l)}
    label(9,24,'Valor');label(9,190,'Q');path(data.map((v,i)=>[xpos(i),y(v.value)]),'lab-trace-a');path(steps(v=>v.q?170:210),'lab-trace-b');
   }
+  if(data.length===1){const v=data[0];for(const [y,cls] of (timer?[[v.input?25:60,'lab-trace-a'],[v.q?100:135,'lab-trace-b'],[210-45*v.et/num('pt'),'lab-trace-c']]:[[170+(v.q?0:40),'lab-trace-b']]))shape('circle',{cx:65,cy:y,r:3,class:cls,fill:'currentColor'});}
   const stride=Math.max(1,Math.ceil(data.length/8));for(let i=0;i<data.length;i+=stride)label(xpos(i)-8,238,String(timer?data[i].t:i));
   shape('line',{id:'lab-marker',x1:65,x2:65,y1:12,y2:218,class:'lab-marker'});
  }
