@@ -24,11 +24,8 @@ const tools=[
  {title:'Calculadora TIME',icon:'clock',href:'/herramientas/calculadora-tiempos/',description:'Convierte tiempos y prepara literales TIA.',meta:'Temporizadores'},
  {title:'Generador de llamadas',icon:'code',href:'/herramientas/generador-llamadas/',description:'Prepara llamadas a partir de interfaces documentadas.',meta:'Generador SCL'}
 ];
-const levels=[
- {title:'Principiante',icon:'book',href:'/rutas-principiante/',description:'UDT, primer bloque y estructura de proyecto.',meta:'01 · Fundamentos'},
- {title:'Intermedio',icon:'network',href:'/aprender/rutas/intermedio/',description:'Modularidad, HMI y diagnóstico.',meta:'02 · Integración'},
- {title:'Avanzado',icon:'tools',href:'/aprender/rutas/avanzado/',description:'Arquitecturas, Openness y verificación.',meta:'03 · Ingeniería'}
-];
+import {tracks} from '../lib/academy-data.js';
+const levels=tracks.map((t,i)=>({title:t.title,description:t.description,href:t.href,icon:['book','network','tools','check'][i],meta:t.lessons.length+' lecciones · '+t.level}));
 const interfaceCount=Object.keys(interfaces).length;
 const diagram=Object.values(interfaces).find(x=>x.slug==='fc-escalado');
 const metrics=[['Recursos',docs.length,'grid','/biblioteca/'],['Verificados en simulación',byStatus('verified'),'check','/biblioteca/?status=verified'],['Importables',byStatus('imported'),'download','/biblioteca/?status=imported'],['Documentados',byStatus('documented'),'book','/biblioteca/?status=documented'],...([['Planificados','planned'],['En curso','wip']].filter(([,status])=>byStatus(status)>0).map(([label,status])=>[label,byStatus(status),'clock','/biblioteca/?status='+status]))];

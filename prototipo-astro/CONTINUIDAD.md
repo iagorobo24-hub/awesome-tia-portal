@@ -336,3 +336,12 @@ la API. Las nuevas grabaciones nativas, GIF de procedimiento y ejecución
 real de tutoriales de lectura/escritura quedan pendientes de laboratorio.
 Sin nuevas dependencias, sin cambios industriales ni publicación. Pruebas
 unitarias, navegador, integridad, accesibilidad y capturas incorporadas; CI pendiente.
+
+Primera campaña 03fb2c7 (49691990801): validación de recursos y Markdown
+superadas; web falló en salto al capítulo FC_Escalado, después de comprobar
+las 16 lecciones, rutas, enlaces, feedback y persistencia del progreso.
+El servidor estático de pruebas no distinguía MIME MP4/VTT ni atendía Range;
+se implementan respuestas 206/416 y verificación byte a byte. El reproductor
+confirma el capítulo al terminar el seek, no al solicitarlo. Se comprueba
+reproducción real, pistas cargadas y navegación sin autoplay. La portada
+reutiliza el registro de los cuatro itinerarios. Validación posterior pendiente.
