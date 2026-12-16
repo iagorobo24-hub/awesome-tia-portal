@@ -6,7 +6,7 @@ if(root){
  const $=id=>document.getElementById('lab-'+id),kind=root.dataset.lab,input=$('input');
  const defaults=[...root.querySelectorAll('input,textarea,select')].map(e=>[e,e.value]);
  let data=[],report=null,headers=[],rows=[];
- const num=id=>{const e=$(id);return e.value.trim()===''?NaN:Number(e.value)};
+ const num=id=>{const e=$(id);return !e||e.value.trim()===''?NaN:Number(e.value)};
  const bit=v=>v?1:0;
  const status=message=>{$('status').textContent=message};
  function element(tag,value){const e=document.createElement(tag);e.textContent=value;return e}
