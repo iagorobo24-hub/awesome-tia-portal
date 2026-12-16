@@ -1,0 +1,76 @@
+# WEB-FIN-12 · Preparación de publicación
+
+Estado: preparación, NO autorización de merge ni despliegue. El candidato
+de SEO se conserva y el candidato de auditoría debe completar WEB-FIN-11.
+
+## Gates de entrada
+
+- [ ] Fijar SHA exacto de candidato y HEAD de main; revisar diff, ancestro
+  común, ramas concurrentes, recursos industriales y pruebas.
+- [ ] Resolver AUD11-01 a 05; verificar regresiones funcionales y búsqueda.
+- [ ] CI web, recursos y Markdown completas, incluyendo comparación de
+  hashes en runner independiente. Cualquier fallo bloquea la promoción.
+- [ ] Revisar informe expandido, pruebas de teclado/foco/zoom y casos
+  axe incompletos; pruebas Firefox/WebKit cuando estén disponibles.
+  No declarar conformidad WCAG completa por resultados automatizados.
+- [ ] Revisar avisos npm: no introducir overrides incompatibles.
+  Documentar y solicitar decisión explícita del mantenedor si queda riesgo.
+- [ ] Revisar evidencias publicables y originales del historial.
+  No reescribir historial ni retirar evidencia sin autorización.
+- [ ] Comprobar procedencia, licencias, rutas de documentos, privacidad,
+  y enlaces externos relevantes. No declarar nuevas pruebas nativas.
+- [ ] Descargar artefacto de CI validado, verificar CRC, SHA-256 del ZIP,
+  lista completa de archivos y manifiesto individual; archivar evidencia
+  fuera de los artefactos temporales de Actions.
+- [ ] Confirmar estado real de Pages, origen publicado, rama/carpeta,
+  dominios, permisos, configuración de Actions y último despliegue válido.
+
+## Preparación técnica
+
+El sitio mantiene la base /awesome-tia-portal/. Publicar exclusivamente
+el contenido de dist del artefacto validado, no el ZIP contenedor de
+diagnósticos ni los manifiestos fuera de dist. Verificar de nuevo cada
+archivo después de extraerlo. No recompilar al promover. Asegurar la
+ausencia de archivos internos, credenciales o artefactos de pruebas.
+Conservar la licencia, avisos de terceros, sitemap, medios, Pagefind
+y descargas, y comprobar el comportamiento de .nojekyll según el origen.
+
+Preparar un flujo de promoción manual con el mínimo permiso necesario:
+lectura de contenidos para validar, pages: write e id-token: write solo
+en el job de publicación si se adopta GitHub Actions Pages. Validar que
+el run de origen pertenece al repositorio, al SHA aprobado y tiene todas
+las comprobaciones requeridas en éxito; usar artefacto e ID exactos.
+No ejecutar scripts de una rama no confiable con permisos de despliegue.
+La configuración y activación del workflow de publicación requieren
+autorización específica.
+
+## Ejecución autorizada y aceptación pública
+
+- [ ] Registrar estado de Pages y conservar el sitio anterior con SHA y
+  artefacto recuperable; definir quién autoriza y ejecuta el rollback.
+- [ ] Aprobar estrategia de integración y revisión final de main.
+- [ ] Aprobar activación de Pages y promoción exacta; no borrar ramas.
+- [ ] Comprobar HTTPS, base, portada, 404 real, rutas directas y hashes
+  históricos Docsify; verificar anclas, medios con Range, descargas,
+  búsqueda real y navegación por móvil/escritorio.
+- [ ] Comprobar sitemap de 96 indexables (o cifra nueva justificada),
+  canonical, noindex y metadatos de URLs públicas; revisar cabeceras,
+  MIME y caché de assets/versiones. Search Console solo tras autorización.
+- [ ] Verificar accesibilidad, errores JS, solicitudes externas, respuesta
+  a fallos, y SHA de muestra de binarios públicos frente al candidato.
+- [ ] Registrar URL, commit, run, artefacto, fecha, validaciones y riesgos.
+
+## Rollback
+
+Activar si falla navegación base, búsqueda, descargas, rutas históricas,
+integridad, privacidad o acceso a recursos esenciales. Detener promoción;
+restaurar el último artefacto funcional o el origen de Pages anterior
+según el procedimiento aprobado. Repetir smoke público y documentar
+la incidencia. No usar force-push ni reset de main para recuperar Pages.
+
+## Exclusiones
+
+No se autoriza desde este documento una publicación, modificación de
+permisos, cambio de DNS, merge, limpieza destructiva de ramas ni ejecución
+PLC. Grabaciones nativas y ejecución de procedimientos se mantienen
+aplazadas a la oficina.

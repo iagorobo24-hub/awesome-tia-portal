@@ -10,11 +10,11 @@
 /**
  * Escapa un valor para CSV según RFC 4180.
  * Protege frente a inyección de fórmulas (valores que empiezan por =, +, -, @).
- * @param {string|number} valor
+ * @param {string|number|bigint} valor
  * @returns {string}
  */
 export function escapeCSV(valor) {
-  if (typeof valor === 'number' && Number.isFinite(valor)) return String(valor);
+  if (typeof valor === 'bigint' || (typeof valor === 'number' && Number.isFinite(valor))) return String(valor);
   let s = String(valor ?? '');
   if (/^[=+@-]/.test(s.trimStart()) || /^[\t\r\n]/.test(s)) s = "'" + s;
   if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
@@ -24,7 +24,7 @@ export function escapeCSV(valor) {
 /**
  * Exporta un array de filas a CSV.
  * @param {string[]} cabeceras
- * @param {Array<Array<string|number>>} filas
+ * @param {Array<Array<string|number|bigint>>} filas
  * @returns {string} Contenido CSV.
  */
 export function exportarCSV(cabeceras, filas) {

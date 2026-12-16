@@ -492,3 +492,32 @@ el recorrido completo, sin modificar pruebas ni otras superficies.
   revisión de URLs públicas corresponden a WEB-FIN-12. Siguiente:
   WEB-FIN-11, auditoría ampliada del candidato integrado; nuevas
   grabaciones nativas siguen aplazadas a la oficina.
+
+## WEB-FIN-11 — Auditoría ampliada y correcciones
+
+Base SEO funcional 276925c y cierre documental 2585bdb; rama
+`web/fin-11-audit`. Auditoría de 99 HTML, 13.253 enlaces,
+24 descargas, 312 blobs del artefacto y 15.803 comprobaciones
+matemáticas sobre el candidato anterior; los hallazgos son AUD11-01
+(dominio REAL), 02 (CSV), 03 (enlace de origen), 04 (reproducibilidad
+Pagefind entre runners) y 05 (mapas de direccionamiento).
+Los originales industriales no se modifican; solo se corrige el enlace
+documental del README de FB_AlarmLatch. La estimación web no emula
+una CPU: rechaza extremos y operaciones no representables, sin afirmar
+equivalencia bit a bit. CSV conserva números y BigInt calculados, pero
+mantiene protección de textos con apariencia de fórmula.
+Pagefind 1.6.0 se declara explícitamente sin cambiar versión: postbuild
+indexa HTML público en orden lexicográfico mediante addHTMLFile, evitando
+el recorrido no ordenado descrito en Pagefind #1395. El gate de
+recompilación permanece y se añade comparación de todos los hashes
+contra otro runner limpio del mismo commit.
+Se añade matriz exhaustiva de Chromium para todas las rutas estáticas,
+320/1366 px, claro/oscuro, H1/main, HTTP, peticiones, desbordamiento,
+errores JS y axe, incluidos resultados incompletos; se conservan
+los gates previos. CI inicial 49748048575: build, check y unit superados;
+1.060 comprobaciones directas de las funciones modificadas, incluida
+muestra de 1.000 resultados aritméticos, sin fallos. La campaña nueva,
+la comparación entre runners y la revisión manual están pendientes.
+Se mantienen avisos moderados de css-what: no forzar versiones
+incompatibles ni asumir ausencia de riesgo. No hay publicación autorizada.
+Consultar `WEB-FIN-12-PREPUBLICACION.md` para la siguiente fase.
