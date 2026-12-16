@@ -639,3 +639,16 @@ al calcular el color de un enlace en el fallback oculto de video.
 Se mueve a un enlace MP4 visible y accesible siempre, también en
 navegadores sin reproducción, y se añade regresión de presencia.
 No se deshabilita ninguna regla.
+
+### Resultado Firefox/WebKit del candidato bd97ae5
+
+Job 153337209644: la comparación de todos los hashes entre runners
+superó el gate. Smoke multinavegador: 92/96 variantes sin fallos,
+cuatro fallos en portada clara (ambos motores, 320/1366 px).
+Causa confirmada en logs: el parser de contraste de la prueba
+aceptaba solo hexadecimal de seis dígitos; la CSS compilada
+devuelve #fff. No es un fallo de contraste demostrado ni se
+reduce el umbral 4,5:1. Se admite sintaxis CSS hexadecimal de
+tres o seis dígitos, expandida exactamente; se repite la campaña,
+incluidas las interacciones de teclado en claro que quedaron
+sin ejecutar tras el error del harness.
