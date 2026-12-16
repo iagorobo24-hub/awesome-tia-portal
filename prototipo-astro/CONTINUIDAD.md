@@ -294,3 +294,15 @@ Mejoras de escalado inverso y gráfico, bits, UDT, alarmas, enlaces de contexto
 y grafo de dependencias con el motor compartido. Los borradores no se declaran
 compilados ni importables. Pruebas unitarias, navegador, capturas, axe y
 Lighthouse incorporados a CI. Resultados finales pendientes.
+
+Primera campaña 32cb901 (49686676760): compilación, unitarias, HTML,
+descargas, navegador previo, experiencia y biblioteca pasaron. El nuevo
+recorrido verificó las funciones del laboratorio antes de fallar en el ancho
+320 de señales. Astro check detectó 22 errores de tipado DOM (controles
+HTML); corregidos mediante tipos específicos, no supresiones. La campaña
+axe detectó nombres ARIA en contenedores genéricos de secuencias/dependencias,
+corregidos con roles de grupo, y desbordamiento de la lista de señales.
+Se ajustan ancho intrínseco de selección de archivos y tablas desplazables.
+Se refuerza TIME (entrada completa y resolución de 1 ms, sin parseFloat parcial)
+y se corrige la clasificación de snippets: el bloque origen verificado no
+prueba por sí solo el fragmento. Se exige repetir las pruebas completas.

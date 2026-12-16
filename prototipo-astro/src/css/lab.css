@@ -30,3 +30,5 @@
 @media(max-width:480px){.lab-state-diagram:not(:empty){grid-template-columns:1fr}.lab-state-edges{border-left:0;border-top:2px solid var(--portal-border);padding:.75rem 0 0}}
 
 #timeUsage{width:100%;height:1.1rem;accent-color:var(--sl-color-accent)}
+
+.signal-editor,.signal-editor .tool-card,.signal-editor .lab-fields,.signal-editor .lab-fields>label{min-width:0;max-width:100%}.signal-editor input[type=file]{width:100%;max-width:100%;min-width:0;box-sizing:border-box;font-size:.85rem;overflow:hidden}.signal-editor .tabla-scroll{width:100%;max-width:100%;overflow-x:auto}.signal-editor .catalog-table{min-width:650px}.signal-editor .actions{display:flex;flex-wrap:wrap;gap:.5rem}.signal-editor .actions button{white-space:normal;max-width:100%;min-width:0;overflow-wrap:anywhere}.signal-editor .lab-fields>label{overflow-wrap:anywhere}

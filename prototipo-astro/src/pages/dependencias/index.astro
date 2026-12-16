@@ -177,7 +177,7 @@ const datosJSON = JSON.stringify(datos).replace(/</g, '\\u003c');
       </div>
     </section>
 
-    <section class="tool-card"><h2>Vista de relaciones del recurso</h2><p>Selecciona un nodo relacionado para cambiar el foco del grafo. Las relaciones declaradas no se elevan a confirmadas.</p><div class="lab-dependency" id="dependencyVisual" aria-label="Grafo centrado en el recurso"></div></section>
+    <section class="tool-card"><h2>Vista de relaciones del recurso</h2><p>Selecciona un nodo relacionado para cambiar el foco del grafo. Las relaciones declaradas no se elevan a confirmadas.</p><div class="lab-dependency" id="dependencyVisual" role="group" aria-label="Grafo centrado en el recurso"></div></section>
     <section class="tool-card">
       <h2>Dependencias directas (de qué depende este recurso)</h2>
       <div id="resDirectas" class="salida-consola" aria-live="polite">Seleccione un recurso.</div>
