@@ -6,7 +6,7 @@
 // Contrato: todas las funciones son puras. Devuelven { valido, valor, error }.
 // =============================================================================
 
-import { esIntValido, esFinito } from './math/scaling.js';
+import { esIntValido, esFinito, esRealRepresentable } from './math/scaling.js';
 
 function parseStrict(v) {
   if (typeof v !== "string") return v;
@@ -34,7 +34,7 @@ export function validarInt(v) {
  */
 export function validarReal(v) {
   const num = parseStrict(v);
-  if (!esFinito(num) || !Number.isFinite(Math.fround(num))) return { valido: false, valor: null, error: 'Valor no numérico o no finito.' };
+  if (!esRealRepresentable(num)) return { valido: false, valor: null, error: 'Valor no numérico o no representable en REAL.' };
   return { valido: true, valor: num, error: null };
 }
 

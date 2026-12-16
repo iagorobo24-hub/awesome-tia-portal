@@ -30,6 +30,18 @@
 export const INT_MIN = -32768;
 export const INT_MAX = 32767;
 
+// El resultado web es una estimación matemática (Number); no una emulación de CPU.
+// Rechaza entradas y operaciones cuyo redondeo a float32 desborde o pierda
+// completamente un valor no nulo. No garantiza igualdad bit a bit con TIA V20.
+export function esRealRepresentable(v) {
+  return esFinito(v) && Number.isFinite(Math.fround(v)) && (v === 0 || Math.fround(v) !== 0);
+}
+
+const errorReal = etapa => ({ valor:null, estado:'error', metadatos:{
+  motivo:'real_no_representable', etapa,
+  nota:'Valor u operación no representable en REAL ('+etapa+').'
+}});
+
 // Valor de tolerancia para comparaciones de punto flotante.
 export const EPSILON = 1e-9;
 
@@ -86,6 +98,8 @@ export function escalar(raw, rawMin, rawMax, escalaMin, escalaMax) {
     return { valor: null, estado: 'error', metadatos: { motivo: 'raw_max_no_int_valido', valor: rawMax } };
   }
 
+  if (!esRealRepresentable(escalaMin) || !esRealRepresentable(escalaMax)) return errorReal('entradas');
+
   // Rango degenerado: RawMax = RawMin → devuelve EscalaMin.
   if (rawMax === rawMin) {
     return {
@@ -106,8 +120,14 @@ export function escalar(raw, rawMin, rawMax, escalaMin, escalaMax) {
   const fraccion = numerador / denominador;
   const deltaEscala = escalaMax - escalaMin;
 
+  const delta32 = Math.fround(escalaMax) - Math.fround(escalaMin);
+  if (!esRealRepresentable(deltaEscala) || !esRealRepresentable(delta32)
+      || (deltaEscala !== 0 && delta32 === 0)) return errorReal('diferencia de escala');
+  const producto32 = Math.fround(fraccion) * Math.fround(delta32);
+  if (!esRealRepresentable(fraccion * deltaEscala) || !esRealRepresentable(producto32)) return errorReal('producto');
+  const suma32 = Math.fround(escalaMin) + Math.fround(producto32);
   const valor = escalaMin + fraccion * deltaEscala;
-  if (!Number.isFinite(valor)) return {valor:null,estado:"error",metadatos:{motivo:"resultado_no_finito"}};
+  if (!esRealRepresentable(valor) || !esRealRepresentable(suma32)) return errorReal('resultado');
 
   // Determinar si está fuera del rango configurado (extrapolación).
   const rawMinEfectivo = Math.min(rawMin, rawMax);
@@ -145,6 +165,10 @@ export function escalarInverso(objetivo, rawMin, rawMax, escalaMin, escalaMax) {
     return { valor: null, estado: 'error', metadatos: { motivo: 'raw_max_no_int_valido', valor: rawMax } };
   }
 
+  if (![objetivo, escalaMin, escalaMax].every(esRealRepresentable)) return errorReal('entradas inversas');
+  // La inversión es matemática, no una operación de la CPU.
+  if (!esRealRepresentable(escalaMax-escalaMin) || !esRealRepresentable(Math.fround(escalaMax)-Math.fround(escalaMin))
+      || (escalaMax !== escalaMin && Math.fround(escalaMax) === Math.fround(escalaMin))) return errorReal('diferencia de escala');
   // Rango degenerado en escala: EscalaMax = EscalaMin → no hay solución única.
   // Cualquier Raw produce el mismo valor de escala.
   if (rawMax === rawMin || escalaMax === escalaMin) {
@@ -164,6 +188,8 @@ export function escalarInverso(objetivo, rawMin, rawMax, escalaMin, escalaMax) {
   // El crudo inverso puede no ser entero; lo señalamos.
   if (!Number.isFinite(crudo) || crudo < INT_MIN || crudo > INT_MAX) return {valor:null,estado:"error",metadatos:{motivo:"crudo_fuera_int"}};
   const crudoEntero = Math.round(crudo);
+  const comprobacion = escalar(crudoEntero, rawMin, rawMax, escalaMin, escalaMax);
+  if (comprobacion.estado === 'error') return comprobacion;
   const esEntero = Math.abs(crudo - crudoEntero) < EPSILON;
 
   return {
@@ -201,9 +227,8 @@ export function generarPuntosGrafica(raw, rawMin, rawMax, escalaMin, escalaMax) 
 
   let puntoActual = null;
   if (rawMax !== rawMin) {
-    const t = (raw - rawMin) / (rawMax - rawMin);
-    const y = escalaMin + t * (escalaMax - escalaMin);
-    puntoActual = { x: raw, y };
+    const resultado = escalar(raw, rawMin, rawMax, escalaMin, escalaMax);
+    if (resultado.valor !== null) puntoActual = { x: raw, y: resultado.valor };
   }
 
   return { linea, puntoActual, rango: { xMin, xMax, yMin, yMax } };
