@@ -40,11 +40,12 @@ const videoId = 'video-' + id;
         <track kind="captions" label={track.label} srclang={track.lang} src={track.src} />
       ))}
       <p class="text-muted" style="padding:var(--sl-space-3);text-align:center;font-size:0.9rem;">
-        Tu navegador no soporta la reproducción de vídeo. <a href={src} style="text-decoration:underline;text-underline-offset:.16em;">Descargar archivo de vídeo MP4</a>.
+        Tu navegador no soporta la reproducción de vídeo. Utiliza el enlace de descarga situado debajo del reproductor.
       </p>
     </video>
   </div>
   <figcaption id={`${videoId}-title`} style="margin-top:var(--sl-space-1);font-size:0.9rem;color:var(--sl-color-lightest);">{title}</figcaption>
+  <a class="video-download" href={src} download>Descargar vídeo MP4: {title}</a>
 </figure>
 
 {transcript && (
@@ -52,6 +53,7 @@ const videoId = 'video-' + id;
 )}
 
 <style>
+  .video-download { display:inline-block; text-decoration:underline; text-underline-offset:.16em; overflow-wrap:anywhere; margin-top:.4rem; }
   .video-player :focus-visible { outline: 2px solid var(--sl-color-actions); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     .video-player__wrap { animation: none !important; transition: none !important; }
