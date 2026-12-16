@@ -26,7 +26,7 @@ import {
   <div class="sl-page">
     <header class="section-header">
       <h1>Calculadora de Escalado Analógico</h1>
-      <p>Convierte un valor analógico crudo a unidades de ingeniería utilizando el algoritmo real de <code>FC_Escalado</code> para Siemens TIA Portal V20.</p>
+      <p>Convierte un valor analógico crudo a unidades de ingeniería mediante una estimación matemática del algoritmo de <code>FC_Escalado</code> para Siemens TIA Portal V20. Se comprueba el dominio de REAL (float32); no es una emulación ni una prueba de CPU.</p>
     <p class="lab-related"><a class="btn-outline" href="/herramientas/simulador-histeresis/">Simular histéresis</a></p></header>
 
     <section class="tool-card">
@@ -164,6 +164,7 @@ import {
       escalarInverso,
       generarPuntosGrafica,
     } from '../../../lib/math/scaling.js';
+    import { validarReal } from '../../../lib/validation.js';
     import { generarLlamadaSCL } from '../../../lib/scl-generation.js';
     import { copiarTexto, anunciarCopia } from '../../../lib/clipboard.js';
 
@@ -182,8 +183,8 @@ import {
 
     function leerNumerico(id) {
       const s = leerTexto(id);
-      if (s === '') return null;
-      const v = parseFloat(s);
+      if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) return null;
+      const v = Number(s);
       if (!isFinite(v)) return null;
       return v;
     }
@@ -201,13 +202,14 @@ import {
       else if (!esEnteroValido(rawMin)) errores.push(`Raw mínimo (${rawMin}): debe ser entero en rango INT [-32768, 32767].`);
       if (rawMax === null) errores.push('Raw máximo: entrada no numérica.');
       else if (!esEnteroValido(rawMax)) errores.push(`Raw máximo (${rawMax}): debe ser entero en rango INT [-32768, 32767].`);
-      if (escalaMin === null) errores.push('Escala mínima: entrada no numérica.');
-      if (escalaMax === null) errores.push('Escala máxima: entrada no numérica.');
+      if (escalaMin === null || !validarReal(escalaMin).valido) errores.push('Escala mínima: valor no representable en REAL.');
+      if (escalaMax === null || !validarReal(escalaMax).valido) errores.push('Escala máxima: valor no representable en REAL.');
       return errores;
     }
 
     function formatear(v) {
       if (v === null || !isFinite(v)) return '—';
+      if (v !== 0 && (Math.abs(v) < 0.0001 || Math.abs(v) >= 1e9)) return v.toExponential(6);
       return v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
     }
 
@@ -231,6 +233,9 @@ import {
       resultadoUnidadEl.textContent = unidad;
 
       const errores = validarEntradas(raw, rawMin, rawMax, escalaMin, escalaMax);
+      const r = escalar(raw, rawMin, rawMax, escalaMin, escalaMax);
+      if (!errores.length && r.estado === 'error') errores.push(r.metadatos.nota || 'Resultado no representable en REAL.');
+      document.querySelector<HTMLButtonElement>('#copiarResultado').disabled = errores.length > 0;
       if (errores.length > 0) {
         resultadoValorEl.textContent = '—';
         resultadoMetaEl.textContent = '';
@@ -250,7 +255,6 @@ import {
 
       alertaError.style.display = 'none';
 
-      const r = escalar(raw, rawMin, rawMax, escalaMin, escalaMax);
       resultadoValorEl.textContent = formatear(r.valor);
 
       let fuera = false;
@@ -296,6 +300,9 @@ import {
     function actualizarSCL(raw, rawMin, rawMax, escalaMin, escalaMax) {
       const pre = document.getElementById('codigoSCL');
       const errores = validarEntradas(raw, rawMin, rawMax, escalaMin, escalaMax);
+      const rEscala = escalar(raw, rawMin, rawMax, escalaMin, escalaMax);
+      if (!errores.length && rEscala.estado === 'error') errores.push(rEscala.metadatos.nota || 'Resultado no representable en REAL.');
+      document.querySelector<HTMLButtonElement>('#copiarSCL').disabled = errores.length > 0;
       if (errores.length) {
         pre.textContent = '// No se puede generar la llamada: ' + errores.join(' ');
         return;

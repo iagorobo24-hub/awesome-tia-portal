@@ -133,8 +133,9 @@ export function parseDir(s) {
  * @returns {string} Cadena de dirección (p. ej. "I0.0", "MW10").
  */
 export function generarDir(area, tipo, numero, bit = null) {
+  if (typeof area !== 'string' || typeof tipo !== 'string' || !Object.hasOwn(AREAS, area) || !Object.hasOwn(TIPOS_DIR, tipo)) return null;
   const tipoInfo = TIPOS_DIR[tipo];
-  if (!tipoInfo || !Number.isSafeInteger(numero) || numero < 0 || numero > Math.floor(Number.MAX_SAFE_INTEGER/8)-4) return null;
+  if (!Number.isSafeInteger(numero) || numero < 0 || numero > Math.floor(Number.MAX_SAFE_INTEGER/8)-4) return null;
 
   const areaInfo = AREAS[area];
   if (!areaInfo) return null;
@@ -147,6 +148,7 @@ export function generarDir(area, tipo, numero, bit = null) {
     if (!Number.isInteger(b) || b < 0 || b > tipoInfo.maxBit) return null;
     return `${prefijo}${numero}.${b}`;
   }
+  if (bit !== null) return null;
   // Formato TIA Portal: área + tipo + número (p. ej. MW10, no M10W)
   return `${prefijo}${tipoInfo.sufijo.replace('.', '')}${numero}`;
 }

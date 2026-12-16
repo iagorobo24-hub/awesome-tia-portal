@@ -10,10 +10,11 @@
 /**
  * Escapa un valor para CSV según RFC 4180.
  * Protege frente a inyección de fórmulas (valores que empiezan por =, +, -, @).
- * @param {string} valor
+ * @param {string|number} valor
  * @returns {string}
  */
 export function escapeCSV(valor) {
+  if (typeof valor === 'number' && Number.isFinite(valor)) return String(valor);
   let s = String(valor ?? '');
   if (/^[=+@-]/.test(s.trimStart()) || /^[\t\r\n]/.test(s)) s = "'" + s;
   if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
