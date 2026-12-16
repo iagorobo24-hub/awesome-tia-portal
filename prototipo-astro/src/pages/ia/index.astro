@@ -1,58 +1,46 @@
 ---
 import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { tools, tasks } from '../../lib/industrial-ai.js';
 ---
-
-<BaseLayout
-  title="Centro de IA y Automatización — Awesome TIA Portal"
-  description="Centro de referencia sobre herramientas de IA para usar con Siemens TIA Portal V20: Openness, MCP, integración y seguridad."
-  breadcrumbs={[{ label: 'IA y automatización', path: '/ia/' }]}
->
-  <div class="sl-page">
-    <header class="section-header">
-      <h1>Centro de IA y Automatización</h1>
-      <p class="text-muted" style="margin:0.4rem 0 0 0;">Integración de inteligencia artificial con Siemens TIA Portal V20 mediante Openness y MCP. Guías de conexión, catálogo de herramientas y modelo de validación.</p>
-    </header>
-
-    <section>
-      <h2>Guías de Conexión</h2>
-      <div class="category-grid">
-        <a href="/ia/conexion-v20/" class="category-card">
-          <span class="cat-icon"><Icon name="link"/></span>
-          <h3>Guía de conexión V20</h3>
-          <p>Procedimiento para conectar herramientas externas a TIA Portal V20 mediante la API de Openness.</p>
-          <div class="cat-meta"><span>TIA V20</span><span>Openness</span></div>
-        </a>
-        <a href="/ia/tutoriales/" class="category-card">
-          <span class="cat-icon"><Icon name="book"/></span>
-          <h3>Tutoriales</h3>
-          <p>Tutoriales paso a paso para escenarios de automatización con TIA Portal.</p>
-          <div class="cat-meta"><span>Documentación</span></div>
-        </a>
-      </div>
-    </section>
-
-    <section>
-      <h2>Arquitectura de Integración</h2>
-      <div class="category-grid">
-        <div class="category-card">
-          <h3><Icon name="spark" size={20}/> Usuario → IA → TIA Portal</h3>
-          <p>El usuario interactúa con un asistente de IA que, a través de Openness/MCP, lee y escribe en el proyecto TIA Portal. El humano valida antes de aplicar cambios.</p>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="check" size={20}/> Modelo de Validación</h3>
-          <p>Ningún cambio se aplica automáticamente a una instalación real. Siempre hay un paso de revisión humana y pruebas en CPU virtual (PLCSIM) antes de aplicar.</p>
-        </div>
-        <div class="category-card">
-          <h3><Icon name="alert" size={20}/> Riesgos</h3>
-          <p>No ejecutar operaciones industriales automáticamente. Usar entornos de laboratorio, copias de seguridad y trazabilidad completa de artefactos.</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="alert alert--warn">
-      <b>Nota:</b> este centro documenta herramientas e integraciones conceptuales. No se publica código de terceros sin verificar licencias. No se prometen capacidades no demostradas.
-    </div>
-  </div>
+<BaseLayout title="Centro de IA industrial — Awesome TIA Portal" description="Integraciones de IA con TIA Portal V20, evaluación documental, seguridad y preparación local de encargos técnicos." breadcrumbs={[{label:'IA y automatización',path:'/ia/'}]}>
+ <div class="sl-page">
+  <header class="section-header"><h1>Centro de IA industrial</h1><p>De una idea de ingeniería a una intervención revisable: fuentes, integración, alcance, evidencia y pruebas. Este portal no se conecta a TIA Portal ni ejecuta operaciones.</p></header>
+  <section><h2>Explora y prepara</h2><div class="category-grid">
+   <a class="category-card" href="/ia/catalogo/"><span class="cat-icon"><Icon name="grid"/></span><h3>Catálogo</h3><p>{tools.length} fichas con procedencia y límites de evidencia.</p></a>
+   <a class="category-card" href="/ia/comparador/"><span class="cat-icon"><Icon name="search"/></span><h3>Comparador</h3><p>Selecciona integraciones según versión, licencia y comprobaciones disponibles.</p></a>
+   <a class="category-card" href="/ia/conexion-v20/"><span class="cat-icon"><Icon name="link"/></span><h3>Conexión V20</h3><p>Requisitos y diagnóstico de Openness local.</p></a>
+   <a class="category-card" href="/ia/tutoriales/"><span class="cat-icon"><Icon name="book"/></span><h3>Procedimientos</h3><p>Preparación, inventario y revisión de cambios.</p></a>
+  </div></section>
+  <section class="tool-card"><h2>Capas y puntos de control</h2><ol class="learning-list"><li>Agente: interpreta objetivos y propone acciones; puede equivocarse.</li><li>MCP o aplicación local: expone operaciones con permisos delimitados.</li><li>Openness: accede a objetos de ingeniería según versión y entorno.</li><li>Fixture: copia identificada para validar cambios, con restauración y revisión.</li><li>Validación independiente: compilación, comportamiento y aprobación son evidencias distintas.</li></ol><p>El portal no incorpora ninguna de estas conexiones: solo documentación y utilidades web.</p></section>
+  <section class="tool-card" id="preparar-encargo"><h2>Preparador de encargos para agentes</h2><p>Genera una plantilla de texto para un asistente externo. No introduzcas secretos, código de cliente ni información identificativa. El formulario no guarda ni envía datos.</p>
+   <form id="ai-brief-form" class="ai-brief">
+    <label for="ai-task">Tipo de tarea</label><select id="ai-task" name="task">{Object.entries(tasks).map(([id,t])=><option value={id}>{t.label}</option>)}</select>
+    <label for="ai-context">Contexto técnico sin datos sensibles</label><textarea id="ai-context" name="context" rows="4" required minlength="10" maxlength="1500" placeholder="Versión, copia de laboratorio, alcance y fuente pública"></textarea>
+    <label for="ai-acceptance">Criterios adicionales (opcional)</label><textarea id="ai-acceptance" name="acceptance" rows="3" maxlength="1000"></textarea>
+    <button type="submit" class="btn btn-primary">Preparar encargo</button>
+    <label for="ai-output">Plantilla resultante (solo lectura)</label><textarea id="ai-output" rows="12" readonly></textarea>
+    <div class="ai-actions"><button type="button" class="btn" id="ai-copy" disabled>Copiar texto</button><button type="button" class="btn" id="ai-clear">Limpiar</button></div>
+    <p role="status" id="ai-status"></p>
+   </form>
+   <noscript>Activa JavaScript para preparar la plantilla localmente.</noscript>
+  </section>
+  <div class="alert alert--warn">Una plantilla no impone permisos en un agente. Verifica los controles reales del conector; no autoriza escrituras, descargas ni operación de maquinaria.</div>
+ </div>
 </BaseLayout>
-
+<script>
+ import { buildEngineeringBrief } from '../../lib/industrial-ai.js';
+ import { copiarTexto, anunciarCopia } from '../../lib/clipboard.js';
+ const form=document.querySelector<HTMLFormElement>('#ai-brief-form');
+ const output=document.querySelector<HTMLTextAreaElement>('#ai-output');
+ const copy=document.querySelector<HTMLButtonElement>('#ai-copy');
+ const status=document.querySelector<HTMLElement>('#ai-status');
+ const clear=document.querySelector<HTMLButtonElement>('#ai-clear');
+ if(form&&output&&copy&&status&&clear){
+  const invalidate=()=>{output.value='';copy.disabled=true;status.textContent='';};
+  form.addEventListener('input',invalidate);
+  form.addEventListener('submit',e=>{e.preventDefault();invalidate();const data=new FormData(form);try{output.value=buildEngineeringBrief(String(data.get('task')),String(data.get('context')),String(data.get('acceptance')));copy.disabled=false;status.textContent='Plantilla preparada localmente.';}catch(error){status.textContent=error instanceof Error?error.message:'No se pudo preparar la plantilla.';}});
+  copy.addEventListener('click',async()=>anunciarCopia(status,await copiarTexto(output.value),'Plantilla'));
+  clear.addEventListener('click',()=>{form.reset();invalidate();});
+ }
+</script>
