@@ -559,3 +559,15 @@ incluidas las 12 previamente fallidas; comprobación independiente
 todavía no confirmada al preparar este cambio. Se añaden regresiones
 de descarga CSV real para tipo firmado y muestra negativa, e
 incorporación del verificador ZIP de WEB-FIN-12 al repositorio.
+
+### Revisión del contraste de estados y gradientes
+
+Cálculo independiente sobre los tokens reales: texto rojo #ef4444
+sobre superficie media clara #c3cedb = 2,36:1, y sobre superficie
+media oscura #2a3b4f = 3,04:1. Se cambia el color de texto de peligro
+y hover a tokens por tema (#991b1b claro, #ff9a9a oscuro); mínimos
+calculados 5,21:1 y 5,63:1. La mezcla de fondo de la portada
+(9 % del acento) mantiene contraste de texto/acento mínimo
+4,61:1 en claro y 6,00:1 en oscuro. Se comprueba la paleta efectiva
+en ambos motores y temas. Estos cálculos no sustituyen la revisión
+de cada nodo de código, scroll, fondo compuesto y caso incompleto.
