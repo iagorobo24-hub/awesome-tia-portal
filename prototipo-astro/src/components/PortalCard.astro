@@ -1,11 +1,12 @@
 ---
 import Icon from './Icon.astro';
 import {toUrl} from '../lib/paths.js';
-interface Props {title:string;description:string;href:string;icon:string;meta?:string;kind?:string}
-const {title,description,href,icon,meta,kind='default'}=Astro.props;
+interface Props {title:string;description:string;href:string;icon:string;meta?:string;kind?:string;headingLevel?:2|3}
+const {title,description,href,icon,meta,kind='default',headingLevel=3}=Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
 ---
 <a href={toUrl(href)} class="category-card portal-card" data-kind={kind}>
   <span class="card-icon"><Icon name={icon}/></span>
-  <h3>{title}</h3><p>{description}</p>
+  <Heading>{title}</Heading><p>{description}</p>
   <span class="portal-card-foot"><span>{meta ?? 'Explorar'}</span><Icon name="arrow" size={18}/></span>
 </a>

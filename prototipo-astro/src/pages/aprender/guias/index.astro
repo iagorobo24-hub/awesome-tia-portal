@@ -4,5 +4,5 @@ import PortalCard from '../../../components/PortalCard.astro';
 import {guides} from '../../../lib/academy-data.js';
 ---
 <BaseLayout title="Guías prácticas — Academia TIA Portal" description="Guías y lecciones con objetivos, pasos y ejercicios." breadcrumbs={[{label:'Aprender',path:'/aprender/'},{label:'Guías prácticas',path:''}]}>
-<div class="sl-page academy"><header class="section-header"><h1>Guías prácticas</h1><p>Selecciona una tarea. Cada entrada conduce a una lección estructurada o a un procedimiento documentado, con sus requisitos y limitaciones.</p></header><div class="category-grid">{guides.map(g=><PortalCard {...g}/>)}</div><p class="alert alert--info">Los ejercicios se realizan en navegador. La importación nativa requiere un proyecto desechable y permisos autorizados.</p></div>
+<div class="sl-page academy"><header class="section-header"><h1>Guías prácticas</h1><p>Selecciona una tarea. Cada entrada conduce a una lección estructurada o a un procedimiento documentado, con sus requisitos y limitaciones.</p></header><div class="category-grid">{guides.map(g=><PortalCard {...g} headingLevel={2}/>)}</div><p class="alert alert--info">Los ejercicios se realizan en navegador. La importación nativa requiere un proyecto desechable y permisos autorizados.</p></div>
 </BaseLayout>

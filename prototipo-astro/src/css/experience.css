@@ -39,7 +39,7 @@
 .home-grid,.home-featured,.home-bottom{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;gap:var(--portal-gap)}
 .home-featured{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .portal-card{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;min-width:0;padding:1.1rem;border-radius:var(--portal-radius);text-decoration:none!important;transition:border-color .15s,background .15s}
-.portal-card h3{margin:0;font-size:1.03rem;color:var(--portal-text)}
+.portal-card h2,.portal-card h3{margin:0;font-size:1.03rem;color:var(--portal-text)}
 .portal-card p{margin:0;color:var(--sl-color-light);font-size:.9rem;line-height:1.6}
 .card-icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:11px;background:color-mix(in srgb,var(--sl-color-accent) 11%,var(--portal-surface));border:1px solid var(--portal-border);color:var(--sl-color-accent)}
 .portal-card[data-kind="blocks"] .card-icon,.portal-card[data-kind="tool"] .card-icon{color:var(--sl-color-actions)}

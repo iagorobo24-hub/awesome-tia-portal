@@ -521,3 +521,20 @@ la comparación entre runners y la revisión manual están pendientes.
 Se mantienen avisos moderados de css-what: no forzar versiones
 incompatibles ni asumir ausencia de riesgo. No hay publicación autorizada.
 Consultar `WEB-FIN-12-PREPUBLICACION.md` para la siguiente fase.
+
+### Campaña expandida 49748349502
+
+Recursos y Markdown exitosos. La web pasó build, tipado, unitarias,
+todos los recorridos previos, SEO, licencias, descargas, Lighthouse
+y recompilación local; la nueva matriz encontró 12 fallos de 396
+variantes, todos en tres rutas. 404: salto H1 a H3 y tres nombres
+ARIA incongruentes con texto visible. Guías: salto H1 a H3.
+Plantillas: dos nombres ARIA no coincidentes. Se corrigen encabezados
+y se eliminan etiquetas redundantes; PortalCard permite nivel 2
+explícito, conservando nivel 3 por defecto y presentación equivalente.
+No se cambia axe ni se excluyen rutas. La regresión de calculadora
+pasó. La comparación independiente quedó omitida por el fallo de
+la matriz. Se requiere campaña nueva. Los seis avisos moderados
+persisten; css-what 8.1.0 es ESM y SVGO 4.1.0 todavía requiere 7.x.
+No hay base para forzar esa actualización ni aceptar riesgo sin
+revisión del mantenedor.
