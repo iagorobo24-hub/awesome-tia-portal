@@ -99,3 +99,33 @@ La revisión de dependencias se documenta en `WEB-FIN-11-RIESGO-DEPENDENCIAS.md`
 La aceptación del riesgo por el mantenedor sigue pendiente. El verificador
 ZIP tiene pruebas positivas y negativas en CI; el runner independiente
 verifica también los bytes del artefacto extraído antes de comparar builds.
+
+## Reconciliación de ramas previa a la integración
+
+Inventario del 16/12/2026, HEAD de auditoría bd97ae5, main 94d581d:
+55 commits por delante, cero por detrás, 237 archivos cambiados.
+Repetir la comparación con el SHA finalmente aprobado antes del merge.
+
+| Rama | HEAD | Evaluación |
+| --- | --- | --- |
+| main | 94d581d | Ancestro del candidato; sin cambios en esta fase |
+| web/fin-10-seo | 2585bdb | Ancestro directo; conservar evidencia |
+| web/fin-09-industrial-ai | 889220a | Tres commits exclusivos de corrección y documentación; CSS industrial-ai idéntico por blob al candidato |
+| fix/local-links-ignore-node-modules-20261215 | 6577117 | Cambio cubierto por EXCLUDED_DIRS del candidato (incluye node_modules, .astro y dist) |
+| experiment/astro7-security-20261215 | 9f3332a | Siete commits exclusivos; experimento anterior, no fusionar indiscriminadamente |
+
+La rama experimental utiliza las mismas versiones Astro 7.5.1 y Starlight
+0.43.3; no aporta una actualización compatible de los avisos actuales.
+Sus SVG de banner y social-preview, y script render-social-preview,
+coinciden por SHA de blob con el candidato. Los cambios de migración de
+Astro, licencias y componentes se han evolucionado en el candidato;
+no se presupone equivalencia completa de los siete commits exclusivos.
+Revisar los archivos exclusivos de licencia antes de una eventual
+limpieza histórica. No fusionar la rama experimental sobre el sitio
+actual sin una justificación y comparación de contenido.
+
+El HEAD observado de main no está protegido según el campo protected
+de la API de ramas. No se han consultado todas las reglas de repositorio
+ni se han cambiado protecciones. La integración, limpieza histórica,
+protecciones y activación de Pages se mantienen fuera del alcance
+autorizado.
