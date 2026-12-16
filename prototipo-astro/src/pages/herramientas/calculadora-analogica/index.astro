@@ -238,6 +238,8 @@ import {
         alertaFuera.style.display = 'none';
         alertaError.style.display = 'block';
         errorMensaje.textContent = errores.join(' ');
+        document.querySelector<HTMLInputElement>('#rawSlider').disabled=true;
+        document.getElementById('rawSliderInfo').textContent='Corrige las entradas para explorar el rango.';
         const grafica = document.getElementById('graficaEscala');
         while (grafica.firstChild) grafica.removeChild(grafica.firstChild);
         document.getElementById('resultadoInverso').textContent = '—';
@@ -287,6 +289,7 @@ import {
       }
       resEl.textContent = formatear(r.valor);
       const alcanzado=escalar(r.valor,rawMin,rawMax,escalaMin,escalaMax).valor;
+      if(alcanzado===null||!Number.isFinite(alcanzado)){resEl.textContent='—';metaEl.textContent='Resultado inverso no representable.';return;}
       metaEl.textContent = `Crudo exacto: ${r.metadatos.valorExacto.toPrecision(10)} · INT redondeado: ${r.valor} · Valor alcanzable: ${alcanzado?.toPrecision(8)} · Error respecto al objetivo: ${(alcanzado-objetivo).toPrecision(6)} ${leerTexto('unidad') || 'u.d.'}.`+(r.metadatos.esEntero?'':' Cuantización necesaria.')+(r.valor<Math.min(rawMin,rawMax)||r.valor>Math.max(rawMin,rawMax)?' Fuera del rango configurado.':'');
     }
 
@@ -319,7 +322,7 @@ import {
     function actualizarGrafica(raw, rawMin, rawMax, escalaMin, escalaMax, valorActual) {
       const svg = document.getElementById('graficaEscala');
       svg.replaceChildren();
-      const slider=document.getElementById('rawSlider'),info=document.getElementById('rawSliderInfo');
+      const slider=document.querySelector<HTMLInputElement>('#rawSlider'),info=document.getElementById('rawSliderInfo');
       const valid=[rawMin,rawMax].every(v=>Number.isInteger(v)&&v>=-32768&&v<=32767)&&rawMin!==rawMax;
       slider.disabled=!valid;if(valid){slider.min=String(Math.min(rawMin,rawMax));slider.max=String(Math.max(rawMin,rawMax));slider.value=String(Math.max(Number(slider.min),Math.min(Number(slider.max),raw??0)))}
       info.textContent=valid?'Rango del deslizador: '+slider.min+' … '+slider.max+(raw<Number(slider.min)||raw>Number(slider.max)?' · El crudo actual está fuera del rango.':''):'Define un rango INT no degenerado.';
@@ -458,7 +461,7 @@ import {
 
     // Inicializar
     actualizar();
-    document.getElementById('rawSlider').addEventListener('input',e=>{setVal('raw',e.currentTarget.value);actualizar()});
+    document.getElementById('rawSlider').addEventListener('input',e=>{if(e.currentTarget instanceof HTMLInputElement){setVal('raw',e.currentTarget.value);actualizar()}});
     document.getElementById('calcular').addEventListener('click', actualizar);
     document.getElementById('restablecer').addEventListener('click', () => {
       setVal('raw', '0');

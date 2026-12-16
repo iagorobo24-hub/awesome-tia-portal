@@ -93,10 +93,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     function leerTexto(id) {
       const e = document.getElementById(id);
       if (!e) return '';
-      return e.value.trim();
+      return e instanceof HTMLInputElement ? e.value.trim() : '';
     }
 
-    function invalidate(){document.getElementById('udtPreview').hidden=true;for(const id of ['resultadoUDT','resultadoUDTText','btnCopiarUDTJson','btnCopiarUDTText','alertaUDT'])document.getElementById(id).style.display='none';document.getElementById('udtDownload').disabled=true;}
+    function invalidate(){document.getElementById('udtPreview').hidden=true;for(const id of ['resultadoUDT','resultadoUDTText','btnCopiarUDTJson','btnCopiarUDTText','alertaUDT'])document.getElementById(id).style.display='none';document.querySelector<HTMLButtonElement>('#udtDownload').disabled=true;}
     function agregarCampo() {
       if(document.querySelectorAll('.campo-fila').length>=128){document.getElementById('udtStatus').textContent='Máximo 128 campos.';return;}invalidate();
       const id = 'campo_' + contadorCampos++;
@@ -173,10 +173,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
       const listaCampos = [];
       document.querySelectorAll('.campo-fila').forEach(fila => {
-        const nombreCampo = fila.querySelector('.campo-nombre').value.trim();
-        const tipo = fila.querySelector('.campo-tipo').value;
-        const valor = fila.querySelector('.campo-valor').value.trim();
-        const coment = fila.querySelector('.campo-comentario').value.trim();
+        const nombreCampo = fila.querySelector<HTMLInputElement>('.campo-nombre').value.trim();
+        const tipo = fila.querySelector<HTMLSelectElement>('.campo-tipo').value;
+        const valor = fila.querySelector<HTMLInputElement>('.campo-valor').value.trim();
+        const coment = fila.querySelector<HTMLInputElement>('.campo-comentario').value.trim();
         if (!nombreCampo) return;
         listaCampos.push({ nombre: nombreCampo, tipo, valor, comentario: coment });
       });
@@ -188,7 +188,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
       if(listaCampos.some(c=>!/^[A-Za-z_][A-Za-z0-9_]*$/.test(c.nombre)) || new Set(listaCampos.map(c=>c.nombre.toLowerCase())).size!==listaCampos.length){alert('Nombres de campos invalidos o duplicados.');return;}
       if(listaCampos.some(c=>/[\r\n]/.test(c.valor)||/[;]|\/\/|\/\*/.test(c.valor)||/[\r\n]/.test(c.comentario))){document.getElementById('udtStatus').textContent='La inicialización debe ser un literal de una sola línea, sin delimitadores de instrucciones ni comentarios.';return;}
-      const preview=document.getElementById('udtPreviewRows');preview.replaceChildren();for(const c of listaCampos){const tr=document.createElement('tr');for(const v of [c.nombre,c.tipo,c.valor||'No declarada',c.comentario||'—']){const td=document.createElement('td');td.textContent=v;tr.append(td)}preview.append(tr)}document.getElementById('udtPreview').hidden=false;document.getElementById('udtDownload').disabled=false;document.getElementById('udtStatus').textContent='Borrador generado: los literales y la compatibilidad TIA requieren revisión.';
+      const preview=document.getElementById('udtPreviewRows');preview.replaceChildren();for(const c of listaCampos){const tr=document.createElement('tr');for(const v of [c.nombre,c.tipo,c.valor||'No declarada',c.comentario||'—']){const td=document.createElement('td');td.textContent=v;tr.append(td)}preview.append(tr)}document.getElementById('udtPreview').hidden=false;document.querySelector<HTMLButtonElement>('#udtDownload').disabled=false;document.getElementById('udtStatus').textContent='Borrador generado: los literales y la compatibilidad TIA requieren revisión.';
       const udt = {
         nombre,
         comentario,

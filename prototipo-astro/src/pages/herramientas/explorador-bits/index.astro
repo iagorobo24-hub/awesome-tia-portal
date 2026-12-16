@@ -185,9 +185,9 @@ import {
           const r = toggleBit(valor, bitIndex, bits);
           if (r.valido) {
             valorActual = r.valor;
-            document.getElementById('valorPalabra').value=formatearHex(valorActual);
+            document.querySelector<HTMLInputElement>('#valorPalabra').value=formatearHex(valorActual);
             actualizarDesdeValor();
-            cont.querySelector(`[data-index="${bitIndex}"]`)?.focus();
+            cont.querySelector<HTMLButtonElement>(`[data-index="${bitIndex}"]`)?.focus();
           }
         });
         cont.appendChild(div);
