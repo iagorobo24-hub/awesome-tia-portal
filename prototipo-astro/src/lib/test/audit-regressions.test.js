@@ -24,6 +24,7 @@ test('AUD11-01: rejects overflow, underflow to zero and collapsed float32 range'
 test('AUD11-02: finite numeric cells retain sign; strings retain formula protection',()=>{
  assert.equal(exportarCSV(['value'],[[-1],[0],[-1.25],[1e-20],['-1'],['=1+1']]),"value\r\n-1\r\n0\r\n-1.25\r\n1e-20\r\n'-1\r\n'=1+1");
  for(const v of ['=1+1','+1','-1','@A','  =2','\t=2'])assert.ok(escapeCSV(v).startsWith("'"));
+ assert.equal(escapeCSV(-2147483648n),'-2147483648');
  assert.equal(escapeCSV('a,"b"'),'"a,""b"""');
  assert.equal(escapeCSV('a\r\nb'),'"a\r\nb"');
 });

@@ -54,7 +54,7 @@ if(root){
     $('conflicts').replaceChildren(...(report.overlaps.length?report.overlaps.map(([i,j])=>element('li',report.entries[i].value+' ↔ '+report.entries[j].value)): [element('li','Sin solapamientos de bits.')]));
     windowRender();
    }else{
-    data=compareTypes(input.value,$('mode').value==='pattern');headers=['tipo','bits','signo','min','max','decimal','hex','binario','estado'];rows=data.map(v=>[v.type,v.bits,v.signed?'Sí':'No',v.min,v.max,v.decimal,v.hex,v.binary,v.valid?'Válido':'Fuera de rango']);
+    data=compareTypes(input.value,$('mode').value==='pattern');headers=['tipo','bits','signo','min','max','decimal','hex','binario','estado'];rows=data.map(v=>[v.type,v.bits,v.signed?'Sí':'No',BigInt(v.min),BigInt(v.max),v.valid?BigInt(v.decimal):v.decimal,v.hex,v.binary,v.valid?'Válido':'Fuera de rango']);
     metrics([['Tipos compatibles con entrada',String(data.filter(v=>v.valid).length)],['Fuera de rango',String(data.filter(v=>!v.valid).length)]]);
    }
    table('rows',rows);
