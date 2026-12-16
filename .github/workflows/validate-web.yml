@@ -130,7 +130,7 @@ jobs:
     name: Independent runner reproducibility
     needs: web
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: read
     env:
@@ -164,12 +164,19 @@ jobs:
           find dist -type f -print0 | sort -z | xargs -0 sha256sum > reports/independent-sha256.txt
           test -s "$RUNNER_TEMP/reference-candidate/reports/dist-sha256.txt"
           diff -u "$RUNNER_TEMP/reference-candidate/reports/dist-sha256.txt" reports/independent-sha256.txt
+      - name: Install independent browser engines
+        if: ${{ !cancelled() }}
+        run: npx playwright install --with-deps firefox webkit
+      - name: Crossbrowser smoke and keyboard
+        if: ${{ !cancelled() }}
+        run: npm run test:crossbrowser
       - name: Upload independent build evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: independent-build-evidence
           path: |
+            prototipo-astro/reports/crossbrowser.json
             prototipo-astro/reports/independent-sha256.txt
             prototipo-astro/reports/pagefind-inputs.json
           if-no-files-found: warn

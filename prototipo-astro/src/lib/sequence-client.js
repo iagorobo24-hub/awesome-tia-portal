@@ -8,6 +8,8 @@ function button(label,action){const b=text('button',label);b.type='button';b.cla
 function invalidate(){current=null;trace=[];$('resultadoAnalisis').style.display='none';render()}
 function render(){
  const initial=read('estadoInicial'),body=$('tbodyEstados'),trans=$('stateTransitions');body.replaceChildren();trans.replaceChildren();
+ $('statesTable').hidden=!states.length;$('statesEmpty').hidden=!!states.length;
+ $('transitionsTable').hidden=!transitions.length;$('transitionsEmpty').hidden=!!transitions.length;
  const selects=[$('transEstado'),$('transDestino')];for(const sel of selects){const v=sel.value;sel.replaceChildren(...states.map(s=>new Option(s.id,s.id)));if(states.some(s=>s.id===v))sel.value=v}
  for(const s of states){const row=document.createElement('tr');for(const value of [s.id,s.id===initial?'Sí':'—',transitions.filter(t=>t.origen===s.id).map(t=>t.evento+' → '+t.destino).join(', ')||'—'])row.append(text('td',value));const td=document.createElement('td');td.append(button('Eliminar '+s.id,()=>{states=states.filter(x=>x!==s);transitions=transitions.filter(t=>t.origen!==s.id&&t.destino!==s.id);invalidate()}));row.append(td);body.append(row)}
  for(const t of transitions){const tr=document.createElement('tr');for(const v of [t.origen,t.evento,t.destino])tr.append(text('td',v));const td=document.createElement('td');td.append(button('Eliminar transición '+t.evento,()=>{transitions=transitions.filter(x=>x!==t);invalidate()}));tr.append(td);trans.append(tr)}

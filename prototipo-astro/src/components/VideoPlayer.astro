@@ -40,7 +40,7 @@ const videoId = 'video-' + id;
         <track kind="captions" label={track.label} srclang={track.lang} src={track.src} />
       ))}
       <p class="text-muted" style="padding:var(--sl-space-3);text-align:center;font-size:0.9rem;">
-        Tu navegador no soporta la reproducción de vídeo. Descarga el archivo: <a href={src}>{src}</a>
+        Tu navegador no soporta la reproducción de vídeo. <a href={src} style="text-decoration:underline;text-underline-offset:.16em;">Descargar archivo de vídeo MP4</a>.
       </p>
     </video>
   </div>

@@ -57,7 +57,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <b>Error:</b> <span id="errorMensajeVar"></span>
       </div>
 
-      <div class="lab-actions"><button type="button" class="btn-ghost" id="varExample">Cargar ejemplo E/S</button><button type="button" class="btn-ghost" id="varCancel" hidden>Cancelar edición</button></div><div class="lab-fields"><label>Filtrar señales<input type="search" id="varFilter" placeholder="Nombre, grupo o dirección"/></label><label>Área<select id="varArea"><option value="">Todas</option><option value="E">Entradas</option><option value="A">Salidas</option><option value="M">Marcas</option></select></label></div><p id="varSummary" role="status"></p><div class="tabla-scroll library-scroll" role="region" aria-label="Lista de señales" tabindex="0">
+      <div class="lab-actions"><button type="button" class="btn-ghost" id="varExample">Cargar ejemplo E/S</button><button type="button" class="btn-ghost" id="varCancel" hidden>Cancelar edición</button></div><div class="lab-fields"><label>Filtrar señales<input type="search" id="varFilter" placeholder="Nombre, grupo o dirección"/></label><label>Área<select id="varArea"><option value="">Todas</option><option value="E">Entradas</option><option value="A">Salidas</option><option value="M">Marcas</option></select></label></div><p id="varSummary" role="status"></p><div id="signalsTable" hidden class="tabla-scroll library-scroll" role="region" aria-label="Lista de señales" tabindex="0">
         <table class="catalog-table">
           <thead>
             <tr><th>Nombre</th><th>Tipo</th><th>Dirección</th><th>Grupo</th><th>Comentario</th><th>Acciones</th></tr>

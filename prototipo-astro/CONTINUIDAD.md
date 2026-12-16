@@ -538,3 +538,18 @@ la matriz. Se requiere campaña nueva. Los seis avisos moderados
 persisten; css-what 8.1.0 es ESM y SVGO 4.1.0 todavía requiere 7.x.
 No hay base para forzar esa actualización ni aceptar riesgo sin
 revisión del mantenedor.
+
+### Revisión de resultados incompletos y cobertura multinavegador
+
+En el informe 49748349502, 108 variantes de 35 rutas registraron
+algún resultado axe incompleto: 88 variantes por contraste, 12 por
+tablas vacías, cuatro por nombre de botón, cuatro por atributo ARIA
+y cuatro por enlace dentro de vídeo. Son comprobaciones pendientes,
+no 108 incumplimientos confirmados. Se corrigen estados vacíos con
+mensajes y ocultación real de las tablas, nombre visible y recuperación
+del foco al eliminar campo UDT, región nombrada de código generado
+y enlace subrayado en fallback de vídeo. Se conservan detalles de
+checks incompletos, incluidos datos y mensajes, para revisar contraste.
+Se añade smoke Firefox/WebKit de 96 combinaciones representativas,
+con foco, búsqueda, calculadora y estados dinámicos. No sustituye
+pruebas manuales ni lectores de pantalla. Validación pendiente.

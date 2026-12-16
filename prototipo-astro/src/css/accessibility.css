@@ -564,3 +564,9 @@ img {
     animation: none !important;
   }
 }
+
+/* Empty data views have a separate status, never an empty focusable table. */
+#alarmTable[hidden], #signalsTable[hidden], #statesTable[hidden],
+#transitionsTable[hidden], #statesEmpty[hidden], #transitionsEmpty[hidden] {
+  display: none !important;
+}
