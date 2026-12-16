@@ -571,3 +571,22 @@ calculados 5,21:1 y 5,63:1. La mezcla de fondo de la portada
 4,61:1 en claro y 6,00:1 en oscuro. Se comprueba la paleta efectiva
 en ambos motores y temas. Estos cálculos no sustituyen la revisión
 de cada nodo de código, scroll, fondo compuesto y caso incompleto.
+
+### Reproducibilidad independiente confirmada (candidato 2202f47)
+
+Campaña 49768396058: web y runner independiente exitosos; recursos
+49768395868 y estilo 49768395877 exitosos. 396/396 variantes de Chromium.
+Artefacto 16986060824, ZIP SHA-256
+`ce7f938f30c9f8661d33c515ad9973e6cb4754d50539fbf22f69086518f2b16f`.
+Verificado por herramienta local: 312/312 hashes, CRC, conjunto exacto
+de archivos, 99 HTML, 8.467.683 bytes descomprimidos. Evidencia del
+runner independiente 16985720836, ZIP SHA-256
+`ecf0b9483f1e3c9b621cfc36df488b2cda8cc289b5af3d820a3dc9909cc63dfe`.
+Se descargaron ambos artefactos, verificaron sus digests de Actions
+y compararon los manifiestos: idénticos byte a byte, 312 entradas.
+Pagefind 1.6.0: 96 documentos en español, hash de orden de entrada
+`66d9b0e17f4a7558ecf0d2b38fc7f22985c0d07f6424c4a7e92d9549e9e4c0bd`.
+AUD11-04 resuelto en ese SHA, sin normalización ni exclusión de archivos.
+Este candidato se conserva como punto de recuperación validado, no como
+aprobación del siguiente HEAD. Los cambios de accesibilidad y motores
+adicionales posteriores requieren nueva CI completa.
