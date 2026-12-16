@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {tracks,lessons} from '../../../lib/academy-data.js';
+import {toUrl} from '../../../lib/paths.js';
+export function getStaticPaths(){return lessons.map(lesson=>({params:{id:lesson.id},props:{lesson}}))}
+const {lesson}=Astro.props;const track=tracks.find(t=>t.id===lesson.track);
+const index=track.lessons.findIndex(l=>l.id===lesson.id),prev=track.lessons[index-1],next=track.lessons[index+1];
+---
+<BaseLayout title={lesson.title+' — Academia TIA Portal'} description={lesson.objective} breadcrumbs={[{label:'Aprender',path:'/aprender/'},{label:track.title,path:track.href},{label:lesson.title,path:lesson.href}]}>
+<div class="sl-page academy academy-lesson"><header class="section-header"><span class="eyebrow">{track.level} · Lección {index+1}/{track.lessons.length} · {lesson.minutes} min</span><h1>{lesson.title}</h1><p>{lesson.objective}</p><span class="academy-completion" data-lesson-complete={lesson.id}>Pendiente</span></header>
+<section class="tool-card"><h2>Objetivo y requisitos</h2><p>{lesson.objective}</p><p>{track.requirements}</p><p>Entorno: navegador. TIA Portal no es necesario para la práctica propuesta.</p></section>
+<section class="tool-card"><h2>Práctica guiada</h2><ol class="academy-steps">{lesson.steps.map(step=><li>{step}</li>)}</ol><h3>Recursos para la práctica</h3><div class="academy-links">{lesson.links.map(l=><a class="btn-outline" href={toUrl(l.href)}>{l.label}</a>)}</div></section>
+<section class="tool-card"><h2>Comprueba lo aprendido</h2><form data-academy-quiz={lesson.id}><fieldset><legend>{lesson.exercise}</legend>{lesson.choices.map((choice,i)=><label class="academy-answer"><input type="radio" name="answer" value={i} required/>{choice}</label>)}</fieldset><button type="submit" class="btn-primary">Comprobar respuesta</button><p role="status" data-quiz-result></p></form><details><summary>Consultar explicación</summary><p>{lesson.explanation}</p></details></section>
+<section class="tool-card"><h2>Registro personal</h2><p>Marca esta lección cuando hayas leído el material y realizado la práctica. El registro es voluntario, no una evaluación certificada.</p><button class="btn-outline" type="button" data-complete={lesson.id} aria-pressed="false">Marcar como completada</button><p id="academy-status" role="status"></p></section>
+<nav class="academy-pager" aria-label="Navegación de lecciones">{prev?<a class="btn-ghost" href={toUrl(prev.href)}>Anterior: {prev.title}</a>:<a class="btn-ghost" href={toUrl(track.href)}>Índice de ruta</a>}{next?<a class="btn-primary" href={toUrl(next.href)}>Siguiente: {next.title}</a>:<a class="btn-primary" href={toUrl(track.href)}>Volver a ruta</a>}</nav>
+<p class="alert alert--info">Práctica didáctica. No modifica un proyecto TIA ni acredita una nueva prueba de PLC.</p></div>
+</BaseLayout>
+<script>import '../../../lib/academy-client.js';</script>

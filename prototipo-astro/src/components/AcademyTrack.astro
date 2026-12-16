@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AcademyProgress from './AcademyProgress.astro';
+import {tracks} from '../lib/academy-data.js';
+import {toUrl} from '../lib/paths.js';
+const track=tracks.find(t=>t.id===Astro.props.id);
+if(!track)throw Error('Ruta desconocida');
+---
+<BaseLayout title={track.title+' — Academia TIA Portal'} description={track.description} breadcrumbs={[{label:'Aprender',path:'/aprender/'},{label:track.title,path:track.href}]}>
+<div class="sl-page academy"><header class="section-header"><span class="eyebrow">{track.level}</span><h1>{track.title}</h1><p>{track.description}</p><p><strong>Requisitos:</strong> {track.requirements}</p><p>{track.lessons.length} lecciones · {track.lessons.reduce((n,l)=>n+l.minutes,0)} min orientativos</p><AcademyProgress id={track.id} total={track.lessons.length} label="Progreso de esta ruta"/><a class="btn-ghost" href={toUrl('/aprender/')}>Volver a academia</a></header>
+<ol class="academy-lessons">{track.lessons.map((l,i)=><li><article class="tool-card"><div class="academy-lesson-top"><span class="academy-number">{String(i+1).padStart(2,'0')}</span><span>{l.minutes} min</span><span class="academy-completion" data-lesson-complete={l.id}>Pendiente</span></div><h2><a href={toUrl(l.href)}>{l.title}</a></h2><p>{l.objective}</p><a class="btn-outline" href={toUrl(l.href)}>Abrir lección</a></article></li>)}</ol>
+<p class="alert alert--info">El progreso es un registro personal de estudio, no una calificación ni certificación. Los ejercicios son propuestas documentales o de navegador.</p></div>
+</BaseLayout>
+<script>import '../lib/academy-client.js';</script>
