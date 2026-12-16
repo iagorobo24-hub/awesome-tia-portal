@@ -14,6 +14,7 @@ const routes = {
   multimedia: 'demostraciones/',
   academia: 'aprender/', leccion: 'aprender/lecciones/tipos-datos/',
   laboratorio: 'herramientas/', temporizadores: 'herramientas/simulador-temporizadores/',
+  ia: 'ia/', catalogoIA: 'ia/catalogo/', comparadorIA: 'ia/comparador/',
   comparador: 'biblioteca/comparar/?ids=fc-escalado,fb-alarmlatch', matriz: 'validacion/matriz/',
 };
 const output = path.join(__dirname, '..', 'reports', 'lighthouse');

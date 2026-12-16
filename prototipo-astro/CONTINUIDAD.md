@@ -385,3 +385,10 @@ encargos en navegador, sin API, almacenamiento, ejecución ni nuevas dependencia
 Pruebas unitarias de datos y límites del generador incorporadas. Pendientes:
 pruebas específicas de navegador, accesibilidad y capturas, revisión de fuentes
 y campaña final de CI. Sin cambios en recursos originales, sin publicación.
+
+Se añade recorrido Playwright específico: filtrado, selección, fuentes fijadas,
+plantillas, portapapeles, invalidación, limpieza, ausencia de solicitudes durante
+preparación y persistencia de contexto, enlaces a procedimientos, capturas y axe
+para cinco vistas en tres anchos y ambos temas. Lighthouse incorpora tres rutas IA.
+El formulario evita campos con nombre y queda inactivo hasta iniciar el script,
+para que un fallo de JavaScript no envíe el texto por GET. Pendiente CI completa.

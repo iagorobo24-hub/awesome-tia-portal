@@ -64,6 +64,8 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: npm run test:academy
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      - run: npm run test:industrial-ai
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: npm run test:legacy
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: npm run test:a11y
