@@ -294,7 +294,7 @@ de accesibilidad ya documentados.
 | Archivo persistente | Draft release web-2026-12-16, asset 890139827 |
 | Recuperación | archive/pages-docsify-20261216 → 94d581d |
 
-URL pública: https://iagorobo24-hub.github.io/awesome-tia-portal/
+URL pública: <https://iagorobo24-hub.github.io/awesome-tia-portal/>
 
 Archivo persistente: `awesome-tia-portal-web-2026-12-16.zip`,
 3.045.167 bytes, digest verificado antes de subir y en metadata del

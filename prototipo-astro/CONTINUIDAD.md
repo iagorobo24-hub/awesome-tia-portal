@@ -727,7 +727,7 @@ verificados y se despachó la promoción manual 49785237583.
 Los tres jobs verify/deploy/smoke terminaron success. Despliegue
 github-pages 8598044762, estado built, HTTPS activo, sin dominio
 personalizado. URL pública:
-https://iagorobo24-hub.github.io/awesome-tia-portal/
+<https://iagorobo24-hub.github.io/awesome-tia-portal/>
 
 Se publicó el contenido exacto del artefacto 16987122619 del
 candidato funcional 63a108a (no una compilación nueva).
