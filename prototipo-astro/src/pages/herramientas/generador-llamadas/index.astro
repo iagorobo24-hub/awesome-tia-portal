@@ -260,6 +260,7 @@ const interfacesIniciales = listarInterfaces().map((iface) => ({
       estadoCopia.textContent = '';
       alertaError.style.display = 'none';
       resultadoDeclaracion.style.display = 'none';
+      resDeclaracionCodigo.textContent='—';
 
       const valores: Record<string, string> = {};
       const destinosSalida: Record<string, string> = {};

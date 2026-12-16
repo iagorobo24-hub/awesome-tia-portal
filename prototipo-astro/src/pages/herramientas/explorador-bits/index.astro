@@ -39,9 +39,9 @@ import {
       </div>
       <div class="form-grid" style="max-width:700px;">
         <div class="field" style="flex:1;">
-          <label>Valor</label>
-          <input type="text" id="valorPalabra" placeholder="0x0000" style="width:100%;">
-          <p class="help">Acepte decimal, hexadecimal (0x..) o binario (0b.. / ..2).</p>
+          <label for="valorPalabra">Valor</label>
+          <input type="text" id="valorPalabra" value="0x00" placeholder="0x0000" style="width:100%;">
+          <p class="help">Decimal entero, hexadecimal (0x.. / 16#..) o binario (0b.. / 2#..).</p>
         </div>
       </div>
       <div class="actions" style="max-width:700px;">
@@ -67,7 +67,7 @@ import {
         <label class="bits-label">Bits (haga clic para activar/desactivar):</label>
         <div class="bit-row" id="contenedorBits"></div>
       </div>
-      <div class="alert alert--info" id="alertaBits" style="display:none;">
+      <p id="bitWarning" role="status"></p><div class="alert alert--info" id="alertaBits">
         <b>Numeración de bits:</b> el bit 0 es el menos significativo (LSB). La numeración mostrada es lógica del valor, no implica orden de almacenamiento físico en memoria. NOT de cero produce el máximo de la anchura seleccionada (no necesariamente 32 bits).
       </div>
     </section>
@@ -150,7 +150,8 @@ import {
       if (s === '') return null;
       if (/^0x[0-9A-Fa-f]+$/i.test(s)) return BigInt('0x' + s.slice(2));
       if (/^0b[01]+$/i.test(s)) return BigInt('0b' + s.slice(2));
-      if (/^[01]+2$/i.test(s)) return BigInt('0b' + s.slice(0, -1));
+      if (/^16#[0-9A-Fa-f]+$/.test(s)) return BigInt('0x'+s.slice(3));
+      if (/^2#[01]+$/.test(s)) return BigInt('0b'+s.slice(2));
       if (/^[+-]?\d+$/.test(s) && s.length<=100) return BigInt(s);
       return null;
     }
@@ -212,12 +213,12 @@ import {
         document.getElementById('palBin').textContent = '—';
         const cont = document.getElementById('contenedorBits');
         while (cont.firstChild) cont.removeChild(cont.firstChild);
-        valorActual = 0n;
+        valorActual = 0n;document.getElementById('bitWarning').textContent='Introduce un entero o patrón válido.';
         return;
       }
       const mascara = mascaraPara(bits);
       valorActual = v & mascara;
-      const alert=document.getElementById('alertaBits');alert.style.display=v!==valorActual?'block':'none';if(v!==valorActual)alert.textContent='Patrón fuera del ancho elegido: se muestran los bits inferiores, no el valor original.';
+      document.getElementById('bitWarning').textContent=v!==valorActual?'Patrón fuera del ancho elegido: se muestran los bits inferiores, no el valor original.':'';
       actualizarDesdeValor();
     }
 
