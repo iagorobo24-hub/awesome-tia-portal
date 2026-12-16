@@ -717,3 +717,39 @@ confirmado; no se declara conformidad WCAG completa. Aceptación
 temporal específica de tres avisos raíz de css-what hasta 15/01/2027.
 Flujo manual de promoción del artefacto 16987122619 preparado.
 No declarar publicación realizada hasta confirmar despliegue y smoke.
+
+### WEB-FIN-12 — Publicación efectiva y consolidación final
+
+El 16/12/2026 se integró main por fast-forward no destructivo desde
+94d581d hasta `573459d9c5a5759b10fb3ee3a117702741ee4956`.
+Se cambió Pages de legacy a workflow con permisos de propietario
+verificados y se despachó la promoción manual 49785237583.
+Los tres jobs verify/deploy/smoke terminaron success. Despliegue
+github-pages 8598044762, estado built, HTTPS activo, sin dominio
+personalizado. URL pública:
+https://iagorobo24-hub.github.io/awesome-tia-portal/
+
+Se publicó el contenido exacto del artefacto 16987122619 del
+candidato funcional 63a108a (no una compilación nueva).
+Smoke público: 312/312 hashes, 404 real y byte ranges MP4; búsqueda
+FC_Escalado y navegación a su ficha superadas. Comprobación
+independiente desde Portatiltek del HTML raíz: SHA-256
+`2d7648ce3b2a9d1c72a31ca80dfa9dda5202e0c1d589fbeb7115c6192fb92775`,
+idéntico al manifiesto aprobado.
+
+Copia persistente del ZIP original en un borrador de GitHub Releases
+(tag web-2026-12-16, asset 890139827, 3.045.167 bytes, digest
+c15ee2bf2bb885de81db0f2a60da7b9ec4a99812d7c6e05f844996a4a05501a4).
+No se ha publicado una release adicional al público.
+Recuperación Docsify: rama archive/pages-docsify-20261216 en 94d581d.
+
+Limpieza posterior: diez ramas históricas eliminadas de forma atómica
+con lease exacto, tras verificar la publicación y preservar las
+tres puntas divergentes mediante tags archive/. Permanecen main y
+la rama de recuperación. PR #22 absorbida por la integración;
+PR #10 de contribuidor externo sigue abierta y no se toca.
+No se reescribió historial ni se forzó main.
+WEB-FIN-12 cerrado en alcance de publicación y consolidación.
+Los avisos moderados están aceptados temporalmente, no corregidos;
+revisión 15/01/2027. Sin certificación WCAG integral ni pruebas
+nativas nuevas de PLC; quedan fuera del cierre automatizado/web.

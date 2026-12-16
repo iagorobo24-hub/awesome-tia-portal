@@ -1,8 +1,7 @@
 # WEB-FIN-11 · Riesgo residual de dependencias
 
-Revisión de la evidencia de CI del 16/12/2026. **No es una aceptación del
-riesgo por el mantenedor.** La publicación continúa condicionada a una
-decisión explícita, si no hay una actualización compatible.
+Revisión de la evidencia de CI del 16/12/2026. La revisión inicial precedió a la decisión específica de aceptación
+limitada registrada al final de este documento.
 
 ## Hallazgo confirmado
 
@@ -59,7 +58,8 @@ autorice, reutilizará el artefacto validado sin recompilar.
   fecha de revisión y responsable, o aplazar publicación.
 - Reabrir al cambiar dependencias, modelo de compilación o entradas SVG.
 
-Estado de la decisión: **pendiente; no aceptada por este informe**.
+Estado de la decisión inicial: pendiente hasta la autorización
+registrada en la sección siguiente.
 
 ## Decisión de aceptación temporal — 16/12/2026
 
@@ -82,3 +82,7 @@ de ejecución o severidad. Cualquier aviso alto/crítico bloquea futuras
 promociones; cualquier aviso raíz nuevo exige una decisión específica.
 No usar overrides mayores ni forzar una degradación. Los seis avisos
 moderados permanecen abiertos; no se declara que estén corregidos.
+
+La promoción 49785237583 se completó el 16/12/2026 sobre el artefacto
+exacto aprobado, sin recompilar en el job privilegiado. El riesgo
+moderado sigue vigente hasta su revisión específica.

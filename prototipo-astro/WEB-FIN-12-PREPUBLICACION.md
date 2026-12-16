@@ -271,3 +271,71 @@ job de despliegue. El smoke público comprueba todos los hashes,
 HTTP 404 real, Range de los MP4 y una búsqueda Pagefind real.
 La limpieza se realizará solo después del éxito del smoke y
 preservando commits exclusivos mediante referencias de archivo.
+
+## Acta de publicación — 16/12/2026
+
+**Publicación verificada y consolidación de ramas completada.**
+La condición de promoción indicada en las secciones históricas
+anteriores quedó satisfecha en el alcance de esta entrega, con
+aceptación temporal específica del riesgo moderado y los límites
+de accesibilidad ya documentados.
+
+| Elemento | Evidencia |
+| --- | --- |
+| Integración main | 94d581d → 573459d, fast-forward sin force |
+| Configuración efectiva | GitHub Actions, workflow, HTTPS, built |
+| Candidato funcional | 63a108a50c6623b3e82f78b3e9330d41995fa59c |
+| Promoción | 49785237583, verify/deploy/smoke success |
+| Deployment | 8598044762, ref main, SHA 573459d |
+| Artefacto Pages | 16993645481 |
+| Manifiesto de smoke | 16992103755 |
+| Payload público | 312/312 hashes exactos |
+| Pruebas públicas | 404 real, Range MP4, búsqueda y ficha FC_Escalado |
+| Archivo persistente | Draft release web-2026-12-16, asset 890139827 |
+| Recuperación | archive/pages-docsify-20261216 → 94d581d |
+
+URL pública: https://iagorobo24-hub.github.io/awesome-tia-portal/
+
+Archivo persistente: `awesome-tia-portal-web-2026-12-16.zip`,
+3.045.167 bytes, digest verificado antes de subir y en metadata del
+asset: `c15ee2bf2bb885de81db0f2a60da7b9ec4a99812d7c6e05f844996a4a05501a4`.
+El borrador no publica una release a terceros. Tras expiración de
+Actions, recuperar el ZIP de ese asset con autenticación de
+mantenedor y verificarlo con el mismo script y digest antes de
+autorizar una nueva promoción. No modificar el flujo para aceptar
+artefactos no aprobados.
+
+### Inventario de ramas archivadas
+
+| Rama histórica eliminada | SHA de punta | Conservación |
+| --- | --- | --- |
+| experiment/astro7-security-20261215 | 9f3332a879e0cab387b6fb87825ba1a5f1c5eb68 | tag archive/astro7-security-20261215 |
+| fix/local-links-ignore-node-modules-20261215 | 65771175ca6be1939713c3f292771b9826de5bc5 | tag archive/local-links-20261215 |
+| web/fin-01-03-experience | e6e1b8892221f006ae5e8063f3a8959eb787ad1a | ancestro main |
+| web/fin-04-05-library | a11ee5b559c2627e682bf13d2ef82037a42ee367 | ancestro main |
+| web/fin-06-laboratory | e29536758d98951b776140fbe486852aa28dd371 | ancestro main |
+| web/fin-07-08-academy | e0bdac087598c592f4d1c5b1cfcc664c736b4992 | ancestro main |
+| web/fin-09-industrial-ai | 889220af87aee3f1df47d108e73c11ae9b5e6daf | tag archive/web-fin-09-industrial-ai |
+| web/fin-10-seo | 2585bdb00bab748c29eef547cceb29f16f146642 | ancestro main |
+| web/fin-11-audit | 573459d9c5a5759b10fb3ee3a117702741ee4956 | ancestro main |
+| web/redesign-foundations | 4e0644a0de61b2f0ee43f8f48aa2dd583103a737 | ancestro main |
+
+Se comprobó el inventario de PR antes de borrar, y la coincidencia
+de puntas mediante leases de Git. La operación atómica borró
+exactamente diez ramas; main y backup Docsify permanecen. La PR
+externa #10 no forma parte de la consolidación. No se fusionaron
+los cambios experimentales exclusivos. El tag web-2026-12-16 fija
+el SHA funcional aprobado, independientemente de commits
+documentales posteriores.
+
+### Recuperación operativa
+
+Si se detecta regresión crítica del sitio publicado, un mantenedor
+puede cambiar Pages a legacy con source branch
+archive/pages-docsify-20261216 y path /, después de verificar el SHA
+94d581d6c89ef726286b4878623de35a576e6012. Conservar HTTPS y dominio
+sin cambios, comprobar build y HTML Docsify. El retorno a Astro
+requiere source workflow, verificación del ZIP exacto y promoción
+manual aprobada. No se ejecutó rollback real porque el despliegue
+y smoke resultaron correctos; la referencia y configuración anterior
+sí se verificaron. No usar reset ni force-push sobre main.
