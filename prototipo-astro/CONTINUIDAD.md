@@ -345,3 +345,30 @@ se implementan respuestas 206/416 y verificación byte a byte. El reproductor
 confirma el capítulo al terminar el seek, no al solicitarlo. Se comprueba
 reproducción real, pistas cargadas y navegación sin autoplay. La portada
 reutiliza el registro de los cuatro itinerarios. Validación posterior pendiente.
+
+### Cierre del alcance web WEB-FIN-07/08 (2026-12-16)
+
+- Candidato funcional inmutable: `1f4af94afa87394dccfeac8b827051715d00d772`.
+- CI push: 49693327203 (web), 49693327228 (recursos) y 49693327202
+  (Markdown), las tres exitosas. Los pasos de academia, multimedia,
+  compilación, tipado, compatibilidad, accesibilidad y reproducibilidad
+  finalizaron correctamente. 263 comprobaciones de academia/multimedia,
+  144 de experiencia, 336 de biblioteca, 161 de laboratorio y 368 históricas.
+- Artefactos 16952297788 y 16951413639 descargados: CRC correcto en ambos;
+  310/310 archivos dist coinciden byte a byte con SHA-256 del manifiesto;
+  manifiestos de compilación y recompilación idénticos. SHA-256 ZIP candidato:
+  `2936131246d3306d4bd4441c6339e18dd6fa48ecee92ff347b278d201ec3a44a`.
+- Revisión visual panorámica de 36 capturas (6 vistas, 3 tamaños, 2 temas),
+  sin defecto de disposición evidente; no sustituye revisión manual de cada
+  interacción ni lectura a tamaño completo de cada captura larga. Axe: cero
+  violaciones detectadas, con comprobaciones incompletas que requieren juicio
+  manual. Lighthouse academia 99, lección 100 y multimedia 98 en rendimiento;
+  100 en accesibilidad, buenas prácticas y SEO, CLS 0 en las tres.
+- Diff frente a e295367: 36 archivos exclusivamente web/CI; recursos industriales
+  originales intactos. Seis avisos moderados de dependencias, ninguno alto/crítico.
+- Alcance web aceptado. Por indicación del mantenedor, nuevas grabaciones TIA V20,
+  PLCSIM, GIF de procedimiento y ejecución nativa de tutoriales se trasladan
+  a la revisión final multimedia en la oficina. No sustituir por evidencias
+  simuladas ni declarar validación industrial nueva. Sin fusión ni publicación.
+- Próxima fase: WEB-FIN-09, IA industrial; conservar la arquitectura estática,
+  no conectar PLC ni introducir ejecución remota, secretos o servicios nuevos.
