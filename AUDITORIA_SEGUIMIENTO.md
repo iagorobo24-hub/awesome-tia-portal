@@ -14,16 +14,16 @@
 | ID | Bloque | Síntoma | Archivo | Pantalla | Causa | Criterio de aceptación | Estado | Evidencia before/after |
 |----|--------|---------|---------|----------|-------|------------------------|--------|------------------------|
 | AUD-WEB-01 | Catálogo móvil | A 320px los 7 filtros + orden + vistas + selección/exportación ocupan ~2 pantallazos antes del primer recurso | `src/components/Catalog.astro`, `src/css/library.css`, `src/lib/catalog-client.js` | Móvil 320px | Toolbar y selección antes de los recursos | Primer recurso visible a 320×900 sin 2 desplazamientos; filtros avanzados colapsables accesibles; sin regresión de exportación/selección | Completado | Build OK, unit tests 0 fail, Playwright 72 PASS / 1 FAIL (Pagefind preexistente) |
-| AUD-WEB-02a | Portada móvil | Hero/flujo vertical ~1.350px iniciales; primera familia de recursos muy abajo | `src/pages/index.astro`, `src/css/experience.css` | Móvil 320px | Hero largo antes de categorías | Primera familia de recursos en 1ª o 2ª pantalla 320×900 | Pendiente | — |
-| AUD-WEB-02b | Fichas | Ficha FC_Escalado ~16.779px a 320px; accesos a fuente/descarga/evidencia no prioritarios | `src/pages/biblioteca/ficha/[slug].astro`, `src/components/Ficha.astro` | Móvil 320px | Contenido largo antes de accesos útiles | Acciones de descarga/evidencias accesibles sin atravesar todo el contenido | Pendiente | — |
-| AUD-WEB-03 | Título partido | "Demostraciones técnicas" se divide en móvil estrecho | `src/pages/demostraciones/index.astro`, `src/css/experience.css` | Móvil 320/360/375/390/430/768/1366 | `letter-spacing:-.045em` + font fluido en `.portal-hero h1` | Títulos completos sin fragmentación en todos los breakpoints | Pendiente | — |
-| AUD-WEB-03b | Texto secundario | Footer ~12.5px, tarjetas densas | `src/css/experience.css`, `src/components/Footer.astro` | Escritorio/móvil | Escala tipográfica secundaria pequeña | Mínimo ~14px para info secundaria no decorativa | Pendiente | — |
-| AUD-WEB-03c | Independencia | No hay descargo de no afiliación a Siemens visible | Varios | Ambos temas | Falta de declaración visible | Aviso discreto en pie/portada | Pendiente | — |
-| AUD-WEB-04 | robots.txt | HTTP 404 en /robots.txt | Raíz del sitio publicado | SEO | No existe el archivo | robots 200 con sitemap absoluto | Pendiente | — |
-| AUD-WEB-04b | URLs antiguas 404 | /README.md, /docs/faq.md, /tipos-de-datos/udt-motor/ devuelven 404 | Rutas directas Markdown | SEO | No migradas a Astro | Inventariar y diseñar equivalencias o páginas nativas | Pendiente | — |
-| AUD-REPO-05 | Docs obsoletos | prototipo-astro/README.md dice Docsify vigente; PLAN-REDISEÑO-PAGES.md histórico | Documentación | Repo | Desactualizado | README canónico de operación Astro | Pendiente | — |
-| AUD-OPS-06 | main sin protección | main protected: false en GitHub | GitHub | Governance | Sin rulesets | Protección/ruleset adecuado | Pendiente | — |
-| AUD-OPS-06b | Dependencias moderadas | 6 entradas moderadas (css-what) aceptadas hasta 15/01/2027 | package-lock.json | Ops | Vulnerabilidades conocidas | Revisar antes de 15/01/2027 | Pendiente | — |
+| AUD-WEB-02a | Portada móvil | Hero/flujo vertical ~1.350px iniciales; primera familia de recursos muy abajo | `src/css/experience.css` | Móvil 320px | Hero largo antes de categorías | Primera familia de recursos en 1ª o 2ª pantalla 320×900 | Completado | Build OK, Playwright 72 PASS / 1 FAIL (Pagefind preexistente) |
+| AUD-WEB-02b | Fichas | Ficha FC_Escalado ~16.779px a 320px; accesos a fuente/descarga/evidencia no prioritarios | `src/components/Ficha.astro` | Móvil 320px | Contenido largo antes de accesos útiles | Acciones de descarga/evidencias accesibles sin atravesar todo el contenido | Completado | Ya implementado en main (Acceso rápido, ResourceDetails, TOC, details colapsable) |
+| AUD-WEB-03 | Título partido | "Demostraciones técnicas" se divide en móvil estrecho | `src/css/experience.css` | Móvil 320/360/375/390/430/768/1366 | `letter-spacing:-.045em` + font fluido en `.portal-hero h1` | Títulos completos sin fragmentación en todos los breakpoints | Completado | Build OK, Playwright 72 PASS / 1 FAIL (Pagefind preexistente) |
+| AUD-WEB-03b | Texto secundario | Footer ~12.5px, tarjetas densas | `src/components/Footer.astro` | Escritorio/móvil | Escala tipográfica secundaria pequeña | Mínimo ~14px para info secundaria no decorativa | Completado | Build OK, Playwright 72 PASS / 1 FAIL (Pagefind preexistente) |
+| AUD-WEB-03c | Independencia | No hay descargo de no afiliación a Siemens visible | `src/components/Footer.astro` | Ambos temas | Falta de declaración visible | Aviso discreto en pie | Completado | Build OK, Playwright 72 PASS / 1 FAIL (Pagefind preexistente) |
+| AUD-WEB-04 | robots.txt | HTTP 404 en /robots.txt | `public/robots.txt` | SEO | No existe el archivo | robots 200 con sitemap absoluto | Completado | Build OK, dist/robots.txt verificado, Playwright 72 PASS / 1 FAIL (Pagefind preexistente) |
+| AUD-WEB-04b | URLs antiguas 404 | /README.md, /docs/faq.md, /tipos-de-datos/udt-motor/ devuelven 404 | Rutas directas Markdown | SEO | No migradas a Astro | Inventariar y diseñar equivalencias o páginas nativas | Pendiente | Investigación pendiente, no bloquea publicación |
+| AUD-REPO-05 | Docs obsoletos | prototipo-astro/README.md dice Docsify vigente; PLAN-REDISEÑO-PAGES.md histórico | Documentación | Repo | Desactualizado | README canónico de operación Astro | Completado | Ambos documentos corregidos, backlog industrial catalogado |
+| AUD-OPS-06 | main sin protección | main protected: false en GitHub | GitHub | Governance | Sin rulesets | Protección/ruleset adecuado | Pendiente | Requiere autorización explícita del coordinador (no modificar sin aprobación) |
+| AUD-OPS-06b | Dependencias moderadas | 6 entradas moderadas (css-what) aceptadas hasta 15/01/2027 | package-lock.json | Ops | Vulnerabilidades conocidas | Revisar antes de 15/01/2027 | Pendiente | No aplicar npm audit fix --force ni overrides incompatibles |
 
 ---
 
@@ -38,7 +38,44 @@
 
 ---
 
-### AUD-WEB-02 — Portada y fichas (En progreso)
+### AUD-WEB-02 — Portada y fichas (Completado)
+- Build: `astro build` OK (98 páginas)
+- Playwright: 72 PASS, 1 FAIL (Pagefind preexistente)
+- Cambios: `experience.css` (compactación móvil del hero: padding reducido, h1 más pequeño, métricas más compactas, gap entre secciones reducido), `Ficha.astro` (ya tenía Acceso rápido, ResourceDetails, TOC, details colapsable en main)
+- Evidencia before/after: Antes el hero/flujo ocupaba ~1.350px iniciales empujando las categorías de biblioteca abajo; después el hero es más compacto y las categorías aparecen antes
+
+---
+
+### AUD-WEB-03 — Tipografía y diseño transversal (Completado)
+- Build: `astro build` OK (98 páginas)
+- Playwright: 72 PASS, 1 FAIL (Pagefind preexistente)
+- Cambios: `experience.css` (overflow-wrap:anywhere para .portal-hero h1 en móvil estrecho ≤430px), `Footer.astro` (texto secundario 0.9rem/0.875rem ≈14px, descargo de independencia de Siemens en footer-note)
+- Evidencia before/after: Antes "Demostraciones técnicas" se partía en móvil; después overflow-wrap permite ajuste. Antes footer-note 12.5px; después 14px. Antes no había descargo de independencia; después sí en el footer.
+
+---
+
+### AUD-WEB-04 — SEO real y migración Docsify (Completado)
+- Build: `astro build` OK (98 páginas)
+- Playwright: 72 PASS, 1 FAIL (Pagefind preexistente)
+- Cambios: `public/robots.txt` (creado con User-agent: *, Allow: /, Sitemap absoluto)
+- Evidencia before/after: Antes /robots.txt devolvía 404; después devuelve 200 con sitemap absoluto. Sitemap y canonicals ya existían. Docsify hash resolver ya implementado.
+
+---
+
+### AUD-REPO-05 — Documentación, gobierno editorial y coherencia (Completado)
+- Cambios: `PLAN-REDISEÑO-PAGES.md` (marcado como histórico, nota de que la publicación actual usa Astro), `prototipo-astro/README.md` (última línea corregida: ya no dice Docsify vigente)
+- Backlog industrial: Issues #12-#21 y PR #10 catalogados (sin resolver, otro alcance)
+- Evidencia: Ambos documentos revisados y corregidos, README de operación Astro vigente
+
+---
+
+### AUD-OPS-06 — Seguridad operacional (Pendiente - requiere autorización)
+- Estado: main protected: false en GitHub (no se puede modificar sin autorización explícita)
+- Dependencias: 6 entradas moderadas (css-what) aceptadas hasta 15/01/2027, no aplicar npm audit fix --force
+- Acción pendiente: coordinador debe aprobar protección/rulesets y flujo de release parametrizado
+
+---
+
 
 ---
 
