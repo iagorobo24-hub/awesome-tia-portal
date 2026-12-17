@@ -79,4 +79,4 @@ consulta [CONTRIBUTING](../CONTRIBUTING.md) y [CHANGELOG](../CHANGELOG.md).
 Para reproducir un candidato, usar su SHA y un checkout limpio con npm ci.
 Si falla una actualización, conservar el lock revisado y comparar la rama
 experimental antes de integrarla. La restauración de la web pública no se
-ensaya aquí: Docsify continúa siendo la publicación vigente.
+ensaya aquí: la publicación actual usa Astro (Starlight) desplegado vía GitHub Actions.
