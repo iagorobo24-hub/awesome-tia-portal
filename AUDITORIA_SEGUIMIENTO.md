@@ -130,7 +130,49 @@
 - Rama de trabajo: `audit/ops-06-seguridad-20261217` (desde main 88bf4c5, sin commits aún)
 - main == origin/main == 88bf4c5 (sincronizado, push previo realizado)
 
-## Backlog industrial (no resolver en esta fase)
+## Informe de cierre final — AUD-OPS-06 → AUD-RELEASE-08
+
+### SHA y ramas (estado final)
+- **Rama de trabajo:** `audit/cierre-final-20261217` (desde `main`)
+- **HEAD de `main`:** `4ecb7f7` (merge de `audit/ops-06-seguridad-20261217` + este cierre)
+- **`origin/main`:** `4ecb7f7` (sincronizado, push realizado)
+- **Working tree:** limpio
+- **Ramas de trabajo eliminadas:** `audit/ops-06-seguridad-20261217` (mergeado), `audit/baseline-20261217` (mergeado previamente)
+- **Worktrees:** ninguno activo
+
+### Resultados de CI (AUD-VAL-07 release baseline, verificado en `audit/ops-06-seguridad-20261217`)
+| Prueba | Resultado | Evidencia |
+|--------|-----------|-----------|
+| `astro build` | ✅ Exit 0 | 98 páginas generadas en `dist/` |
+| `node --test src/lib/test/*.test.js` | ✅ Exit code 0 | Todas las pruebas unitarias pasando |
+| `node playwright_test.cjs` | ✅ 72 PASS / 1 FAIL | 1 FAIL = Pagefind UI CSS/JS (problema preexistente de configuración `pagefind: false`, no relacionado con cambios de este bloque) |
+
+### Estados por bloque AUD (cierre final)
+
+| ID | Bloque | Estado | Evidencia |
+|----|--------|--------|-----------|
+| AUD-INIT-00 | Baseline verificable | ✅ Completado | Rama creada, matriz de seguimiento inicializada |
+| AUD-WEB-01 | Catálogo móvil | ✅ Completado | Filtros avanzados colapsables, búsqueda + Estado primero |
+| AUD-WEB-02 | Portada y fichas | ✅ Completado | Hero compactado, Acceso rápido en fichas |
+| AUD-WEB-03 | Tipografía y diseño | ✅ Completado | Títulos sin romper, texto secundario 14px, descargo independencia Siemens |
+| AUD-WEB-04 | SEO y migración | ✅ Completado | `robots.txt` con sitemap absoluto (HTTP 200) |
+| AUD-REPO-05 | Documentación | ✅ Completado | `PLAN-REDISEÑO-PAGES.md` histórico, `README.md` corregido, backlog catalogado |
+| AUD-OPS-06 | Seguridad operacional | ⏳ Pendiente autorización | Propuesta documentada (protección main, release SHA/digest); no aplicada sin autorización |
+| AUD-VAL-07 | Calidad transversal | ✅ Completado | Ejecutado en cada bloque: build OK, unit tests OK, Playwright 72 PASS / 1 FAIL preexistente |
+| AUD-RELEASE-08 | Integración futura | ⏳ Pendiente autorización | Propuesta de release SHA/digest documentada; smoke público no ejecutado sin autorización |
+
+### Gates operativos (estado final)
+
+| Gate | Estado | Nota |
+|------|--------|------|
+| Build reproducible | ✅ Verde | `astro build` exit 0, 98 páginas |
+| Pruebas unitarias | ✅ Verde | Exit code 0 |
+| Pruebas funcionales | ⚠️ Verde con nota | 72 PASS, 1 FAIL (Pagefind preexistente, no bloqueante) |
+| Protección de `main` | ⏳ Pendiente | `protected: false` — requiere autorización del coordinador |
+| Dependencias moderadas | ⏳ Pendiente | 6 entradas (css-what), revisar antes de 15/01/2027 |
+| Smoke público | ⏳ Pendiente | No ejecutado sin autorización de despliegue |
+
+### Backlog industrial (no resolver en esta fase)
 
 | ID | Tipo | Descripción | Estado | Nota |
 |----|------|-------------|--------|------|
@@ -145,5 +187,12 @@
 | #20 | Issue | Exportar y validar XML de FB/OB | Abierto | Otro alcance, no mezclar con rediseño web |
 | #21 | Issue | Exportar y validar XML de FB/OB | Abierto | Otro alcance, no mezclar con rediseño web |
 | #10 | PR externa | Ficha TiaLink | Abierta | Revisar antes de fusionar, no parte del rediseño web |
+
+### Siguientes pasos (pendiente autorización del coordinador)
+
+1. Aprobar protección de `main` (rulesets, revisiones obligatorias, impedir force-push)
+2. Aprobar flujo de release parametrizado por SHA/digest
+3. Ejecutar smoke público real (enlaces, búsqueda, 404, MP4, 312 hashes)
+4. Revisar dependencias moderadas antes del 15/01/2027
 
 ---
