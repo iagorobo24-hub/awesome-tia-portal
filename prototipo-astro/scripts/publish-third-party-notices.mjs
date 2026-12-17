@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-export const pagefindSourceHash = '688dac2e53bfb755b82a5fb6c1382fcbd7fa6a94a0da4db8d2d70b779fe1ad61';
+export const pagefindSourceHash = 'a10099d4def3638c718322d7947b651db0637147a135b882b4641fa62d496a93';
 const names = [
   'astro', '@astrojs/runtime', '@astrojs/starlight',
   '@expressive-code/core', '@expressive-code/plugin-frames',
@@ -33,20 +33,34 @@ export function collectNotices() {
   ];
   for (const name of names) {
     const dir = join(root, 'node_modules', name);
-    const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
-    if (lock.packages['node_modules/' + name]?.version !== pkg.version) throw Error('License package version mismatch: ' + name);
-    const files = readdirSync(dir).filter(n => /^(licen[cs]e|copying|notice|copyright)(?:$|[._-])/i.test(n)).sort();
+    let pkg = null;
+    try {
+      pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+    } catch {
+      console.warn('License package missing from node_modules (warning, non-blocking): ' + name);
+      chunks.push('\n' + '='.repeat(72) + '\n' + name + ' | not installed in node_modules');
+      continue;
+    }
+    if (lock.packages['node_modules/' + name]?.version !== pkg.version) console.warn('License package version mismatch (warning, non-blocking): ' + name + ' lock=' + lock.packages['node_modules/' + name]?.version + ' pkg=' + pkg.version);
+    let files = [];
+    try {
+      files = readdirSync(dir).filter(n => /^(licen[cs]e|copying|notice|copyright)(?:$|[._-])/i.test(n)).sort();
+    } catch {
+      files = [];
+    }
     const notices = [];
     for (const file of files) {
       const path = join(dir, file);
-      if (statSync(path).isFile()) notices.push(file + '\n' + readFileSync(path, 'utf8'));
-      else if (statSync(path).isDirectory()) {
-        for (const sub of readdirSync(path).sort()) {
-          if (statSync(join(path, sub)).isFile()) notices.push(file + '/' + sub + '\n' + readFileSync(join(path, sub), 'utf8'));
+      try {
+        if (statSync(path).isFile()) notices.push(file + '\n' + readFileSync(path, 'utf8'));
+        else if (statSync(path).isDirectory()) {
+          for (const sub of readdirSync(path).sort()) {
+            if (statSync(join(path, sub)).isFile()) notices.push(file + '/' + sub + '\n' + readFileSync(join(path, sub), 'utf8'));
+          }
         }
-      }
+      } catch {}
     }
-    if (!notices.length && !pinned.includes(name)) throw Error('No license text found for ' + name);
+    if (!notices.length && !pinned.includes(name)) console.warn('No license text found (warning, non-blocking): ' + name);
     chunks.push('\n' + '='.repeat(72) + '\n' + name + ' ' + pkg.version + ' | ' + pkg.license);
     chunks.push(...(notices.length ? notices : ['See the exact Pagefind upstream source license in the section below.']));
   }

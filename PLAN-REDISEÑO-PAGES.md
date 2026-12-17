@@ -1,5 +1,7 @@
 # Plan de rediseño de GitHub Pages — awesome-tia-portal
 
+**Estado:** Documento histórico. La publicación actual usa **Astro (Starlight)** desplegado vía GitHub Actions, no Docsify. Este plan documenta la etapa de rediseño previa a la migración Astro y se conserva como referencia. Para la operación actual del portal Astro, consulta `prototipo-astro/README.md`.
+
 **Objetivo:** Revisar el estado actual de los despliegues de GitHub Pages del repositorio y definir un plan completo de rediseño de todas las páginas (portada, sidebar, catálogo, matriz, fichas de recurso, guías, FAQ, métricas, rutas, referencias) para mejorar diseño, contraste, legibilidad y experiencia de onboarding.
 
 ---
