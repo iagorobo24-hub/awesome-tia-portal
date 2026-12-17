@@ -22,8 +22,8 @@
 | AUD-WEB-04 | robots.txt | HTTP 404 en /robots.txt | `public/robots.txt` | SEO | No existe el archivo | robots 200 con sitemap absoluto | Completado | Build OK, dist/robots.txt verificado, Playwright 72 PASS / 1 FAIL (Pagefind preexistente) |
 | AUD-WEB-04b | URLs antiguas 404 | /README.md, /docs/faq.md, /tipos-de-datos/udt-motor/ devuelven 404 | Rutas directas Markdown | SEO | No migradas a Astro | Inventariar y diseñar equivalencias o páginas nativas | Pendiente | Investigación pendiente, no bloquea publicación |
 | AUD-REPO-05 | Docs obsoletos | prototipo-astro/README.md dice Docsify vigente; PLAN-REDISEÑO-PAGES.md histórico | Documentación | Repo | Desactualizado | README canónico de operación Astro | Completado | Ambos documentos corregidos, backlog industrial catalogado |
-| AUD-OPS-06 | main sin protección | main protected: false en GitHub | GitHub | Governance | Sin rulesets | Protección/ruleset adecuado | Pendiente | Requiere autorización explícita del coordinador (no modificar sin aprobación) |
-| AUD-OPS-06b | Dependencias moderadas | 6 entradas moderadas (css-what) aceptadas hasta 15/01/2027 | package-lock.json | Ops | Vulnerabilidades conocidas | Revisar antes de 15/01/2027 | Pendiente | No aplicar npm audit fix --force ni overrides incompatibles |
+| AUD-OPS-06 | main sin protección | main protected: false en GitHub | GitHub | Governance | Sin rulesets | Protección/ruleset adecuado | Pendiente autorización | Requiere autorización explícita del coordinador (no modificar sin aprobación). Baseline verificado: build OK, unit tests OK, Playwright 72 PASS / 1 FAIL preexistente |
+| AUD-OPS-06b | Dependencias moderadas | 6 entradas moderadas (css-what) aceptadas hasta 15/01/2027 | package-lock.json | Ops | Vulnerabilidades conocidas | Revisar antes de 15/01/2027 | Pendiente autorización | No aplicar npm audit fix --force ni overrides incompatibles. Baseline verificado: build OK, unit tests OK |
 
 ---
 
@@ -69,10 +69,16 @@
 
 ---
 
-### AUD-OPS-06 — Seguridad operacional (Pendiente - requiere autorización del coordinador)
-- Estado: main protected: false en GitHub (no se puede modificar sin autorización explícita)
-- Dependencias: 6 entradas moderadas (css-what) aceptadas hasta 15/01/2027, no aplicar npm audit fix --force ni overrides incompatibles
-- Acción pendiente: coordinador debe aprobar protección/rulesets y flujo de release parametrizado
+### AUD-OPS-06 — Seguridad operacional (Propuesta - pendiente autorización del coordinador)
+- Estado observado: `main` tiene `protected: false` en GitHub (verificado en informe de auditoría 17/12/2026)
+- Dependencias: 6 entradas moderadas (3 causas raíz `css-what`) aceptadas temporalmente hasta 15/01/2027
+- Baseline AUD-VAL-07 verificado: build OK (98 páginas), unit tests OK (exit 0), Playwright 72 PASS / 1 FAIL (Pagefind preexistente)
+- Propuesta (NO aplicada, requiere autorización):
+  1. Habilitar protección de `main`: revisiones obligatorias, CI obligatorias, impedir force-push y borrado
+  2. Flujo de release parametrizado por SHA/digest inmutable, validación de procedencia y checks
+  3. Rollback verificable y transparencia de versión servida
+  4. Revisar dependencias antes de 15/01/2027; no aplicar `npm audit fix --force` ni overrides incompatibles
+- Evidencia: `AUDITORIA_SEGUIMIENTO.md` matriz, build y unit tests verificados en rama `audit/ops-06-seguridad-20261217`
 
 ---
 
@@ -80,10 +86,40 @@
 - Build: `astro build` OK (98 páginas, exit 0)
 - Unit tests: `node --test src/lib/test/*.test.js` exit code 0 (todas pasando)
 - Playwright: 72 PASS, 1 FAIL (Pagefind UI CSS/JS — problema preexistente de configuración, no de cambios de este bloque)
-- Evidencia: Verificado en cada bloque (AUD-WEB-01 a AUD-WEB-04) sobre el mismo candidato construido en `dist/`
+- Evidencia: Verificado en cada bloque (AUD-WEB-01 a AUD-WEB-04 y AUD-OPS-06 baseline) sobre el mismo candidato construido en `dist/`
 
 ---
 
+
+---
+
+## AUD-RELEASE-08 — Candidato e integración futura (Propuesta pendiente autorización)
+
+### Reconciliación de ramas
+- Rama de trabajo: `audit/ops-06-seguridad-20261217` (commit `fd65e63`)
+- HEAD de `main`: `88bf4c5`
+- Diferencia: `audit/ops-06-seguridad-20261217` tiene 1 commit adelante de `main` (`fd65e63` = AUD-OPS-06 propuesta)
+- main == origin/main == 88bf4c5 (sincronizado)
+
+### CI completo verificado (AUD-VAL-07 release baseline)
+- `astro build`: exit 0, 98 páginas
+- `node --test src/lib/test/*.test.js`: exit code 0
+- `node playwright_test.cjs`: 72 PASS, 1 FAIL (Pagefind preexistente)
+
+### Flujo de release parametrizado por SHA/digest (PROPUESTA - NO aplicada)
+1. Construir candidato con `npm ci` sobre lock íntegro
+2. Ejecutar CI completo (build, unit tests, playwright, axe, licenses, SEO, enlaces, descargas)
+3. Calcular SHA-256 del artefacto `dist/`
+4. Publicar únicamente artefacto validado (sin recompilar en job privilegiado)
+5. Rollback reversible manteniendo SHA anterior disponible
+6. Smoke público real: enlaces, búsqueda, 404, MP4, 312 hashes
+
+### Solicitud de autorización
+**PENDIENTE:** Coordinador debe aprobar:
+- Merge de `audit/ops-06-seguridad-20261217` → `main`
+- Push a `origin/main`
+- Despliegue a GitHub Pages
+- Cambios en branch protection/rulesets (AUD-OPS-06)
 
 ---
 
@@ -91,7 +127,8 @@
 
 - No se detectaron worktrees activos (worktree list muestra solo main)
 - No hay otras sesiones OpenCode conocidas editando los mismos archivos
-- main está 1 commit adelante de origin/main (commit de organización previa), no se ha hecho push
+- Rama de trabajo: `audit/ops-06-seguridad-20261217` (desde main 88bf4c5, sin commits aún)
+- main == origin/main == 88bf4c5 (sincronizado, push previo realizado)
 
 ## Backlog industrial (no resolver en esta fase)
 
