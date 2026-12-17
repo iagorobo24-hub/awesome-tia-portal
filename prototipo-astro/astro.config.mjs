@@ -18,7 +18,7 @@ export default defineConfig({
         src: './src/assets/logo.svg',
         alt: 'Awesome TIA Portal',
       },
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/iagorobo24-hub/awesome-tia-portal' }],
+      social: { github: 'https://github.com/iagorobo24-hub/awesome-tia-portal' },
       customCss: ['./src/css/custom.css'],
       // La página 404 propia (src/pages/404.astro) sustituye a la de Starlight
       // para evitar la colisión de rutas "/404" reportada por el router.
