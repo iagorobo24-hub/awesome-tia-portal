@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iagorobo24-hub.github.io/awesome-tia-portal/sitemap-index.xml
