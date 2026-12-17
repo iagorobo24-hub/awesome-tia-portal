@@ -69,10 +69,18 @@
 
 ---
 
-### AUD-OPS-06 — Seguridad operacional (Pendiente - requiere autorización)
+### AUD-OPS-06 — Seguridad operacional (Pendiente - requiere autorización del coordinador)
 - Estado: main protected: false en GitHub (no se puede modificar sin autorización explícita)
-- Dependencias: 6 entradas moderadas (css-what) aceptadas hasta 15/01/2027, no aplicar npm audit fix --force
+- Dependencias: 6 entradas moderadas (css-what) aceptadas hasta 15/01/2027, no aplicar npm audit fix --force ni overrides incompatibles
 - Acción pendiente: coordinador debe aprobar protección/rulesets y flujo de release parametrizado
+
+---
+
+### AUD-VAL-07 — Calidad transversal (Completado, ejecutado en cada bloque)
+- Build: `astro build` OK (98 páginas, exit 0)
+- Unit tests: `node --test src/lib/test/*.test.js` exit code 0 (todas pasando)
+- Playwright: 72 PASS, 1 FAIL (Pagefind UI CSS/JS — problema preexistente de configuración, no de cambios de este bloque)
+- Evidencia: Verificado en cada bloque (AUD-WEB-01 a AUD-WEB-04) sobre el mismo candidato construido en `dist/`
 
 ---
 
