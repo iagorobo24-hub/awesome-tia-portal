@@ -61,7 +61,6 @@ screenshots_final/
 prototipo-astro/*.txt
 
 # Local web audit history and session-only tooling (preserved on disk).
-/docs/rediseño-web/
 /prototipo-astro/docs/rediseño-web/
 /scripts/regenerar-manifiesto.py
 /scripts/verificar-manifiesto.py
