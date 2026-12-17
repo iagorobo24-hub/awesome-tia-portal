@@ -93,6 +93,36 @@
 
 ---
 
+## AUD-RELEASE-08 — Candidato e integración futura (Propuesta pendiente autorización)
+
+### Reconciliación de ramas
+- Rama de trabajo: `audit/ops-06-seguridad-20261217` (commit `fd65e63`)
+- HEAD de `main`: `88bf4c5`
+- Diferencia: `audit/ops-06-seguridad-20261217` tiene 1 commit adelante de `main` (`fd65e63` = AUD-OPS-06 propuesta)
+- main == origin/main == 88bf4c5 (sincronizado)
+
+### CI completo verificado (AUD-VAL-07 release baseline)
+- `astro build`: exit 0, 98 páginas
+- `node --test src/lib/test/*.test.js`: exit code 0
+- `node playwright_test.cjs`: 72 PASS, 1 FAIL (Pagefind preexistente)
+
+### Flujo de release parametrizado por SHA/digest (PROPUESTA - NO aplicada)
+1. Construir candidato con `npm ci` sobre lock íntegro
+2. Ejecutar CI completo (build, unit tests, playwright, axe, licenses, SEO, enlaces, descargas)
+3. Calcular SHA-256 del artefacto `dist/`
+4. Publicar únicamente artefacto validado (sin recompilar en job privilegiado)
+5. Rollback reversible manteniendo SHA anterior disponible
+6. Smoke público real: enlaces, búsqueda, 404, MP4, 312 hashes
+
+### Solicitud de autorización
+**PENDIENTE:** Coordinador debe aprobar:
+- Merge de `audit/ops-06-seguridad-20261217` → `main`
+- Push a `origin/main`
+- Despliegue a GitHub Pages
+- Cambios en branch protection/rulesets (AUD-OPS-06)
+
+---
+
 ## Notas de concurrencia
 
 - No se detectaron worktrees activos (worktree list muestra solo main)
