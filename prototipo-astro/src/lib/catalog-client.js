@@ -19,6 +19,8 @@ async function init(root){
  function state(){return {q:search.value,...Object.fromEntries(controls.map(e=>[e.dataset.filter,e.value])),favorite:favorite.checked?'1':'',sort:sort.value,view}}
  function render(write=false,replace=false){
   const f=state();const s=saved();
+  const activeCount=controls.filter(e=>e.value&&e.value!=="").length;
+  document.getElementById('cat-active-filters').textContent=activeCount;
   visible=resources.filter(r=>matchesResource(r,f,s)).sort((a,b)=>{
    const key=f.sort==='type'?'type':f.sort==='status'?'status':'name';return a[key].localeCompare(b[key],'es')||a.name.localeCompare(b.name,'es')});
   const ids=new Set(visible.map(r=>r.id));
