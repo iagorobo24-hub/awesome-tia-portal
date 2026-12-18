@@ -11,21 +11,25 @@
 ## Qué se debe hacer en WEB05–08
 
 ### WEB05 — Portal principal (inicio)
+
 - Migrar la portada de Docsify a Astro + Starlight
 - Reutilizar el prototipo de `src/pages/index.astro`
 - Mantener el contenido de README.md y _coverpage.md
 
 ### WEB06 — Biblioteca y catálogo
+
 - Migrar CATALOG.md y MATRIZ-TRAZABILIDAD.md al nuevo portal
 - Implementar catálogo filtrable usando colecciones de contenido de Astro
 - Crear páginas individuales por recurso desde `src/content/docs/`
 
 ### WEB07 — Aprender y herramientas
+
 - Migrar `docs/rutas/` a `/aprender/rutas/`
 - Migrar `tools/` y `snippets/` a `/herramientas/`
 - Implementar buscador con Pagefind
 
 ### WEB08 — IA, validación y proyecto
+
 - Migrar `ia-tia-portal/` a `/ia/`
 - Migrar evidencias de validación a `/validacion/`
 - Migrar CONTRIBUTING.md, STYLE.md, CHANGELOG.md a `/proyecto/`

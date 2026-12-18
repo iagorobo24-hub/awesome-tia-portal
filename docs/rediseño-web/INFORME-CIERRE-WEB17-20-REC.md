@@ -63,6 +63,7 @@ Se extrajo la lógica matemática de las páginas Astro a módulos puros en `src
 ### REC02 — Calculadora de escalado analógico
 
 **Defectos corregidos:**
+
 1. ✅ Valida límites INT (-32768..32767) y rechaza fraccionarios como Raw
 2. ✅ No genera asignaciones de retorno para FC Void (código SCL ahora es `FC_Escalado(...)` sin `#rEscalado :=`)
 3. ✅ Cálculo inverso identifica explícitamente cuando no existe solución única (EscalaMax = EscalaMin)
@@ -77,6 +78,7 @@ Se extrajo la lógica matemática de las páginas Astro a módulos puros en `src
 ### REC03 — Conversor numérico PLC
 
 **Correcciones:**
+
 - Reemplazado `>>> 0` y `1 << bits` por aritmética BigInt exacta
 - SINT -1 → firmado: -1, sin signo: 255, binario: 11111111, hex: 16#FF
 - INT -1 → firmado: -1, sin signo: 65535, binario: 16 bits de 1
@@ -92,6 +94,7 @@ Se extrajo la lógica matemática de las páginas Astro a módulos puros en `src
 ### REC04 — Explorador de bits
 
 **Correcciones:**
+
 - Bits representados como botones clickeables con activación/desactivación
 - Soporte teclado (Enter/Space para toggle)
 - Anchuras BYTE (8), WORD (16), DWORD (32) respetadas
@@ -103,6 +106,7 @@ Se extrajo la lógica matemática de las páginas Astro a módulos puros en `src
 ### REC05 — Calculadora de tiempos
 
 **Implementado:**
+
 - Conversiones matemáticas entre ms, s, min, h, d con factores exactos
 - Generación normalizada de literales TIME (T#5s, T#250ms, T#1h30min)
 - Análisis de literales TIME con validación de gramática Siemens
@@ -116,6 +120,7 @@ Se extrajo la lógica matemática de las páginas Astro a módulos puros en `src
 ### REC06 — Asistente de direccionamiento
 
 **Modelo basado en intervalos de bits:**
+
 - I0.0 e I0.1: comparten byte pero NO solapan bits (bit 0 vs bit 1)
 - I0.0 e IB0: SÍ solapan (bit 0 dentro del byte 0)
 - MW10 y MB11: SÍ solapan (byte 11 compartido)
@@ -129,16 +134,19 @@ Se extrajo la lógica matemática de las páginas Astro a módulos puros en `src
 **Interfaces extraídas de SCL original (no inventadas):**
 
 FC_Escalado (Void, no requiere DB):
+
 - Entradas: iValorCrudo, iRawMin, iRawMax, rEscalaMin, rEscalaMax
 - Salida: rEscalado
 - Sin asignación de retorno (es Void)
 
 FB_AlarmLatch (requiere DB de instancia):
+
 - Entradas: Condition, CmdAck, Enable, OnDelay
 - Salidas: Active, Latched, Unacked, GoneUnacked, Horn
 - Sin CmdSet ni Q (parámetros inventados en versión anterior eliminados)
 
 **Generador:**
+
 - Valida nombres de parámetros contra interfaz canónica
 - No añade prefijos automáticamente
 - No construye sintaxis por interpolación sin validar
@@ -159,6 +167,7 @@ Ningún resultado se declara importable sin verificación industrial. Todos incl
 ### REC09 — Explorador de dependencias (WEB19)
 
 **Implementado en `/dependencias/`:**
+
 - Modelo con relaciones confirmadas, declaradas e inferidas (no se inventan dependencias)
 - Grafo navegable con selección de recurso
 - Dependencias directas (a qué depende) y dependientes (quiénes usan)
@@ -174,6 +183,7 @@ Ningún resultado se declara importable sin verificación industrial. Todos incl
 ### REC10 — Centro de descargas (WEB20)
 
 **Completado con:**
+
 - ✅ Buscador por nombre de archivo
 - ✅ Filtros por recurso y tipo de artefacto
 - ✅ SHA-256 visible con botón de copia
@@ -267,6 +277,7 @@ Pruebas negativas incluidas que fallan al introducir una versión defectuosa med
 **axe-core ejecutado en las nuevas herramientas** (subagent en ejecución al momento de este informe). Las páginas originales mantenían 0 violaciones en 7 páginas clave.
 
 **Verificaciones visuales:**
+
 - Coherencia con el sistema de diseño (CSS custom.css con tokens CSS)
 - Claro, oscuro y sistema (data-theme)
 - Anchura 320 px (mobile)
@@ -314,6 +325,7 @@ Todas las validaciones ejecutadas y pasando:
 ## 11. Continuidad WEB21–24
 
 El portal está listo para continuar con WEB21–24 partiendo de:
+
 - 74 páginas construidas
 - `astro check`: 0 errores
 - `astro build`: exit 0

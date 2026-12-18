@@ -81,6 +81,7 @@ Se ejecutó axe-core (v4.14.1) en 7 páginas clave:
 | **Total** | **9** | **0** | **475** | **0** |
 
 Correcciones aplicadas:
+
 - **label-content-name-mismatch** (3 nodos en portada): `aria-label` movido al enlace padre, `aria-hidden="true"` en flechas decorativas
 - **color-contrast** (475 nodos): Overrides `!important` reescritos con variables CSS tema-conscientes; color de acento en modo claro oscurecido de `#0e8a80` a `#00695c` (4.5:1+ en blanco); modo por defecto siempre oscuro (`data-theme="dark"`); `.current` con texto oscuro sobre fondo de acento
 - Encabezados, landmarks, foco, navegación móvil, bloques de código: corregidos mediante overrides de CSS y estructura semántica
@@ -123,6 +124,7 @@ Playwright ampliado a 90 pruebas cubriendo:
 ### RES05 — Organización
 
 Archivos residuales eliminados:
+
 - `build_*.txt`, `check_astro_out*.txt`, `playwright_results*.txt`, `screenshots_results*.txt`, `check_out*.txt`, `build_out*.txt`, `build_root.txt`
 - `prototipo-astro/a11y_detail.cjs`
 - `prototipo-astro/check_output*.txt`
@@ -148,6 +150,7 @@ Documento `WEB09.1-auditoria-recursos.md` con matriz individual de 26 recursos:
 | Documentado | 19 | FB_Motor, FB_AnalogInput, FB_Valve, FB_EdgeCounter, FB_Hourmeter, FB_PulseGen, FB_SecuenciadorPasos, FB_EstadoMaquina, FB_ControlPID, OB1, OB100, OB82_OB85_OB86, Faceplate_Motor, Faceplate_Valve, Faceplate_Analog, Pantalla_Alarmas, Plantilla_Navegacion, Plantilla_MaquinaSimple, Plantilla_LineaModular |
 
 Inconsistencias documentadas:
+
 - C-01/C-02: Diferencia de hash entre XML publicado y evidencia de reimportación en FB_AlarmLatch y FC_Escalado
 - C-03: UDT con XML escrito a mano, no exportado de TIA Portal
 - C-04: 19 recursos son fichas de diseño sin código importable
@@ -249,6 +252,7 @@ Documentadas individualmente las 5 UDT con distinción entre XML escrito a mano,
 | /validacion/matriz/ | pending | available |
 
 Rutas que siguen como `pending` (documentos externos en GitHub):
+
 - /aprender/rutas/avanzado/ (ahora available)
 - /proyecto/faq/, /proyecto/roadmap/, /proyecto/metricas/, /proyecto/videos/, /proyecto/glosario/, /proyecto/referencias/, /proyecto/contribuir/, /proyecto/estilo/, /proyecto/changelog/, /proyecto/seguridad/
 - /validacion/calidad/
@@ -290,6 +294,7 @@ Las 85 "fallas" de check-html son enlaces `../../../../MATRIZ-TRAZABILIDAD.md` e
 - **Lighthouse:** No ejecutado (requiere navegador completo con DevTools; axe-core cubre las verificaciones automatizadas principales)
 
 **Limitaciones pendientes:**
+
 - Diagramas de interfaces visuales (WEB09.5) — las tablas de interfaz existen en el contenido de fichas pero no hay diagramas visuales SVG
 - Catálogo de herramientas de IA con fichas normalizadas (WEB11.4)
 - Comparador de capacidades IA (WEB11.5)
