@@ -31,7 +31,12 @@ class ReleaseVerifierTests(unittest.TestCase):
                     z.writestr(name,data)
                 z.writestr(verifier.MANIFEST,manifest)
                 for name,data in extras:
-                    z.writestr(name,data)
+                    if isinstance(name,str) and '\\' in name:
+                        info = zipfile.ZipInfo(name)
+                        info.filename = name
+                        z.writestr(info,data)
+                    else:
+                        z.writestr(name,data)
         return self.digest()
 
     def digest(self):

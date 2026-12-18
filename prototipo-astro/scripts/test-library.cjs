@@ -27,7 +27,7 @@ const {chromium}=require('playwright');const {startServer,server,BASE}=require('
   await goto('/biblioteca/');await page.locator('#catalog[data-ready=true]').waitFor();
   const cards=page.locator('#cat-cards-view .resource-card:not([hidden])');
   check(await cards.count()===26,'Catálogo completo');
-  await page.locator('#cat-format').selectOption('scl');await page.locator('#cat-status').selectOption('verified');
+  await page.locator('.library-filters-advanced summary').click();await page.locator('#cat-format').selectOption('scl');await page.locator('#cat-status').selectOption('verified');
   check(await cards.count()===2,'Filtro formato+estado');
   await page.locator('#cat-search').fill('senal-no-existe');check(await cards.count()===0&&await page.locator('#cat-empty').isVisible(),'Estado vacío');
   await page.locator('#cat-reset').click();await page.locator('#cat-view-compact').click();check(await page.locator('#cat-cards-view').evaluate(e=>e.classList.contains('is-compact')),'Vista compacta');

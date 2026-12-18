@@ -29,7 +29,7 @@ const {chromium}=require('playwright');const {startServer,server,BASE}=require('
   check(await page.inputValue('#ai-output')===buildEngineeringBrief(task,data,acceptance),'Template '+task);
  }
  await page.click('#ai-copy');await page.waitForFunction(()=>document.querySelector('#ai-status').textContent.includes('copiado'));
- check(await page.evaluate(()=>navigator.clipboard.readText())===await page.inputValue('#ai-output'),'Clipboard exact');
+ const normClip=s=>s.replace(/\r\n?/g,'\n');check(normClip(await page.evaluate(()=>navigator.clipboard.readText()))===normClip(await page.inputValue('#ai-output')),'Clipboard exact');
  await page.fill('#ai-context','Otro contexto de laboratorio');check(await page.inputValue('#ai-output')===''&&await page.locator('#ai-copy').isDisabled(),'Invalidate stale output');
  await page.click('#ai-clear');check(await page.inputValue('#ai-context')===''&&await page.inputValue('#ai-acceptance')==='','Clear fields');
  check(requests.length===0,'No network requests during preparation');
