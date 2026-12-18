@@ -61,6 +61,7 @@ Todas las propuestas son SVG originales, independientes de la identidad corporat
 Los tokens se definen en `prototipo-astro/src/css/custom.css`:
 
 ### Colores
+
 ```css
 --sl-color-darkest: #0b1420;
 --sl-color-dark: #152535;
@@ -72,10 +73,12 @@ Los tokens se definen en `prototipo-astro/src/css/custom.css`:
 ```
 
 ### Tipografía
+
 - Sans-serif: system-ui (Segoe UI, Roboto, etc.)
 - Mono: ui-monospace (Consolas, Liberation Mono, etc.)
 
 ### Espaciado
+
 - --sl-space-1: 0.4rem
 - --sl-space-2: 0.8rem
 - --sl-space-3: 1.2rem
@@ -83,10 +86,12 @@ Los tokens se definen en `prototipo-astro/src/css/custom.css`:
 - --sl-space-5: 2.4rem
 
 ### Bordes y radios
+
 - --sl-radius: 10px
 - --sl-radius-sm: 6px
 
 ### Breakpoints (responsive)
+
 - Mobile: < 640px
 - Tablet: 640px – 1024px
 - Desktop: > 1024px

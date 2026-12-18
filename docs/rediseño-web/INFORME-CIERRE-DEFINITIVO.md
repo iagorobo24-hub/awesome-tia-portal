@@ -36,6 +36,7 @@ Todas las validaciones se ejecutaron sobre el **mismo candidato construido** (bu
 ## 3. Cambios Realizados en esta Sesión (INT01–INT04)
 
 ### INT01 — Compatibilidad Histórica (WEB17–20, WEB21)
+
 - **Eliminados los resolvedores duplicados:** `src/components/RouteResolver.astro`, `src/lib/route-resolver.js`, `src/lib/history-map-literal.js`.
 - **Creado `src/lib/legacy-resolver.js`:** Resolvedor puro de rutas históricas Docsify (`#/`) → rutas nuevas, basado en el contrato del coordinador (normalización de rutas, validación de objetivos, soporte para anclas, `used_by`, rutas desconocidas con 404, evidencia externa permitida).
 - **Creado `src/lib/legacy-routes.js`:** Construye el índice de rutas en tiempo de build desde la colección canónica de recursos (`src/content/docs/*.md` con `# Fuente: ...`) más una política explícita de rutas no migradas (categorías raíz, rutas de aprendido, IA, Docsify no migrados con fallback externo a GitHub).
@@ -45,16 +46,19 @@ Todas las validaciones se ejecutaron sobre el **mismo candidato construido** (bu
 - **Resultados:** 87/87 pruebas de navegador histórica PASS, 106/106 unitarias PASS, 0 desbordamientos en 360 cargas (72 rutas × 5 breakpoints).
 
 ### INT02 — Paquetes de Descarga (WEB20.5)
+
 - **Creado `scripts/build_download_packages.py`:** Generador reproducible de paquetes ZIP SCL (estándar solo, stdlib Python) con hashes SHA-256, verificación de licencia MIT, verificación de integridad contra manifiesto y originales, y salida reproducible (ZIP_STORED, timestamps fijos).
 - **Generados 3 paquetes ZIP:** `fc-escalado-scl.zip`, `fb-alarmlatch-scl.zip`, `awesome-tia-portal-scl-inicial.zip`.
 - **Integrados en `/descargas/`:** Publicados en `public/downloads/paquetes-scl/`, incluidos en `downloads-manifest.json`, verificados por `verify-downloads.cjs` (SHA-256 en original/public/dist/HTTP).
 - **WEB20.5:** Clasificado como Implementado y verificado.
 
 ### INT03 — Preparación de Publicación (WEB24)
+
 - **`WEB24-PUBLICACION.md` actualizado:** `npm ci` (no `npm install`), `astro build` (no `astro.cmd`), servidor de pruebas antes de comprobaciones HTTP, orden de pipeline corregido, inventario corregido (73 páginas, 21 descargas), WEB23 marcado Completado, despliegue condicionado a autorización.
 - **`MATRIZ-ACEPTACION.md` actualizada:** Métricas finales, WEB20.5 marcado como Cumplido, WEB23 marcado como Completado, todos los requisitos clasificados como Cumplido y verificado.
 
 ### INT04 — Regresión Integral
+
 - Todas las campañas de CONT06 reejecutadas sobre el candidato integrado con resultados idénticos o mejorados.
 - Pruebas de compatibilidad histórica del coordinador ejecutadas y validadas.
 
@@ -127,6 +131,7 @@ Todos los requisitos WEB01–WEB24 están clasificados como **Implementado y ver
 **ACEPTAR como candidato de publicación.**
 
 Todas las condiciones necesarias de la hoja de ruta WEB01–WEB24 están implementadas y verificadas sobre el candidato construido:
+
 - Build reproducible (exit 0, 73 páginas)
 - 0 errores de TypeScript
 - 195 pruebas unitarias verdes

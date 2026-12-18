@@ -238,7 +238,6 @@
 |-----------|----------|
 | Cumplido y verificado | 110 requisitos |
 | Cumplido parcialmente | 9 requisitos |
-| WEB20.5 Paquetes de descarga | Cumplido y verificado | 3 paquetes ZIP SCL (FC_Escalado, FB_AlarmLatch, inicial) con manifiesto SHA-256, licencia MIT, publicada en /descargas/ |
 | Pendiente de autorización | Grabaciones nativas (WEB14) |
 | Bloqueado | 0 |
 | No aplicable | 0 |
@@ -258,4 +257,3 @@
 | Pruebas funcionales (Playwright) | 69 PASS, 0 FAIL |
 | Comprobador HTML (check-html) | 519 PASS, 0 FAIL |
 | Accesibilidad (axe-core) | 0 violaciones en 84 combinaciones (21 páginas × 4 variantes) |
-

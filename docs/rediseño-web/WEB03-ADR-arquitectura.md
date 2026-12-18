@@ -11,12 +11,14 @@ Propuesto (pendiente de aceptación del coordinador para WEB05–08)
 ## Contexto
 
 El actual portal usa Docsify v4 con renderizado en cliente (CSR). Esto limita:
+
 - Interactividad del catálogo (no se puede filtrar sin recargar).
 - Componentes de herramientas de ingeniería ejecutados en el navegador.
 - SEO y rendimiento (CSR con bundle de JS grande).
 - Modos claro/oscuro y accesibilidad requieren CSS personalizado extensivo.
 
 Se necesita una arquitectura de sitio estático que permita:
+
 - Catálogo filtrable desde datos reales del frontmatter.
 - Componentes interactivos (herramientas de ingeniería).
 - Búsqueda rápida.
@@ -27,16 +29,19 @@ Se necesita una arquitectura de sitio estático que permita:
 ## Alternativas evaluadas
 
 ### Opción A: Docsify (mantener el statu quo)
+
 - **Ventajas**: Ya funciona, cero migración, Markdown nativo.
 - **Desventajas**: Renderizado en cliente, sin interactividad avanzada, SEO limitado, difícil de extender con componentes React.
 - **Decisión**: No seleccionada para el nuevo portal, pero se mantiene en el repositorio.
 
 ### Opción B: MkDocs Material
+
 - **Ventajas**: Generación estática, tema accesible, búsqueda integrada, Python.
 - **Desventajas**: Menos flexible para componentes interactivos personalizados, no tiene "islands" de JS, ecosistema Python (no Node.js).
 - **Decisión**: No seleccionada.
 
 ### Opción C: Astro + Starlight (seleccionada)
+
 - **Ventajas**: Generación estática, islands de JS selectivo, colecciones de contenido con Zod, búsqueda Pagefind, modos claro/oscuro, excelente SEO y rendimiento, compatible con GitHub Pages.
 - **Desventajas**: Nueva pila tecnológica (Node.js), complejidad de migración media, curva de aprendizaje de Astro.
 - **Decisión**: Seleccionada.

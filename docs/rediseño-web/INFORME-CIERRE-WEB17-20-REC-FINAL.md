@@ -68,12 +68,14 @@ Todas las fallas de interacción están relacionadas con que los módulos ES (`t
 | FAIL | 2 |
 
 **Las 2 fallas:**
+
 1. `/biblioteca/diagramas → /biblioteca/ficha/udt-analog-input/` — Enlace inexistente. El slug correcto es `udt-analoginput` (sin guion), según `src/content/docs/udt-analoginput.md`.
 2. Contador correspondiente: "enlaces internos: 49 revisados, 1 roto" (contado 2 veces por el resumen).
 
 ### 4.5 Accesibilidad (axe-core)
 
 El informe existente (`accessibility/axe-report.json`) contiene **7 violaciones de color-contrast** en 7 páginas clave:
+
 - portada, catalogo, fc-escalado, fb-alarmlatch, udt-motor, buscador, validacion.
 
 Cada una tiene 1-2 nodos con impacto "serious". Las 12 herramientas nuevas **no han sido auditadas** con axe-core debido al bloqueo de ejecución del build.
@@ -87,6 +89,7 @@ Cada una tiene 1-2 nodos con impacto "serious". Las 12 herramientas nuevas **no 
 **Defecto confirmado:** `resultadoEl.textContent` eliminaba el `<span id="resultadoUnidad">` hijo, provocando excepciones en actualizaciones consecutivas.
 
 **Corrección aplicada:**
+
 - Separado el nodo del valor (`#resultadoValor`) del nodo de la unidad (`#resultadoUnidad`). `actualizar()` escribe únicamente en `#resultadoValor`, preservando el span de unidad.
 - `actualizarSCL()` genera `#rEscalado := 0.0;\nFC_Escalado(...)` con comentarios sobre cómo conectar la salida `rEscalado` a una variable destino.
 - Validación de límites INT (-32768..32767), rechazo de fraccionarios, protección de división por cero, cálculo inverso con detección de escala degenerada.
@@ -98,12 +101,14 @@ Cada una tiene 1-2 nodos con impacto "serious". Las 12 herramientas nuevas **no 
 **Defecto confirmado:** `TIME_MIN_MS = 0n` era incorrecto. El tipo TIME de Siemens STEP 7 V20 es **signed 32-bit**: −2.147.483.648 a +2.147.483.647 ms.
 
 **Corrección aplicada:**
+
 - `TIME_MIN_MS = BigInt(-2147483648)`, `TIME_MAX_MS = BigInt(2147483647)`.
 - `generarLiteralTIME()` maneja signo negativo en literales compuestos (ej. `T#-1m1s1ms`).
 - `analizarLiteralTIME()` aplica `signoGlobal` a todas las partes del literal y valida resolución de 1 ms (rechaza `T#0.5ms`).
 - `obtenerLimitesTIME()` devuelve min y max.
 
 **Casos verificados por pruebas unitarias:**
+
 - `generarLiteralTIME(-2147483648n)` → `T#-24d20h31m23s648ms` → `analizarLiteralTIME()` → -2147483648 ms ✅
 - `generarLiteralTIME(-61001n)` → `T#-1m1s1ms` → `analizarLiteralTIME()` → -61001 ms ✅
 - `T#0.5ms` → rechazado (resolución insuficiente) ✅
@@ -111,6 +116,7 @@ Cada una tiene 1-2 nodos con impacto "serious". Las 12 herramientas nuevas **no 
 ### 2.3 Generador de llamadas FB/FC (FINAL05)
 
 **Defectos corregidos:**
+
 - Parámetros reales de FC_Escalado: iValorCrudo, iRawMin, iRawMax, rEscalaMin, rEscalaMax (sin CmdSet/Q inventados).
 - Parámetros reales de FB_AlarmLatch: Condition, CmdAck, Enable, OnDelay (salidas: Active, Latched, Unacked, GoneUnacked, Horn).
 - `generarLlamadaSCL()` valida cada parámetro según su tipo usando `validarValorPorTipo()` y `analizarLiteralTIME()`.
@@ -121,6 +127,7 @@ Cada una tiene 1-2 nodos con impacto "serious". Las 12 herramientas nuevas **no 
 ### 2.4 Tabla de variables (FINAL06)
 
 **Corrección aplicada:**
+
 - Eliminada duplicación del analizador de direcciones. Ahora consume `src/lib/math/addressing.js` (parseDir, solapanBits, areasDistintas).
 - Elimina la función `exportarCSV` local que se llamaba recursivamente. Ahora usa `exportarCSVTexto` y `descargarArchivo` de `src/lib/export.js`.
 - Validación de nombre como identificador SCL mediante `validarIdentificadorSCL`.
@@ -130,6 +137,7 @@ Cada una tiene 1-2 nodos con impacto "serious". Las 12 herramientas nuevas **no 
 ### 2.5 Explorador de dependencias (FINAL07)
 
 **Corrección aplicada:**
+
 - Eliminados arrays manuales `todosRecursos` y `RELACIONES`.
 - Ahora extrae relaciones del frontmatter canónico de las fichas (`src/content/docs/*.md`, campos `depends_on` y `used_by`).
 - Grados: confirmada si ambos recursos tienen `status: verified`, declarada en caso contrario.
@@ -139,6 +147,7 @@ Cada una tiene 1-2 nodos con impacto "serious". Las 12 herramientas nuevas **no 
 ### 2.6 Verificador de descargas (FINAL08)
 
 **Corrección aplicada:**
+
 - Directorio del repositorio original: `path.join(__dirname, '..')` (padre de prototipo-astro).
 - Cada archivo se resuelve mediante su identidad y recurso original, no buscando nombres coincidentes.
 - Respuestas HTTP acumuladas mediante `Buffer`, sin conversión a texto.
@@ -152,6 +161,7 @@ Cada una tiene 1-2 nodos con impacto "serious". Las 12 herramientas nuevas **no 
 **Problema:** `astro build` falla en `prepareOutDir` con `Assertion failed: !(handle->flags & UV_HANDLE_CLOSING)` — una falla de libuv en Windows relacionada con bloqueo de archivos en `src/assets/logo.svg` y `dist/`.
 
 **Acciones realizadas:**
+
 - Verificado que `logo.svg` existe y es legible (334 bytes).
 - Verificado que `dist/` existe pero contiene solo la carpeta `downloads/`.
 - Intentado eliminar `.astro/` y `dist/` antes de construir — falla igualmente.
@@ -196,12 +206,14 @@ Cada una tiene 1-2 nodos con impacto "serious". Las 12 herramientas nuevas **no 
 | Accesibilidad | 0 | 0 | 0 | 4 |
 
 **Pendientes (4):**
+
 1. WEB20.5 — Paquetes ZIP de descarga (justificado: sin comprobación de licencias).
 2. WEB09.5 — Diagramas visuales de interfaces (solo tablas estructuradas).
 3. Pruebas funcionales Playwright — 8 fallas por resolución de módulos ES + 2 fallas de lógica de prueba.
 4. Accesibilidad axe-core — 7 violaciones de contraste preexistentes + nuevas herramientas no auditadas.
 
 **Bloqueados (4):**
+
 1. `astro build` — bloqueado por file-lock en `logo.svg` y `dist/`.
 2. Playwright — requiere build completado.
 3. check-html — requiere build completado.
@@ -243,6 +255,7 @@ Cuando el entorno de ejecución se restaure (liberar bloqueo de archivo en `logo
 ## 6. Archivos Modificados/Creados
 
 **Nuevos módulos de librería (src/lib/):**
+
 - `src/lib/math/scaling.js` — Escalado analógico FC_Escalado
 - `src/lib/math/numeric-types.js` — Tipos numéricos PLC con BigInt
 - `src/lib/math/bits.js` — Operaciones de bits y palabras
@@ -255,6 +268,7 @@ Cuando el entorno de ejecución se restaure (liberar bloqueo de archivo en `logo
 - `src/lib/dependencies.js` — Grafo de dependencias
 
 **Páginas nuevas:**
+
 - `src/pages/herramientas/generador-udt/` — WEB18.2
 - `src/pages/herramientas/tabla-variables/` — WEB18.4 (reescrito)
 - `src/pages/herramientas/maquina-estados/` — WEB18.5
@@ -268,6 +282,7 @@ Cuando el entorno de ejecución se restaure (liberar bloqueo de archivo en `logo
 - `src/pages/biblioteca/diagramas/` — WEB09.5
 
 **Páginas modificadas:**
+
 - `src/pages/herramientas/calculadora-analogica/` — FINAL03 (valor/unidad separados, SCL con salida)
 - `src/pages/herramientas/conversor-numerico/` — REC03 (BigInt)
 - `src/pages/herramientas/explorador-bits/` — REC04
@@ -278,12 +293,14 @@ Cuando el entorno de ejecución se restaure (liberar bloqueo de archivo en `logo
 - `src/pages/herramientas/index.astro` — Enlaces a nuevos generadores
 
 **Archivos de soporte:**
+
 - `src/lib/base-url-integration.js` — Simplificado, re-added `copiarLibARDist()`
 - `prototipo-astro/verify-downloads.cjs` — Verificación independiente SHA-256 (FINAL08)
 - `prototipo-astro/audit-a11y.cjs` — Auditoría accesibilidad (preparado, no ejecutado)
 - `prototipo-astro/server.cjs` — Servidor de pruebas (preparado, no ejecutado)
 
 **Documentación:**
+
 - `docs/rediseño-web/INFORME-CIERRE-WEB17-20-REC.md` — Informe intermedio
 - `docs/rediseño-web/INFORME-CIERRE-WEB17-20-REC-FINAL.md` — Este informe
 - `docs/rediseño-web/MATRIZ-ACEPTACION.md` — Cantidades exactas actualizadas

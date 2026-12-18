@@ -53,6 +53,7 @@ Se identificaron los requisitos residuales (WEB17.0–WEB17.6, WEB18, WEB19, WEB
 **Causa raíz:** Todos los enlaces internos del HTML generado usaban rutas raíz relativas (p. ej. `href="/biblioteca/"`) sin el prefijo de base `/awesome-tia-portal/`. En un despliegue real bajo GitHub Pages esas rutas devuelven 404. El comprobador anterior los ocultaba porque su servidor añadía automáticamente la base a toda petición.
 
 **Corrección acreditada (único mecanismo centralizado):**
+
 1. `src/lib/paths.js`: nueva fuente única de verdad con `BASE_PATH = '/awesome-tia-portal/'` y `toUrl()`, función idempotente (no duplica la base si ya está presente) que respeta enlaces externos, relativos al protocolo y anclas.
 2. `astro.config.mjs`: `base` y todas las rutas de `astro.config.mjs` y `src/lib/routes.ts` (HISTORY_MAP) toman la base de `src/lib/paths.js`.
 3. `src/lib/base-url-integration.js`: integración de build (`astro:build:done`) que reescribe todos los enlaces `href`/`src`/`action` del HTML generado anteponiendo la base, usando el directorio de salida real de Astro (`dir`). Es idempotente y **falla la construcción** si queda algún enlace raíz-relativo sin resolver.
@@ -63,6 +64,7 @@ Se identificaron los requisitos residuales (WEB17.0–WEB17.6, WEB18, WEB19, WEB
 ### RES02 — Exactitud semántica de enlaces
 
 Se eliminó la estrategia de destino genérico `/herramientas/` para documentos markdown sin ruta reconocida. El generador de contenido (`scripts/generate-content-from-readmes.py`) ahora resuelve:
+
 - `.md` dentro de un recurso → ficha del recurso (`/biblioteca/ficha/<slug>/`);
 - `.md` compartido/raíz → destino canónico de `HISTORY_MAP` (p. ej. `MATRIZ-TRAZABILIDAD.md` → `/validacion/`);
 - ficha por slug (p. ej. `udt-motor.md`) → `/biblioteca/ficha/udt-motor/`;
@@ -106,6 +108,7 @@ Ampliada `/herramientas/` organizada por familias: cálculos analógicos, conver
 ### WEB17.2 — Calculadora de escalado analógico
 
 Página `/herramientas/calculadora-analogica/` basada en el algoritmo real de `FC_Escalado` (documentado en `bloques-de-funcion/fc-escalado/FC_Escalado.scl`):
+
 - Convierte valor crudo (INT) a unidades de ingeniería (REAL) con la fórmula `EscalaMin + ((Raw - RawMin) / (RawMax - RawMin)) × (EscalaMax - EscalaMin)`, realizando las restas y la división en REAL y convirtiendo INT a REAL antes de restar.
 - Protege la división por cero (si RawMax = RawMin devuelve EscalaMin).
 - No satura: permite extrapolación fuera del rango configurado.
@@ -140,6 +143,7 @@ Todas las calculadoras comparten layout coherente, formularios accesibles, resul
 ## E. WEB18 — Generadores de ingeniería
 
 ### WEB18.2 — Generador de estructuras UDT
+
 No se implementó como página independiente (pendiente). Se documenta como pendiente por falta de modelo SimaticML acreditado.
 
 ### WEB18.3 — Generador de llamadas FB/FC
@@ -147,12 +151,15 @@ No se implementó como página independiente (pendiente). Se documenta como pend
 Página `/herramientas/generador-llamadas/` que genera llamadas SCL a partir de las interfaces documentadas de `FC_Escalado` y `FB_AlarmLatch` (fuentes canónicas de la biblioteca). Indica explícitamente si la interfaz es implementada o propuesta, e indica DB de instancia cuando corresponde (FB). No utiliza asignación de retorno para funciones void ni inventa parámetros no documentados.
 
 ### WEB18.4 — Generador de tablas de variables
+
 No implementado (pendiente).
 
 ### WEB18.5 — Generador de estructuras de máquina de estados
+
 No implementado (pendiente).
 
 ### WEB18.6 — Asistente de alarmas
+
 No implementado (pendiente).
 
 ### WEB18.7 — Calidad de los resultados

@@ -10,7 +10,7 @@ Sitio publicado actual: `https://iagorobo24-hub.github.io/awesome-tia-portal/#/`
 
 | Ítem | Valor |
 |------|-------|
-| Ruta del repositorio | `C:\Users\jose.mellid\Desktop\BIBLIOGRAFIA\00. IA-go\01.Repositorios\TIA Portal\awesome-tia-portal` |
+| Ruta del repositorio | `<ruta-local>\awesome-tia-portal` |
 | Rama de trabajo | `web/redesign-foundations` |
 | Rama base | `main` (sin modificar) |
 | HEAD inicial (`main`) | `94d581d` — `ci(dependabot): actualizar GitHub Actions a versiones estables` |
@@ -33,6 +33,7 @@ Sitio publicado actual: `https://iagorobo24-hub.github.io/awesome-tia-portal/#/`
 **Objetivo:** Auditar el estado actual del repositorio y la web publicada.
 
 **Trabajo realizado:**
+
 - Inventario completo de 26 recursos en 5 categorías (5 UDT, 11 FB/FC, 3 OB, 5 HMI, 2 plantillas)
 - Verificación de 8 archivos `.xml`, 4 archivos `.scl`, 100 archivos `.md`, 3 workflows de CI
 - Auditoría de la web publicada mediante navegador real: portada, catálogo, matriz, fichas, rutas, IA, FAQ — todas cargan correctamente
@@ -56,6 +57,7 @@ Sitio publicado actual: `https://iagorobo24-hub.github.io/awesome-tia-portal/#/`
 **Objetivo:** Definir modelo canónico de información y arquitectura del futuro portal.
 
 **Trabajo realizado:**
+
 - Modelo canónico de frontmatter reutilizando `generate_catalog.py`, `generate_matrix.py`, `check-resource-index.py`
 - 7 estados definidos: `planned`, `documented`, `imported`, `verified`, `wip` + niveles de dificultad
 - Distinción versión objetivo vs. compatibilidad comprobada
@@ -79,6 +81,7 @@ Sitio publicado actual: `https://iagorobo24-hub.github.io/awesome-tia-portal/#/`
 **Objetivo:** Evaluar tecnologías, crear prototipo y documentar la decisión arquitectónica.
 
 **Trabajo realizado:**
+
 - Evaluación comparativa: Docsify vs MkDocs Material vs Astro + Starlight (tabla con 15 criterios)
 - Prototipo técnico de Astro + Starlight en `prototipo-astro/`
 - Build estático exitoso: 3 páginas (inicio, biblioteca, 404), búsqueda Pagefind, sitemap.xml
@@ -102,6 +105,7 @@ Sitio publicado actual: `https://iagorobo24-hub.github.io/awesome-tia-portal/#/`
 **Objetivo:** Desarrollar identidad visual, design system y componentes fundamentales.
 
 **Trabajo realizado:**
+
 - 8 principios de dirección artística definidos
 - Paleta de 5 colores base + variantes de estado, contraste WCAG AA verificado
 - 4 propuestas de logotipo SVG originales (principal, favicon, compacto, banner)
@@ -207,6 +211,7 @@ Repositorio mantiene todos los archivos Markdown originales; Docsify sigue funci
 ### Capturas y prototipos
 
 El prototipo en `prototipo-astro/` incluye:
+
 - Página de inicio con hero, estado del proyecto, CTAs, tarjetas de categorías
 - Catálogo con buscador en tiempo real y tarjetas de recurso
 - Fichas de recurso generadas desde colecciones de contenido

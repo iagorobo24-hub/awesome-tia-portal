@@ -12,6 +12,7 @@
 ## 1. Estado inicial reconciliado (CONT01)
 
 Al iniciar la sesión:
+
 - Rama `web/redesign-foundations` en `94d581d`; `main` y `origin/main` también en `94d581d`. Un solo worktree, sin stash.
 - Build funcionando: `npx astro build` → 73 páginas, exit 0, Pagefind 73 páginas, sitemap-index.
 - Ambos activos de marca (`src/assets/logo.svg`, `public/logo.svg`) estaban ausentes y la configuración del logo en `astro.config.mjs` referenciaba un archivo inexistente.
@@ -24,6 +25,7 @@ Al iniciar la sesión:
 ## 2. Cambios realizados (esta sesión)
 
 ### CONT02 — Construcción funcional
+
 - `astro check`: 0 errores, 0 advertencias.
 - Build reproducible: 73 páginas, exit 0.
 
@@ -34,6 +36,7 @@ Al iniciar la sesión:
 **CONT03.2 Generador FB/FC:** FC genera llamada directa con salidas conectadas mediante `=>`; FB usa `"<DB de instancia>"(param := valor, salida => variable)` e instanciación multiinstancia con `#nombreInstancia`. Contrastado con `bloques-de-funcion/fb-alarm-latch/OB1_Arnes-ejecutado.scl`.
 
 **CONT03.3 Tabla de variables:** eliminada la lógica duplicada en el script inline. Ahora importa los módulos compartidos probados por unitarias:
+
 - `src/lib/math/addressing.js` (`parseDir`, `TIPOS_DIR`, `solapanBits`, `areasDistintas`)
 - `src/lib/validation.js` (`validarIdentificadorSCL`)
 - `src/lib/export.js` (`escapeCSV`, `exportarCSV`, `descargarArchivo`)
@@ -47,12 +50,14 @@ Al iniciar la sesión:
 **CONT03.7 Regresión y cobertura:** 15 pruebas de regresión nuevas (`dependencies-relaciones.test.js` para `normalizarId`, `claveRecurso`, `construirRelaciones`, `construirGrafo`). Total: 180 unitarias PASS, 0 FAIL.
 
 ### CONT04 — WEB21 Calidad visual y accesibilidad
+
 - Corregidas 24 violaciones axe-core → **0 violaciones en 12 páginas**.
 - Causas: `aria-label` desajustado en el footer (`Centro de aprendizaje` vs `Aprender`), selects sin nombre accesible, inputs sin etiqueta asociada, casillas de descargas sin etiqueta.
 - Se añadieron atributos `for` en etiquetas y `aria-label` donde procedía.
 - Tema claro/oscuro/sistema, foco visible, saltar al contenido, semántica (main, h1, lang, title) verificados.
 
 ### CONT05 — WEB22 Rendimiento, SEO y seguridad
+
 - Sitemap generado con rutas reales y base `/awesome-tia-portal/`.
 - Títulos, descripciones, metadatos y URL canónicas por página.
 - `disable404Route: true` evita colisión de ruta `/404`.
@@ -60,6 +65,7 @@ Al iniciar la sesión:
 - Servidor de pruebas (`test-server.cjs`): solo loopback, estricto `/awesome-tia-portal/`, sin fallback SPA, 404 real para rutas inexistentes, reintento de puerto ante colisión.
 
 ### CONT06 — WEB23 Campaña de aceptación (ejecutada sobre el mismo candidato construido)
+
 | Validación | Resultado |
 |------------|-----------|
 | `astro check` | 0 errores, 0 advertencias |
@@ -154,6 +160,7 @@ NOTA: Playwright reporta 1 error de entorno (`writeText` del portapapeles denega
 ## 9. Recomendación de aceptación
 
 **ACEPTAR como candidato de publicación**, sujeto a:
+
 1. Autorización explícita del coordinador para el despliegue en GitHub Pages.
 2. (Opcional) Ejecución de Lighthouse para completar WEB22.
 

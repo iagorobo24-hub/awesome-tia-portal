@@ -53,6 +53,7 @@ No se repitieron investigaciones ya verificadas. Se conservó la línea base y s
 **Causa raíz confirmada:** los 85 fallos no se debían únicamente a `MATRIZ-TRAZABILIDAD.md`. Había varios tipos de enlaces rotos que compartían la misma causa: el generador de contenido reescribía los enlaces relativos asumiendo que el navegador los resuelve desde la ubicación del fichero origen (`src/content/docs/<slug>.md`), cuando en realidad se resuelven desde la URL de la página generada (`/biblioteca/ficha/<slug>/`). Además, los artefactos no-markdown (SCL, XML, JSON, PNG, CSV) se copiaban a `src/content/docs/<slug>/`, que no se publica en `dist/`, por lo que sus enlaces daban 404.
 
 **Corrección aplicada en `scripts/generate-content-from-readmes.py`:**
+
 - Los enlaces relativos se transforman durante la generación en **rutas canónicas del portal** (rutas absolutas respetando la base `/awesome-tia-portal/`):
   - `.md` dentro de un recurso → `/biblioteca/ficha/<slug>/`
   - `.md` en raíz/repositorio compartido → destino canónico del registro centralizado `HISTORY_MAP` de `src/lib/routes.ts` (p. ej. `MATRIZ-TRAZABILIDAD.md` → `/validacion/`)
@@ -101,6 +102,7 @@ Se amplió la cobertura de Playwright al centro de tutoriales, catálogo de tuto
 ### RES05 — Documentación y organización
 
 Se actualizaron:
+
 - `docs/rediseño-web/MATRIZ-ACEPTACION.md` (incluye WEB13–16)
 - `docs/rediseño-web/INFORME-CIERRE-WEB13-16.md` (este informe)
 
@@ -199,6 +201,7 @@ Estrategia de entrega: vídeo principal MP4/WebM, imagen de portada, transcripci
 ### WEB15.1–WEB15.5
 
 Se creó `/tutoriales/` como sección diferenciada y consultable (no solo enlaces externos ni vídeos sin contexto). Incluye:
+
 - Catálogo explorable por categoría, nivel, tema, formato y estado de validación.
 - Plantilla universal de tutorial (WEB15.3): título, objetivo, descripción, requisitos, entorno, material audiovisual, pasos numerados, comandos, capturas, resultado esperado, comprobaciones, problemas frecuentes, limitaciones, recursos relacionados y evidencias.
 - Integración con biblioteca, fichas técnicas, herramientas, centro de IA y centro de validación, sin duplicar contenido.

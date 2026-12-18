@@ -23,6 +23,7 @@
 ## Evidencia técnica
 
 ### Docsify (actual)
+
 - Motor de renderizado en el navegador (CSR).
 - No genera archivos HTML estáticos en tiempo de compilación.
 - El buscador indexa en cliente con tamaño limitado.
@@ -30,6 +31,7 @@
 - SEO limitado porque el contenido se renderiza en cliente.
 
 ### MkDocs Material
+
 - Generador estático basado en Python.
 - Muy bueno para documentación técnica.
 - Temas accesibles y bien diseñados.
@@ -37,6 +39,7 @@
 - No tiene un sistema de "islands" para JS selectivo.
 
 ### Astro + Starlight (preferida por el coordinador)
+
 - Generador estático moderno con enfoque "islands" (JS solo donde se necesita).
 - Starlight es un tema de documentación construido sobre Astro.
 - Soporta colecciones de contenido con validación Zod (ideal para frontmatter YAML).

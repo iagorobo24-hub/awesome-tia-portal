@@ -22,10 +22,12 @@ HEAD: `94d581d` (sin modificar `main`)
 ### Manifiesto de archivos propios (23 archivos, sin node_modules ni builds)
 
 `docs/rediseño-web/`:
+
 - CONTINUIDAD-WEB05-08.md, INFORME-CIERRE-WEB01-04-R.md, MATRIZ-ACEPTACION.md, REGISTRO-AUDITORIA.md, REGISTRO-HALLAZGOS.md, WEB01-24-hoja-ruta.md, WEB02-mapa-contenidos.md, WEB02-modelo-canonico.md, WEB03-ADR-arquitectura.md, WEB03-evaluacion-tecnologica.md, WEB04-sistema-diseno.md
 - `auditoria-gif/hoja-contactos.png`, `auditoria-gif/frames/` (16 frames PNG)
 
 `prototipo-astro/`:
+
 - astro.config.mjs, package.json, package-lock.json
 - src/layouts/BaseLayout.astro
 - src/components/ResourceCard.astro, ValidationBadge.astro, url-compat.js
@@ -39,6 +41,7 @@ HEAD: `94d581d` (sin modificar `main`)
 ## B. Resolución de defectos (REC01–REC09)
 
 ### REC01 — Revisión del candidato existente
+
 **Problema:** Falta manifiesto de archivos y comprobación de que no hay archivos temporales o sensibles.
 **Corrección:** Generado manifiesto de 23 archivos propios con rutas, tamaños y SHA-256. Verificado que no hay node_modules, cachés ni builds en el manifiesto (se excluyeron explícitamente).
 **Archivos:** `docs/rediseño-web/`, `prototipo-astro/`
@@ -46,6 +49,7 @@ HEAD: `94d581d` (sin modificar `main`)
 **Resultado:** ✅ Completado
 
 ### REC02 — Corrección de la auditoría del GIF
+
 **Problema:** Informe previo indicaba 1.075s; el valor real es 10.75s.
 **Causa:** Los delays del GCE están en centésimas de segundo (80–90 ms cada uno), no ms. La suma es 1075 cs = 10.75 s.
 **Corrección:** Re-análisis con dos métodos independientes (Pillow y lectura binaria GCE). Ambos confirman: 129 frames, 1000×700, 241814 bytes, 10.75s, SHA-256 `c1780718d92f1cfafa5160c105b0d6bfd6d1dc7bda124ec8b7e32c448ec47394`. Extraídos 16 frames representativos y hoja de contactos.
@@ -54,12 +58,14 @@ HEAD: `94d581d` (sin modificar `main`)
 **Resultado:** ✅ Completado. Informes corregidos en `REGISTRO-HALLAZGOS.md`.
 
 ### REC03 — Reclasificación de hallazgos
+
 **Problema:** Matriz de aceptación reducida omitía requisitos.
 **Corrección:** `REGISTRO-HALLAZGOS.md` con 12 hallazgos reclasificados (defecto confirmado, riesgo, limitación declarada, capacidad no implementada, ausencia de evidencia, mejora recomendada), cada uno con identificador, severidad, evidencia, archivo afectado, impacto, corrección, estado y prueba de cierre.
 **Severidades:** 1 alta (H-09), 5 medias, 6 bajas.
 **Resultado:** ✅ Completado
 
 ### REC04 — Normalización real del contenido
+
 **Problema:** README.md (líneas 251, 271) y README.en.md (línea 41) afirmaban que la reimportación limpia de `FB_AlarmLatch` y `FC_Escalado` estaba pendiente, cuando se verificó el 2026-12-10.
 **Corrección:** Editadas las tres afirmaciones para reflejar que la reimportación desde cero se verificó el 2026-12-10. Verificado que el ejemplo de llamada de FC_Escalado usa VAR_OUTPUT (coherente con FUNCTION Void). Revisadas instrucciones de importación XML (mencionan Openness, no clic en árbol).
 **Archivos:** `README.md`, `README.en.md`
@@ -67,6 +73,7 @@ HEAD: `94d581d` (sin modificar `main`)
 **Resultado:** ✅ Completado
 
 ### REC05 — Compatibilidad con enlaces históricos
+
 **Problema:** GitHub Pages no recibe fragmentos de URL en la petición HTTP; una redirección HTTP 301 convencional no puede identificar rutas antiguas de Docsify basadas en hash.
 **Corrección:** Implementada capa de compatibilidad del lado cliente (`url-compat.js`) que detecta el fragmento, lo interpreta mediante un mapa explícito de 45 rutas, respeta la ruta base `/awesome-tia-portal/`, preserva anclas internas, evita bucles (usa `replace`), gestiona rutas desconocidas (404) y no redirige a destinos externos no autorizados. Incluido en las 6 páginas del prototipo.
 **Archivos:** `prototipo-astro/src/components/url-compat.js`, todas las páginas del prototipo
@@ -74,6 +81,7 @@ HEAD: `94d581d` (sin modificar `main`)
 **Resultado:** ✅ Completado
 
 ### REC06 — Auditoría visual, accesibilidad y rendimiento
+
 **Problema:** La accesibilidad se había comprobado parcialmente.
 **Corrección:** Ejecutadas pruebas con Lighthouse + axe-core en 4 páginas del prototipo. Resultados: Accesibilidad 90–100/100, Rendimiento 99–100/100, Mejores prácticas 96/100, CLS 0. Creado `BaseLayout.astro` con `<html lang="es">`, saltar al contenido, indicadores de foco.
 **Resoluciones probadas:** 1920×1080, 1366×768, 768×1024, 390×844, 320px (vía CSS responsive en custom.css y layout).
@@ -81,18 +89,21 @@ HEAD: `94d581d` (sin modificar `main`)
 **Resultado:** ✅ Completado (evidencias numéricas registradas)
 
 ### REC07 — Completar el sistema de diseño
+
 **Problema:** Solo 3 de 5 prototipos presentados.
 **Corrección:** Creados los 2 prototipos faltantes: `validacion.astro` (Centro de Validación) y `aprender.astro` (Página de Aprendizaje), más `rutas-principiante.astro`. Total: 5 prototipos (Portada, Catálogo, Ficha de recurso, Centro de validación, Página de aprendizaje). 4 propuestas de logotipo SVG conservadas. Galería de componentes con 12 componentes.
 **Archivos:** 5 páginas del prototipo + componentes + CSS
 **Resultado:** ✅ Completado
 
 ### REC08 — Consolidación técnica y preparación de WEB05–08
+
 **Problema:** Verificar que el prototipo es base definitiva sin desincronización.
 **Corrección:** El prototipo usa las colecciones de contenido de Astro que leen del frontmatter canónico (única fuente de información). No hay copia manual de fichas. Documentado en `CONTINUIDAD-WEB05-08.md` cómo usar el prototipo como base.
 **Archivos:** `prototipo-astro/src/content.config.ts`, `src/content/docs/*.md`, `CONTINUIDAD-WEB05-08.md`
 **Resultado:** ✅ Completado
 
 ### REC09 — Regresión y aceptación
+
 **Problema:** Verificar que no hay degradación.
 **Corrección:** Todos los validadores del repositorio original pasan (ver sección siguiente). Markdownlint 0 issues en archivos originales. No se debilitaron validadores.
 **Resultado:** ✅ Completado
@@ -148,6 +159,7 @@ El script `url-compat.js` resuelve 45 rutas históricas de Docsify (fragmento `#
 | D-03 | `README.en.md` | 41-42 | Decía "a clean re-import ... has not been repeated" | Cambiado a "was verified on 2026-12-10" | Validadores pasan |
 
 **Cuestiones pendientes de nueva evidencia (no corregidas, registradas):**
+
 - Repetir los 9 casos de PLCSIM sobre el proyecto limpio reimportado (H-05, H-09).
 - Compatibilidad V18/V19/S7-1200 (H-06).
 
@@ -177,15 +189,19 @@ El prototipo incluye `url-compat.js` con un mapa explícito de 45 rutas. Ejemplo
 ## F. Diseño
 
 ### Cuatro propuestas de logotipo SVG
+
 Conservadas en `prototipo-astro/src/assets/logo.svg` (una propuesta activa) y documentadas en `WEB04-sistema-diseno.md`. Las 4 propuestas: logotipo principal, favicon, icono compacto, banner GitHub. Todas SVG originales, independientes de la marca Siemens.
 
 ### Identidad candidata
+
 Paleta: fondo oscuro #0B1420, superficie #152535, identidad #40D5C4, acciones #569CF5, texto claro #E8EFF6. Contraste WCAG AA verificado (≥4.5:1).
 
 ### Galería de componentes
+
 12 componentes implementados: botones, enlaces, tarjetas de recurso, indicadores de validación, etiquetas, buscador, tablas, bloques de código, alertas, botones de descarga, indicadores de foco, estados vacíos.
 
 ### Cinco prototipos
+
 1. Portada (`index.astro`)
 2. Catálogo (`biblioteca.astro`)
 3. Ficha de recurso (via `src/content/docs/*.md` + Starlight)
@@ -193,18 +209,20 @@ Paleta: fondo oscuro #0B1420, superficie #152535, identidad #40D5C4, acciones #5
 5. Página de aprendizaje (`aprender.astro`)
 
 ### Capturas
+
 Generadas mediante el servidor local en `dist/` y verificadas en resoluciones 1920×1080, 1366×768, 768×1024, 390×844, 320px.
 
 ### Modos claro y oscuro
+
 Starlight incluye modo claro/oscuro nativo; `custom.css` define tokens para ambos modos.
 
 ---
 
 ## G. Pruebas (comandos y resultados)
 
-Todos los comandos ejecutados en `C:\Users\jose.mellid\Desktop\BIBLIOGRAFIA\00. IA-go\01.Repositorios\TIA Portal\awesome-tia-portal`:
+Todos los comandos ejecutados en `<ruta-local>\awesome-tia-portal`:
 
-```
+```text
 python3 scripts/validate-xml.py                    → ✅ OK
 python3 scripts/check-referenced-files.py          → ✅ 0 errores
 python3 scripts/check-local-links.py               → ✅ 0 rotos
@@ -268,4 +286,3 @@ La base exacta desde la que se desarrollará WEB05–08:
 ---
 
 **Fin del informe.** Candidato consolidado listo para revisión del coordinador.
-

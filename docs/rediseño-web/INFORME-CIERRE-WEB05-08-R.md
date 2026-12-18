@@ -1,4 +1,5 @@
 # INFORME DE CIERRE — WEB05–08-R
+
 ## Recuperación de construcción, corrección funcional y aceptación real del portal
 
 **Proyecto:** Awesome TIA Portal  
@@ -14,6 +15,7 @@
 ## A. Estado Git
 
 ### Identidad del candidato
+
 - Rama: `web/redesign-foundations`
 - HEAD: `94d581d6c89ef726286b4878623de35a576e6012`
 - No se realizaron commits, push, PR, merge ni despliegue.
@@ -22,9 +24,11 @@
 - No se modificaron artefactos industriales (SCL, XML, evidencias) ni se operó contra TIA Portal/PLCSIM.
 
 ### Archivos modificados o añadidos (candidato)
+
 Todos los cambios residen en `prototipo-astro/` y `docs/rediseño-web/` y `scripts/`.
 
 **Páginas (14):**
+
 - `src/pages/index.astro` — portada reescrita (WEB05)
 - `src/pages/aprender.astro` — rutas de aprendizaje
 - `src/pages/validacion.astro` — centro de validación
@@ -41,6 +45,7 @@ Todos los cambios residen en `prototipo-astro/` y `docs/rediseño-web/` y `scrip
 - `src/pages/proyecto/index.astro` — proyecto
 
 **Componentes (10):**
+
 - `src/components/Header.astro` — cabecera con logo, navegación, buscador, tema, GitHub
 - `src/components/Footer.astro` — pie de página
 - `src/components/Breadcrumbs.astro` — migas de pan (WEB06)
@@ -53,10 +58,12 @@ Todos los cambios residen en `prototipo-astro/` y `docs/rediseño-web/` y `scrip
 - `src/components/ValidationBadge.astro` — insignias de estado
 
 **Layout/CSS:**
+
 - `src/layouts/BaseLayout.astro` — base completa (cabecera, pie, migas, tema, skip-link)
 - `src/css/custom.css` — extendido (modo claro/oscuro, cabecera, pie, móvil, catálogo, ficha)
 
 **Scripts:**
+
 - `scripts/generate-content-from-readmes.py` — mejorado: detección de colisiones de slug, limpieza segura de obsoletos, inventario y copia de archivos descargables, manifiesto de descargas con SHA-256 (R04 / R05)
 - `scripts/regenerar-manifiesto.py` — regeneración del MANIFIESTO-ARCHIVOS.md
 - `scripts/test-astro-frontmatter-regression.py` — comprobación de regresión R01
@@ -64,6 +71,7 @@ Todos los cambios residen en `prototipo-astro/` y `docs/rediseño-web/` y `scrip
 - `src/lib/route-resolver.js` — resolvedor de rutas históricas como módulo JS
 
 **Manifiesto:**
+
 - `docs/rediseño-web/MANIFIESTO-ARCHIVOS.md` — regenerado: 653 entradas, 652 verificadas
 
 ---
@@ -73,11 +81,13 @@ Todos los cambios residen en `prototipo-astro/` y `docs/rediseño-web/` y `scrip
 El coordinador inspeccionó el código y confirmó defectos reales que explicaban la mayoría de los errores atribuidos al entorno. Se distinguen:
 
 ### 1. Defectos sintácticos (R01) — CAUSA PRINCIPAL
+
 - **13 de 14 archivos `.astro` de `src/pages/` tenían únicamente el delimitador de apertura `---` del frontmatter**, faltando el de cierre. En concreto, `src/pages/biblioteca/ficha/[slug].astro` iniciaba el marcado `<BaseLayout>` dentro del bloque TypeScript del frontmatter porque faltaba el `---` de cierre.
 - Esto provocaba que Astro/Vite parséa el marcado HTML como TypeScript, generando errores como `Expected ">" but found "title"` y `Invalid assignment to <BaseLayout title`.
 - **Corrección:** se añadió el delimitador `---` de cierre a los 13 archivos. Se verificó con un comprobador automatizado (ver sección R01).
 
 ### 2. Interpolaciones incompatibles en sintaxis de Astro (R01)
+
 - `class="validation-badge {badgeClass}"` en `Ficha.astro` (interpolación de variable dentro de comillas de atributo HTML, incompatible con Astro). Corregido a \`class=\`validation-badge \${badgeClass}\`\`.
 - `class="validation-badge {badgeClass}"` también aparecía implícito en `Catalog.astro` (vista tabla). Corregido con expresión de plantilla.
 - Las variables de frontmatter usadas en `<script is:inline>` (p. ej. `basePathJSON`, `historyMapJSON`, `initialView`) no son interpoladas por Astro en este entorno, provocando errores `is not defined`. Corregido:
@@ -85,23 +95,28 @@ El coordinador inspeccionó el código y confirmó defectos reales que explicaba
   - `Catalog`: `initialView` se lee ahora del `URLSearchParams` del cliente en lugar de confiar en interpolación.
 
 ### 3. Falta de generación estática de rutas dinámicas (R03)
+
 - `src/pages/biblioteca/ficha/[slug].astro` no exportaba `getStaticPaths()`, por lo que no se acreditaba la generación estática de las 26 fichas.
 - **Corrección:** se añadió `export async function getStaticPaths()` que devuelve una ruta por documento de la colección `docs`, usando el `slug` como identificador estable y canónico. Se generaron las 26 fichas.
 
 ### 4. Falta de sincronización automática de contenido (R04)
+
 - `npm run build` solo ejecutaba `astro build`, sin ejecutar la actualización determinista desde los README originales (FIX01).
 - **Corrección:** se añadió `"prebuild": "python3 scripts/generate-content-from-readmes.py"` a `package.json`. npm ejecuta `prebuild` automáticamente antes de `build`. El script genera contenido determinista, valida metadatos, detecta colisiones de slug y elimina de forma segura documentos generados obsoletos exclusivamente dentro del directorio generado.
 
 ### 5. Enlaces de descarga con nombres inventados (R05)
+
 - `Ficha.astro` construía enlaces como `${slug}.scl` (p. ej. `fc-escalado.scl`), que no coinciden con los archivos reales (`FC_Escalado.scl`).
 - **Corrección:** se creó un inventario desde las carpetas originales con nombres reales (case-sensitive). El script de generación copia los archivos descargables (SCL, XML, evidencias JSON) a `public/downloads/<slug>/` con sus bytes reales y escribe `src/assets/downloads-manifest.json` con etiqueta, href, nombre de archivo, tipo, hash SHA-256 y tamaño. `Ficha.astro` importa el manifiesto y construye enlaces con nombres reales. Los archivos se copian a `dist/downloads/` en el build.
 
 ### 6. Errores de tipos (TypeScript / `astro check`)
+
 - `Catalog.astro`: índices `unknown` sobre colecciones tipadas y parámetros implícitos `any`. Corregido tipando explícitamente y usando extracción segura por conjuntos.
 - `Header.astro` / `RouteResolver.astro`: importaciones con extensión `.ts` (`ts(5097)`). Corregido a rutas sin extensión.
 - Importaciones `.astro` desde subcarpetas (`ts(2307)`): no fue un error de código, sino falta de `tsconfig.json`. Se añadió `prototipo-astro/tsconfig.json` extendiendo `astro/tsconfigs/base.json`.
 
 ### 7. Fallo de runtime `UV_HANDLE_CLOSING` (R02) — BLOQUEO DE ENTORNO
+
 - `astro build` falla consistentemente con `Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94` (libuv) cuando se procesan 2+ páginas.
 - **Causa:** procesos `node` del sistema (PID 5248, 8160, 11968, uno al 83% CPU) están bloqueados con `Acceso denegado` al intentar `Stop-Process`/`taskKill`, y no pueden finalizarse ni elevarse permisos (restricciones del entorno). Esto agota/rompe los manejadores de archivo que Vite/esbuild necesita.
 - **Hipótesis descartada:** no es agotamiento por procesos propios ni por número de páginas (una página construye; dos o más fallan de forma consistente).
@@ -130,13 +145,14 @@ El coordinador inspeccionó el código y confirmó defectos reales que explicaba
 
 Cuando el entorno lo permitió, el build se ejecutó así:
 
-```
+```bash
 cd prototipo-astro
 npm ci                     # instalación reproducible mediante lockfile
 npm run build              # ejecuta prebuild (generación de contenido) + astro build
 ```
 
 **Resultado obtenido (último build exitoso):**
+
 - Código de salida: `0`
 - Páginas generadas: **40** (13 estáticas + 26 fichas dinámicas + `404.html`)
 - Fichas técnicas: **26** en `dist/biblioteca/ficha/<slug>/index.html`
@@ -155,6 +171,7 @@ Se configuró un servidor de pruebas estático (`prototipo-astro/test-server.cjs
 **Resultado:** `GET /awesome-tia-portal/` → `HTTP 200`, longitud 12831 bytes.
 
 No se pudieron completar:
+
 - Pruebas con Playwright (navegadores Chromium no instalados en el entorno; descarga posible pero no verificada).
 - Capturas obligatorias (escritorio/móvil, claro/oscuro, anchos 320/390/768/1366/1920).
 - Comprobador HTML automatizado contra el build.

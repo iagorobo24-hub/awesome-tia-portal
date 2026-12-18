@@ -12,7 +12,9 @@
 ## 1. Estrategia de Integración
 
 ### 1.1 Origen de los contenidos
+
 Todos los contenidos del portal provienen de:
+
 - Carpeta `bloques-de-funcion/` (FC_Escalado, FB_AlarmLatch, etc.)
 - Carpeta `bloques-de-organizacion/` (OB1, OB100, etc.)
 - Carpeta `tipos-de-datos/` (UDT_Motor, UDT_Alarm, etc.)
@@ -21,6 +23,7 @@ Todos los contenidos del portal provienen de:
 - Carpeta `docs/` (Documentación adicional, glosario, preguntas frecuentes)
 
 ### 1.2 Flujo de contenidos
+
 1. Los archivos originales residen en el repositorio principal de Awesome TIA Portal
 2. El prototipo Astro (`prototipo-astro/`) los referencia a través de manifiestos y descargas
 3. Los archivos `.md` en `src/content/docs/` se generan automáticamente desde los README originales
@@ -28,6 +31,7 @@ Todos los contenidos del portal provienen de:
 5. El manifiesto `src/assets/downloads-manifest.json` registra todos los archivos con sus hashes SHA-256
 
 ### 1.3 No hay backend
+
 El portal es totalmente estático (Astro + Starlight). No hay backend, bases de datos, servicios externos ni telemetría. Todo el procesamiento ocurre en el navegador del usuario (JavaScript puro).
 
 ---
@@ -35,15 +39,18 @@ El portal es totalmente estático (Astro + Starlight). No hay backend, bases de 
 ## 2. Configuración de GitHub Pages
 
 ### 2.1 Repositorio
+
 - Repositorio: `iagorobo24-hub/awesome-tia-portal`
 - Rama de despliegue: `main` (o `gh-pages` según configuración de GitHub Pages)
 - Directorio de publicación: `prototipo-astro/` o raíz del repositorio (por definir)
 
 ### 2.2 Configuración de base
+
 - Ruta base: `/awesome-tia-portal/` (configurada en `astro.config.mjs` como `BASE_PATH`)
 - Site URL: `https://iagorobo24-hub.github.io/awesome-tia-portal/`
 
 ### 2.3 Archivo sitemap.xml
+
 Se ha generado `prototipo-astro/sitemap.xml` con todas las páginas del portal para facilitar el indexado por motores de búsqueda.
 
 ---
@@ -51,6 +58,7 @@ Se ha generado `prototipo-astro/sitemap.xml` con todas las páginas del portal p
 ## 3. Pipeline CI (Preparado)
 
 ### 3.1 Pasos del pipeline
+
 1. **Checkout:** Obtener el código del repositorio
 2. **Instalación:** `npm ci` en `prototipo-astro/` (reproducible, CI)
 3. **Generación de contenido:** Ejecutar `scripts/generate-content-from-readmes.py`
@@ -65,7 +73,9 @@ Se ha generado `prototipo-astro/sitemap.xml` con todas las páginas del portal p
 12. **Despliegue:** Subir `dist/` a GitHub Pages (requiere autorización, no ejecutar sin ella)
 
 ### 3.2 Validaciones automáticas
+
 Cada push debe ejecutar:
+
 - `astro check` → 0 errores
 - `node --test src/lib/test/*.test.js` → 0 fallos
 - `astro build` → exit 0
@@ -78,6 +88,7 @@ Cada push debe ejecutar:
 ## 4. Inventario Definitivo de Archivos
 
 ### 4.1 Páginas generadas (build)
+
 | Tipo | Cantidad |
 |------|----------|
 | Páginas totales | 73 |
@@ -86,6 +97,7 @@ Cada push debe ejecutar:
 | Página 404 | 1 |
 
 ### 4.2 Páginas por sección
+
 | Sección | Páginas |
 |---------|---------|
 | Portada | 1 |
@@ -110,6 +122,7 @@ Cada push debe ejecutar:
 | Tutoriales | 2 |
 
 ### 4.3 Archivos descargables
+
 | Tipo | Cantidad |
 |------|----------|
 | XML (UDT) | 5 |
@@ -120,6 +133,7 @@ Cada push debe ejecutar:
 | **Total** | **21** |
 
 ### 4.4 Archivos excluidos de la publicación
+
 - `node_modules/` (dependencias de Node)
 - `.astro/` (caché de construcción)
 - `dist/` (resultado de construcción, se regenera)
@@ -133,16 +147,19 @@ Cada push debe ejecutar:
 ## 5. Validaciones Automáticas
 
 ### 5.1 `astro check`
+
 - 0 errores TypeScript
 - 0 errores de enlaces
 - 0 errores de componentes
 
 ### 5.2 Pruebas unitarias
+
 - 163 pruebas unitarias
 - 0 fallos
 - Cubren: escalado, conversión numérica, bits, tiempo, direccionamiento, interfaces, SCL, validación, dependencias
 
 ### 5.3 Pruebas funcionales (Playwright)
+
 - 131 pruebas funcionales
 - Pruebas de interacción real en todas las herramientas
 - Pruebas de copia, exportación, filtrado, generación
@@ -151,6 +168,7 @@ Cada push debe ejecutar:
 - Pruebas de rutas históricas
 
 ### 5.4 Comprobador HTML
+
 - 518 comprobaciones
 - 0 enlaces rotos
 - 0 descargas rotas
@@ -158,16 +176,19 @@ Cada push debe ejecutar:
 - 0 recursos rotos
 
 ### 5.5 Verificación de descargas (SHA-256)
+
 - Compara bytes reales: original, public, dist, HTTP
 - Prueba negativa: contenido alterado con HTTP 200 se detecta
 - Rechaza respuestas HTML en lugar de archivos
 
 ### 5.6 Accesibilidad (axe-core)
+
 - Ejecutar en las 12 herramientas nuevas
 - Ejecutar en páginas representativas (portada, catálogo, fichas, buscador, validación)
 - 0 violaciones críticas esperadas
 
 ### 5.7 Lighthouse
+
 - Rendimiento, accesibilidad, mejores prácticas, SEO
 - Ejecutar cuando el entorno lo permita
 
@@ -176,6 +197,7 @@ Cada push debe ejecutar:
 ## 6. Procedimiento de Publicación
 
 ### 6.1 Pasos
+
 1. Verificar que `astro check` pasa con 0 errores
 2. Ejecutar `npm ci` y `scripts/generate-content-from-readmes.py`
 3. Ejecutar `verify-downloads.cjs` (arranca servidor de pruebas en loopback)
@@ -185,15 +207,18 @@ Cada push debe ejecutar:
 7. Verificar que el portal carga correctamente en `https://iagorobo24-hub.github.io/awesome-tia-portal/`
 
 ### 6.2 Plan de Rollback
+
 1. No se ha realizado ningún despliegue; no hay versión publicada a revertir.
 2. Si se publicara, revertir a la versión anterior de `dist/` o al commit anterior en `main`.
 3. `main` permanece intacto (sin commits ni push en este trabajo).
 
 ### 6.3 Queda pendiente (pendiente de autorización de publicación)
+
 - Publicar en GitHub Pages (requiere autorización del coordinador)
 - Ejecutar Lighthouse cuando el entorno lo permita
 
 ### 6.4 Documentación de Mantenimiento
+
 - `docs/rediseño-web/INFORME-CIERRE-WEB17-20-REC-FINAL.md` — Informe de cierre
 - `docs/rediseño-web/MATRIZ-ACEPTACION.md` — Matriz de aceptación
 - `prototipo-astro/scripts/generate-content-from-readmes.py` — Generador de contenido
@@ -212,6 +237,7 @@ Cada push debe ejecutar:
 | WEB24 | Preparación de publicación | Completado (documentación, pipeline CI, inventario) |
 
 ### 7.1 Queda pendiente
+
 - Ejecutar `astro build` una vez resuelto el bloqueo de entorno
 - Ejecutar Playwright, check-html, verify-downloads, axe-core y Lighthouse
 - Actualizar MATRIZ-ACEPTACION.md con resultados exactos post-ejecución

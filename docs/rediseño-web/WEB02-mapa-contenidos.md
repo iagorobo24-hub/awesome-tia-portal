@@ -14,7 +14,7 @@
 
 ## Jerarquía de navegación
 
-```
+```text
 Inicio (/)
   └── Biblioteca (/biblioteca/)
       ├── UDTs (/biblioteca/udt/)
@@ -47,6 +47,7 @@ Inicio (/)
 ## Taxonomía
 
 ### Categorías (5, existentes)
+
 1. Tipos de datos (UDT) — `tipos-de-datos/`
 2. Bloques de función (FB / FC) — `bloques-de-funcion/`
 3. Bloques de organización (OB) — `bloques-de-organizacion/`
@@ -54,9 +55,11 @@ Inicio (/)
 5. Plantillas de proyecto — `plantillas-de-proyecto/`
 
 ### Etiquetas (tags)
+
 Reutilizar los `tags` del frontmatter: `motor`, `control`, `udt`, `valvula`, `alarma`, `analogica`, `escalado`, `fb`, `fc`, `faceplate`, `hmi`, `planta`, `pid`, `secuenciador`, etc.
 
 ### Estados (7, definidos en WEB02.1)
+
 `planned`, `documented`, `imported`, `verified`, `wip`, más niveles de dificultad `basico`/`medio`/`avanzado`.
 
 ## Correspondencia de URLs (Docsify → nuevo portal)
@@ -88,6 +91,7 @@ Docsify usa rutas basadas en archivos Markdown con anclas `#/`. La estrategia de
 ## Documentación original en GitHub
 
 La documentación original del repositorio sigue siendo útil desde GitHub:
+
 - Los archivos `.md` permanecen en sus ubicaciones actuales.
 - `README.md` sigue siendo el punto de entrada en GitHub.
 - Los enlaces internos entre carpetas del repositorio siguen funcionando en la vista web de GitHub.
