@@ -6,11 +6,11 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "python scripts/generate-content-from-readmes.py",
+    "prebuild": "node scripts/check-toolchain.mjs && python scripts/generate-content-from-readmes.py",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "predev": "python scripts/generate-content-from-readmes.py",
+    "predev": "node scripts/check-toolchain.mjs && python scripts/generate-content-from-readmes.py",
     "check": "astro check",
     "test:unit": "node --test src/lib/test/*.test.js",
     "test:media": "python scripts/test_interface_diagrams.py && python scripts/test_documentary_media.py && python scripts/test_markdown_presentation.py && node scripts/test-public-captures.mjs",
