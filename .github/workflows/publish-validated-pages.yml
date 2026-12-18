@@ -9,10 +9,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  APPROVED_SHA: ced9a2942aac0adc8477a7fecc56cf834ac86eb0
-  APPROVED_RUN: '50252313519'
-  APPROVED_ARTIFACT: '17207675713'
-  APPROVED_ZIP_SHA: f6915edc4dc984949adc25f932a6eaede136199ba191f8b7d4d61cd8d62fe363
+  APPROVED_SHA: 06bab1d16deb138f5cc95ce699b136b99f766c76
+  APPROVED_RUN: '50281709777'
+  APPROVED_ARTIFACT: '17220022682'
+  APPROVED_ZIP_SHA: 9df42c4a68d70c8fdae27b276cf2bd1ac2c286777dbecd53385cebf54fdb2302
   EXPECTED_REPO: iagorobo24-hub/awesome-tia-portal
 
 jobs:
@@ -52,7 +52,7 @@ jobs:
           changed=set(open(sys.argv[1]).read().splitlines())
           if changed-allowed: raise SystemExit('Unapproved build input change: '+str(sorted(changed-allowed)))
           PY
-          for run in "$APPROVED_RUN" 50252313757 50252313584; do
+          for run in "$APPROVED_RUN" 50281709570 50281709803; do
             gh api "repos/$EXPECTED_REPO/actions/runs/$run" > "$RUNNER_TEMP/run-$run.json"
             jq -e --arg sha "$APPROVED_SHA" --arg repo "$EXPECTED_REPO" '.head_sha==$sha and .conclusion=="success" and .head_repository.full_name==$repo' "$RUNNER_TEMP/run-$run.json"
           done
