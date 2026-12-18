@@ -33,6 +33,16 @@ Reglas obligatorias para cualquier persona o agente que trabaje en este reposito
 git -c core.quotepath=false ls-files -- '*.md' | grep -vE '^(_plantillas|_interno)/'
 ```
 
+## Script de evidencia (tools/evidencia-suite.mjs)
+
+`tools/evidencia-suite.mjs` ejecuta la batería de verificación declarada al principio del archivo y guarda la salida literal de cada comando con su código de salida en `_interno/evidencia-cierre/<fecha>/<nombre>.txt`, generando además un `RESUMEN.md` en tabla markdown.
+
+- Sin argumentos: ejecuta toda la batería.
+- `--lista`: imprime solo los nombres de comandos disponibles y sale.
+- `--solo=<nombre>`: ejecuta únicamente el comando indicado.
+
+Cada afirmación de este documento (y de los informes de cierre) debe ir acompañada del comando exacto y su salida literal, guardada en `_interno/evidencia-cierre/`.
+
 ## Git
 
 - Usa `git add` por ruta. Nunca `git add .` ni `git add -A`.
