@@ -60,6 +60,9 @@ screenshots_final/
 # Informe de pruebas locales
 prototipo-astro/*.txt
 
+# Informe de diagnóstico de sesión local (modo solo lectura): no se publica.
+INFORME_DIAGNOSTICO_LECTURA.md
+
 # Local web audit history and session-only tooling (preserved on disk).
 /prototipo-astro/docs/rediseño-web/
 /scripts/regenerar-manifiesto.py
