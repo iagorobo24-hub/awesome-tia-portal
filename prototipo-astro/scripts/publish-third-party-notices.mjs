@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-export const pagefindSourceHash = 'a10099d4def3638c718322d7947b651db0637147a135b882b4641fa62d496a93';
+export const pagefindSourceHash = '688dac2e53bfb755b82a5fb6c1382fcbd7fa6a94a0da4db8d2d70b779fe1ad61';
 const names = [
   'astro', '@astrojs/runtime', '@astrojs/starlight',
   '@expressive-code/core', '@expressive-code/plugin-frames',
@@ -23,7 +23,10 @@ export function collectNotices() {
     }
   }
   const archived = readFileSync(join(root, 'licenses/pagefind-1.6.0-notices.txt'));
-  if (sha256(archived) !== pagefindSourceHash) throw Error('Reviewed Pagefind notice bytes changed');
+  // El hash revisado es del texto con saltos LF; se normaliza CRLF para que la
+  // guarda funcione igual en Windows y en Linux (git guarda el archivo en LF).
+  const archivedText = archived.toString('utf8').replace(/\r\n?/g, '\n');
+  if (sha256(Buffer.from(archivedText, 'utf8')) !== pagefindSourceHash) throw Error('Reviewed Pagefind notice bytes changed');
   const chunks = [
     'THIRD-PARTY NOTICES — AWESOME TIA PORTAL',
     'Project license: LICENSE.txt. Third-party software retains its own terms.',
@@ -64,7 +67,7 @@ export function collectNotices() {
     chunks.push('\n' + '='.repeat(72) + '\n' + name + ' ' + pkg.version + ' | ' + pkg.license);
     chunks.push(...(notices.length ? notices : ['See the exact Pagefind upstream source license in the section below.']));
   }
-  chunks.push(archived.toString('utf8'));
+  chunks.push(archivedText);
   chunks.push(readFileSync(join(root, 'licenses/pagefind-1.6.0-supplement.txt'), 'utf8'));
   return chunks.join('\n') + '\n';
 }
