@@ -4,6 +4,28 @@ Formato compacto inspirado en Keep a Changelog. Cada versión enlaza su release 
 
 ## [Sin publicar]
 
+### Cierre de publicación web (2026-12-18)
+
+- `main` con la CI en verde (Validate Astro portal, Validar Recursos y Estilo
+  Markdown) y sitio publicado desde un candidato congelado verificado.
+- Build Astro 7.5.1 / Starlight 0.43.3 / Vite 8.4.4 reproducible: 99 HTML,
+  313 archivos, 96 documentos Pagefind y diff vacío entre dos builds.
+- `astro check`: 0 errores, 0 avisos y 171 pistas en 168 archivos.
+- Suite local: `test:unit` 276 pruebas, `test:media` 7, `test:html` 701 PASS,
+  `test:downloads` 30 PASS, `test:browser` 76 PASS, `test:experience` 144,
+  `test:library` 336, `test:laboratory` 163, `test:academy` 265,
+  `test:industrial-ai` 155, `test:seo` 3, `test:legacy` 368,
+  `test:a11y` 112 combinaciones con 0 violaciones, `test:expanded` 99 rutas y
+  396 resultados, Lighthouse con CLS 0 y rendimiento ≥ 0,96.
+- `npm audit --audit-level=high` en verde; se mantienen 6 avisos moderados.
+- Scripts Python: 22 validadores, 12 pruebas del verificador de release,
+  111 XML y 64 SCL, 485 enlaces locales sin rotos, índice de 26 recursos
+  sin errores, frontmatter Astro, catálogo y matriz sincronizados.
+- markdownlint con 0 avisos; `AGENTS.md` y `AUDITORIA_SEGUIMIENTO.md` con
+  cifras medidas y evidencia por comando.
+- GitHub: ruleset en `main` sin borrado ni force-push, borrado automático de
+  ramas al fusionar y Dependabot security updates activos.
+
 ### Candidato web Astro (en revisión, sin despliegue)
 
 - Portal estático con biblioteca, búsqueda, herramientas, fichas, diagramas,
