@@ -10,7 +10,7 @@ Reglas obligatorias para cualquier persona o agente que trabaje en este reposito
 
 ## Entorno y versiones
 
-- Antes de medir, ejecuta `npm ci` en `prototipo-astro/` y comprueba que astro es 7.5.1, vite 8.4.4 y `@astrojs/starlight` 0.43.3.
+- Antes de medir, ejecuta `npm ci` en `prototipo-astro/` y comprueba que astro, vite y `@astrojs/starlight` coinciden con `package-lock.json` (en la base actual: astro 7.5.2, vite 8.4.4 y `@astrojs/starlight` 0.43.3).
 - La guardia `prototipo-astro/scripts/check-toolchain.mjs` (paso previo de `build` y `dev`) falla si `node_modules` no coincide con `package-lock.json`. Si falla, ejecuta `npm ci`.
 - Los tests de navegador necesitan `npx playwright install chromium` con la versión de Playwright del lock.
 
