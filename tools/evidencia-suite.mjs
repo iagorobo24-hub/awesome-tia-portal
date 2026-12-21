@@ -2,6 +2,7 @@ import { execSync } from "child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "fs";
 import { createHash } from "crypto";
 import { join } from "path";
+import { tmpdir } from "os";
 
 // ========================================================================
 // Lista declarada de comandos de la batería de verificación
@@ -9,8 +10,8 @@ import { join } from "path";
 // dir: "." (raíz del repo) o "prototipo-astro"
 // ========================================================================
 const COMANDOS = [
-  { nombre: "build", dir: "prototipo-astro", cmd: "npm run build" },
   { nombre: "check", dir: "prototipo-astro", cmd: "npm run check" },
+  { nombre: "build", dir: "prototipo-astro", cmd: "npm run build" },
   { nombre: "test:unit", dir: "prototipo-astro", cmd: "npm run test:unit" },
   { nombre: "test:media", dir: "prototipo-astro", cmd: "npm run test:media" },
   { nombre: "test:licenses", dir: "prototipo-astro", cmd: "npm run test:licenses" },
@@ -49,6 +50,7 @@ const COMANDOS = [
 const REPO_ROOT = process.cwd();
 const FECHA = new Date().toISOString().slice(0, 10);
 const OUT_DIR = join(REPO_ROOT, "_interno", "evidencia-cierre", FECHA);
+const CHECK_WORKTREE = join(tmpdir(), `evidencia-check-${process.pid}`);
 
 function sha256File(filePath) {
   const hash = createHash("sha256");
@@ -74,6 +76,9 @@ function listDistWithSha256(distDir) {
 }
 
 function runCommand(ent) {
+  if (ent.nombre === "check") {
+    return runCommandCheckIsolated(ent);
+  }
   const cwd = join(REPO_ROOT, ent.dir);
   let salida = "";
   let codigo = 0;
@@ -87,6 +92,25 @@ function runCommand(ent) {
     codigo = err.status != null ? err.status : 1;
   }
   return { salida, codigo };
+}
+
+function runCommandCheckIsolated(ent) {
+  // Aísla el árbol: clone limpio de HEAD sin dist/ ni copias ignoradas (reproduce CI).
+  // Build fresco antes de check: check necesita assets generados (interfaces.json,
+  // downloads-manifest.json) y un dist coherente, igual que CI (build -> check).
+  execSync(`git worktree add --detach "${CHECK_WORKTREE}" HEAD`, { cwd: REPO_ROOT, encoding: "utf8" });
+  const dir = join(CHECK_WORKTREE, "prototipo-astro");
+  try {
+    execSync("npm ci", { cwd: dir, encoding: "utf8", maxBuffer: 50 * 1024 * 1024 });
+    execSync("npm run build", { cwd: dir, encoding: "utf8", maxBuffer: 50 * 1024 * 1024 });
+    const salida = execSync(ent.cmd, { cwd: dir, encoding: "utf8", maxBuffer: 50 * 1024 * 1024 });
+    return { salida, codigo: 0 };
+  } catch (err) {
+    const salida = (err.stdout != null ? err.stdout : "") + (err.stderr != null ? "\n" + err.stderr : "");
+    return { salida, codigo: err.status != null ? err.status : 1 };
+  } finally {
+    execSync(`git worktree remove --force "${CHECK_WORKTREE}"`, { cwd: REPO_ROOT, encoding: "utf8" });
+  }
 }
 
 function main() {
