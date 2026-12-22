@@ -281,7 +281,7 @@ El plugin incluye tests para validar:
 - [README principal](https://github.com/Czarnak/totally-integrated-claude)
 - [TIA Portal Openness docs](https://docs.tia.siemens.cloud/r/en-us/v21/tia-portal-openness-api-for-automation-of-engineering-workflows/)
 - [TIA Scripting Python](https://support.industry.siemens.com/cs/document/109742322/)
-- [Siemens LSP](https://marketplace.visualstudio.com/items?itemName=DynamicEngineering.dynamic-siemens-language-support)
+- Siemens LSP: la ficha de Marketplace `DynamicEngineering.dynamic-siemens-language-support` responde 404; la API del Marketplace la marca `unpublished` (comprobado el 2026-12-22).
 
 ---
 
@@ -356,7 +356,7 @@ Configura un S7-1500 con módulos de E/S y comunicación PROFINET
 - **Repositorio**: <https://github.com/Czarnak/totally-integrated-claude>
 - **TIA Portal Openness docs**: <https://docs.tia.siemens.cloud/>
 - **TIA Scripting Python**: <https://support.industry.siemens.com/cs/document/109742322/>
-- **Siemens LSP**: <https://marketplace.visualstudio.com/items?itemName=DynamicEngineering.dynamic-siemens-language-support>
+- **Siemens LSP**: ficha de Marketplace unpublished; la URL anterior responde 404 (comprobado el 2026-12-22)
 - **Claude Code**: <https://claude.ai/code>
 
 ---

@@ -29,6 +29,8 @@ jobs:
       #   al copiarla a una carpeta de recurso real, no en su sitio actual.
       # - claude.ai y support.industry.siemens.com: devuelven 403 a bots
       #   (Cloudflare/login); en navegador funcionan.
+      # - devpost.com: el GET de bots recibe 403 (desafio Cloudflare);
+      #   HEAD responde 200 y la ficha existe en navegador.
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8  # v2
         with:
           args: >-
@@ -37,5 +39,5 @@ jobs:
             --max-retries 3
             --timeout 20
             --exclude-path _plantillas
-            --exclude 'localhost|127\.0\.0\.1|claude\.ai|support\.industry\.siemens\.com'
+            --exclude 'localhost|127\.0\.0\.1|claude\.ai|support\.industry\.siemens\.com|devpost\.com'
             './**/*.md'
