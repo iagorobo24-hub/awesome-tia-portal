@@ -4,6 +4,18 @@ Formato compacto inspirado en Keep a Changelog. Cada versión enlaza su release 
 
 ## [Sin publicar]
 
+### Autoría de FB_AlarmLatch (2026-12-28)
+
+- El autor de la cabecera pasa a `Iago Duran` en el SCL y el XML, sin cambios en
+  la lógica. Las evidencias anteriores conservan los hashes de la versión previa.
+- Tapada la ruta local en las dos capturas de TIA Portal del recurso.
+
+### Dependencias de la web (2026-12-28)
+
+- `svgo` usa `css-select` 7.0.0 y `css-what` 8.1.0 mediante `overrides`, que
+  corrigen los avisos altos de `domutils` y `css-select`. Se podrá retirar
+  cuando `svgo` publique una versión con esas dependencias.
+
 ### Cierre de publicación web (2026-12-18)
 
 - `main` con la CI en verde (Validate Astro portal, Validar Recursos y Estilo

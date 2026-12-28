@@ -19,7 +19,7 @@ REVIEW = {
     "fb-alarmlatch": {
         "file": "FB_AlarmLatch.scl",
         "source": "bloques-de-funcion/fb-alarm-latch/FB_AlarmLatch.scl",
-        "sha256": "139d94b56f2e402a716e97c7158f94c22f7394dba6cb34f9ae7042a215a609fe",
+        "sha256": "16ba2266b1974812eaa6c85cc74535ae95bc311382b883f0a6836cd0d16c8aae",
         "notes": "FB de enclavamiento y reconocimiento de alarma. Requiere DB de instancia y temporizador TON_TIME. Evidencia historica: V20/S7-1500, PLCSIM 65/65 pasos, 9 casos (2026-10-21).",
     },
 }

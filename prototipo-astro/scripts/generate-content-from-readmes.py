@@ -328,8 +328,8 @@ def clean_body(
 _image_cache: dict[Path, str | None] = {}
 
 CAPTURE_CROPS = {
-    "bloques-de-funcion/fb-alarm-latch/assets/tia-v20-fb-alarm-latch-2026-09-24.jpg": "e6fa08c72306a2e1a71ee64f528acfd9328f073d",
-    "bloques-de-funcion/fb-alarm-latch/assets/tia-v20-ob1-sin-llamada-2026-09-24.jpg": "9785046815d8e68d5bb6950cca5b2422f7753889"
+    "bloques-de-funcion/fb-alarm-latch/assets/tia-v20-fb-alarm-latch-2026-09-24.jpg": "dd13af2e8e97e61e8234d827bfa5d38e835a94d4",
+    "bloques-de-funcion/fb-alarm-latch/assets/tia-v20-ob1-sin-llamada-2026-09-24.jpg": "05205c222f04110b544a7086351b5b1aaa116357"
 }
 
 
