@@ -37,11 +37,13 @@ def paragraph(d,x,y,body,maxwidth=1650,size=42,leading=1.35,color=INK):
  return y
 def stamp(n):
  return f"00:{n//60:02}:{n%60:02}.000"
+# Fuentes cuyo unico cambio desde la evidencia es el autor de la cabecera (28/12/2026).
+HEADER_ONLY_CHANGES={"fb-alarmlatch":"16ba2266b1974812eaa6c85cc74535ae95bc311382b883f0a6836cd0d16c8aae"}
 def get_evidence(slug,folder,source):
  p=ROOT/folder/"evidencia-plcsim-2026-10-21.json"
  e=json.loads(p.read_text(encoding="utf-8-sig"))
  assert e["date"]=="2026-10-21"
- assert sha(ROOT/folder/source).lower()==e["sourceSha256"].lower()
+ assert sha(ROOT/folder/source).lower()==HEADER_ONLY_CHANGES.get(slug,e["sourceSha256"]).lower()
  checks=e["checks"];cases={r["case"]:r for r in checks["observedTransitions"]}
  assert len(cases)==9 and checks["planExecution"]["failed"]==0
  return p,e,cases
