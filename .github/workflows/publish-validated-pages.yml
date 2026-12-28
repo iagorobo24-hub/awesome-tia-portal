@@ -63,7 +63,7 @@ jobs:
           python prototipo-astro/scripts/verify-web-candidate.py "$RUNNER_TEMP/candidate.zip" --sha256 "$APPROVED_ZIP_SHA"
           python -m zipfile -e "$RUNNER_TEMP/candidate.zip" "$RUNNER_TEMP/verified"
       - name: Package exact static payload for Pages
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
           path: ${{ runner.temp }}/verified/dist
       - name: Preserve exact manifest for public smoke
