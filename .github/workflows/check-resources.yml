@@ -34,6 +34,8 @@ on:
   schedule:
     # Domingos 03:00 UTC: revision semanal completa (detecta podredumbre externa)
     - cron: '0 3 * * 0'
+  # Permite validar a mano el candidato exacto que se va a publicar.
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

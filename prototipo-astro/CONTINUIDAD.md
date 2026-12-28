@@ -753,3 +753,15 @@ WEB-FIN-12 cerrado en alcance de publicación y consolidación.
 Los avisos moderados están aceptados temporalmente, no corregidos;
 revisión 15/01/2027. Sin certificación WCAG integral ni pruebas
 nativas nuevas de PLC; quedan fuera del cierre automatizado/web.
+
+## Historial reescrito y candidato nuevo (28/12/2026)
+
+- El titular del repositorio pidió corregir la autoría de `FB_AlarmLatch` y
+  autorizó reescribir el historial y las etiquetas. Es una excepción a la norma
+  general de no reescribirlo. Los archivos de `main` no cambiaron.
+- Los identificadores de commit anteriores a esta fecha que citan este documento
+  y otros informes pertenecen al historial previo y ya no están en `main`.
+- El candidato anterior queda sustituido. El nuevo incluye el autor corregido y
+  las dos capturas sin ruta local.
+- Los ZIP de las copias web del 16 y del 21 de diciembre se retiran de GitHub
+  Releases, porque contienen la cabecera anterior. Se conserva copia privada.
