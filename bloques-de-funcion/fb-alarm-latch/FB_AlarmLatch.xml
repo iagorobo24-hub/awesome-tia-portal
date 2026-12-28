@@ -37,7 +37,7 @@
   </DocumentInfo>
   <SW.Blocks.FB ID="0">
     <AttributeList>
-      <HeaderAuthor>JMellid</HeaderAuthor>
+      <HeaderAuthor>Iago Duran</HeaderAuthor>
       <HeaderFamily>Diag</HeaderFamily>
       <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
   <Section Name="Input">

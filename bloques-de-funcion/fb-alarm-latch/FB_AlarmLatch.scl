@@ -1,7 +1,7 @@
 FUNCTION_BLOCK "FB_AlarmLatch"
 { S7_Optimized_Access := 'TRUE' }
 VERSION : 0.1
-AUTHOR : JMellid
+AUTHOR : 'Iago Duran'
 FAMILY : Diag
 //==============================================================================
 // Una alarma: enclava, exige reconocimiento y distingue los cuatro estados.
